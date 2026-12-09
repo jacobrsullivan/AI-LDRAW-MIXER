@@ -48,7 +48,7 @@ jobs:
 
       - name: Cache Official LDraw Parts Library (CC-BY-4.0)
         id: cache-ldraw
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: /tmp/ldraw
           key: ldraw-official-library-2610-v1
