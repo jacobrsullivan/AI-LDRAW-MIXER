@@ -1,0 +1,33 @@
+{
+  "name": "ai-ldraw-mixer-studio",
+  "version": "0.8.1",
+  "private": true,
+  "type": "module",
+  "description": "AI-LDRAW-MIXER Generative Brick Studio UI powered by LDRAW-CORE-VIEWER v1.0.4 (MIT) and topo_brick",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "postbuild": "node -e \"const fs=require('fs'),p=require('path'); const s=p.resolve('dist'), d=p.resolve('../src/mixer_studio_server/static_ui'); fs.rmSync(d,{recursive:true,force:true}); fs.cpSync(s,d,{recursive:true});\"",
+    "test": "vitest run --config vitest.config.ts"
+  },
+  "dependencies": {
+    "@monaco-editor/react": "^4.7.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "three": "^0.179.1",
+    "uuid": "^11.1.0",
+    "zustand": "^4.5.6"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@types/three": "^0.179.0",
+    "@types/uuid": "^10.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "happy-dom": "^17.4.4",
+    "typescript": "~5.7.2",
+    "vite": "^6.2.0",
+    "vitest": "^3.1.1"
+  }
+}

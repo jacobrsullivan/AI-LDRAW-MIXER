@@ -1,0 +1,45 @@
+{
+  "host": "apple-silicon-m4-pro (Apple M4 Pro, 64 GB Unified RAM, macOS 26.7.2)",
+  "metal_and_trellis_audit": {
+    "xcode_metal_compiler_path": "/Applications/Xcode-27.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/metal",
+    "trellis_2_upstream_repo": "microsoft/TRELLIS.2-4B",
+    "trellis_silicon_port": "sanchez-kim/trellis-silicon",
+    "transitive_encoder": "facebook/dinov3-vitl16-pretrain-lvd1689m",
+    "transitive_encoder_license": "Meta-DINOv3-Custom (NOT MIT/Apache-2.0)",
+    "policy_classification": "OPT_IN_EXTENDED_WEIGHTS (blocked in STRICT_PERMISSIVE_DEFAULT)"
+  },
+  "depth_anything_v2_small_mps": {
+    "repo_id": "depth-anything/Depth-Anything-V2-Small-hf",
+    "license": "Apache-2.0",
+    "device": "mps",
+    "cold_load_ms": 141.37,
+    "warm_infer_p50_ms": 31.28,
+    "mps_driver_allocated_mb": 1233.75,
+    "output_shape": [
+      1,
+      518,
+      518
+    ]
+  },
+  "birefnet_lite_mps": {
+    "repo_id": "ZhengPeng7/BiRefNet_lite",
+    "license": "MIT",
+    "device": "mps",
+    "cold_load_ms": 971.82,
+    "warm_infer_p50_ms": 65.97,
+    "mps_driver_allocated_mb": 1386.7,
+    "foreground_coverage_fraction": 0.233
+  },
+  "qwen3_vl_8b_4bit_mlx": {
+    "repo_id": "mlx-community/Qwen3-VL-8B-Instruct-4bit",
+    "license": "Apache-2.0",
+    "device": "Device(gpu, 0)",
+    "cold_load_ms": 729.2,
+    "warm_text_json_ms": 545.31,
+    "warm_vqa_ms": 1133.58,
+    "mlx_peak_metal_mb": 6398.93,
+    "sample_text_output": "{\"macro\":\"courtyard_single_tower_castle\",\"towers\":1}",
+    "sample_vqa_output": "```json\n{\"passed\":true,\"towers_visible\":1}\n```"
+  },
+  "process_peak_rss_mb": 6372.25
+}

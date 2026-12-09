@@ -1,0 +1,91 @@
+{
+  "count": 6,
+  "items": [
+    {
+      "camera_exif_model": "Sinarback 54 FW, Sinar p3 / f3",
+      "foreground_fraction": 0.1533,
+      "inventory_preset": "10698-1",
+      "item_id": "MARC4C_01_TEAPOT",
+      "license": "CC0-1.0",
+      "mask_file": "marc4c_01_teapot_mask.png",
+      "mask_sha256": "844ac28d085c3fb725f85766f569325b32bd018a1d27b3fdd23fd0003de50def",
+      "photo_file": "marc4c_01_teapot.jpg",
+      "photo_sha256": "9c1ad067cad2055a9c872753704fa7a233037c3b865240d2fe9812290552d148",
+      "prompt": "glazed ceramic teapot",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Teapot_MET_DP207945.jpg",
+      "wikimedia_title": "File:Teapot MET DP207945.jpg"
+    },
+    {
+      "camera_exif_model": "Canon EOS 600D",
+      "foreground_fraction": 0.2366,
+      "inventory_preset": "10698-1",
+      "item_id": "MARC4C_02_VASE",
+      "license": "CC0-1.0",
+      "mask_file": "marc4c_02_vase_mask.png",
+      "mask_sha256": "f5465ee585cb37841b6fc1602dc1883085e7d0cac318b40d8c12b029ecdf48fc",
+      "photo_file": "marc4c_02_vase.jpg",
+      "photo_sha256": "01eaa78c0aee4c17dd10e2425df2b0a28f233f9e669ed01387e71dc44f54f5d1",
+      "prompt": "polychrome ceramic vase",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Maya_Late_Classic_Polychrome_Ceramic_Vase,_13cm.jpg",
+      "wikimedia_title": "File:Maya Late Classic Polychrome Ceramic Vase, 13cm.jpg"
+    },
+    {
+      "camera_exif_model": "Sinarback 54 FW, Sinar p3 / f3",
+      "foreground_fraction": 0.1449,
+      "inventory_preset": "10698-1",
+      "item_id": "MARC4C_03_PITCHER",
+      "license": "CC0-1.0",
+      "mask_file": "marc4c_03_pitcher_mask.png",
+      "mask_sha256": "c6d84e0366ad6c611a2867ba157188eaaa6b10c394a4391f7bbd9fca3c473bb5",
+      "photo_file": "marc4c_03_pitcher.jpg",
+      "photo_sha256": "dbacb3839c4de4579c5bb2ed88ffdb1d718e987d2317db564581c302f1d9e97e",
+      "prompt": "glazed ceramic pitcher",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Pitcher_MET_DP206761.jpg",
+      "wikimedia_title": "File:Pitcher MET DP206761.jpg"
+    },
+    {
+      "camera_exif_model": "Canon EOS-1DS",
+      "foreground_fraction": 0.1979,
+      "inventory_preset": "10698-1",
+      "item_id": "MARC4C_04_JAR",
+      "license": "CC0-1.0",
+      "mask_file": "marc4c_04_jar_mask.png",
+      "mask_sha256": "d9713031a16b6ee78435817480ddcc1594bba893a1cbf674206369dafa3d7433",
+      "photo_file": "marc4c_04_jar.jpg",
+      "photo_sha256": "5bf81e57af4068a137fde63e469026c9236a40fe84971d26543e2ae4ca377578",
+      "prompt": "painted stoneware jar",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Jar_MET_33.1.25.jpg",
+      "wikimedia_title": "File:Jar MET 33.1.25.jpg"
+    },
+    {
+      "camera_exif_model": "Canon EOS-1DS",
+      "foreground_fraction": 0.2127,
+      "inventory_preset": "10698-1",
+      "item_id": "MARC4C_05_HIPPO",
+      "license": "CC0-1.0",
+      "mask_file": "marc4c_05_hippo_mask.png",
+      "mask_sha256": "911632ae2ab4add537d816c5df96c677e3935fe438c9aedf8adff683923e8523",
+      "photo_file": "marc4c_05_hippo.jpg",
+      "photo_sha256": "4097d4a30c9d63e66b6317d1443be9645ddebe3cd70865f571a19285a506a069",
+      "prompt": "blue faience hippopotamus figurine",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Hippopotamus_MET_15.3.199.jpg",
+      "wikimedia_title": "File:Hippopotamus MET 15.3.199.jpg"
+    },
+    {
+      "camera_exif_model": "Sinarback 54 FW, Hasselblad",
+      "foreground_fraction": 0.1701,
+      "inventory_preset": "10698-1",
+      "item_id": "MARC4C_06_BOTTLE",
+      "license": "CC0-1.0",
+      "mask_file": "marc4c_06_bottle_mask.png",
+      "mask_sha256": "fa02846338e1fcb1803c57adc6bb751344e7917ab0cc5d983197fa1b07c17b62",
+      "photo_file": "marc4c_06_bottle.jpg",
+      "photo_sha256": "344b5f2bf757e143d35b4c5516d6f651e92c0c45aee281d448c3d20ddbdf50c0",
+      "prompt": "glazed ceramic bottle",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Figure_Bottle_MET_DP227392.jpg",
+      "wikimedia_title": "File:Figure Bottle MET DP227392.jpg"
+    }
+  ],
+  "license": "CC0-1.0 (Public Domain Dedication \u2014 Wikimedia Commons / Metropolitan Museum of Art Open Access)",
+  "suite_id": "MARC-4C-Real-Photograph-Holdout-v1"
+}

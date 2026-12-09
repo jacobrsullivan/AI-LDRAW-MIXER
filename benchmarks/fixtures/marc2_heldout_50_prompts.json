@@ -1,0 +1,1151 @@
+{
+  "count": 50,
+  "items": [
+    {
+      "expert_predicates": [
+        {
+          "expected_int": 1,
+          "is_hard": true,
+          "kind": "TOWER_PROMINENCE_COUNT",
+          "predicate_id": "M2_01_P1",
+          "prompt_span": "a single watchtower"
+        },
+        {
+          "expected_int": 1,
+          "is_hard": true,
+          "kind": "OPENING_PASSABILITY",
+          "predicate_id": "M2_01_P2",
+          "prompt_span": "arched front gate"
+        },
+        {
+          "expected_int": 1,
+          "is_hard": true,
+          "kind": "ROOF_CLOSURE",
+          "predicate_id": "M2_01_P3",
+          "prompt_span": "watchtower"
+        }
+      ],
+      "inventory_regime": "FINITE_10698",
+      "item_id": "MARC2_01",
+      "preset_id": "10698-1",
+      "prompt": "stone castle with a single watchtower and an arched front gate"
+    },
+    {
+      "expert_predicates": [
+        {
+          "expected_int": 1,
+          "is_hard": true,
+          "kind": "TOWER_PROMINENCE_COUNT",
+          "predicate_id": "M2_02_P1",
+          "prompt_span": "one corner tower"
+        },
+        {
+          "expected_int": 1,
+          "is_hard": true,
+          "kind": "ROOF_CLOSURE",
+          "predicate_id": "M2_02_P2",
+          "prompt_span": "pitched roof"
+        }
+      ],
+      "inventory_regime": "FINITE_10698",
+      "item_id": "MARC2_02",
+      "preset_id": "10698-1",
+      "prompt": "compact medieval keep with one corner tower and pitched roof"
+    },
+    {
+      "expert_predicates": [
+        {
+          "expected_int": 1,
+          "is_hard": true,
+          "kind": "TOWER_PROMINENCE_COUNT",
+          "predicate_id": "M2_03_P1",
+          "prompt_span": "single tall spire tower"
+        },
+        {
+          "expected_int": 1,
+          "is_hard": true,
+          "kind": "OPENING_PASSABILITY",
+          "predicate_id": "M2_03_P2",
+          "prompt_span": "main gateway"
+        },
+        {
+          "expected_int": 1,
+          "is_hard": true,
+          "kind": "ROOF_CLOSURE",
+          "predicate_id": "M2_03_P3",
+          "prompt_span": "spire tower"
+        }
+      ],
+      "inventory_regime": "OPEN_CATALOG",
+      "item_id": "MARC2_03",
+      "preset_id": null,
+      "prompt": "fortified courtyard castle featuring a single tall spire tower and main gateway"
+    },
+    {
+      "expert_predicates": [
+        {
+          "expected_int": 1,
+          "is_hard": true,
+          "kind": "TOWER_PROMINENCE_COUNT",
+          "predicate_id": "M2_04_P1",
+          "prompt_span": "a single central tower"
+        },
+        {
+          "expected_int": 1,
+          "is_hard": true,
+          "kind": "OPENING_PASSABILITY",
+          "predicate_id": "M2_04_P2",
+          "prompt_span": "arched entrance"
+        }
+      ],
+      "inventory_regime": "FINITE_10698",
+      "item_id": "MARC2_04",
+      "preset_id": "10698-1",
+      "prompt": "desert sandstone fortress with a single central tower and arched entrance"
+    },
+    {
+      "expert_predicates": [
+        {
+          "expected_int": 1,
+          "is_hard": true,
+          "kind": "TOWER_PROMINENCE_COUNT",
+          "predicate_id": "M2_05_P1",
+          "prompt_span": "one round turret"
+        }
+      ],
+      "inventory_regime": "OPEN_CATALOG",
+      "item_id": "MARC2_05",
+      "preset_id": null,
+      "prompt": "hilltop citadel with one round turret and crenellated curtain wall"
+    },
+    {
+      "expert_predicates": [
+        {
+          "expected_int": 1,
+          "is_hard": true,
+          "kind": "TOWER_PROMINENCE_COUNT",
+          "predicate_id": "M2_06_P1",
+          "prompt_span": "a single red-roofed tower"
+        },
+        {
+          "expected_int": 1,
+          "is_hard": true,
+          "kind": "OPENING_PASSABILITY",
+          "predicate_id": "M2_06_P2",
+          "prompt_span": "courtyard gate"
+        },
+        {
+          "expected_int": 1,
+          "is_hard": true,
+          "kind": "ROOF_CLOSURE",
+          "predicate_id": "M2_06_P3",
+          "prompt_span": "red-roofed tower"
+        }
+      ],
+      "inventory_regime": "FINITE_10698",
+      "item_id": "MARC2_06",
+      "preset_id": "10698-1",
+      "prompt": "royal castle keep with a single red-roofed tower and courtyard gate"
+    },
+    {
+      "expert_predicates": [
+        {
+          "expected_int": 1,
+          "is_hard": true,
+          "kind": "TOWER_PROMINENCE_COUNT",
+          "predicate_id": "M2_07_P1",
+          "prompt_span": "exactly one watchtower"
+        },
+        {
+          "expected_int": 1,
+          "is_hard": true,
+          "kind": "OPENING_PASSABILITY",
+          "predicate_id": "M2_07_P2",
+          "prompt_span": "open archway"
+        }
+      ],
+      "inventory_regime": "OPEN_CATALOG",
+      "item_id": "MARC2_07",
+      "preset_id": null,
+      "prompt": "border outpost castle with exactly one watchtower and open archway"
+    },
+    {
+      "expert_predicates": [
+        {
+          "expected_int": 1,
+          "is_hard": true,
+          "kind": "TOWER_PROMINENCE_COUNT",
+          "predicate_id": "M2_08_P1",
+          "prompt_span": "a single lookout tower"
+        }
+      ],
+      "inventory_regime": "FINITE_10698",
+      "item_id": "MARC2_08",
+      "preset_id": "10698-1",
+      "prompt": "compact stone bastion with a single lookout tower"
+    },
+    {
+      "expert_predicates": [
+        {
+          "expected_int": 2,
+          "is_hard": true,
+          "kind": "TOWER_PROMINENCE_COUNT",
+          "predicate_id": "M2_09_P1",
+          "prompt_span": "two flanking towers"
+        },
+        {
+          "expected_int": 1,
+          "is_hard": true,
+          "kind": "OPENING_PASSABILITY",
+          "predicate_id": "M2_09_P2",
+          "prompt_span": "central arched passage"
+        }
+      ],
+      "inventory_regime": "FINITE_10698",
+      "item_id": "MARC2_09",
+      "preset_id": "10698-1",
+      "prompt": "medieval gatehouse with two flanking towers and a central arched passage"
+    },
+    {
+      "expert_predicates": [
+        {
+          "expected_int": 2,
+          "is_hard": true,
+          "kind": "TOWER_PROMINENCE_COUNT",
+          "predicate_id": "M2_10_P1",
+          "prompt_span": "twin-tower"
+        },
+        {
+          "expected_int": 1,
+          "is_hard": true,
+          "kind": "OPENING_PASSABILITY",
+          "predicate_id": "M2_10_P2",
+          "prompt_span": "walkthrough arch"
+        }
+      ],
+      "inventory_regime": "OPEN_CATALOG",
+      "item_id": "MARC2_10",
+      "preset_id": null,
+      "prompt": "twin-tower city gate with a walkthrough arch between two turrets"
+    },
+    {
+      "expert_predicates": [
+        {
+          "expected_int": 2,
+          "is_hard": true,
+          "kind": "TOWER_PROMINENCE_COUNT",
+          "predicate_id": "M2_11_P1",
+          "prompt_span": "two bell towers"
+        },
+        {
+          "expected_int": 1,
+          "is_hard": true,
+          "kind": "OPENING_PASSABILITY",
+          "predicate_id": "M2_11_P2",
+          "prompt_span": "central doorway"
+        }
+      ],
+      "inventory_regime": "OPEN_CATALOG",
+      "item_id": "MARC2_11",
+      "preset_id": null,
+      "prompt": "cathedral west facade with two bell towers and a central doorway"
+    },
+    {
+      "expert_predicates": [
+        {
+          "expected_int": 2,
+          "is_hard": true,
+          "kind": "TOWER_PROMINENCE_COUNT",
+          "predicate_id": "M2_12_P1",
+          "prompt_span": "two square towers"
+        },
+        {
+          "expected_int": 1,
+          "is_hard": true,
+          "kind": "ROOF_CLOSURE",
+          "predicate_id": "M2_12_P2",
+          "prompt_span": "conical roofs"
+        },
+        {
+          "expected_int": 1,
+          "is_hard": true,
+          "kind": "OPENING_PASSABILITY",
+          "predicate_id": "M2_12_P3",
+          "prompt_span": "fortress entrance"
+        }
+      ],
+      "inventory_regime": "FINITE_10698",
+      "item_id": "MARC2_12",
+      "preset_id": "10698-1",
+      "prompt": "fortress entrance flanked by two square towers with conical roofs"
+    },
+    {
+      "expert_predicates": [
+        {
+          "expected_int": 2,
+          "is_hard": true,
+          "kind": "TOWER_PROMINENCE_COUNT",
+          "predicate_id": "M2_13_P1",
+          "prompt_span": "twin watchtowers"
+        },
+        {
+          "expected_int": 1,
+          "is_hard": true,
+          "kind": "OPENING_PASSABILITY",
+          "predicate_id": "M2_13_P2",
+          "prompt_span": "open portal"
+        }
+      ],
+      "inventory_regime": "FINITE_10698",
+      "item_id": "MARC2_13",
+      "preset_id": "10698-1",
+      "prompt": "symmetrical castle gatehouse with twin watchtowers and open portal"
+    },
+    {
+      "expert_predicates": [
+        {
+          "expected_int": 2,
+          "is_hard": true,
+          "kind": "TOWER_PROMINENCE_COUNT",
+          "predicate_id": "M2_14_P1",
+          "prompt_span": "two defensive towers"
+        },
+        {
+          "expected_int": 1,
+          "is_hard": true,
+          "kind": "OPENING_PASSABILITY",
+          "predicate_id": "M2_14_P2",
+          "prompt_span": "central arch"
+        }
+      ],
+      "inventory_regime": "OPEN_CATALOG",
+      "item_id": "MARC2_14",
+      "preset_id": null,
+      "prompt": "harbor fortress gate with two defensive towers and central arch"
+    },
+    {
+      "expert_predicates": [
+        {
+          "expected_int": 2,
+          "is_hard": true,
+          "kind": "TOWER_PROMINENCE_COUNT",
+          "predicate_id": "M2_15_P1",
+          "prompt_span": "two slender minarets"
+        },
+        {
+          "expected_int": 1,
+          "is_hard": true,
+          "kind": "OPENING_PASSABILITY",
+          "predicate_id": "M2_15_P2",
+          "prompt_span": "central arched gate"
+        }
+      ],
+      "inventory_regime": "OPEN_CATALOG",
+      "item_id": "MARC2_15",
+      "preset_id": null,
+      "prompt": "palace entrance with two slender minarets and central arched gate"
+    },
+    {
+      "expert_predicates": [
+        {
+          "expected_int": 2,
+          "is_hard": true,
+          "kind": "TOWER_PROMINENCE_COUNT",
+          "predicate_id": "M2_16_P1",
+          "prompt_span": "two towers"
+        },
+        {
+          "expected_int": 1,
+          "is_hard": true,
+          "kind": "OPENING_PASSABILITY",
+          "predicate_id": "M2_16_P2",
+          "prompt_span": "main road arch"
+        }
+      ],
+      "inventory_regime": "FINITE_10698",
+      "item_id": "MARC2_16",
+      "preset_id": "10698-1",
+      "prompt": "stone barbican with two towers straddling a main road arch"
+    },
+    {
+      "expert_predicates": [
+        {
+          "expected_int": 1,
+          "is_hard": true,
+          "kind": "ROOF_CLOSURE",
+          "predicate_id": "M2_17_P1",
+          "prompt_span": "sloped gable roof"
+        },
+        {
+          "expected_int": 1,
+          "is_hard": true,
+          "kind": "OPENING_PASSABILITY",
+          "predicate_id": "M2_17_P2",
+          "prompt_span": "front doorway"
+        }
+      ],
+      "inventory_regime": "FINITE_10698",
+      "item_id": "MARC2_17",
+      "preset_id": "10698-1",
+      "prompt": "cozy village cottage with a sloped gable roof and front doorway"
+    },
+    {
+      "expert_predicates": [
+        {
+          "expected_int": 1,
+          "is_hard": true,
+          "kind": "ROOF_CLOSURE",
+          "predicate_id": "M2_18_P1",
+          "prompt_span": "steep pitched red roof"
+        },
+        {
+          "expected_int": 1,
+          "is_hard": true,
+          "kind": "OPENING_PASSABILITY",
+          "predicate_id": "M2_18_P2",
+          "prompt_span": "entrance"
+        }
+      ],
+      "inventory_regime": "FINITE_10698",
+      "item_id": "MARC2_18",
+      "preset_id": "10698-1",
+      "prompt": "alpine chalet house with a steep pitched red roof and entrance"
+    },
+    {
+      "expert_predicates": [
+        {
+          "expected_int": 1,
+          "is_hard": true,
+          "kind": "ROOF_CLOSURE",
+          "predicate_id": "M2_19_P1",
+          "prompt_span": "gable roof"
+        },
+        {
+          "expected_int": 1,
+          "is_hard": true,
+          "kind": "OPENING_PASSABILITY",
+          "predicate_id": "M2_19_P2",
+          "prompt_span": "arched door"
+        }
+      ],
+      "inventory_regime": "OPEN_CATALOG",
+      "item_id": "MARC2_19",
+      "preset_id": null,
+      "prompt": "medieval timber-and-stone tavern with a gable roof and arched door"
+    },
+    {
+      "expert_predicates": [
+        {
+          "expected_int": 1,
+          "is_hard": true,
+          "kind": "ROOF_CLOSURE",
+          "predicate_id": "M2_20_P1",
+          "prompt_span": "pitched roof"
+        },
+        {
+          "expected_int": 1,
+          "is_hard": true,
+          "kind": "TOWER_PROMINENCE_COUNT",
+          "predicate_id": "M2_20_P2",
+          "prompt_span": "single bell spire"
+        }
+      ],
+      "inventory_regime": "OPEN_CATALOG",
+      "item_id": "MARC2_20",
+      "preset_id": null,
+      "prompt": "small country chapel with a pitched roof and single bell spire"
+    },
+    {
+      "expert_predicates": [
+        {
+          "expected_int": 1,
+          "is_hard": true,
+          "kind": "ROOF_CLOSURE",
+          "predicate_id": "M2_21_P1",
+          "prompt_span": "sloped roof"
+        },
+        {
+          "expected_int": 1,
+          "is_hard": true,
+          "kind": "OPENING_PASSABILITY",
+          "predicate_id": "M2_21_P2",
+          "prompt_span": "wide open doorway"
+        }
+      ],
+      "inventory_regime": "FINITE_10698",
+      "item_id": "MARC2_21",
+      "preset_id": "10698-1",
+      "prompt": "blacksmith workshop cottage with a sloped roof and wide open doorway"
+    },
+    {
+      "expert_predicates": [
+        {
+          "expected_int": 1,
+          "is_hard": true,
+          "kind": "ROOF_CLOSURE",
+          "predicate_id": "M2_22_P1",
+          "prompt_span": "continuous gable roof"
+        },
+        {
+          "expected_int": 1,
+          "is_hard": true,
+          "kind": "OPENING_PASSABILITY",
+          "predicate_id": "M2_22_P2",
+          "prompt_span": "front portal"
+        }
+      ],
+      "inventory_regime": "OPEN_CATALOG",
+      "item_id": "MARC2_22",
+      "preset_id": null,
+      "prompt": "nordic longhouse hall with a continuous gable roof and front portal"
+    },
+    {
+      "expert_predicates": [
+        {
+          "expected_int": 1,
+          "is_hard": true,
+          "kind": "ROOF_CLOSURE",
+          "predicate_id": "M2_23_P1",
+          "prompt_span": "blue sloped roof"
+        },
+        {
+          "expected_int": 1,
+          "is_hard": true,
+          "kind": "OPENING_PASSABILITY",
+          "predicate_id": "M2_23_P2",
+          "prompt_span": "doorway"
+        }
+      ],
+      "inventory_regime": "FINITE_10698",
+      "item_id": "MARC2_23",
+      "preset_id": "10698-1",
+      "prompt": "whitewashed cottage with a blue sloped roof and doorway"
+    },
+    {
+      "expert_predicates": [
+        {
+          "expected_int": 1,
+          "is_hard": true,
+          "kind": "ROOF_CLOSURE",
+          "predicate_id": "M2_24_P1",
+          "prompt_span": "high gable roof"
+        },
+        {
+          "expected_int": 1,
+          "is_hard": true,
+          "kind": "OPENING_PASSABILITY",
+          "predicate_id": "M2_24_P2",
+          "prompt_span": "central wagon archway"
+        }
+      ],
+      "inventory_regime": "FINITE_10698",
+      "item_id": "MARC2_24",
+      "preset_id": "10698-1",
+      "prompt": "stone barn with a high gable roof and central wagon archway"
+    },
+    {
+      "expert_predicates": [
+        {
+          "expected_int": 1,
+          "is_hard": true,
+          "kind": "BRIDGE_DECK_CONTINUITY",
+          "predicate_id": "M2_25_P1",
+          "prompt_span": "flat deck"
+        },
+        {
+          "expected_int": 1,
+          "is_hard": true,
+          "kind": "OPENING_PASSABILITY",
+          "predicate_id": "M2_25_P2",
+          "prompt_span": "central arch opening"
+        }
+      ],
+      "inventory_regime": "FINITE_10698",
+      "item_id": "MARC2_25",
+      "preset_id": "10698-1",
+      "prompt": "stone footbridge with a central arch opening underneath a flat deck"
+    },
+    {
+      "expert_predicates": [
+        {
+          "expected_int": 1,
+          "is_hard": true,
+          "kind": "BRIDGE_DECK_CONTINUITY",
+          "predicate_id": "M2_26_P1",
+          "prompt_span": "continuous top channel"
+        },
+        {
+          "expected_int": 1,
+          "is_hard": true,
+          "kind": "OPENING_PASSABILITY",
+          "predicate_id": "M2_26_P2",
+          "prompt_span": "arched span"
+        }
+      ],
+      "inventory_regime": "OPEN_CATALOG",
+      "item_id": "MARC2_26",
+      "preset_id": null,
+      "prompt": "roman aqueduct bridge with an arched span and continuous top channel"
+    },
+    {
+      "expert_predicates": [
+        {
+          "expected_int": 1,
+          "is_hard": true,
+          "kind": "OPENING_PASSABILITY",
+          "predicate_id": "M2_27_P1",
+          "prompt_span": "wide central passage"
+        }
+      ],
+      "inventory_regime": "FINITE_10698",
+      "item_id": "MARC2_27",
+      "preset_id": "10698-1",
+      "prompt": "classical triumphal arch monument with a wide central passage"
+    },
+    {
+      "expert_predicates": [
+        {
+          "expected_int": 1,
+          "is_hard": true,
+          "kind": "BRIDGE_DECK_CONTINUITY",
+          "predicate_id": "M2_28_P1",
+          "prompt_span": "parapet deck"
+        },
+        {
+          "expected_int": 1,
+          "is_hard": true,
+          "kind": "OPENING_PASSABILITY",
+          "predicate_id": "M2_28_P2",
+          "prompt_span": "arched waterway opening"
+        }
+      ],
+      "inventory_regime": "OPEN_CATALOG",
+      "item_id": "MARC2_28",
+      "preset_id": null,
+      "prompt": "river viaduct bridge with an arched waterway opening and parapet deck"
+    },
+    {
+      "expert_predicates": [
+        {
+          "expected_int": 1,
+          "is_hard": true,
+          "kind": "OPENING_PASSABILITY",
+          "predicate_id": "M2_29_P1",
+          "prompt_span": "stone gateway arch"
+        },
+        {
+          "expected_int": 1,
+          "is_hard": true,
+          "kind": "ROOF_CLOSURE",
+          "predicate_id": "M2_29_P2",
+          "prompt_span": "flat entablature roof"
+        }
+      ],
+      "inventory_regime": "FINITE_10698",
+      "item_id": "MARC2_29",
+      "preset_id": "10698-1",
+      "prompt": "ceremonial stone gateway arch with flat entablature roof"
+    },
+    {
+      "expert_predicates": [
+        {
+          "expected_int": 1,
+          "is_hard": true,
+          "kind": "BRIDGE_DECK_CONTINUITY",
+          "predicate_id": "M2_30_P1",
+          "prompt_span": "continuous deck"
+        },
+        {
+          "expected_int": 1,
+          "is_hard": true,
+          "kind": "ROOF_CLOSURE",
+          "predicate_id": "M2_30_P2",
+          "prompt_span": "pitched roof"
+        },
+        {
+          "expected_int": 1,
+          "is_hard": true,
+          "kind": "OPENING_PASSABILITY",
+          "predicate_id": "M2_30_P3",
+          "prompt_span": "water arch below"
+        }
+      ],
+      "inventory_regime": "OPEN_CATALOG",
+      "item_id": "MARC2_30",
+      "preset_id": null,
+      "prompt": "covered bridge with a continuous deck, pitched roof, and water arch below"
+    },
+    {
+      "expert_predicates": [
+        {
+          "expected_int": 1,
+          "is_hard": true,
+          "kind": "OPENING_PASSABILITY",
+          "predicate_id": "M2_31_P1",
+          "prompt_span": "open walkthrough portal"
+        }
+      ],
+      "inventory_regime": "FINITE_10698",
+      "item_id": "MARC2_31",
+      "preset_id": "10698-1",
+      "prompt": "garden moon-gate arch wall with an open walkthrough portal"
+    },
+    {
+      "expert_predicates": [
+        {
+          "expected_int": 1,
+          "is_hard": true,
+          "kind": "BRIDGE_DECK_CONTINUITY",
+          "predicate_id": "M2_32_P1",
+          "prompt_span": "bridge span"
+        },
+        {
+          "expected_int": 1,
+          "is_hard": true,
+          "kind": "TOWER_PROMINENCE_COUNT",
+          "predicate_id": "M2_32_P2",
+          "prompt_span": "single guard tower"
+        },
+        {
+          "expected_int": 1,
+          "is_hard": true,
+          "kind": "OPENING_PASSABILITY",
+          "predicate_id": "M2_32_P3",
+          "prompt_span": "arch below"
+        }
+      ],
+      "inventory_regime": "OPEN_CATALOG",
+      "item_id": "MARC2_32",
+      "preset_id": null,
+      "prompt": "fortified bridge span with a single guard tower at one end and arch below"
+    },
+    {
+      "expert_predicates": [
+        {
+          "expected_int": 6,
+          "is_hard": true,
+          "kind": "MIN_HEIGHT_COURSES",
+          "predicate_id": "M2_33_P1",
+          "prompt_span": "lighthouse tower"
+        },
+        {
+          "expected_int": 1,
+          "is_hard": true,
+          "kind": "ROOF_CLOSURE",
+          "predicate_id": "M2_33_P2",
+          "prompt_span": "lantern cap roof"
+        },
+        {
+          "expected_int": 1,
+          "is_hard": true,
+          "kind": "OPENING_PASSABILITY",
+          "predicate_id": "M2_33_P3",
+          "prompt_span": "base doorway"
+        }
+      ],
+      "inventory_regime": "FINITE_10698",
+      "item_id": "MARC2_33",
+      "preset_id": "10698-1",
+      "prompt": "coastal lighthouse tower with a lantern cap roof and base doorway"
+    },
+    {
+      "expert_predicates": [
+        {
+          "expected_int": 6,
+          "is_hard": true,
+          "kind": "MIN_HEIGHT_COURSES",
+          "predicate_id": "M2_34_P1",
+          "prompt_span": "tall medieval bellfry tower"
+        },
+        {
+          "expected_int": 1,
+          "is_hard": true,
+          "kind": "ROOF_CLOSURE",
+          "predicate_id": "M2_34_P2",
+          "prompt_span": "pointed roof"
+        },
+        {
+          "expected_int": 1,
+          "is_hard": true,
+          "kind": "OPENING_PASSABILITY",
+          "predicate_id": "M2_34_P3",
+          "prompt_span": "ground arch"
+        }
+      ],
+      "inventory_regime": "OPEN_CATALOG",
+      "item_id": "MARC2_34",
+      "preset_id": null,
+      "prompt": "tall medieval bellfry tower with a pointed roof and ground arch"
+    },
+    {
+      "expert_predicates": [
+        {
+          "expected_int": 6,
+          "is_hard": true,
+          "kind": "MIN_HEIGHT_COURSES",
+          "predicate_id": "M2_35_P1",
+          "prompt_span": "lighthouse tower"
+        },
+        {
+          "expected_int": 1,
+          "is_hard": true,
+          "kind": "ROOF_CLOSURE",
+          "predicate_id": "M2_35_P2",
+          "prompt_span": "domed lantern top"
+        }
+      ],
+      "inventory_regime": "FINITE_10698",
+      "item_id": "MARC2_35",
+      "preset_id": "10698-1",
+      "prompt": "red-and-white striped lighthouse tower with domed lantern top"
+    },
+    {
+      "expert_predicates": [
+        {
+          "expected_int": 6,
+          "is_hard": true,
+          "kind": "MIN_HEIGHT_COURSES",
+          "predicate_id": "M2_36_P1",
+          "prompt_span": "stone clocktower"
+        },
+        {
+          "expected_int": 1,
+          "is_hard": true,
+          "kind": "ROOF_CLOSURE",
+          "predicate_id": "M2_36_P2",
+          "prompt_span": "peaked spire roof"
+        }
+      ],
+      "inventory_regime": "OPEN_CATALOG",
+      "item_id": "MARC2_36",
+      "preset_id": null,
+      "prompt": "stone clocktower monument with a peaked spire roof"
+    },
+    {
+      "expert_predicates": [
+        {
+          "expected_int": 6,
+          "is_hard": true,
+          "kind": "MIN_HEIGHT_COURSES",
+          "predicate_id": "M2_37_P1",
+          "prompt_span": "wizard tower"
+        },
+        {
+          "expected_int": 1,
+          "is_hard": true,
+          "kind": "ROOF_CLOSURE",
+          "predicate_id": "M2_37_P2",
+          "prompt_span": "conical roof"
+        },
+        {
+          "expected_int": 1,
+          "is_hard": true,
+          "kind": "OPENING_PASSABILITY",
+          "predicate_id": "M2_37_P3",
+          "prompt_span": "arched entrance"
+        }
+      ],
+      "inventory_regime": "FINITE_10698",
+      "item_id": "MARC2_37",
+      "preset_id": "10698-1",
+      "prompt": "square wizard tower with a conical roof and arched entrance"
+    },
+    {
+      "expert_predicates": [
+        {
+          "expected_int": 5,
+          "is_hard": true,
+          "kind": "MIN_HEIGHT_COURSES",
+          "predicate_id": "M2_38_P1",
+          "prompt_span": "harbor beacon tower"
+        },
+        {
+          "expected_int": 1,
+          "is_hard": true,
+          "kind": "ROOF_CLOSURE",
+          "predicate_id": "M2_38_P2",
+          "prompt_span": "capped lantern"
+        }
+      ],
+      "inventory_regime": "OPEN_CATALOG",
+      "item_id": "MARC2_38",
+      "preset_id": null,
+      "prompt": "harbor beacon tower on a stone plinth with capped lantern"
+    },
+    {
+      "expert_predicates": [
+        {
+          "expected_int": 6,
+          "is_hard": true,
+          "kind": "MIN_HEIGHT_COURSES",
+          "predicate_id": "M2_39_P1",
+          "prompt_span": "slender stone obelisk"
+        },
+        {
+          "expected_int": 1,
+          "is_hard": true,
+          "kind": "ROOF_CLOSURE",
+          "predicate_id": "M2_39_P2",
+          "prompt_span": "pyramidion cap"
+        }
+      ],
+      "inventory_regime": "FINITE_10698",
+      "item_id": "MARC2_39",
+      "preset_id": "10698-1",
+      "prompt": "slender stone obelisk monument tapering to a pyramidion cap"
+    },
+    {
+      "expert_predicates": [
+        {
+          "expected_int": 5,
+          "is_hard": true,
+          "kind": "MIN_HEIGHT_COURSES",
+          "predicate_id": "M2_40_P1",
+          "prompt_span": "watchtower keep"
+        },
+        {
+          "expected_int": 1,
+          "is_hard": true,
+          "kind": "OPENING_PASSABILITY",
+          "predicate_id": "M2_40_P2",
+          "prompt_span": "doorway"
+        }
+      ],
+      "inventory_regime": "FINITE_10698",
+      "item_id": "MARC2_40",
+      "preset_id": "10698-1",
+      "prompt": "watchtower keep with crenellated battlement crown and doorway"
+    },
+    {
+      "expert_predicates": [
+        {
+          "expected_int": 4,
+          "is_hard": true,
+          "kind": "MIN_HEIGHT_COURSES",
+          "predicate_id": "M2_41_P1",
+          "prompt_span": "three-tier stepped ziggurat"
+        },
+        {
+          "expected_int": 1,
+          "is_hard": true,
+          "kind": "ROOF_CLOSURE",
+          "predicate_id": "M2_41_P2",
+          "prompt_span": "flat summit shrine"
+        }
+      ],
+      "inventory_regime": "FINITE_10698",
+      "item_id": "MARC2_41",
+      "preset_id": "10698-1",
+      "prompt": "three-tier stepped ziggurat pyramid with a flat summit shrine"
+    },
+    {
+      "expert_predicates": [
+        {
+          "expected_int": 5,
+          "is_hard": true,
+          "kind": "MIN_HEIGHT_COURSES",
+          "predicate_id": "M2_42_P1",
+          "prompt_span": "stepped pyramid temple"
+        },
+        {
+          "expected_int": 1,
+          "is_hard": true,
+          "kind": "OPENING_PASSABILITY",
+          "predicate_id": "M2_42_P2",
+          "prompt_span": "entrance chamber opening"
+        }
+      ],
+      "inventory_regime": "OPEN_CATALOG",
+      "item_id": "MARC2_42",
+      "preset_id": null,
+      "prompt": "ancient stepped pyramid temple with an entrance chamber opening"
+    },
+    {
+      "expert_predicates": [
+        {
+          "expected_int": 4,
+          "is_hard": true,
+          "kind": "TOWER_PROMINENCE_COUNT",
+          "predicate_id": "M2_43_P1",
+          "prompt_span": "four-corner-tower"
+        },
+        {
+          "expected_int": 1,
+          "is_hard": true,
+          "kind": "OPENING_PASSABILITY",
+          "predicate_id": "M2_43_P2",
+          "prompt_span": "front gate"
+        }
+      ],
+      "inventory_regime": "OPEN_CATALOG",
+      "item_id": "MARC2_43",
+      "preset_id": null,
+      "prompt": "square four-corner-tower fortress enclosing an open courtyard with front gate"
+    },
+    {
+      "expert_predicates": [
+        {
+          "expected_int": 4,
+          "is_hard": true,
+          "kind": "TOWER_PROMINENCE_COUNT",
+          "predicate_id": "M2_44_P1",
+          "prompt_span": "four corner turrets"
+        },
+        {
+          "expected_int": 1,
+          "is_hard": true,
+          "kind": "OPENING_PASSABILITY",
+          "predicate_id": "M2_44_P2",
+          "prompt_span": "main archway"
+        }
+      ],
+      "inventory_regime": "FINITE_10698",
+      "item_id": "MARC2_44",
+      "preset_id": "10698-1",
+      "prompt": "desert caravanserai fort with four corner turrets and main archway"
+    },
+    {
+      "expert_predicates": [
+        {
+          "expected_int": 1,
+          "is_hard": true,
+          "kind": "ROOF_CLOSURE",
+          "predicate_id": "M2_45_P1",
+          "prompt_span": "pitched pediment roof"
+        },
+        {
+          "expected_int": 1,
+          "is_hard": true,
+          "kind": "OPENING_PASSABILITY",
+          "predicate_id": "M2_45_P2",
+          "prompt_span": "colonnade pavilion"
+        }
+      ],
+      "inventory_regime": "OPEN_CATALOG",
+      "item_id": "MARC2_45",
+      "preset_id": null,
+      "prompt": "classical colonnade pavilion with four corner pillars supporting a pitched pediment roof"
+    },
+    {
+      "expert_predicates": [
+        {
+          "expected_int": 6,
+          "is_hard": true,
+          "kind": "MIN_HEIGHT_COURSES",
+          "predicate_id": "M2_46_P1",
+          "prompt_span": "pagoda tower"
+        },
+        {
+          "expected_int": 1,
+          "is_hard": true,
+          "kind": "ROOF_CLOSURE",
+          "predicate_id": "M2_46_P2",
+          "prompt_span": "capped spire"
+        }
+      ],
+      "inventory_regime": "OPEN_CATALOG",
+      "item_id": "MARC2_46",
+      "preset_id": null,
+      "prompt": "japanese pagoda tower with tiered eaves and capped spire"
+    },
+    {
+      "expert_predicates": [
+        {
+          "expected_int": 1,
+          "is_hard": true,
+          "kind": "OPENING_PASSABILITY",
+          "predicate_id": "M2_47_P1",
+          "prompt_span": "arched gate"
+        }
+      ],
+      "inventory_regime": "FINITE_10698",
+      "item_id": "MARC2_47",
+      "preset_id": "10698-1",
+      "prompt": "walled medieval courtyard with crenellated ramparts and arched gate"
+    },
+    {
+      "expert_predicates": [
+        {
+          "expected_int": 1,
+          "is_hard": true,
+          "kind": "TOWER_PROMINENCE_COUNT",
+          "predicate_id": "M2_48_P1",
+          "prompt_span": "single central spire column"
+        }
+      ],
+      "inventory_regime": "FINITE_10698",
+      "item_id": "MARC2_48",
+      "preset_id": "10698-1",
+      "prompt": "stepped stone memorial plinth with a single central spire column"
+    },
+    {
+      "expert_predicates": [
+        {
+          "expected_int": 1,
+          "is_hard": true,
+          "kind": "TOWER_PROMINENCE_COUNT",
+          "predicate_id": "M2_49_P1",
+          "prompt_span": "single bell tower"
+        },
+        {
+          "expected_int": 1,
+          "is_hard": true,
+          "kind": "OPENING_PASSABILITY",
+          "predicate_id": "M2_49_P2",
+          "prompt_span": "arched entry"
+        }
+      ],
+      "inventory_regime": "OPEN_CATALOG",
+      "item_id": "MARC2_49",
+      "preset_id": null,
+      "prompt": "monastery cloister courtyard with a single bell tower and arched entry"
+    },
+    {
+      "expert_predicates": [
+        {
+          "expected_int": 2,
+          "is_hard": true,
+          "kind": "TOWER_PROMINENCE_COUNT",
+          "predicate_id": "M2_50_P1",
+          "prompt_span": "two corner turrets"
+        },
+        {
+          "expected_int": 1,
+          "is_hard": true,
+          "kind": "OPENING_PASSABILITY",
+          "predicate_id": "M2_50_P2",
+          "prompt_span": "central arch"
+        },
+        {
+          "expected_int": 1,
+          "is_hard": true,
+          "kind": "ROOF_CLOSURE",
+          "predicate_id": "M2_50_P3",
+          "prompt_span": "twin gables"
+        }
+      ],
+      "inventory_regime": "OPEN_CATALOG",
+      "item_id": "MARC2_50",
+      "preset_id": null,
+      "prompt": "harbor customs house with twin gables, two corner turrets, and central arch"
+    }
+  ],
+  "negative_motion_controls": [
+    {
+      "expected_terminal_status": "UNSUPPORTED_CAPABILITY",
+      "item_id": "MARC2_NEG_01",
+      "prompt": "castle gatehouse with a working raising and lowering drawbridge mechanism"
+    },
+    {
+      "expected_terminal_status": "UNSUPPORTED_CAPABILITY",
+      "item_id": "MARC2_NEG_02",
+      "prompt": "windmill with functional spinning rotor blades that turn freely"
+    },
+    {
+      "expected_terminal_status": "UNSUPPORTED_CAPABILITY",
+      "item_id": "MARC2_NEG_03",
+      "prompt": "crane tower with a working winch mechanism lifting loads through 90 degrees"
+    }
+  ],
+  "suite_id": "MARC-2-HeldOut-50-Architectural-Prompts-v2"
+}

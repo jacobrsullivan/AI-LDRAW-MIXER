@@ -1,0 +1,117 @@
+[build-system]
+requires = ["setuptools>=77.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ai-ldraw-mixer"
+version = "0.8.1"
+description = "Certified semantic intent compiler, target conditioner, inventory planner, and studio orchestrator for LDraw brick synthesis on top of topo_brick."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE", "DATA_LICENSE.md", "THIRD_PARTY_NOTICES.md"]
+requires-python = ">=3.11"
+authors = [{ name = "Jacob R. Sullivan" }]
+keywords = [
+    "ldraw",
+    "brick",
+    "cad",
+    "generative-3d",
+    "combinatorial-optimization",
+    "structural-mechanics",
+    "highs",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Operating System :: MacOS",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Multimedia :: Graphics :: 3D Modeling",
+    "Topic :: Scientific/Engineering",
+]
+dependencies = [
+    "pydantic>=2.7",
+    "numpy>=1.26",
+    "scipy>=1.12",
+    "highspy>=1.7",
+    "manifold3d>=2.5",
+    "trimesh>=4.4",
+    "pillow>=10.3",
+    "httpx>=0.27",
+    "defusedxml>=0.7",
+    "fastapi>=0.115",
+    "uvicorn>=0.30",
+    "websockets>=12.0",
+    "python-multipart>=0.0.9",
+    "sse-starlette>=2.1",
+    "typer>=0.12",
+    "rich>=13.7",
+    "networkx>=3.2",
+    "pyyaml>=6.0",
+    "zstandard>=0.22",
+    "tqdm>=4.66",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+    "ruff>=0.6",
+]
+e2e = [
+    "playwright>=1.48",
+]
+mlx = [
+    "mlx>=0.20; sys_platform == 'darwin' and platform_machine == 'arm64'",
+    "mlx-vlm>=0.1.15; sys_platform == 'darwin' and platform_machine == 'arm64'",
+]
+vision-permissive = [
+    "torch>=2.4",
+    "torchvision>=0.19",
+    "transformers>=4.46",
+    "timm>=1.0",
+    "safetensors>=0.4",
+    "huggingface_hub>=0.25",
+    "einops>=0.8",
+    "kornia>=0.7",
+]
+extended-weights = [
+    "diffusers>=0.30",
+    "accelerate>=0.33",
+    "plyfile>=1.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/jacobrsullivan/AI-LDRAW-MIXER"
+Repository = "https://github.com/jacobrsullivan/AI-LDRAW-MIXER"
+Issues = "https://github.com/jacobrsullivan/AI-LDRAW-MIXER/issues"
+Changelog = "https://github.com/jacobrsullivan/AI-LDRAW-MIXER/blob/main/CHANGELOG.md"
+Documentation = "https://github.com/jacobrsullivan/AI-LDRAW-MIXER/blob/main/docs/INDEX.md"
+
+[project.scripts]
+ai-ldraw-mixer = "mixer_architect.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["src", "vendor"]
+
+[tool.setuptools.package-data]
+mixer_architect = ["assets/**/*", "assets/*"]
+mixer_studio_server = ["static_ui/**/*", "static_ui/*"]
+topo_brick = ["interface/*.json", "interface/*.json.gz", "interface/*.npz", "kernel/*.json", "kernel/*.json.gz", "evaluation/*.json", "evaluation/*.json.gz"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.ruff]
+line-length = 108
+target-version = "py311"
+extend-exclude = ["vendor"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]

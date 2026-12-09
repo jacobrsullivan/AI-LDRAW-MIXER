@@ -1,0 +1,13 @@
+{
+  "colored_counts": {
+    "3001:14": 20,
+    "3001:71": 50,
+    "3003:29": 15,
+    "3003:71": 45,
+    "3004:72": 35,
+    "3010:4": 15
+  },
+  "description": "Zero 1x1 bricks/plates (0x 3005, 0x 3024, 0x 3062b, 0x 6141); even-footprint bricks only.",
+  "preset_id": "adversarial-sparse-odd",
+  "total_pieces": 180
+}

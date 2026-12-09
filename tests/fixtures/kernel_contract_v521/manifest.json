@@ -1,0 +1,79 @@
+{
+  "baseline_commit": "d6af74c",
+  "fixtures": {
+    "edit_frontier_addition": {
+      "dat_alignment_status": "VERIFIED_OFFICIAL_DAT_AND_JOINTS",
+      "execution_operations_sha256": "648469d7c6a9ccdfe47679de3c5a120ddd84b3d09b75c4db54529a0be61269cb",
+      "file": "edit_frontier_addition.json",
+      "max_joint_gap_ldu": 0.0,
+      "num_parts": 8,
+      "paired_instances_sha256": "5af11d2da92fe8a32f85042649bc8bc2be0cb86c6a60859813afcaa6a97b0b94",
+      "resolved_dat_leaves": 8
+    },
+    "edit_structural_repair": {
+      "dat_alignment_status": "VERIFIED_OFFICIAL_DAT_AND_JOINTS",
+      "execution_operations_sha256": "928c6e4cae89f2e057b6edfe11650c01071cb7064a8593afc35e91c8f766e868",
+      "file": "edit_structural_repair.json",
+      "max_joint_gap_ldu": 0.0,
+      "num_parts": 9,
+      "paired_instances_sha256": "71fcdf0250288f3d196d2805059d7f4a3012410a266b98f0ec6ae7bdf2a00e8b",
+      "resolved_dat_leaves": 9
+    },
+    "edit_submodel_replacement": {
+      "dat_alignment_status": "VERIFIED_OFFICIAL_DAT_AND_JOINTS",
+      "execution_operations_sha256": "648469d7c6a9ccdfe47679de3c5a120ddd84b3d09b75c4db54529a0be61269cb",
+      "file": "edit_submodel_replacement.json",
+      "max_joint_gap_ldu": 0.0,
+      "num_parts": 8,
+      "paired_instances_sha256": "5af11d2da92fe8a32f85042649bc8bc2be0cb86c6a60859813afcaa6a97b0b94",
+      "resolved_dat_leaves": 8
+    },
+    "route_a_biplane_attribution": {
+      "dat_alignment_status": "VERIFIED_OFFICIAL_DAT_AND_JOINTS",
+      "execution_operations_sha256": "078921c85d943531db75467df920d3a9487bdd38f947914f1455ee3276e53b25",
+      "file": "route_a_biplane_attribution.json",
+      "max_joint_gap_ldu": 0.0,
+      "num_parts": 94,
+      "paired_instances_sha256": "0a6cd9a0cbf3b03d39f05a181bbfee7c1ba2a3c28e066fd2205ed230728ed593",
+      "resolved_dat_leaves": 94
+    },
+    "route_a_biplane_open": {
+      "dat_alignment_status": "VERIFIED_OFFICIAL_DAT_AND_JOINTS",
+      "execution_operations_sha256": "7b548b9a9eda3015b7a9b9c47289b1418a0015e597da6e1eef4bdf12bc036905",
+      "file": "route_a_biplane_open.json",
+      "max_joint_gap_ldu": 0.0,
+      "num_parts": 94,
+      "paired_instances_sha256": "f5e8e7f7e9f0fc857a8c27a4d5cf18168be80de0f6a0df81db264a14e9b04327",
+      "resolved_dat_leaves": 94
+    },
+    "route_a_castle_10698_400": {
+      "dat_alignment_status": "VERIFIED_OFFICIAL_DAT_AND_JOINTS",
+      "execution_operations_sha256": "e4637cd27ff578a3579ca4bd112ddea9d65e70430579bff9f10d83ef24aac5c3",
+      "file": "route_a_castle_10698_400.json",
+      "max_joint_gap_ldu": 0.0,
+      "num_parts": 67,
+      "paired_instances_sha256": "ef5704a5557871d30c24b5982a8d48f56dcbaa62200122764f7f7775f7cb841e",
+      "resolved_dat_leaves": 67
+    },
+    "route_b_mesh_hollow": {
+      "dat_alignment_status": "VERIFIED_OFFICIAL_DAT_AND_JOINTS",
+      "execution_operations_sha256": "a7cc002b06913575f756ede3a0dee17574f5fc56d44c8a91837f2397e3b86cb0",
+      "file": "route_b_mesh_hollow.json",
+      "max_joint_gap_ldu": 0.0,
+      "num_parts": 103,
+      "paired_instances_sha256": "869e1f6713f462ad5b0b7a0ca7591b947706db9ae71434043166b83041404cc1",
+      "resolved_dat_leaves": 103
+    },
+    "route_b_photo_relief": {
+      "dat_alignment_status": "VERIFIED_OFFICIAL_DAT_AND_JOINTS",
+      "execution_operations_sha256": "fdcb2ad5e3a33290efd3fdc8e7d8451ea57cd982a8f7a958c3ea6b860d852962",
+      "file": "route_b_photo_relief.json",
+      "max_joint_gap_ldu": 0.0,
+      "num_parts": 42,
+      "paired_instances_sha256": "bb304ebccf6c976a4b94393684c2b1dfe77fc2b0e83f40063e80ba84c47fd41c",
+      "resolved_dat_leaves": 42
+    }
+  },
+  "schema_version": "1.0",
+  "topo_brick_version": "5.2.1"
+}

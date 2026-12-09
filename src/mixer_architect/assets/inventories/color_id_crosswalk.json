@@ -1,0 +1,3931 @@
+{
+  "bricklink_to_ldraw": {
+    "1": 15,
+    "10": 8,
+    "103": 226,
+    "104": 29,
+    "105": 212,
+    "11": 0,
+    "110": 191,
+    "115": 297,
+    "12": 47,
+    "120": 120,
+    "13": 40,
+    "14": 33,
+    "15": 43,
+    "150": 84,
+    "152": 323,
+    "153": 321,
+    "154": 31,
+    "155": 330,
+    "156": 322,
+    "157": 30,
+    "158": 326,
+    "17": 36,
+    "19": 46,
+    "2": 19,
+    "20": 34,
+    "3": 14,
+    "34": 27,
+    "36": 10,
+    "39": 3,
+    "4": 25,
+    "42": 73,
+    "47": 5,
+    "48": 378,
+    "5": 4,
+    "55": 379,
+    "59": 320,
+    "6": 2,
+    "63": 272,
+    "68": 484,
+    "69": 28,
+    "7": 1,
+    "71": 26,
+    "80": 288,
+    "85": 72,
+    "86": 71,
+    "88": 70,
+    "89": 85,
+    "9": 7,
+    "90": 78,
+    "98": 57
+  },
+  "ldconfig_sha256": "0178cd14fba46acb9df049c835e60e223b134d178f7e928ace0be1dfbe78895d",
+  "ldraw_colors": {
+    "0": {
+      "alpha": 255,
+      "code": 0,
+      "edge_hex": "808080",
+      "is_translucent": false,
+      "legoids": [
+        26
+      ],
+      "name": "Black",
+      "norm_name": "black",
+      "value_hex": "1B2A34"
+    },
+    "1": {
+      "alpha": 255,
+      "code": 1,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        23
+      ],
+      "name": "Blue",
+      "norm_name": "blue",
+      "value_hex": "1E5AA8"
+    },
+    "10": {
+      "alpha": 255,
+      "code": 10,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        37
+      ],
+      "name": "Bright_Green",
+      "norm_name": "bright_green",
+      "value_hex": "58AB41"
+    },
+    "100": {
+      "alpha": 255,
+      "code": 100,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        100
+      ],
+      "name": "Light_Salmon",
+      "norm_name": "light_salmon",
+      "value_hex": "F9B7A5"
+    },
+    "10002": {
+      "alpha": 255,
+      "code": 10002,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Rubber_Green",
+      "norm_name": "rubber_green",
+      "value_hex": "00852B"
+    },
+    "10003": {
+      "alpha": 255,
+      "code": 10003,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Rubber_Dark_Turquoise",
+      "norm_name": "rubber_dark_turquoise",
+      "value_hex": "069D9F"
+    },
+    "10005": {
+      "alpha": 255,
+      "code": 10005,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Rubber_Dark_Pink",
+      "norm_name": "rubber_dark_pink",
+      "value_hex": "D3359D"
+    },
+    "10008": {
+      "alpha": 255,
+      "code": 10008,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Rubber_Dark_Grey",
+      "norm_name": "rubber_dark_grey",
+      "value_hex": "545955"
+    },
+    "10010": {
+      "alpha": 255,
+      "code": 10010,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Rubber_Bright_Green",
+      "norm_name": "rubber_bright_green",
+      "value_hex": "58AB41"
+    },
+    "10015": {
+      "alpha": 255,
+      "code": 10015,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        15
+      ],
+      "name": "Lemon",
+      "norm_name": "lemon",
+      "value_hex": "FFF230"
+    },
+    "10017": {
+      "alpha": 255,
+      "code": 10017,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        17
+      ],
+      "name": "Rose_Pink",
+      "norm_name": "rose_pink",
+      "value_hex": "FF9494"
+    },
+    "10019": {
+      "alpha": 255,
+      "code": 10019,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Rubber_Tan",
+      "norm_name": "rubber_tan",
+      "value_hex": "D7BA8C"
+    },
+    "10022": {
+      "alpha": 255,
+      "code": 10022,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        22
+      ],
+      "name": "Yellowish_Dark_Pink",
+      "norm_name": "yellowish_dark_pink",
+      "value_hex": "D05098"
+    },
+    "10026": {
+      "alpha": 255,
+      "code": 10026,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Rubber_Magenta",
+      "norm_name": "rubber_magenta",
+      "value_hex": "901F76"
+    },
+    "10028": {
+      "alpha": 255,
+      "code": 10028,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Rubber_Dark_Tan",
+      "norm_name": "rubber_dark_tan",
+      "value_hex": "897D62"
+    },
+    "10029": {
+      "alpha": 255,
+      "code": 10029,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Rubber_Bright_Pink",
+      "norm_name": "rubber_bright_pink",
+      "value_hex": "FF9ECD"
+    },
+    "10030": {
+      "alpha": 255,
+      "code": 10030,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Rubber_Medium_Lavender",
+      "norm_name": "rubber_medium_lavender",
+      "value_hex": "A06EB9"
+    },
+    "10031": {
+      "alpha": 255,
+      "code": 10031,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Rubber_Lavender",
+      "norm_name": "rubber_lavender",
+      "value_hex": "CDA4DE"
+    },
+    "10035": {
+      "alpha": 128,
+      "code": 10035,
+      "edge_hex": "27AF18",
+      "is_translucent": true,
+      "legoids": [],
+      "name": "Rubber_Trans_Bright_Green",
+      "norm_name": "rubber_trans_bright_green",
+      "value_hex": "56E646"
+    },
+    "10036": {
+      "alpha": 128,
+      "code": 10036,
+      "edge_hex": "660D05",
+      "is_translucent": true,
+      "legoids": [],
+      "name": "Rubber_Trans_Red",
+      "norm_name": "rubber_trans_red",
+      "value_hex": "C91A09"
+    },
+    "10043": {
+      "alpha": 128,
+      "code": 10043,
+      "edge_hex": "59D1DE",
+      "is_translucent": true,
+      "legoids": [],
+      "name": "Rubber_Trans_Light_Blue",
+      "norm_name": "rubber_trans_light_blue",
+      "value_hex": "AEE9EF"
+    },
+    "10045": {
+      "alpha": 255,
+      "code": 10045,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        344
+      ],
+      "name": "Metallic_Light_Blue",
+      "norm_name": "metallic_light_blue",
+      "value_hex": "97CBD9"
+    },
+    "10046": {
+      "alpha": 255,
+      "code": 10046,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Metallic_Pink",
+      "norm_name": "metallic_pink",
+      "value_hex": "AD659A"
+    },
+    "10047": {
+      "alpha": 16,
+      "code": 10047,
+      "edge_hex": "FFFFFF",
+      "is_translucent": true,
+      "legoids": [],
+      "name": "Trans_Sticker",
+      "norm_name": "trans_sticker",
+      "value_hex": "FFFFFF"
+    },
+    "10049": {
+      "alpha": 255,
+      "code": 10049,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        345
+      ],
+      "name": "Metallic_Light_Pink",
+      "norm_name": "metallic_light_pink",
+      "value_hex": "FECCCF"
+    },
+    "10057": {
+      "alpha": 128,
+      "code": 10057,
+      "edge_hex": "9E5C0A",
+      "is_translucent": true,
+      "legoids": [],
+      "name": "Rubber_Trans_Orange",
+      "norm_name": "rubber_trans_orange",
+      "value_hex": "F08F1C"
+    },
+    "10070": {
+      "alpha": 255,
+      "code": 10070,
+      "edge_hex": "808080",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Rubber_Reddish_Brown",
+      "norm_name": "rubber_reddish_brown",
+      "value_hex": "5F3109"
+    },
+    "10072": {
+      "alpha": 255,
+      "code": 10072,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Rubber_Dark_Bluish_Grey",
+      "norm_name": "rubber_dark_bluish_grey",
+      "value_hex": "646464"
+    },
+    "10073": {
+      "alpha": 255,
+      "code": 10073,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Rubber_Medium_Blue",
+      "norm_name": "rubber_medium_blue",
+      "value_hex": "7396C8"
+    },
+    "10078": {
+      "alpha": 255,
+      "code": 10078,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Rubber_Light_Nougat",
+      "norm_name": "rubber_light_nougat",
+      "value_hex": "FFC995"
+    },
+    "10079": {
+      "alpha": 240,
+      "code": 10079,
+      "edge_hex": "BABABA",
+      "is_translucent": true,
+      "legoids": [],
+      "name": "Rubber_Milky_White",
+      "norm_name": "rubber_milky_white",
+      "value_hex": "EEEEEE"
+    },
+    "10084": {
+      "alpha": 255,
+      "code": 10084,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Rubber_Medium_Nougat",
+      "norm_name": "rubber_medium_nougat",
+      "value_hex": "AA7D55"
+    },
+    "10085": {
+      "alpha": 255,
+      "code": 10085,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Rubber_Medium_Lilac",
+      "norm_name": "rubber_medium_lilac",
+      "value_hex": "441A91"
+    },
+    "10092": {
+      "alpha": 255,
+      "code": 10092,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Rubber_Nougat",
+      "norm_name": "rubber_nougat",
+      "value_hex": "BB805A"
+    },
+    "10135": {
+      "alpha": 255,
+      "code": 10135,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Rubber_Pearl_Light_Grey",
+      "norm_name": "rubber_pearl_light_grey",
+      "value_hex": "A0A0A0"
+    },
+    "10137": {
+      "alpha": 255,
+      "code": 10137,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Rubber_Metallic_Blue",
+      "norm_name": "rubber_metallic_blue",
+      "value_hex": "5B7590"
+    },
+    "10147": {
+      "alpha": 255,
+      "code": 10147,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Rubber_Pearl_Dark_Gold",
+      "norm_name": "rubber_pearl_dark_gold",
+      "value_hex": "83724F"
+    },
+    "10148": {
+      "alpha": 255,
+      "code": 10148,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Rubber_Pearl_Dark_Grey",
+      "norm_name": "rubber_pearl_dark_grey",
+      "value_hex": "484D48"
+    },
+    "10150": {
+      "alpha": 255,
+      "code": 10150,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Rubber_Pearl_Very_Light_Grey",
+      "norm_name": "rubber_pearl_very_light_grey",
+      "value_hex": "989B99"
+    },
+    "10151": {
+      "alpha": 255,
+      "code": 10151,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Rubber_Very_Light_Bluish_Grey",
+      "norm_name": "rubber_very_light_bluish_grey",
+      "value_hex": "C8C8C8"
+    },
+    "10189": {
+      "alpha": 255,
+      "code": 10189,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Rubber_Reddish_Gold",
+      "norm_name": "rubber_reddish_gold",
+      "value_hex": "AC8247"
+    },
+    "10191": {
+      "alpha": 255,
+      "code": 10191,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Rubber_Bright_Light_Orange",
+      "norm_name": "rubber_bright_light_orange",
+      "value_hex": "FCAC00"
+    },
+    "10200": {
+      "alpha": 255,
+      "code": 10200,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Rubber_Lemon_Metallic",
+      "norm_name": "rubber_lemon_metallic",
+      "value_hex": "708224"
+    },
+    "10212": {
+      "alpha": 255,
+      "code": 10212,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Rubber_Bright_Light_Blue",
+      "norm_name": "rubber_bright_light_blue",
+      "value_hex": "9DC3F7"
+    },
+    "10226": {
+      "alpha": 255,
+      "code": 10226,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Rubber_Bright_Light_Yellow",
+      "norm_name": "rubber_bright_light_yellow",
+      "value_hex": "FFEC6C"
+    },
+    "10288": {
+      "alpha": 255,
+      "code": 10288,
+      "edge_hex": "808080",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Rubber_Dark_Green",
+      "norm_name": "rubber_dark_green",
+      "value_hex": "00451A"
+    },
+    "10297": {
+      "alpha": 255,
+      "code": 10297,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Rubber_Pearl_Gold",
+      "norm_name": "rubber_pearl_gold",
+      "value_hex": "AA7F2E"
+    },
+    "10308": {
+      "alpha": 255,
+      "code": 10308,
+      "edge_hex": "808080",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Rubber_Dark_Brown",
+      "norm_name": "rubber_dark_brown",
+      "value_hex": "352100"
+    },
+    "10320": {
+      "alpha": 255,
+      "code": 10320,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Rubber_Dark_Red",
+      "norm_name": "rubber_dark_red",
+      "value_hex": "720012"
+    },
+    "10321": {
+      "alpha": 255,
+      "code": 10321,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Rubber_Dark_Azure",
+      "norm_name": "rubber_dark_azure",
+      "value_hex": "469BC3"
+    },
+    "10322": {
+      "alpha": 255,
+      "code": 10322,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Rubber_Medium_Azure",
+      "norm_name": "rubber_medium_azure",
+      "value_hex": "68C3E2"
+    },
+    "10323": {
+      "alpha": 255,
+      "code": 10323,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Rubber_Light_Aqua",
+      "norm_name": "rubber_light_aqua",
+      "value_hex": "D3F2EA"
+    },
+    "10326": {
+      "alpha": 255,
+      "code": 10326,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Rubber_Yellowish_Green",
+      "norm_name": "rubber_yellowish_green",
+      "value_hex": "E2F99A"
+    },
+    "10330": {
+      "alpha": 255,
+      "code": 10330,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Rubber_Olive_Green",
+      "norm_name": "rubber_olive_green",
+      "value_hex": "77774E"
+    },
+    "10351": {
+      "alpha": 128,
+      "code": 10351,
+      "edge_hex": "27AF18",
+      "is_translucent": true,
+      "legoids": [
+        351
+      ],
+      "name": "Glitter_Trans_Bright_Green",
+      "norm_name": "glitter_trans_bright_green",
+      "value_hex": "56E646"
+    },
+    "10366": {
+      "alpha": 200,
+      "code": 10366,
+      "edge_hex": "000B38",
+      "is_translucent": true,
+      "legoids": [
+        366
+      ],
+      "name": "Opal_Trans_Dark_Blue",
+      "norm_name": "opal_trans_dark_blue",
+      "value_hex": "0020A0"
+    },
+    "10375": {
+      "alpha": 128,
+      "code": 10375,
+      "edge_hex": "545454",
+      "is_translucent": true,
+      "legoids": [
+        375
+      ],
+      "name": "Trans_Black",
+      "norm_name": "trans_black",
+      "value_hex": "212121"
+    },
+    "10378": {
+      "alpha": 255,
+      "code": 10378,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Rubber_Sand_Green",
+      "norm_name": "rubber_sand_green",
+      "value_hex": "708E7C"
+    },
+    "10484": {
+      "alpha": 255,
+      "code": 10484,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Rubber_Dark_Orange",
+      "norm_name": "rubber_dark_orange",
+      "value_hex": "91501C"
+    },
+    "11": {
+      "alpha": 255,
+      "code": 11,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        116
+      ],
+      "name": "Light_Turquoise",
+      "norm_name": "light_turquoise",
+      "value_hex": "00AAA4"
+    },
+    "110": {
+      "alpha": 255,
+      "code": 110,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        110
+      ],
+      "name": "Violet",
+      "norm_name": "violet",
+      "value_hex": "26469A"
+    },
+    "11015": {
+      "alpha": 174,
+      "code": 11015,
+      "edge_hex": "C1C1C1",
+      "is_translucent": true,
+      "legoids": [],
+      "name": "Trans_White",
+      "norm_name": "trans_white",
+      "value_hex": "F4F4F4"
+    },
+    "11019": {
+      "alpha": 128,
+      "code": 11019,
+      "edge_hex": "BC8D41",
+      "is_translucent": true,
+      "legoids": [],
+      "name": "Trans_Tan",
+      "norm_name": "trans_tan",
+      "value_hex": "D7BA8C"
+    },
+    "112": {
+      "alpha": 255,
+      "code": 112,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        112
+      ],
+      "name": "Medium_Violet",
+      "norm_name": "medium_violet",
+      "value_hex": "4861AC"
+    },
+    "114": {
+      "alpha": 128,
+      "code": 114,
+      "edge_hex": "B9275F",
+      "is_translucent": true,
+      "legoids": [
+        114
+      ],
+      "name": "Glitter_Trans_Dark_Pink",
+      "norm_name": "glitter_trans_dark_pink",
+      "value_hex": "DF6695"
+    },
+    "115": {
+      "alpha": 255,
+      "code": 115,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        115
+      ],
+      "name": "Medium_Lime",
+      "norm_name": "medium_lime",
+      "value_hex": "B7D425"
+    },
+    "117": {
+      "alpha": 128,
+      "code": 117,
+      "edge_hex": "BABABA",
+      "is_translucent": true,
+      "legoids": [
+        117
+      ],
+      "name": "Glitter_Trans_Clear",
+      "norm_name": "glitter_trans_clear",
+      "value_hex": "EEEEEE"
+    },
+    "118": {
+      "alpha": 255,
+      "code": 118,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        118
+      ],
+      "name": "Aqua",
+      "norm_name": "aqua",
+      "value_hex": "9CD6CC"
+    },
+    "12": {
+      "alpha": 255,
+      "code": 12,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        101
+      ],
+      "name": "Salmon",
+      "norm_name": "salmon",
+      "value_hex": "F06D61"
+    },
+    "120": {
+      "alpha": 255,
+      "code": 120,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        120
+      ],
+      "name": "Light_Lime",
+      "norm_name": "light_lime",
+      "value_hex": "DEEA92"
+    },
+    "121": {
+      "alpha": 255,
+      "code": 121,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        121
+      ],
+      "name": "Light_Orange",
+      "norm_name": "light_orange",
+      "value_hex": "F89A39"
+    },
+    "123": {
+      "alpha": 255,
+      "code": 123,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        123
+      ],
+      "name": "Dark_Salmon",
+      "norm_name": "dark_salmon",
+      "value_hex": "EE5434"
+    },
+    "125": {
+      "alpha": 255,
+      "code": 125,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        125
+      ],
+      "name": "Spud_Orange",
+      "norm_name": "spud_orange",
+      "value_hex": "F9A777"
+    },
+    "128": {
+      "alpha": 255,
+      "code": 128,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        128
+      ],
+      "name": "Dark_Nougat",
+      "norm_name": "dark_nougat",
+      "value_hex": "AD6140"
+    },
+    "129": {
+      "alpha": 128,
+      "code": 129,
+      "edge_hex": "000000",
+      "is_translucent": true,
+      "legoids": [
+        129
+      ],
+      "name": "Glitter_Trans_Purple",
+      "norm_name": "glitter_trans_purple",
+      "value_hex": "640061"
+    },
+    "13": {
+      "alpha": 255,
+      "code": 13,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        9
+      ],
+      "name": "Pink",
+      "norm_name": "pink",
+      "value_hex": "F6A9BB"
+    },
+    "132": {
+      "alpha": 255,
+      "code": 132,
+      "edge_hex": "898788",
+      "is_translucent": false,
+      "legoids": [
+        304
+      ],
+      "name": "Speckle_Black_Silver",
+      "norm_name": "speckle_black_silver",
+      "value_hex": "000000"
+    },
+    "133": {
+      "alpha": 255,
+      "code": 133,
+      "edge_hex": "DBAC34",
+      "is_translucent": false,
+      "legoids": [
+        305
+      ],
+      "name": "Speckle_Black_Gold",
+      "norm_name": "speckle_black_gold",
+      "value_hex": "000000"
+    },
+    "134": {
+      "alpha": 255,
+      "code": 134,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        139
+      ],
+      "name": "Copper",
+      "norm_name": "copper",
+      "value_hex": "764D3B"
+    },
+    "135": {
+      "alpha": 255,
+      "code": 135,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        131
+      ],
+      "name": "Pearl_Light_Grey",
+      "norm_name": "pearl_light_grey",
+      "value_hex": "A0A0A0"
+    },
+    "137": {
+      "alpha": 255,
+      "code": 137,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        145
+      ],
+      "name": "Metallic_Blue",
+      "norm_name": "metallic_blue",
+      "value_hex": "5B7590"
+    },
+    "14": {
+      "alpha": 255,
+      "code": 14,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        24
+      ],
+      "name": "Yellow",
+      "norm_name": "yellow",
+      "value_hex": "FAC80A"
+    },
+    "142": {
+      "alpha": 255,
+      "code": 142,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        127
+      ],
+      "name": "Pearl_Light_Gold",
+      "norm_name": "pearl_light_gold",
+      "value_hex": "DEAC66"
+    },
+    "147": {
+      "alpha": 255,
+      "code": 147,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        147
+      ],
+      "name": "Pearl_Dark_Gold",
+      "norm_name": "pearl_dark_gold",
+      "value_hex": "83724F"
+    },
+    "148": {
+      "alpha": 255,
+      "code": 148,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        148
+      ],
+      "name": "Pearl_Dark_Grey",
+      "norm_name": "pearl_dark_grey",
+      "value_hex": "484D48"
+    },
+    "15": {
+      "alpha": 255,
+      "code": 15,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        1,
+        426
+      ],
+      "name": "White",
+      "norm_name": "white",
+      "value_hex": "F4F4F4"
+    },
+    "150": {
+      "alpha": 255,
+      "code": 150,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        150
+      ],
+      "name": "Pearl_Very_Light_Grey",
+      "norm_name": "pearl_very_light_grey",
+      "value_hex": "989B99"
+    },
+    "151": {
+      "alpha": 255,
+      "code": 151,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        208
+      ],
+      "name": "Very_Light_Bluish_Grey",
+      "norm_name": "very_light_bluish_grey",
+      "value_hex": "C8C8C8"
+    },
+    "158": {
+      "alpha": 128,
+      "code": 158,
+      "edge_hex": "E63384",
+      "is_translucent": true,
+      "legoids": [
+        158
+      ],
+      "name": "Trans_Neon_Red",
+      "norm_name": "trans_neon_red",
+      "value_hex": "F18EBB"
+    },
+    "16": {
+      "alpha": 255,
+      "code": 16,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Main_Colour",
+      "norm_name": "main_colour",
+      "value_hex": "FFFF80"
+    },
+    "17": {
+      "alpha": 255,
+      "code": 17,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        6
+      ],
+      "name": "Light_Green",
+      "norm_name": "light_green",
+      "value_hex": "ADD9A8"
+    },
+    "176": {
+      "alpha": 255,
+      "code": 176,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        176
+      ],
+      "name": "Pearl_Red",
+      "norm_name": "pearl_red",
+      "value_hex": "945148"
+    },
+    "178": {
+      "alpha": 255,
+      "code": 178,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        178
+      ],
+      "name": "Pearl_Yellow",
+      "norm_name": "pearl_yellow",
+      "value_hex": "AB673A"
+    },
+    "179": {
+      "alpha": 255,
+      "code": 179,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        179
+      ],
+      "name": "Pearl_Silver",
+      "norm_name": "pearl_silver",
+      "value_hex": "898788"
+    },
+    "18": {
+      "alpha": 255,
+      "code": 18,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        3
+      ],
+      "name": "Light_Yellow",
+      "norm_name": "light_yellow",
+      "value_hex": "FFD67F"
+    },
+    "180": {
+      "alpha": 255,
+      "code": 180,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        180
+      ],
+      "name": "Dark_Yellow",
+      "norm_name": "dark_yellow",
+      "value_hex": "DD982E"
+    },
+    "183": {
+      "alpha": 255,
+      "code": 183,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        183
+      ],
+      "name": "Pearl_White",
+      "norm_name": "pearl_white",
+      "value_hex": "F6F2DF"
+    },
+    "184": {
+      "alpha": 255,
+      "code": 184,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        184
+      ],
+      "name": "Metallic_Bright_Red",
+      "norm_name": "metallic_bright_red",
+      "value_hex": "D60026"
+    },
+    "185": {
+      "alpha": 255,
+      "code": 185,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        185
+      ],
+      "name": "Metallic_Bright_Blue",
+      "norm_name": "metallic_bright_blue",
+      "value_hex": "0059A3"
+    },
+    "186": {
+      "alpha": 255,
+      "code": 186,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        186
+      ],
+      "name": "Metallic_Dark_Green",
+      "norm_name": "metallic_dark_green",
+      "value_hex": "008E3C"
+    },
+    "187": {
+      "alpha": 255,
+      "code": 187,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        187
+      ],
+      "name": "Pearl_Brown",
+      "norm_name": "pearl_brown",
+      "value_hex": "57392C"
+    },
+    "189": {
+      "alpha": 255,
+      "code": 189,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        189
+      ],
+      "name": "Reddish_Gold",
+      "norm_name": "reddish_gold",
+      "value_hex": "AC8247"
+    },
+    "19": {
+      "alpha": 255,
+      "code": 19,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        5
+      ],
+      "name": "Tan",
+      "norm_name": "tan",
+      "value_hex": "D7BA8C"
+    },
+    "191": {
+      "alpha": 255,
+      "code": 191,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        191
+      ],
+      "name": "Bright_Light_Orange",
+      "norm_name": "bright_light_orange",
+      "value_hex": "FCAC00"
+    },
+    "2": {
+      "alpha": 255,
+      "code": 2,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        28
+      ],
+      "name": "Green",
+      "norm_name": "green",
+      "value_hex": "00852B"
+    },
+    "20": {
+      "alpha": 255,
+      "code": 20,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        39
+      ],
+      "name": "Light_Violet",
+      "norm_name": "light_violet",
+      "value_hex": "AFBED6"
+    },
+    "200": {
+      "alpha": 255,
+      "code": 200,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        200
+      ],
+      "name": "Lemon_Metallic",
+      "norm_name": "lemon_metallic",
+      "value_hex": "708224"
+    },
+    "20000": {
+      "alpha": 255,
+      "code": 20000,
+      "edge_hex": "808080",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Canvas_Black",
+      "norm_name": "canvas_black",
+      "value_hex": "1B2A34"
+    },
+    "20001": {
+      "alpha": 255,
+      "code": 20001,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Canvas_Blue",
+      "norm_name": "canvas_blue",
+      "value_hex": "1E5AA8"
+    },
+    "20002": {
+      "alpha": 255,
+      "code": 20002,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Canvas_Green",
+      "norm_name": "canvas_green",
+      "value_hex": "00852B"
+    },
+    "20004": {
+      "alpha": 255,
+      "code": 20004,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Canvas_Red",
+      "norm_name": "canvas_red",
+      "value_hex": "B40000"
+    },
+    "20006": {
+      "alpha": 255,
+      "code": 20006,
+      "edge_hex": "1E1E1E",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Canvas_Brown",
+      "norm_name": "canvas_brown",
+      "value_hex": "543324"
+    },
+    "20007": {
+      "alpha": 255,
+      "code": 20007,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Canvas_Light_Grey",
+      "norm_name": "canvas_light_grey",
+      "value_hex": "8A928D"
+    },
+    "20010": {
+      "alpha": 255,
+      "code": 20010,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Canvas_Bright_Green",
+      "norm_name": "canvas_bright_green",
+      "value_hex": "58AB41"
+    },
+    "20014": {
+      "alpha": 255,
+      "code": 20014,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Canvas_Yellow",
+      "norm_name": "canvas_yellow",
+      "value_hex": "FAC80A"
+    },
+    "20015": {
+      "alpha": 255,
+      "code": 20015,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Canvas_White",
+      "norm_name": "canvas_white",
+      "value_hex": "F4F4F4"
+    },
+    "20019": {
+      "alpha": 255,
+      "code": 20019,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Canvas_Tan",
+      "norm_name": "canvas_tan",
+      "value_hex": "D7BA8C"
+    },
+    "20022": {
+      "alpha": 255,
+      "code": 20022,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Canvas_Purple",
+      "norm_name": "canvas_purple",
+      "value_hex": "671F81"
+    },
+    "20028": {
+      "alpha": 255,
+      "code": 20028,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Canvas_Dark_Tan",
+      "norm_name": "canvas_dark_tan",
+      "value_hex": "897D62"
+    },
+    "20070": {
+      "alpha": 255,
+      "code": 20070,
+      "edge_hex": "808080",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Canvas_Reddish_Brown",
+      "norm_name": "canvas_reddish_brown",
+      "value_hex": "5F3109"
+    },
+    "20071": {
+      "alpha": 255,
+      "code": 20071,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Canvas_Light_Bluish_Grey",
+      "norm_name": "canvas_light_bluish_grey",
+      "value_hex": "969696"
+    },
+    "20072": {
+      "alpha": 255,
+      "code": 20072,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Canvas_Dark_Bluish_Grey",
+      "norm_name": "canvas_dark_bluish_grey",
+      "value_hex": "646464"
+    },
+    "20086": {
+      "alpha": 255,
+      "code": 20086,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Canvas_Light_Brown",
+      "norm_name": "canvas_light_brown",
+      "value_hex": "7B5D41"
+    },
+    "20288": {
+      "alpha": 255,
+      "code": 20288,
+      "edge_hex": "808080",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Canvas_Dark_Green",
+      "norm_name": "canvas_dark_green",
+      "value_hex": "00451A"
+    },
+    "20320": {
+      "alpha": 255,
+      "code": 20320,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Canvas_Dark_Red",
+      "norm_name": "canvas_dark_red",
+      "value_hex": "720012"
+    },
+    "20335": {
+      "alpha": 255,
+      "code": 20335,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Canvas_Sand_Red",
+      "norm_name": "canvas_sand_red",
+      "value_hex": "88605E"
+    },
+    "20500": {
+      "alpha": 255,
+      "code": 20500,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Canvas_Cream",
+      "norm_name": "canvas_cream",
+      "value_hex": "F8F3E4"
+    },
+    "21": {
+      "alpha": 245,
+      "code": 21,
+      "edge_hex": "B8FF4D",
+      "is_translucent": true,
+      "legoids": [
+        50
+      ],
+      "name": "Glow_In_Dark_Opaque",
+      "norm_name": "glow_in_dark_opaque",
+      "value_hex": "E0FFB0"
+    },
+    "212": {
+      "alpha": 255,
+      "code": 212,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        212
+      ],
+      "name": "Bright_Light_Blue",
+      "norm_name": "bright_light_blue",
+      "value_hex": "9DC3F7"
+    },
+    "213": {
+      "alpha": 255,
+      "code": 213,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        213
+      ],
+      "name": "Medium_Blue_Violet",
+      "norm_name": "medium_blue_violet",
+      "value_hex": "476FB6"
+    },
+    "216": {
+      "alpha": 255,
+      "code": 216,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        216
+      ],
+      "name": "Rust",
+      "norm_name": "rust",
+      "value_hex": "872B17"
+    },
+    "218": {
+      "alpha": 255,
+      "code": 218,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        218
+      ],
+      "name": "Reddish_Lilac",
+      "norm_name": "reddish_lilac",
+      "value_hex": "8E5597"
+    },
+    "219": {
+      "alpha": 255,
+      "code": 219,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        219
+      ],
+      "name": "Lilac",
+      "norm_name": "lilac",
+      "value_hex": "564E9D"
+    },
+    "22": {
+      "alpha": 255,
+      "code": 22,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        104
+      ],
+      "name": "Purple",
+      "norm_name": "purple",
+      "value_hex": "671F81"
+    },
+    "220": {
+      "alpha": 255,
+      "code": 220,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        220
+      ],
+      "name": "Light_Lilac",
+      "norm_name": "light_lilac",
+      "value_hex": "9195CA"
+    },
+    "225": {
+      "alpha": 255,
+      "code": 225,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        225
+      ],
+      "name": "Warm_Yellowish_Orange",
+      "norm_name": "warm_yellowish_orange",
+      "value_hex": "FAA964"
+    },
+    "226": {
+      "alpha": 255,
+      "code": 226,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        226,
+        427
+      ],
+      "name": "Bright_Light_Yellow",
+      "norm_name": "bright_light_yellow",
+      "value_hex": "FFEC6C"
+    },
+    "227": {
+      "alpha": 128,
+      "code": 227,
+      "edge_hex": "86B22E",
+      "is_translucent": true,
+      "legoids": [
+        227
+      ],
+      "name": "Trans_Bright_Light_Green",
+      "norm_name": "trans_bright_light_green",
+      "value_hex": "B5D96C"
+    },
+    "23": {
+      "alpha": 255,
+      "code": 23,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        196
+      ],
+      "name": "Dark_Blue_Violet",
+      "norm_name": "dark_blue_violet",
+      "value_hex": "0E3E9A"
+    },
+    "231": {
+      "alpha": 128,
+      "code": 231,
+      "edge_hex": "FA860A",
+      "is_translucent": true,
+      "legoids": [
+        231
+      ],
+      "name": "Trans_Bright_Light_Orange",
+      "norm_name": "trans_bright_light_orange",
+      "value_hex": "FCB76D"
+    },
+    "232": {
+      "alpha": 255,
+      "code": 232,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        232
+      ],
+      "name": "Sky_Blue",
+      "norm_name": "sky_blue",
+      "value_hex": "77C9D8"
+    },
+    "234": {
+      "alpha": 128,
+      "code": 234,
+      "edge_hex": "F7D22B",
+      "is_translucent": true,
+      "legoids": [
+        234
+      ],
+      "name": "Trans_Fire_Yellow",
+      "norm_name": "trans_fire_yellow",
+      "value_hex": "FBE890"
+    },
+    "24": {
+      "alpha": 255,
+      "code": 24,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Edge_Colour",
+      "norm_name": "edge_colour",
+      "value_hex": "7F7F7F"
+    },
+    "25": {
+      "alpha": 255,
+      "code": 25,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        106
+      ],
+      "name": "Orange",
+      "norm_name": "orange",
+      "value_hex": "D67923"
+    },
+    "256": {
+      "alpha": 255,
+      "code": 256,
+      "edge_hex": "808080",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Rubber_Black",
+      "norm_name": "rubber_black",
+      "value_hex": "1B2A34"
+    },
+    "26": {
+      "alpha": 255,
+      "code": 26,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        124
+      ],
+      "name": "Magenta",
+      "norm_name": "magenta",
+      "value_hex": "901F76"
+    },
+    "27": {
+      "alpha": 255,
+      "code": 27,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        119
+      ],
+      "name": "Lime",
+      "norm_name": "lime",
+      "value_hex": "A5CA18"
+    },
+    "272": {
+      "alpha": 255,
+      "code": 272,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        140,
+        428
+      ],
+      "name": "Dark_Blue",
+      "norm_name": "dark_blue",
+      "value_hex": "19325A"
+    },
+    "273": {
+      "alpha": 255,
+      "code": 273,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Rubber_Blue",
+      "norm_name": "rubber_blue",
+      "value_hex": "1E5AA8"
+    },
+    "28": {
+      "alpha": 255,
+      "code": 28,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        138
+      ],
+      "name": "Dark_Tan",
+      "norm_name": "dark_tan",
+      "value_hex": "897D62"
+    },
+    "284": {
+      "alpha": 128,
+      "code": 284,
+      "edge_hex": "944771",
+      "is_translucent": true,
+      "legoids": [
+        284
+      ],
+      "name": "Trans_Reddish_Lilac",
+      "norm_name": "trans_reddish_lilac",
+      "value_hex": "C281A5"
+    },
+    "285": {
+      "alpha": 128,
+      "code": 285,
+      "edge_hex": "46955D",
+      "is_translucent": true,
+      "legoids": [
+        285
+      ],
+      "name": "Trans_Light_Green",
+      "norm_name": "trans_light_green",
+      "value_hex": "7DC291"
+    },
+    "288": {
+      "alpha": 255,
+      "code": 288,
+      "edge_hex": "808080",
+      "is_translucent": false,
+      "legoids": [
+        141
+      ],
+      "name": "Dark_Green",
+      "norm_name": "dark_green",
+      "value_hex": "00451A"
+    },
+    "29": {
+      "alpha": 255,
+      "code": 29,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        222
+      ],
+      "name": "Bright_Pink",
+      "norm_name": "bright_pink",
+      "value_hex": "FF9ECD"
+    },
+    "293": {
+      "alpha": 128,
+      "code": 293,
+      "edge_hex": "247BC6",
+      "is_translucent": true,
+      "legoids": [
+        293
+      ],
+      "name": "Trans_Light_Blue_Violet",
+      "norm_name": "trans_light_blue_violet",
+      "value_hex": "6BABE4"
+    },
+    "294": {
+      "alpha": 200,
+      "code": 294,
+      "edge_hex": "8D9D72",
+      "is_translucent": true,
+      "legoids": [
+        294
+      ],
+      "name": "Glow_In_Dark_Trans",
+      "norm_name": "glow_in_dark_trans",
+      "value_hex": "BDC6AD"
+    },
+    "295": {
+      "alpha": 255,
+      "code": 295,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        295
+      ],
+      "name": "Flamingo_Pink",
+      "norm_name": "flamingo_pink",
+      "value_hex": "FF94C2"
+    },
+    "296": {
+      "alpha": 255,
+      "code": 296,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        296
+      ],
+      "name": "Cool_Silver",
+      "norm_name": "cool_silver",
+      "value_hex": "ADADAD"
+    },
+    "297": {
+      "alpha": 255,
+      "code": 297,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        297
+      ],
+      "name": "Pearl_Gold",
+      "norm_name": "pearl_gold",
+      "value_hex": "AA7F2E"
+    },
+    "3": {
+      "alpha": 255,
+      "code": 3,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        107
+      ],
+      "name": "Dark_Turquoise",
+      "norm_name": "dark_turquoise",
+      "value_hex": "069D9F"
+    },
+    "30": {
+      "alpha": 255,
+      "code": 30,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        324
+      ],
+      "name": "Medium_Lavender",
+      "norm_name": "medium_lavender",
+      "value_hex": "A06EB9"
+    },
+    "300": {
+      "alpha": 255,
+      "code": 300,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        300,
+        334
+      ],
+      "name": "Metallic_Copper",
+      "norm_name": "metallic_copper",
+      "value_hex": "C27F53"
+    },
+    "30000": {
+      "alpha": 128,
+      "code": 30000,
+      "edge_hex": "C9C9C9",
+      "is_translucent": true,
+      "legoids": [],
+      "name": "Modulex_Clear",
+      "norm_name": "modulex_clear",
+      "value_hex": "FCFCFC"
+    },
+    "30001": {
+      "alpha": 255,
+      "code": 30001,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Modulex_White",
+      "norm_name": "modulex_white",
+      "value_hex": "F4F4F4"
+    },
+    "30002": {
+      "alpha": 255,
+      "code": 30002,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Modulex_Light_Grey",
+      "norm_name": "modulex_light_grey",
+      "value_hex": "8A928D"
+    },
+    "30003": {
+      "alpha": 255,
+      "code": 30003,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Modulex_Black",
+      "norm_name": "modulex_black",
+      "value_hex": "34434D"
+    },
+    "30004": {
+      "alpha": 255,
+      "code": 30004,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Modulex_Terracotta",
+      "norm_name": "modulex_terracotta",
+      "value_hex": "D27744"
+    },
+    "30005": {
+      "alpha": 255,
+      "code": 30005,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Modulex_Buff",
+      "norm_name": "modulex_buff",
+      "value_hex": "D7BA8C"
+    },
+    "30006": {
+      "alpha": 255,
+      "code": 30006,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Modulex_Ochre_Yellow",
+      "norm_name": "modulex_ochre_yellow",
+      "value_hex": "FED557"
+    },
+    "30007": {
+      "alpha": 255,
+      "code": 30007,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Modulex_Olive_Green",
+      "norm_name": "modulex_olive_green",
+      "value_hex": "7C9051"
+    },
+    "30008": {
+      "alpha": 255,
+      "code": 30008,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Modulex_Teal_Blue",
+      "norm_name": "modulex_teal_blue",
+      "value_hex": "467083"
+    },
+    "30009": {
+      "alpha": 255,
+      "code": 30009,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Modulex_Brown",
+      "norm_name": "modulex_brown",
+      "value_hex": "907450"
+    },
+    "30010": {
+      "alpha": 255,
+      "code": 30010,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Modulex_Strong_Red",
+      "norm_name": "modulex_strong_red",
+      "value_hex": "B40000"
+    },
+    "30011": {
+      "alpha": 255,
+      "code": 30011,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Modulex_Pastel_Blue",
+      "norm_name": "modulex_pastel_blue",
+      "value_hex": "ABD9FF"
+    },
+    "30012": {
+      "alpha": 255,
+      "code": 30012,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Modulex_Orange",
+      "norm_name": "modulex_orange",
+      "value_hex": "D86D2C"
+    },
+    "30013": {
+      "alpha": 255,
+      "code": 30013,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Modulex_Red",
+      "norm_name": "modulex_red",
+      "value_hex": "C65127"
+    },
+    "30014": {
+      "alpha": 255,
+      "code": 30014,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Modulex_Pastel_Green",
+      "norm_name": "modulex_pastel_green",
+      "value_hex": "78FC78"
+    },
+    "30015": {
+      "alpha": 255,
+      "code": 30015,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Modulex_Lemon",
+      "norm_name": "modulex_lemon",
+      "value_hex": "FFF230"
+    },
+    "30016": {
+      "alpha": 255,
+      "code": 30016,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Modulex_Pink",
+      "norm_name": "modulex_pink",
+      "value_hex": "F785B1"
+    },
+    "30032": {
+      "alpha": 255,
+      "code": 30032,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Modulex_Light_Bluish_Grey",
+      "norm_name": "modulex_light_bluish_grey",
+      "value_hex": "AFB5C7"
+    },
+    "30033": {
+      "alpha": 255,
+      "code": 30033,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Modulex_Pink_Red",
+      "norm_name": "modulex_pink_red",
+      "value_hex": "F45C40"
+    },
+    "30034": {
+      "alpha": 255,
+      "code": 30034,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Modulex_Aqua_Green",
+      "norm_name": "modulex_aqua_green",
+      "value_hex": "27867E"
+    },
+    "30035": {
+      "alpha": 255,
+      "code": 30035,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Modulex_Light_Yellow",
+      "norm_name": "modulex_light_yellow",
+      "value_hex": "FFE371"
+    },
+    "30037": {
+      "alpha": 255,
+      "code": 30037,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Modulex_Violet",
+      "norm_name": "modulex_violet",
+      "value_hex": "BD7D85"
+    },
+    "30038": {
+      "alpha": 255,
+      "code": 30038,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Modulex_Medium_Blue",
+      "norm_name": "modulex_medium_blue",
+      "value_hex": "61AFFF"
+    },
+    "30039": {
+      "alpha": 255,
+      "code": 30039,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Modulex_Light_Orange",
+      "norm_name": "modulex_light_orange",
+      "value_hex": "F7AD63"
+    },
+    "30040": {
+      "alpha": 255,
+      "code": 30040,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Modulex_Charcoal_Grey",
+      "norm_name": "modulex_charcoal_grey",
+      "value_hex": "595D60"
+    },
+    "30054": {
+      "alpha": 255,
+      "code": 30054,
+      "edge_hex": "808080",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Modulex_Dark_Brown",
+      "norm_name": "modulex_dark_brown",
+      "value_hex": "330000"
+    },
+    "30080": {
+      "alpha": 255,
+      "code": 30080,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Modulex_Foil_White",
+      "norm_name": "modulex_foil_white",
+      "value_hex": "F4F4F4"
+    },
+    "30081": {
+      "alpha": 255,
+      "code": 30081,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Modulex_Foil_Black",
+      "norm_name": "modulex_foil_black",
+      "value_hex": "34434D"
+    },
+    "30082": {
+      "alpha": 255,
+      "code": 30082,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Modulex_Foil_Dark_Grey",
+      "norm_name": "modulex_foil_dark_grey",
+      "value_hex": "595D60"
+    },
+    "30083": {
+      "alpha": 255,
+      "code": 30083,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Modulex_Foil_Light_Grey",
+      "norm_name": "modulex_foil_light_grey",
+      "value_hex": "9C9C9C"
+    },
+    "30084": {
+      "alpha": 255,
+      "code": 30084,
+      "edge_hex": "808080",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Modulex_Foil_Dark_Green",
+      "norm_name": "modulex_foil_dark_green",
+      "value_hex": "006400"
+    },
+    "30085": {
+      "alpha": 255,
+      "code": 30085,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Modulex_Foil_Light_Green",
+      "norm_name": "modulex_foil_light_green",
+      "value_hex": "7DB538"
+    },
+    "30086": {
+      "alpha": 255,
+      "code": 30086,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Modulex_Foil_Dark_Blue",
+      "norm_name": "modulex_foil_dark_blue",
+      "value_hex": "0057A6"
+    },
+    "30087": {
+      "alpha": 255,
+      "code": 30087,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Modulex_Foil_Light_Blue",
+      "norm_name": "modulex_foil_light_blue",
+      "value_hex": "68AECE"
+    },
+    "30088": {
+      "alpha": 255,
+      "code": 30088,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Modulex_Foil_Violet",
+      "norm_name": "modulex_foil_violet",
+      "value_hex": "4B0082"
+    },
+    "30089": {
+      "alpha": 255,
+      "code": 30089,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Modulex_Foil_Dark_Red",
+      "norm_name": "modulex_foil_dark_red",
+      "value_hex": "8B0000"
+    },
+    "30090": {
+      "alpha": 255,
+      "code": 30090,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Modulex_Foil_Yellow",
+      "norm_name": "modulex_foil_yellow",
+      "value_hex": "FED557"
+    },
+    "30091": {
+      "alpha": 255,
+      "code": 30091,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Modulex_Foil_Orange",
+      "norm_name": "modulex_foil_orange",
+      "value_hex": "F7AD63"
+    },
+    "302": {
+      "alpha": 128,
+      "code": 302,
+      "edge_hex": "59D1DE",
+      "is_translucent": true,
+      "legoids": [
+        302
+      ],
+      "name": "Glitter_Trans_Light_Blue",
+      "norm_name": "glitter_trans_light_blue",
+      "value_hex": "AEE9EF"
+    },
+    "308": {
+      "alpha": 255,
+      "code": 308,
+      "edge_hex": "808080",
+      "is_translucent": false,
+      "legoids": [
+        308
+      ],
+      "name": "Dark_Brown",
+      "norm_name": "dark_brown",
+      "value_hex": "352100"
+    },
+    "31": {
+      "alpha": 255,
+      "code": 31,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        325
+      ],
+      "name": "Lavender",
+      "norm_name": "lavender",
+      "value_hex": "CDA4DE"
+    },
+    "31000": {
+      "alpha": 255,
+      "code": 31000,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Modulex_Dark_Grey",
+      "norm_name": "modulex_dark_grey",
+      "value_hex": "6B5A5A"
+    },
+    "31001": {
+      "alpha": 255,
+      "code": 31001,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Modulex_Blue",
+      "norm_name": "modulex_blue",
+      "value_hex": "0057A6"
+    },
+    "31002": {
+      "alpha": 255,
+      "code": 31002,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Modulex_Very_Light_Grey",
+      "norm_name": "modulex_very_light_grey",
+      "value_hex": "D9D5CC"
+    },
+    "313": {
+      "alpha": 255,
+      "code": 313,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        11
+      ],
+      "name": "Maersk_Blue",
+      "norm_name": "maersk_blue",
+      "value_hex": "ABD9FF"
+    },
+    "315": {
+      "alpha": 255,
+      "code": 315,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        315
+      ],
+      "name": "Flat_Silver",
+      "norm_name": "flat_silver",
+      "value_hex": "8C8C8C"
+    },
+    "316": {
+      "alpha": 255,
+      "code": 316,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        316
+      ],
+      "name": "Titanium_Metallic",
+      "norm_name": "titanium_metallic",
+      "value_hex": "3E3C39"
+    },
+    "32": {
+      "alpha": 245,
+      "code": 32,
+      "edge_hex": "333333",
+      "is_translucent": true,
+      "legoids": [
+        109,
+        355
+      ],
+      "name": "Trans_Black_IR_Lens",
+      "norm_name": "trans_black_ir_lens",
+      "value_hex": "000000"
+    },
+    "320": {
+      "alpha": 255,
+      "code": 320,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        154
+      ],
+      "name": "Dark_Red",
+      "norm_name": "dark_red",
+      "value_hex": "720012"
+    },
+    "321": {
+      "alpha": 255,
+      "code": 321,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        321
+      ],
+      "name": "Dark_Azure",
+      "norm_name": "dark_azure",
+      "value_hex": "469BC3"
+    },
+    "322": {
+      "alpha": 255,
+      "code": 322,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        322
+      ],
+      "name": "Medium_Azure",
+      "norm_name": "medium_azure",
+      "value_hex": "68C3E2"
+    },
+    "323": {
+      "alpha": 255,
+      "code": 323,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        323
+      ],
+      "name": "Light_Aqua",
+      "norm_name": "light_aqua",
+      "value_hex": "D3F2EA"
+    },
+    "324": {
+      "alpha": 255,
+      "code": 324,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Rubber_Red",
+      "norm_name": "rubber_red",
+      "value_hex": "B40000"
+    },
+    "326": {
+      "alpha": 255,
+      "code": 326,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        326
+      ],
+      "name": "Yellowish_Green",
+      "norm_name": "yellowish_green",
+      "value_hex": "E2F99A"
+    },
+    "329": {
+      "alpha": 245,
+      "code": 329,
+      "edge_hex": "E0DA85",
+      "is_translucent": true,
+      "legoids": [
+        329
+      ],
+      "name": "Glow_In_Dark_White",
+      "norm_name": "glow_in_dark_white",
+      "value_hex": "F5F3D7"
+    },
+    "33": {
+      "alpha": 128,
+      "code": 33,
+      "edge_hex": "000B38",
+      "is_translucent": true,
+      "legoids": [
+        43
+      ],
+      "name": "Trans_Dark_Blue",
+      "norm_name": "trans_dark_blue",
+      "value_hex": "0020A0"
+    },
+    "330": {
+      "alpha": 255,
+      "code": 330,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        330
+      ],
+      "name": "Olive_Green",
+      "norm_name": "olive_green",
+      "value_hex": "77774E"
+    },
+    "332": {
+      "alpha": 255,
+      "code": 332,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        332
+      ],
+      "name": "Fluorescent_Red_Ink",
+      "norm_name": "fluorescent_red_ink",
+      "value_hex": "D06D4F"
+    },
+    "333": {
+      "alpha": 255,
+      "code": 333,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        333
+      ],
+      "name": "Fluorescent_Green_Ink",
+      "norm_name": "fluorescent_green_ink",
+      "value_hex": "DBEA7A"
+    },
+    "334": {
+      "alpha": 255,
+      "code": 334,
+      "edge_hex": "C2982E",
+      "is_translucent": false,
+      "legoids": [
+        310
+      ],
+      "name": "Chrome_Gold",
+      "norm_name": "chrome_gold",
+      "value_hex": "DFC176"
+    },
+    "335": {
+      "alpha": 255,
+      "code": 335,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        153
+      ],
+      "name": "Sand_Red",
+      "norm_name": "sand_red",
+      "value_hex": "88605E"
+    },
+    "339": {
+      "alpha": 128,
+      "code": 339,
+      "edge_hex": "739900",
+      "is_translucent": true,
+      "legoids": [
+        339
+      ],
+      "name": "Glitter_Trans_Neon_Green",
+      "norm_name": "glitter_trans_neon_green",
+      "value_hex": "C0FF00"
+    },
+    "34": {
+      "alpha": 128,
+      "code": 34,
+      "edge_hex": "174F2B",
+      "is_translucent": true,
+      "legoids": [
+        48
+      ],
+      "name": "Trans_Green",
+      "norm_name": "trans_green",
+      "value_hex": "237841"
+    },
+    "341": {
+      "alpha": 128,
+      "code": 341,
+      "edge_hex": "9E5C0A",
+      "is_translucent": true,
+      "legoids": [
+        341
+      ],
+      "name": "Glitter_Trans_Orange",
+      "norm_name": "glitter_trans_orange",
+      "value_hex": "F08F1C"
+    },
+    "342": {
+      "alpha": 255,
+      "code": 342,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        342
+      ],
+      "name": "Conductive_Black",
+      "norm_name": "conductive_black",
+      "value_hex": "3E3C39"
+    },
+    "346": {
+      "alpha": 255,
+      "code": 346,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        346
+      ],
+      "name": "Reddish_Copper",
+      "norm_name": "reddish_copper",
+      "value_hex": "803D07"
+    },
+    "35": {
+      "alpha": 128,
+      "code": 35,
+      "edge_hex": "27AF18",
+      "is_translucent": true,
+      "legoids": [
+        311
+      ],
+      "name": "Trans_Bright_Green",
+      "norm_name": "trans_bright_green",
+      "value_hex": "56E646"
+    },
+    "350": {
+      "alpha": 255,
+      "code": 350,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Rubber_Orange",
+      "norm_name": "rubber_orange",
+      "value_hex": "D67923"
+    },
+    "351": {
+      "alpha": 255,
+      "code": 351,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        16
+      ],
+      "name": "Medium_Dark_Pink",
+      "norm_name": "medium_dark_pink",
+      "value_hex": "F785B1"
+    },
+    "353": {
+      "alpha": 255,
+      "code": 353,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        353
+      ],
+      "name": "Coral",
+      "norm_name": "coral",
+      "value_hex": "FF6D77"
+    },
+    "36": {
+      "alpha": 128,
+      "code": 36,
+      "edge_hex": "660D05",
+      "is_translucent": true,
+      "legoids": [
+        41
+      ],
+      "name": "Trans_Red",
+      "norm_name": "trans_red",
+      "value_hex": "C91A09"
+    },
+    "360": {
+      "alpha": 240,
+      "code": 360,
+      "edge_hex": "C9C9C9",
+      "is_translucent": true,
+      "legoids": [
+        360
+      ],
+      "name": "Opal_Trans_Clear",
+      "norm_name": "opal_trans_clear",
+      "value_hex": "FCFCFC"
+    },
+    "362": {
+      "alpha": 200,
+      "code": 362,
+      "edge_hex": "59D1DE",
+      "is_translucent": true,
+      "legoids": [
+        362
+      ],
+      "name": "Opal_Trans_Light_Blue",
+      "norm_name": "opal_trans_light_blue",
+      "value_hex": "AEE9EF"
+    },
+    "363": {
+      "alpha": 200,
+      "code": 363,
+      "edge_hex": "2A2823",
+      "is_translucent": true,
+      "legoids": [
+        363
+      ],
+      "name": "Opal_Trans_Black",
+      "norm_name": "opal_trans_black",
+      "value_hex": "635F52"
+    },
+    "364": {
+      "alpha": 200,
+      "code": 364,
+      "edge_hex": "B9275F",
+      "is_translucent": true,
+      "legoids": [
+        364
+      ],
+      "name": "Opal_Trans_Dark_Pink",
+      "norm_name": "opal_trans_dark_pink",
+      "value_hex": "DF6695"
+    },
+    "365": {
+      "alpha": 200,
+      "code": 365,
+      "edge_hex": "441456",
+      "is_translucent": true,
+      "legoids": [
+        365
+      ],
+      "name": "Opal_Trans_Purple",
+      "norm_name": "opal_trans_purple",
+      "value_hex": "671F81"
+    },
+    "366": {
+      "alpha": 255,
+      "code": 366,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        12
+      ],
+      "name": "Earth_Orange",
+      "norm_name": "earth_orange",
+      "value_hex": "D86D2C"
+    },
+    "367": {
+      "alpha": 200,
+      "code": 367,
+      "edge_hex": "27AF18",
+      "is_translucent": true,
+      "legoids": [
+        367
+      ],
+      "name": "Opal_Trans_Bright_Green",
+      "norm_name": "opal_trans_bright_green",
+      "value_hex": "56E646"
+    },
+    "368": {
+      "alpha": 255,
+      "code": 368,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        368
+      ],
+      "name": "Neon_Yellow",
+      "norm_name": "neon_yellow",
+      "value_hex": "EDFF21"
+    },
+    "37": {
+      "alpha": 128,
+      "code": 37,
+      "edge_hex": "B9275F",
+      "is_translucent": true,
+      "legoids": [
+        113
+      ],
+      "name": "Trans_Dark_Pink",
+      "norm_name": "trans_dark_pink",
+      "value_hex": "DF6695"
+    },
+    "370": {
+      "alpha": 255,
+      "code": 370,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        370
+      ],
+      "name": "Medium_Brown",
+      "norm_name": "medium_brown",
+      "value_hex": "755945"
+    },
+    "371": {
+      "alpha": 255,
+      "code": 371,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        371
+      ],
+      "name": "Medium_Tan",
+      "norm_name": "medium_tan",
+      "value_hex": "CCA373"
+    },
+    "373": {
+      "alpha": 255,
+      "code": 373,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        136
+      ],
+      "name": "Sand_Purple",
+      "norm_name": "sand_purple",
+      "value_hex": "75657D"
+    },
+    "375": {
+      "alpha": 255,
+      "code": 375,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Rubber_Light_Grey",
+      "norm_name": "rubber_light_grey",
+      "value_hex": "8A928D"
+    },
+    "376": {
+      "alpha": 200,
+      "code": 376,
+      "edge_hex": "B49208",
+      "is_translucent": true,
+      "legoids": [
+        376
+      ],
+      "name": "Opal_Trans_Yellow",
+      "norm_name": "opal_trans_yellow",
+      "value_hex": "F5CD2F"
+    },
+    "378": {
+      "alpha": 255,
+      "code": 378,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        151
+      ],
+      "name": "Sand_Green",
+      "norm_name": "sand_green",
+      "value_hex": "708E7C"
+    },
+    "379": {
+      "alpha": 255,
+      "code": 379,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        135
+      ],
+      "name": "Sand_Blue",
+      "norm_name": "sand_blue",
+      "value_hex": "70819A"
+    },
+    "38": {
+      "alpha": 128,
+      "code": 38,
+      "edge_hex": "A85100",
+      "is_translucent": true,
+      "legoids": [
+        47
+      ],
+      "name": "Trans_Neon_Orange",
+      "norm_name": "trans_neon_orange",
+      "value_hex": "FF800D"
+    },
+    "383": {
+      "alpha": 255,
+      "code": 383,
+      "edge_hex": "9C9C9C",
+      "is_translucent": false,
+      "legoids": [
+        309
+      ],
+      "name": "Chrome_Silver",
+      "norm_name": "chrome_silver",
+      "value_hex": "CECECE"
+    },
+    "39": {
+      "alpha": 128,
+      "code": 39,
+      "edge_hex": "6FB4DC",
+      "is_translucent": true,
+      "legoids": [
+        229
+      ],
+      "name": "Trans_Very_Light_Blue",
+      "norm_name": "trans_very_light_blue",
+      "value_hex": "C1DFF0"
+    },
+    "4": {
+      "alpha": 255,
+      "code": 4,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        21
+      ],
+      "name": "Red",
+      "norm_name": "red",
+      "value_hex": "B40000"
+    },
+    "40": {
+      "alpha": 128,
+      "code": 40,
+      "edge_hex": "2A2823",
+      "is_translucent": true,
+      "legoids": [
+        111
+      ],
+      "name": "Trans_Brown",
+      "norm_name": "trans_brown",
+      "value_hex": "635F52"
+    },
+    "402": {
+      "alpha": 255,
+      "code": 402,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        402
+      ],
+      "name": "Reddish_Orange",
+      "norm_name": "reddish_orange",
+      "value_hex": "CA4C0B"
+    },
+    "406": {
+      "alpha": 255,
+      "code": 406,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Rubber_Dark_Blue",
+      "norm_name": "rubber_dark_blue",
+      "value_hex": "19325A"
+    },
+    "41": {
+      "alpha": 128,
+      "code": 41,
+      "edge_hex": "326276",
+      "is_translucent": true,
+      "legoids": [
+        143
+      ],
+      "name": "Trans_Medium_Blue",
+      "norm_name": "trans_medium_blue",
+      "value_hex": "559AB7"
+    },
+    "42": {
+      "alpha": 128,
+      "code": 42,
+      "edge_hex": "739900",
+      "is_translucent": true,
+      "legoids": [
+        49
+      ],
+      "name": "Trans_Neon_Green",
+      "norm_name": "trans_neon_green",
+      "value_hex": "C0FF00"
+    },
+    "422": {
+      "alpha": 255,
+      "code": 422,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        422
+      ],
+      "name": "Sienna_Brown",
+      "norm_name": "sienna_brown",
+      "value_hex": "915C3C"
+    },
+    "423": {
+      "alpha": 255,
+      "code": 423,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        423
+      ],
+      "name": "Umber_Brown",
+      "norm_name": "umber_brown",
+      "value_hex": "543F33"
+    },
+    "424": {
+      "alpha": 255,
+      "code": 424,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        424
+      ],
+      "name": "Ochre_Yellow",
+      "norm_name": "ochre_yellow",
+      "value_hex": "DD9E47"
+    },
+    "43": {
+      "alpha": 128,
+      "code": 43,
+      "edge_hex": "59D1DE",
+      "is_translucent": true,
+      "legoids": [
+        42
+      ],
+      "name": "Trans_Light_Blue",
+      "norm_name": "trans_light_blue",
+      "value_hex": "AEE9EF"
+    },
+    "430": {
+      "alpha": 255,
+      "code": 430,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        430
+      ],
+      "name": "Warm_Pink",
+      "norm_name": "warm_pink",
+      "value_hex": "F79B9B"
+    },
+    "431": {
+      "alpha": 255,
+      "code": 431,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        431
+      ],
+      "name": "Bright_Blue_Violet",
+      "norm_name": "bright_blue_violet",
+      "value_hex": "665EA7"
+    },
+    "44": {
+      "alpha": 128,
+      "code": 44,
+      "edge_hex": "5F4365",
+      "is_translucent": true,
+      "legoids": [
+        236
+      ],
+      "name": "Trans_Bright_Reddish_Lilac",
+      "norm_name": "trans_bright_reddish_lilac",
+      "value_hex": "96709F"
+    },
+    "449": {
+      "alpha": 255,
+      "code": 449,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Rubber_Purple",
+      "norm_name": "rubber_purple",
+      "value_hex": "671F81"
+    },
+    "45": {
+      "alpha": 128,
+      "code": 45,
+      "edge_hex": "F9345B",
+      "is_translucent": true,
+      "legoids": [
+        230
+      ],
+      "name": "Trans_Pink",
+      "norm_name": "trans_pink",
+      "value_hex": "FC97AC"
+    },
+    "450": {
+      "alpha": 255,
+      "code": 450,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        4
+      ],
+      "name": "Fabuland_Brown",
+      "norm_name": "fabuland_brown",
+      "value_hex": "D27744"
+    },
+    "46": {
+      "alpha": 128,
+      "code": 46,
+      "edge_hex": "B49208",
+      "is_translucent": true,
+      "legoids": [
+        44
+      ],
+      "name": "Trans_Yellow",
+      "norm_name": "trans_yellow",
+      "value_hex": "F5CD2F"
+    },
+    "462": {
+      "alpha": 255,
+      "code": 462,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        105
+      ],
+      "name": "Medium_Orange",
+      "norm_name": "medium_orange",
+      "value_hex": "F58624"
+    },
+    "47": {
+      "alpha": 128,
+      "code": 47,
+      "edge_hex": "C9C9C9",
+      "is_translucent": true,
+      "legoids": [
+        40
+      ],
+      "name": "Trans_Clear",
+      "norm_name": "trans_clear",
+      "value_hex": "FCFCFC"
+    },
+    "484": {
+      "alpha": 255,
+      "code": 484,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        38
+      ],
+      "name": "Dark_Orange",
+      "norm_name": "dark_orange",
+      "value_hex": "91501C"
+    },
+    "490": {
+      "alpha": 255,
+      "code": 490,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Rubber_Lime",
+      "norm_name": "rubber_lime",
+      "value_hex": "A5CA18"
+    },
+    "493": {
+      "alpha": 255,
+      "code": 493,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Magnet",
+      "norm_name": "magnet",
+      "value_hex": "656761"
+    },
+    "494": {
+      "alpha": 255,
+      "code": 494,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Electric_Contact_Alloy",
+      "norm_name": "electric_contact_alloy",
+      "value_hex": "D0D0D0"
+    },
+    "495": {
+      "alpha": 255,
+      "code": 495,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Electric_Contact_Copper",
+      "norm_name": "electric_contact_copper",
+      "value_hex": "AE7A59"
+    },
+    "496": {
+      "alpha": 255,
+      "code": 496,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Rubber_Light_Bluish_Grey",
+      "norm_name": "rubber_light_bluish_grey",
+      "value_hex": "969696"
+    },
+    "5": {
+      "alpha": 255,
+      "code": 5,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        221
+      ],
+      "name": "Dark_Pink",
+      "norm_name": "dark_pink",
+      "value_hex": "D3359D"
+    },
+    "503": {
+      "alpha": 255,
+      "code": 503,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        103
+      ],
+      "name": "Very_Light_Grey",
+      "norm_name": "very_light_grey",
+      "value_hex": "BCB4A5"
+    },
+    "504": {
+      "alpha": 255,
+      "code": 504,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Rubber_Flat_Silver",
+      "norm_name": "rubber_flat_silver",
+      "value_hex": "898788"
+    },
+    "507": {
+      "alpha": 255,
+      "code": 507,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Obsolete_Light_Orange_Brown",
+      "norm_name": "obsolete_light_orange_brown",
+      "value_hex": "FA9C1C"
+    },
+    "508": {
+      "alpha": 255,
+      "code": 508,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        13
+      ],
+      "name": "Fabuland_Red",
+      "norm_name": "fabuland_red",
+      "value_hex": "C65127"
+    },
+    "509": {
+      "alpha": 255,
+      "code": 509,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        19
+      ],
+      "name": "Fabuland_Orange",
+      "norm_name": "fabuland_orange",
+      "value_hex": "CF8A47"
+    },
+    "510": {
+      "alpha": 255,
+      "code": 510,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        14
+      ],
+      "name": "Fabuland_Lime",
+      "norm_name": "fabuland_lime",
+      "value_hex": "ACE35A"
+    },
+    "511": {
+      "alpha": 255,
+      "code": 511,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Rubber_White",
+      "norm_name": "rubber_white",
+      "value_hex": "F4F4F4"
+    },
+    "52": {
+      "alpha": 128,
+      "code": 52,
+      "edge_hex": "6464A6",
+      "is_translucent": true,
+      "legoids": [
+        126
+      ],
+      "name": "Trans_Purple",
+      "norm_name": "trans_purple",
+      "value_hex": "A5A5CB"
+    },
+    "54": {
+      "alpha": 128,
+      "code": 54,
+      "edge_hex": "755E00",
+      "is_translucent": true,
+      "legoids": [
+        157
+      ],
+      "name": "Trans_Neon_Yellow",
+      "norm_name": "trans_neon_yellow",
+      "value_hex": "DAB000"
+    },
+    "57": {
+      "alpha": 128,
+      "code": 57,
+      "edge_hex": "9E5C0A",
+      "is_translucent": true,
+      "legoids": [
+        182
+      ],
+      "name": "Trans_Orange",
+      "norm_name": "trans_orange",
+      "value_hex": "F08F1C"
+    },
+    "6": {
+      "alpha": 255,
+      "code": 6,
+      "edge_hex": "1E1E1E",
+      "is_translucent": false,
+      "legoids": [
+        25
+      ],
+      "name": "Brown",
+      "norm_name": "brown",
+      "value_hex": "543324"
+    },
+    "60": {
+      "alpha": 255,
+      "code": 60,
+      "edge_hex": "665B4D",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Chrome_Antique_Brass",
+      "norm_name": "chrome_antique_brass",
+      "value_hex": "645A4C"
+    },
+    "61": {
+      "alpha": 255,
+      "code": 61,
+      "edge_hex": "3D638A",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Chrome_Blue",
+      "norm_name": "chrome_blue",
+      "value_hex": "6C96BF"
+    },
+    "62": {
+      "alpha": 255,
+      "code": 62,
+      "edge_hex": "226741",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Chrome_Green",
+      "norm_name": "chrome_green",
+      "value_hex": "3CB371"
+    },
+    "63": {
+      "alpha": 255,
+      "code": 63,
+      "edge_hex": "632C52",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Chrome_Pink",
+      "norm_name": "chrome_pink",
+      "value_hex": "AA4D8E"
+    },
+    "64": {
+      "alpha": 255,
+      "code": 64,
+      "edge_hex": "3D5F76",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Chrome_Black",
+      "norm_name": "chrome_black",
+      "value_hex": "1B2A34"
+    },
+    "65": {
+      "alpha": 255,
+      "code": 65,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Rubber_Yellow",
+      "norm_name": "rubber_yellow",
+      "value_hex": "FAC80A"
+    },
+    "66": {
+      "alpha": 128,
+      "code": 66,
+      "edge_hex": "B49208",
+      "is_translucent": true,
+      "legoids": [],
+      "name": "Rubber_Trans_Yellow",
+      "norm_name": "rubber_trans_yellow",
+      "value_hex": "F5CD2F"
+    },
+    "67": {
+      "alpha": 128,
+      "code": 67,
+      "edge_hex": "C9C9C9",
+      "is_translucent": true,
+      "legoids": [],
+      "name": "Rubber_Trans_Clear",
+      "norm_name": "rubber_trans_clear",
+      "value_hex": "FCFCFC"
+    },
+    "68": {
+      "alpha": 255,
+      "code": 68,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        36
+      ],
+      "name": "Very_Light_Orange",
+      "norm_name": "very_light_orange",
+      "value_hex": "FDC383"
+    },
+    "69": {
+      "alpha": 255,
+      "code": 69,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        198
+      ],
+      "name": "Bright_Reddish_Lilac",
+      "norm_name": "bright_reddish_lilac",
+      "value_hex": "8A12A8"
+    },
+    "7": {
+      "alpha": 255,
+      "code": 7,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        2
+      ],
+      "name": "Light_Grey",
+      "norm_name": "light_grey",
+      "value_hex": "8A928D"
+    },
+    "70": {
+      "alpha": 255,
+      "code": 70,
+      "edge_hex": "808080",
+      "is_translucent": false,
+      "legoids": [
+        192
+      ],
+      "name": "Reddish_Brown",
+      "norm_name": "reddish_brown",
+      "value_hex": "5F3109"
+    },
+    "71": {
+      "alpha": 255,
+      "code": 71,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        194
+      ],
+      "name": "Light_Bluish_Grey",
+      "norm_name": "light_bluish_grey",
+      "value_hex": "969696"
+    },
+    "72": {
+      "alpha": 255,
+      "code": 72,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        199
+      ],
+      "name": "Dark_Bluish_Grey",
+      "norm_name": "dark_bluish_grey",
+      "value_hex": "646464"
+    },
+    "73": {
+      "alpha": 255,
+      "code": 73,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        102
+      ],
+      "name": "Medium_Blue",
+      "norm_name": "medium_blue",
+      "value_hex": "7396C8"
+    },
+    "74": {
+      "alpha": 255,
+      "code": 74,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        29
+      ],
+      "name": "Medium_Green",
+      "norm_name": "medium_green",
+      "value_hex": "7FC475"
+    },
+    "75": {
+      "alpha": 255,
+      "code": 75,
+      "edge_hex": "AB6038",
+      "is_translucent": false,
+      "legoids": [
+        306
+      ],
+      "name": "Speckle_Black_Copper",
+      "norm_name": "speckle_black_copper",
+      "value_hex": "000000"
+    },
+    "76": {
+      "alpha": 255,
+      "code": 76,
+      "edge_hex": "898788",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Speckle_Dark_Bluish_Grey_Silver",
+      "norm_name": "speckle_dark_bluish_grey_silver",
+      "value_hex": "635F61"
+    },
+    "77": {
+      "alpha": 255,
+      "code": 77,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        223
+      ],
+      "name": "Light_Pink",
+      "norm_name": "light_pink",
+      "value_hex": "FECCCF"
+    },
+    "78": {
+      "alpha": 255,
+      "code": 78,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        283
+      ],
+      "name": "Light_Nougat",
+      "norm_name": "light_nougat",
+      "value_hex": "FFC995"
+    },
+    "79": {
+      "alpha": 240,
+      "code": 79,
+      "edge_hex": "BABABA",
+      "is_translucent": true,
+      "legoids": [
+        20
+      ],
+      "name": "Milky_White",
+      "norm_name": "milky_white",
+      "value_hex": "EEEEEE"
+    },
+    "8": {
+      "alpha": 255,
+      "code": 8,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        27
+      ],
+      "name": "Dark_Grey",
+      "norm_name": "dark_grey",
+      "value_hex": "545955"
+    },
+    "80": {
+      "alpha": 255,
+      "code": 80,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        298,
+        336
+      ],
+      "name": "Metallic_Silver",
+      "norm_name": "metallic_silver",
+      "value_hex": "767676"
+    },
+    "81": {
+      "alpha": 255,
+      "code": 81,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [],
+      "name": "Metallic_Green",
+      "norm_name": "metallic_green",
+      "value_hex": "C2C06F"
+    },
+    "82": {
+      "alpha": 255,
+      "code": 82,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        299,
+        335
+      ],
+      "name": "Metallic_Gold",
+      "norm_name": "metallic_gold",
+      "value_hex": "DBAC34"
+    },
+    "83": {
+      "alpha": 255,
+      "code": 83,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        149
+      ],
+      "name": "Pearl_Black",
+      "norm_name": "pearl_black",
+      "value_hex": "0A1327"
+    },
+    "84": {
+      "alpha": 255,
+      "code": 84,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        312
+      ],
+      "name": "Medium_Nougat",
+      "norm_name": "medium_nougat",
+      "value_hex": "AA7D55"
+    },
+    "85": {
+      "alpha": 255,
+      "code": 85,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        268
+      ],
+      "name": "Medium_Lilac",
+      "norm_name": "medium_lilac",
+      "value_hex": "441A91"
+    },
+    "86": {
+      "alpha": 255,
+      "code": 86,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        217
+      ],
+      "name": "Light_Brown",
+      "norm_name": "light_brown",
+      "value_hex": "7B5D41"
+    },
+    "87": {
+      "alpha": 255,
+      "code": 87,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        337
+      ],
+      "name": "Metallic_Dark_Grey",
+      "norm_name": "metallic_dark_grey",
+      "value_hex": "3E3C39"
+    },
+    "89": {
+      "alpha": 255,
+      "code": 89,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        195
+      ],
+      "name": "Blue_Violet",
+      "norm_name": "blue_violet",
+      "value_hex": "1C58A7"
+    },
+    "9": {
+      "alpha": 255,
+      "code": 9,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        45
+      ],
+      "name": "Light_Blue",
+      "norm_name": "light_blue",
+      "value_hex": "97CBD9"
+    },
+    "92": {
+      "alpha": 255,
+      "code": 92,
+      "edge_hex": "333333",
+      "is_translucent": false,
+      "legoids": [
+        18
+      ],
+      "name": "Nougat",
+      "norm_name": "nougat",
+      "value_hex": "BB805A"
+    }
+  },
+  "rebrickable_to_ldraw": {
+    "0": 0,
+    "1": 1,
+    "10": 10,
+    "100": 100,
+    "1000": 494,
+    "1001": 112,
+    "1002": 339,
+    "1003": 302,
+    "1004": 231,
+    "1005": 234,
+    "1006": 39,
+    "1007": 218,
+    "1008": 11,
+    "1009": 288,
+    "1010": 4,
+    "1011": 14,
+    "1012": 509,
+    "1013": 30001,
+    "1014": 30032,
+    "1015": 30002,
+    "1016": 30040,
+    "1017": 76,
+    "1018": 30003,
+    "1019": 308,
+    "1020": 30004,
+    "1021": 30009,
+    "1022": 30005,
+    "1023": 30013,
+    "1024": 30033,
+    "1025": 30012,
+    "1026": 30039,
+    "1027": 30035,
+    "1028": 30006,
+    "1029": 30015,
+    "1030": 30014,
+    "1031": 30007,
+    "1032": 30034,
+    "1033": 30008,
+    "1034": 185,
+    "1035": 30038,
+    "1036": 30011,
+    "1037": 30037,
+    "1038": 30016,
+    "1039": 15,
+    "1040": 30082,
+    "1041": 30083,
+    "1042": 30084,
+    "1043": 30085,
+    "1044": 30086,
+    "1045": 30087,
+    "1046": 30088,
+    "1047": 320,
+    "1048": 30090,
+    "1049": 30091,
+    "1050": 353,
+    "1051": 322,
+    "1052": 341,
+    "1053": 362,
+    "1054": 364,
+    "1055": 360,
+    "1056": 40,
+    "1057": 227,
+    "1058": 285,
+    "1059": 365,
+    "1060": 367,
+    "1061": 10366,
+    "1062": 14,
+    "1063": 402,
+    "1064": 508,
+    "1065": 189,
+    "1066": 180,
+    "1067": 128,
+    "1068": 123,
+    "1069": 176,
+    "1070": 185,
+    "1071": 186,
+    "1072": 187,
+    "1073": 83,
+    "1074": 11,
+    "1075": 321,
+    "1076": 368,
+    "1077": 510,
+    "1078": 62,
+    "1079": 74,
+    "1080": 68,
+    "1081": 216,
+    "1082": 351,
+    "1083": 176,
+    "1084": 178,
+    "1085": 80,
+    "1086": 330,
+    "1087": 430,
+    "1088": 370,
+    "1089": 371,
+    "1090": 62,
+    "1091": 225,
+    "1092": 300,
+    "1093": 220,
+    "1094": 44,
+    "1095": 10375,
+    "1096": 10351,
+    "1097": 44,
+    "1098": 285,
+    "1099": 158,
+    "11": 11,
+    "110": 110,
+    "1100": 14,
+    "1101": 85,
+    "1102": 158,
+    "1103": 316,
+    "1104": 118,
+    "1105": 3,
+    "1106": 148,
+    "1107": 61,
+    "1108": 118,
+    "1109": 272,
+    "1110": 493,
+    "1111": 0,
+    "1112": 81,
+    "1113": 320,
+    "1114": 493,
+    "1115": 3,
+    "1116": 297,
+    "1117": 371,
+    "1118": 118,
+    "1119": 422,
+    "112": 112,
+    "1120": 19,
+    "1121": 183,
+    "1122": 326,
+    "1123": 73,
+    "1124": 4,
+    "1125": 272,
+    "1126": 76,
+    "1127": 28,
+    "1128": 137,
+    "1129": 84,
+    "1130": 332,
+    "1131": 379,
+    "1132": 296,
+    "1133": 78,
+    "1134": 76,
+    "1135": 296,
+    "1136": 402,
+    "1137": 422,
+    "1138": 423,
+    "1139": 376,
+    "114": 114,
+    "1140": 402,
+    "1141": 368,
+    "1142": 60,
+    "1143": 15,
+    "1144": 508,
+    "1145": 424,
+    "1146": 430,
+    "1147": 89,
+    "115": 115,
+    "117": 117,
+    "118": 118,
+    "12": 12,
+    "120": 120,
+    "125": 121,
+    "129": 129,
+    "13": 13,
+    "132": 132,
+    "133": 133,
+    "134": 134,
+    "135": 135,
+    "137": 137,
+    "14": 14,
+    "142": 142,
+    "143": 41,
+    "148": 148,
+    "15": 15,
+    "150": 150,
+    "151": 151,
+    "158": 326,
+    "17": 17,
+    "178": 178,
+    "179": 315,
+    "18": 18,
+    "182": 57,
+    "183": 183,
+    "19": 19,
+    "191": 191,
+    "2": 2,
+    "20": 20,
+    "21": 494,
+    "212": 212,
+    "216": 216,
+    "22": 22,
+    "226": 226,
+    "23": 23,
+    "230": 45,
+    "232": 232,
+    "236": 44,
+    "25": 25,
+    "26": 26,
+    "27": 27,
+    "272": 272,
+    "28": 28,
+    "288": 288,
+    "29": 29,
+    "294": 294,
+    "297": 297,
+    "3": 3,
+    "30": 30,
+    "308": 308,
+    "31": 31,
+    "313": 313,
+    "32": 32,
+    "320": 320,
+    "321": 321,
+    "322": 322,
+    "323": 323,
+    "326": 330,
+    "33": 33,
+    "334": 334,
+    "335": 335,
+    "34": 34,
+    "35": 35,
+    "351": 351,
+    "36": 36,
+    "366": 366,
+    "373": 373,
+    "378": 378,
+    "379": 379,
+    "383": 383,
+    "4": 4,
+    "40": 40,
+    "41": 43,
+    "42": 42,
+    "43": 43,
+    "45": 37,
+    "450": 450,
+    "46": 46,
+    "462": 462,
+    "47": 47,
+    "484": 484,
+    "5": 5,
+    "503": 503,
+    "52": 52,
+    "54": 54,
+    "57": 38,
+    "6": 6,
+    "60": 60,
+    "61": 61,
+    "62": 62,
+    "63": 63,
+    "64": 64,
+    "68": 68,
+    "69": 69,
+    "7": 7,
+    "70": 70,
+    "71": 71,
+    "72": 72,
+    "73": 73,
+    "74": 74,
+    "75": 75,
+    "76": 76,
+    "77": 77,
+    "78": 78,
+    "79": 15,
+    "8": 8,
+    "80": 80,
+    "81": 81,
+    "82": 82,
+    "84": 84,
+    "85": 85,
+    "86": 86,
+    "89": 89,
+    "9": 9,
+    "92": 92,
+    "9999": 83
+  },
+  "schema_version": "2.0"
+}

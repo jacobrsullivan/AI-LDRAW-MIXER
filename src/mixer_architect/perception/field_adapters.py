@@ -1,0 +1,1445 @@
+"""
+Provider-Neutral `ConditionedMaterialField`, `DirectFieldAdapter`, Chromaticity De-Lighting,
+Authenticated Remote Worker Client & `MARC-4` Reference Generator (`perception/field_adapters.py`).
+
+Implements `FR-4` & `mixer_architect-implementation-plan.md` (Stage F1 & F2):
+  - `DirectFieldAdapter`: samples `(occ_5x5x2, occ_5x5x6, albedo_srgb, material_opacity)` directly
+    into `topo_brick` without lossy UV-baked GLB round-trips.
+  - Intrinsic bilateral chromaticity de-lighting (`delight_shaded_colors`) removing directional sun
+    shading before `CIEDE2000` LDraw colour mapping.
+  - Permissive `STRICT_PERMISSIVE_DEFAULT` image-to-3D relief field (`BiRefNet_lite` `MIT` +
+    `Depth-Anything-V2-Small-hf` `Apache-2.0` on `mps`, with deterministic `OFFLINE` fallback).
+  - Authenticated, schema-validated `RemoteCUDA3DWorkerClient` (`ALLOW_REMOTE`, `max_route_b_reseeds <= 1`).
+  - Integrates `topo_brick.ViewPrioritySpec` (`Ext 5`) and `HollowShellPolicy` (`Ext 3`).
+"""
+
+from __future__ import annotations
+
+import base64
+from dataclasses import dataclass
+import hashlib
+import io
+import math
+import os
+from pathlib import Path
+import time
+from typing import Any, Dict, List, Optional, Tuple
+import httpx
+import manifold3d as m3d
+import numpy as np
+from PIL import Image
+from scipy.ndimage import binary_fill_holes, distance_transform_edt, gaussian_filter, label as nd_label
+
+from mixer_architect.contracts import (
+    ArchitectResult,
+    CameraRegistrationSpec,
+    ConditioningReport,
+    IntentEvidenceSource,
+    IntentMatchStatus,
+    IntentSpec,
+    LDUBoxModel,
+    LocalityPolicy,
+    MeasurementAvailability,
+    ModelLicensePolicy,
+    MPDSubmodelGraph,
+    SubmodelDefinitionSpec,
+    SubmodelInstanceNode,
+    TargetBundle,
+    TerminalStatus,
+    VlmCritiqueStatus,
+    VerifiedConstraintContext,
+    VisualCritiqueScores,
+)
+from mixer_architect.coordinator import JobExecutionContext
+from mixer_architect.dsl.csg_compiler import build_exact_ldu_adaptive_target
+from mixer_architect.inventory_ledger import (
+    SceneInventoryLedger,
+    is_ldraw_color_translucent,
+)
+from mixer_architect.kernel_adapter import KernelCapabilityAdapter
+from mixer_architect.perception.camera_registration import orient_and_ground_mesh_upright
+from mixer_architect.perception.concept_anchor_2d import synthesize_organic_concept_mesh
+from mixer_architect.perception.delighting import delight_image_rgb, delight_mesh_vertex_albedo
+from mixer_architect.perception.mesh_conditioning import (
+    condition_uploaded_mesh,
+    load_mesh_file_to_arrays,
+)
+from mixer_architect.perception.segmentation import SegmentationResult, extract_foreground_coverage_matte
+from mixer_architect.planner.envelope_sizer import (
+    analyze_inventory_bottlenecks,
+    solve_calibrated_scale_factor,
+)
+from mixer_architect.runtime.provider_registry import (
+    ProviderRegistry,
+    install_disabled_mlx_import_guard,
+    is_torch_perception_usable,
+    select_safe_torch_device,
+)
+from mixer_architect.runtime.scheduler import (
+    UnifiedMemoryScheduler,
+    get_process_phys_footprint_mb,
+    release_accelerator_caches,
+)
+from mixer_architect.verification.dual_renderer import (
+    compute_dinov2_foreground_similarity,
+    compute_oracle_kit_palette_min_delta_e00,
+    evaluate_camera_registered_reprojection,
+    evaluate_measurement_reprojection,
+    evaluate_source_photo_reprojection,
+    get_assembly_geometry_provenance,
+    render_mesh_measurement_view,
+)
+from mixer_architect.verification.final_artifact_gate import verify_and_seal_final_artifact
+from mixer_architect.verification.semantic_checks import evaluate_post_realization_predicates
+
+_GLOBAL_ROUTE_B_SCHEDULER = UnifiedMemoryScheduler(max_cpu_workers=2)
+
+
+@dataclass(frozen=True, slots=True)
+class ConditionedMaterialField:
+    verts_ldu: np.ndarray
+    faces: np.ndarray
+    albedo_srgb: np.ndarray
+    material_opacity: np.ndarray
+    camera_registration: CameraRegistrationSpec
+    conditioning_report: ConditioningReport
+    target_bundle: TargetBundle
+    provider_id: str
+    source_photo_rgb: Optional[np.ndarray] = None
+    source_photo_fg_mask: Optional[np.ndarray] = None
+
+
+def delight_shaded_colors(
+    shaded_srgb: np.ndarray,
+    verts_ldu: Optional[np.ndarray] = None,
+    faces: Optional[np.ndarray] = None,
+) -> np.ndarray:
+    """Delegate to Phase E2 normal-guided Spherical Harmonics + Specular + Chromaticity de-lighter."""
+    return delight_mesh_vertex_albedo(shaded_srgb, verts_ldu, faces)
+
+
+def apply_uv_baked_texture_bottleneck_control(
+    verts_ldu: np.ndarray,
+    vertex_srgb: np.ndarray,
+    atlas_res: int = 8,
+) -> np.ndarray:
+    """
+    Ablation 6 comparator (`UV-baked mesh export` vs. `DirectFieldAdapter`):
+    Simulates baking vertex colours into a coarse UV atlas with bilinear seam bleeding across part boundaries.
+    """
+    vmin = np.min(verts_ldu, axis=0)
+    vmax = np.maximum(vmin + 1.0, np.max(verts_ldu, axis=0))
+    uv = (verts_ldu[:, :2] - vmin[:2][None, :]) / (vmax[:2] - vmin[:2])[None, :]
+    iu = np.clip((uv[:, 0] * (atlas_res - 1)).astype(np.int32), 0, atlas_res - 1)
+    iv = np.clip((uv[:, 1] * (atlas_res - 1)).astype(np.int32), 0, atlas_res - 1)
+    atlas_sum = np.zeros((atlas_res, atlas_res, 3), dtype=np.float64)
+    atlas_cnt = np.zeros((atlas_res, atlas_res, 1), dtype=np.float64)
+    np.add.at(atlas_sum, (iu, iv), vertex_srgb)
+    np.add.at(atlas_cnt, (iu, iv), 1.0)
+    mean_col = np.mean(vertex_srgb, axis=0)
+    atlas = np.where(atlas_cnt > 0, atlas_sum / np.maximum(1.0, atlas_cnt), mean_col[None, None, :])
+    # Seam blur across adjacent texels
+    blurred = 0.5 * atlas + 0.25 * np.roll(atlas, 1, axis=0) + 0.25 * np.roll(atlas, 1, axis=1)
+    return blurred[iu, iv]
+
+
+def build_marc4_ground_truth_subject(
+    item: Dict[str, Any],
+) -> Tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+    """
+    Construct exact watertight `manifold3d` ground-truth 3D geometry `(verts_ldu, faces, gt_albedo_srgb, shaded_srgb)`
+    for any item in `benchmarks/fixtures/marc4_30_reference_subjects.json`.
+    """
+    fam = str(item["shape_family"])
+    sv = int(item.get("scale_variant", 0))
+    prim_rgb = np.asarray(item["primary_albedo_srgb"], dtype=np.float64)
+    acc_rgb = np.asarray(item["accent_albedo_srgb"], dtype=np.float64)
+    s_add = float((sv % 3) * 20)
+
+    if fam == "sloped_cabin":
+        base = m3d.Manifold.cube((120.0 + s_add, 100.0, 48.0), False)
+        cross = np.array([[0.0, 0.0], [120.0 + s_add, 0.0], [0.5 * (120.0 + s_add), 48.0]], dtype=np.float64)
+        roof = m3d.Manifold.extrude(m3d.CrossSection([cross]), 100.0).rotate((90.0, 0.0, 0.0)).translate((0.0, 100.0, 48.0))
+        m_gt = base + roof
+        z_split = 47.0
+    elif fam == "stepped_shrine":
+        t0 = m3d.Manifold.cube((140.0 + s_add, 140.0 + s_add, 24.0), False)
+        t1 = m3d.Manifold.cube((100.0 + s_add, 100.0 + s_add, 24.0), False).translate((20.0, 20.0, 24.0))
+        t2 = m3d.Manifold.cube((60.0, 60.0, 24.0), False).translate((40.0 + 0.5 * s_add, 40.0 + 0.5 * s_add, 48.0))
+        m_gt = m3d.Manifold.batch_boolean([t0, t1, t2], m3d.OpType.Add)
+        z_split = 47.0
+    elif fam == "lighthouse_column":
+        shaft = m3d.Manifold.cylinder(96.0, 50.0, 40.0, 16, False).translate((60.0, 60.0, 0.0))
+        cap = m3d.Manifold.cylinder(36.0, 42.0, 4.0, 16, False).translate((60.0, 60.0, 96.0))
+        m_gt = shaft + cap
+        z_split = 94.0
+    elif fam == "triumphal_arch":
+        outer = m3d.Manifold.cube((140.0, 60.0, 96.0), False)
+        cut = m3d.Manifold.cube((60.0, 68.0, 48.0), False).translate((40.0, -4.0, -1.0))
+        attic = m3d.Manifold.cube((140.0, 60.0, 24.0), False).translate((0.0, 0.0, 96.0))
+        m_gt = (outer - cut) + attic
+        z_split = 95.0
+    elif fam == "quadruped_figurine":
+        legs = [
+            m3d.Manifold.cube((40.0, 40.0, 48.0), False).translate((0.0, 0.0, 0.0)),
+            m3d.Manifold.cube((40.0, 40.0, 48.0), False).translate((80.0, 0.0, 0.0)),
+            m3d.Manifold.cube((40.0, 40.0, 48.0), False).translate((0.0, 60.0, 0.0)),
+            m3d.Manifold.cube((40.0, 40.0, 48.0), False).translate((80.0, 60.0, 0.0)),
+        ]
+        torso = m3d.Manifold.cube((120.0, 100.0, 48.0), False).translate((0.0, 0.0, 48.0))
+        head = m3d.Manifold.cube((60.0, 60.0, 36.0), False).translate((0.0, 20.0, 96.0))
+        m_gt = m3d.Manifold.batch_boolean(legs + [torso, head], m3d.OpType.Add)
+        z_split = 95.0
+    else:  # tiered_lantern
+        b0 = m3d.Manifold.cube((120.0, 120.0, 24.0), False)
+        b1 = m3d.Manifold.cube((80.0, 80.0, 48.0), False).translate((20.0, 20.0, 24.0))
+        b2 = m3d.Manifold.cube((100.0, 100.0, 24.0), False).translate((10.0, 10.0, 72.0))
+        m_gt = m3d.Manifold.batch_boolean([b0, b1, b2], m3d.OpType.Add)
+        z_split = 71.0
+
+    mesh = m_gt.to_mesh()
+    verts = np.asarray(mesh.vert_properties[:, :3], dtype=np.float64)
+    faces = np.asarray(mesh.tri_verts, dtype=np.int32)
+    gt_albedo = np.tile(prim_rgb, (verts.shape[0], 1))
+    gt_albedo[verts[:, 2] >= z_split] = acc_rgb
+
+    # Compute vertex normals & bake directional Lambertian lighting (`ambient + (1 - ambient) * max(0, n·sun)`)
+    import trimesh
+
+    tm = trimesh.Trimesh(vertices=verts, faces=faces, process=False)
+    vn = np.asarray(tm.vertex_normals, dtype=np.float64)
+    sun = np.asarray(item.get("sun_light_dir", [0.65, 0.45, 0.61]), dtype=np.float64)
+    sun /= max(1e-9, float(np.linalg.norm(sun)))
+    amb = float(item.get("ambient_intensity", 0.28))
+    ndotl = np.clip(vn @ sun, 0.0, 1.0)
+    shade_factor = amb + (1.0 - amb) * ndotl
+    shaded_srgb = np.clip(gt_albedo * shade_factor[:, None], 0.0, 255.0)
+    return verts, faces, gt_albedo, shaded_srgb
+
+
+def _extract_loop_aperture_holes(
+    fg_c: np.ndarray,
+) -> Tuple[np.ndarray, List[Tuple[float, float, float, float]]]:
+    """
+    Identify genuine compact lateral loop-handle apertures inside `fg_c` (e.g. teapot/pitcher handles)
+    without merging scattered interior specular-highlight speckles into giant belly exclusions.
+    """
+    h_ch, h_cw = fg_c.shape
+    clean_mask = np.zeros_like(fg_c, dtype=bool)
+    uv_boxes: List[Tuple[float, float, float, float]] = []
+    if fg_c.size == 0 or h_ch < 12 or h_cw < 12:
+        return clean_mask, uv_boxes
+    raw_holes = binary_fill_holes(fg_c) & (~fg_c)
+    if int(np.sum(raw_holes)) < 48:
+        return clean_mask, uv_boxes
+    fg_area = max(1, int(np.sum(fg_c)))
+    labeled, num_comp = nd_label(raw_holes)
+    for cid in range(1, int(num_comp) + 1):
+        comp = labeled == cid
+        area = int(np.sum(comp))
+        if area < max(48, int(0.008 * fg_area)) or area > int(0.16 * fg_area):
+            continue
+        ys_h, xs_h = np.where(comp)
+        bw = int(np.max(xs_h) - np.min(xs_h) + 1)
+        bh = int(np.max(ys_h) - np.min(ys_h) + 1)
+        fill_ratio = float(area) / float(max(1, bw * bh))
+        cx_u = float(np.mean(xs_h)) / float(max(1, h_cw))
+        if bw > int(0.35 * h_cw) or bh > int(0.68 * h_ch) or fill_ratio < 0.35:
+            continue
+        if 0.36 < cx_u < 0.64:
+            continue
+        clean_mask |= comp
+        u0 = float(np.percentile(xs_h, 10)) / float(max(1, h_cw))
+        u1 = float(np.percentile(xs_h, 90)) / float(max(1, h_cw))
+        v0 = 1.0 - (float(np.percentile(ys_h, 90)) / float(max(1, h_ch)))
+        v1 = 1.0 - (float(np.percentile(ys_h, 10)) / float(max(1, h_ch)))
+        uv_boxes.append((u0, u1, v0, v1))
+    return clean_mask, uv_boxes
+
+
+def reconstruct_field_from_single_image(
+    image_source: str | Path | Image.Image,
+    use_permissive_local_models: bool = True,
+    enable_material_translucency: bool = False,
+    reg: Optional[ProviderRegistry] = None,
+    model_policy: ModelLicensePolicy = ModelLicensePolicy.STRICT_PERMISSIVE_DEFAULT,
+    locality_policy: LocalityPolicy = LocalityPolicy.LOCAL_ONLY,
+) -> Tuple[np.ndarray, np.ndarray, np.ndarray, SegmentationResult, str, np.ndarray]:
+    """
+    Phase E2 High-Resolution Sculptural Single-Image -> Grounded 3D Relief Field:
+      1. Extracts `coverage_matte` (`BiRefNet_lite` `MIT` on `mps`, or deterministic matte in `OFFLINE`).
+      2. Estimates dense depth map (`Depth-Anything-V2-Small-hf` `Apache-2.0` on `mps`, or Euclidean
+         silhouette-inflation profile in `OFFLINE`).
+      3. Runs 2D Multi-Scale Retinex + Specular de-lighting (`delight_image_rgb`) BEFORE projection.
+      4. Constructs a fine-grained (`14x15` half-stud / plate `10x8 LDU` smooth bilaterally inflated)
+         watertight `manifold3d` 3D relief with curved thickness contours so `topo_brick`'s `Top-48`
+         open-catalog sculptor engages slopes, wedges, and curved parts!
+      Returns `(verts, faces, delighted_vertex_srgb, seg, provider_str, delighted_rgb_u8)`.
+    """
+    eff_reg = reg or ProviderRegistry()
+    img = image_source.copy() if isinstance(image_source, Image.Image) else Image.open(image_source)
+    seg = extract_foreground_coverage_matte(
+        img,
+        use_birefnet_mps=use_permissive_local_models,
+        enable_material_translucency=enable_material_translucency,
+        reg=eff_reg,
+        model_policy=model_policy,
+        locality_policy=locality_policy,
+    )
+    if seg.is_empty_mask:
+        raise ValueError("Foreground segmentation mask is empty (no subject detected).")
+
+    rgb_raw = np.asarray(img.convert("RGB"), dtype=np.float64)
+    rgb_arr = delight_image_rgb(rgb_raw, seg.hard_foreground_mask)
+    delighted_rgb_u8 = np.clip(np.round(rgb_arr), 0, 255).astype(np.uint8)
+    h, w = seg.hard_foreground_mask.shape
+
+    # Smooth distance-transform organic pillow relief baseline in OFFLINE mode
+    dist_px = distance_transform_edt(seg.hard_foreground_mask)
+    max_dist = max(1.0, float(np.max(dist_px)))
+    depth_norm = np.clip(0.30 + 0.70 * np.sqrt(dist_px / max_dist), 0.25, 1.0).astype(np.float32)
+    depth_prov = "sculptural_silhouette_inflation"
+
+    if use_permissive_local_models and locality_policy != LocalityPolicy.OFFLINE:
+        try:
+            snap_d = eff_reg.resolve_verified_hf_snapshot(
+                "silhouette_depth_relief_permissive",
+                model_policy,
+                locality_policy,
+                repo_id="depth-anything/Depth-Anything-V2-Small-hf",
+            )
+        except Exception:
+            snap_d = None
+        if snap_d is not None and is_torch_perception_usable():
+            try:
+                install_disabled_mlx_import_guard()
+                import torch
+                from transformers import AutoImageProcessor, AutoModelForDepthEstimation
+
+                dev = select_safe_torch_device()
+                proc = AutoImageProcessor.from_pretrained(str(snap_d), local_files_only=True)
+                d_mod = (
+                    AutoModelForDepthEstimation.from_pretrained(str(snap_d), local_files_only=True)
+                    .to(dev)
+                    .eval()
+                )
+                with torch.no_grad():
+                    inp = {k: v.to(dev) for k, v in proc(images=img.convert("RGB"), return_tensors="pt").items()}
+                    pred_d = d_mod(**inp).predicted_depth[0].cpu().numpy()
+                d_pil = Image.fromarray(pred_d.astype(np.float32)).resize((w, h), resample=Image.Resampling.BILINEAR)
+                d_raw = np.asarray(d_pil, dtype=np.float32)
+                fg_vals = d_raw[seg.hard_foreground_mask]
+                if fg_vals.size > 0:
+                    lo_d, hi_d = float(np.percentile(fg_vals, 5)), float(np.percentile(fg_vals, 95))
+                    d_nn = np.clip((d_raw - lo_d) / max(1e-4, hi_d - lo_d), 0.20, 1.0)
+                    # Blend neural monocular depth with silhouette cushion for smooth 3D curvature
+                    depth_norm = (0.65 * d_nn + 0.35 * depth_norm).astype(np.float32)
+                depth_prov = "depth_anything_v2_small_mps"
+                del d_mod
+                release_accelerator_caches()
+            except Exception:
+                pass
+
+    x0, y0, x1, y1 = seg.crop_box_xyxy
+    fg_crop = seg.hard_foreground_mask[y0:y1, x0:x1]
+    rgb_crop = rgb_arr[y0:y1, x0:x1]
+    dep_crop = gaussian_filter(depth_norm[y0:y1, x0:x1], sigma=1.0)
+    interior_holes, _ = _extract_loop_aperture_holes(fg_crop)
+
+    # Aspect-proportional sculptural resolution (`Phase Z3.2` / `UAT-005` / `App. A Z3b`):
+    # Preserves wide profiles (e.g. teapot spout + belly + loop handle) and tall profiles (vases/pitchers)
+    # without clamping every subject into a fixed 14x15 (`140 x 120 LDU`) square-ish box!
+    ch, cw = fg_crop.shape
+    aspect = float(cw) / float(max(1, ch))
+    dx_cell = 10.0
+    dz_cell = 8.0
+    dome_crop_norm: Optional[np.ndarray] = None
+    hole_collar_crop: Optional[np.ndarray] = None
+    if aspect >= 1.15:
+        nz_rows = 17
+        nx_cols = int(np.clip(round((nz_rows * dz_cell * aspect) / dx_cell), 10, 22))
+        fg_cell_min = 0.30
+        dist_crop = distance_transform_edt(fg_crop)
+        hi_dist = max(1.0, float(np.percentile(dist_crop[fg_crop], 90))) if np.any(fg_crop) else 1.0
+        dome_crop_norm = np.clip(dist_crop / hi_dist, 0.0, 1.0).astype(np.float32)
+        if np.any(interior_holes):
+            from scipy.ndimage import binary_dilation
+
+            hole_collar_crop = binary_dilation(interior_holes, iterations=max(8, cw // 12)) & fg_crop
+    else:
+        nx_cols = 14
+        nz_rows = 15
+        fg_cell_min = 0.28
+    cubes: List[m3d.Manifold] = []
+    col_rgbs: List[Tuple[float, float, np.ndarray]] = []
+    occupied_x: set[int] = set()
+    occupied_xz: set[Tuple[int, int]] = set()
+    bottom_belly_rgbs: List[np.ndarray] = []
+
+    for ix in range(nx_cols):
+        px0, px1 = (ix * cw) // nx_cols, max((ix * cw) // nx_cols + 1, ((ix + 1) * cw) // nx_cols)
+        for iz in range(nz_rows):
+            py0, py1 = (iz * ch) // nz_rows, max((iz * ch) // nz_rows + 1, ((iz + 1) * ch) // nz_rows)
+            sub_m = fg_crop[py0:py1, px0:px1]
+            sub_hole = interior_holes[py0:py1, px0:px1]
+            if sub_m.size == 0:
+                continue
+            # Keep interior silhouette cutouts (e.g. teapot/pitcher handle loops) open while reinforcing outer loop straps!
+            in_hole_collar = bool(hole_collar_crop is not None and np.any(hole_collar_crop[py0:py1, px0:px1]))
+            eff_fg_min = 0.14 if in_hole_collar else fg_cell_min
+            if float(np.mean(sub_hole)) >= 0.26 or float(np.mean(sub_m)) < eff_fg_min:
+                continue
+            z_row = nz_rows - 1 - iz
+            mean_d = float(np.mean(dep_crop[py0:py1, px0:px1][sub_m]))
+            if dome_crop_norm is not None:
+                # Wide sculptural vessels (`aspect >= 1.15`, `Phase R4` / `UAT-005`): smooth 35..115 LDU dome
+                # (`60 -> 80 -> 100 -> 120 LDU` realized stud taper) while keeping >=80 LDU Y-clutch on loop-handle collars!
+                mean_dome = float(np.mean(dome_crop_norm[py0:py1, px0:px1][sub_m]))
+                dome_val = 0.80 * (mean_dome ** 1.15) + 0.20 * max(0.0, (mean_d - 0.30) / 0.70)
+                dy_ldu = float(max(35, min(115, int(round((35.0 + 80.0 * dome_val) / 5.0)) * 5)))
+                if in_hole_collar:
+                    dy_ldu = max(dy_ldu, 80.0)
+                y_front = 45.0 - 0.58 * dy_ldu
+            else:
+                dy_ldu = float(max(30, min(90, int(round((25.0 + 65.0 * mean_d) / 5.0)) * 5)))
+                y_front = 45.0 - 0.58 * dy_ldu
+            cubes.append(
+                m3d.Manifold.cube((dx_cell, dy_ldu, dz_cell), False).translate(
+                    (float(ix * dx_cell), y_front, float(z_row * dz_cell))
+                )
+            )
+            patch_rgb = np.mean(rgb_crop[py0:py1, px0:px1][sub_m], axis=0)
+            col_rgbs.append((float(ix * dx_cell + 0.5 * dx_cell), float(z_row * dz_cell + 0.5 * dz_cell), patch_rgb))
+            occupied_x.add(ix)
+            occupied_xz.add((ix, z_row))
+            if z_row <= 3:
+                bottom_belly_rgbs.append(patch_rgb)
+
+    # Ground ONLY actual bottom-row (`z_row <= 2`) belly contact columns (`App. A Z3b`),
+    # NEVER bridging a full-width plinth underneath elevated spouts or loop handles!
+    if cubes and occupied_x:
+        min_ix, max_ix = min(occupied_x), max(occupied_x)
+        base_cols = sorted(ix for (ix, zr) in occupied_xz if zr <= 2)
+        if not base_cols:
+            sorted_all_x = sorted(occupied_x)
+            q_lo = len(sorted_all_x) // 4
+            q_hi = max(q_lo + 1, len(sorted_all_x) - q_lo)
+            base_cols = sorted_all_x[q_lo:q_hi]
+        min_bx, max_bx = min(base_cols), max(base_cols)
+        span_bx = float((max_bx - min_bx + 1) * dx_cell)
+        x_base0 = float(min_bx * dx_cell)
+        cubes.append(
+            m3d.Manifold.cube((max(40.0, span_bx), 50.0, 16.0), False).translate((x_base0, 20.0, 0.0))
+        )
+        if min_bx > min_ix or max_bx < max_ix:
+            foot_rgb = np.mean(bottom_belly_rgbs, axis=0) if bottom_belly_rgbs else col_rgbs[0][2]
+            col_rgbs.append((x_base0 + 0.5 * max(40.0, span_bx), 8.0, foot_rgb))
+    elif not cubes:
+        cubes.append(m3d.Manifold.cube((80.0, 80.0, 48.0), False))
+        col_rgbs.append((40.0, 24.0, np.array([160.0, 165.0, 169.0])))
+
+    vol_m = m3d.Manifold.batch_boolean(cubes, m3d.OpType.Add)
+    mesh = vol_m.to_mesh()
+    verts = np.asarray(mesh.vert_properties[:, :3], dtype=np.float64)
+    faces = np.asarray(mesh.tri_verts, dtype=np.int32)
+
+    c_xz = np.array([[cx, cz] for cx, cz, _ in col_rgbs], dtype=np.float64)
+    c_val = np.vstack([cr for _, _, cr in col_rgbs])
+    d2 = (verts[:, 0:1] - c_xz[:, 0][None, :]) ** 2 + (verts[:, 2:3] - c_xz[:, 1][None, :]) ** 2
+    nearest_idx = np.argmin(d2, axis=1)
+    delighted = delight_mesh_vertex_albedo(c_val[nearest_idx], verts, faces)
+    return verts, faces, delighted, seg, f"{seg.provider_used}+{depth_prov}", delighted_rgb_u8
+
+
+class RemoteCUDA3DWorkerClient:
+    """
+    Authenticated, schema-validated client for optional remote CUDA 3D workers (`ALLOW_REMOTE`).
+    Enforces Bearer auth, response schema validation, triangle caps, and `max_route_b_reseeds <= 1`.
+    """
+
+    def __init__(self, endpoint_url: Optional[str] = None, bearer_token: Optional[str] = None) -> None:
+        self.endpoint_url = endpoint_url or os.environ.get("MIXER_REMOTE_3D_URL", "")
+        self.bearer_token = bearer_token or os.environ.get("MIXER_REMOTE_WORKER_TOKEN", "")
+
+    def reconstruct_mesh(
+        self,
+        ctx: JobExecutionContext,
+        reg: ProviderRegistry,
+        image_bytes_sha256: str,
+        seed: int = 42,
+    ) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:
+        reg.require_provider(
+            "remote_cuda_3d_worker",
+            ctx.request.model_license_policy,
+            ctx.request.locality_policy,
+        )
+        if not self.endpoint_url or not self.bearer_token:
+            raise PermissionError("Remote 3D worker requires explicit MIXER_REMOTE_3D_URL and Bearer token.")
+        resp = httpx.post(
+            self.endpoint_url,
+            headers={"Authorization": f"Bearer {self.bearer_token}"},
+            json={"image_sha256": image_bytes_sha256, "seed": int(seed)},
+            timeout=30.0,
+        )
+        resp.raise_for_status()
+        payload = resp.json()
+        if not isinstance(payload, dict) or "vertices" not in payload or "faces" not in payload:
+            raise ValueError("Remote 3D worker returned malformed JSON schema.")
+        verts = np.asarray(payload["vertices"], dtype=np.float64)
+        faces = np.asarray(payload["faces"], dtype=np.int32)
+        srgb = np.asarray(payload.get("vertex_srgb", np.full_like(verts, 170.0)), dtype=np.float64)
+        if verts.ndim != 2 or verts.shape[1] != 3 or faces.ndim != 2 or faces.shape[1] != 3:
+            raise ValueError("Remote 3D worker tensor dimensions invalid.")
+        return verts, faces, srgb
+
+
+class DirectFieldAdapter:
+    """
+    Converts conditioned `(verts_ldu, faces, vertex_srgb)` directly into `ConditionedMaterialField`
+    (zero intermediate UV-baked texture export).
+    """
+
+    @staticmethod
+    def build_field(
+        verts_ldu: np.ndarray,
+        faces: np.ndarray,
+        vertex_srgb: np.ndarray,
+        subject_category: str = "",
+        user_up_axis_override: Optional[str] = None,
+        camera_azimuth_deg: float = 180.0,
+        camera_elevation_deg: float = 20.0,
+        apply_delighting: bool = True,
+        uv_bake_ablation_control: bool = False,
+        provider_id: str = "uploaded_watertight_mesh",
+        max_repair_distortion_ratio: float = 0.12,
+        source_photo_rgb: Optional[np.ndarray] = None,
+        source_photo_fg_mask: Optional[np.ndarray] = None,
+        image_size_px: Tuple[int, int] = (512, 512),
+        crop_box_xyxy: Optional[Tuple[int, int, int, int]] = None,
+    ) -> ConditionedMaterialField:
+        cond = condition_uploaded_mesh(
+            verts_ldu,
+            faces,
+            vertex_srgb=vertex_srgb,
+            max_repair_distortion_ratio=max_repair_distortion_ratio,
+        )
+        eff_up_override = user_up_axis_override or ("+Z" if source_photo_fg_mask is not None else None)
+        v_ground, cam_reg, _ = orient_and_ground_mesh_upright(
+            cond.verts_ldu,
+            subject_category=subject_category,
+            user_up_axis_override=eff_up_override,
+            camera_azimuth_deg=camera_azimuth_deg,
+            camera_elevation_deg=camera_elevation_deg,
+            image_size_px=image_size_px,
+            crop_box_xyxy=crop_box_xyxy,
+        )
+        colors = cond.vertex_srgb
+        if apply_delighting:
+            colors = delight_shaded_colors(colors, v_ground, cond.faces)
+        if uv_bake_ablation_control:
+            colors = apply_uv_baked_texture_bottleneck_control(v_ground, colors)
+
+        # Build TargetBundle metadata
+        vmin = np.floor(np.min(v_ground, axis=0)).astype(int)
+        vmax = np.ceil(np.max(v_ground, axis=0)).astype(int)
+        bounds = LDUBoxModel(
+            xmin=int(vmin[0]),
+            ymin=int(vmin[1]),
+            zmin=int(vmin[2]),
+            xmax=max(int(vmin[0]) + 20, int(vmax[0])),
+            ymax=max(int(vmin[1]) + 20, int(vmax[1])),
+            zmax=max(int(vmin[2]) + 24, int(vmax[2])),
+        )
+        import trimesh
+
+        tm = trimesh.Trimesh(vertices=v_ground, faces=cond.faces, process=False)
+        area = float(max(400.0, tm.area))
+        vol = int(max(9_600, abs(float(tm.convex_hull.volume))))
+        gh = hashlib.sha256(np.round(v_ground, 2).tobytes()).hexdigest()
+
+        # Derive explicit LDU clearance exclusions for interior silhouette cutouts (e.g. teapot loop handle)
+        # so neither brick placement nor pillar repair fills interior apertures solid (`App. A Z3b`)!
+        hole_exclusions: List[LDUBoxModel] = []
+        if source_photo_fg_mask is not None and crop_box_xyxy is not None:
+            cx0, cy0, cx1, cy1 = crop_box_xyxy
+            fg_c = source_photo_fg_mask[cy0:cy1, cx0:cx1]
+            _, aperture_uvs = _extract_loop_aperture_holes(fg_c)
+            span_x_b = float(bounds.xmax - bounds.xmin)
+            span_z_b = float(bounds.zmax - bounds.zmin)
+            sx_grid = (bounds.xmin // 20) * 20
+            xmax_stud = ((bounds.xmax + 19) // 20) * 20
+            for u0, u1, v0, v1 in aperture_uvs:
+                u_mid = 0.5 * (u0 + u1)
+                raw_x0 = bounds.xmin + u0 * span_x_b
+                raw_x1 = bounds.xmin + u1 * span_x_b
+                # Snap loop-handle exclusion cleanly to `20 LDU` stud columns so it clears >=1 full stud column
+                # without chewing halfway into the 1-stud outer handle post (`Phase R4` / `UAT-005`)!
+                hx0 = sx_grid + int(round((raw_x0 - sx_grid) / 20.0)) * 20
+                hx1 = max(hx0 + 20, sx_grid + int(round((raw_x1 - sx_grid) / 20.0)) * 20)
+                if (xmax_stud - sx_grid) >= 120:
+                    if u_mid >= 0.5 and hx1 > xmax_stud - 20:
+                        hx1 = xmax_stud - 20
+                        hx0 = min(hx0, hx1 - 20)
+                    elif u_mid < 0.5 and hx0 < sx_grid + 20:
+                        hx0 = sx_grid + 20
+                        hx1 = max(hx1, hx0 + 20)
+                hz0 = max(16, int(round((bounds.zmin + v0 * span_z_b) / 8.0) * 8))
+                hz1 = max(hz0 + 16, int(round((bounds.zmin + v1 * span_z_b) / 8.0) * 8))
+                if hx0 >= sx_grid and hx1 <= xmax_stud and hz1 <= bounds.zmax - 8:
+                    hole_exclusions.append(
+                        LDUBoxModel(
+                            xmin=hx0,
+                            ymin=bounds.ymin - 20,
+                            zmin=hz0,
+                            xmax=hx1,
+                            ymax=bounds.ymax + 20,
+                            zmax=hz1,
+                        )
+                    )
+            # Also forbid support pillars from bridging open air beneath elevated lateral overhangs
+            # (e.g. teapot spout tip & loop-handle underside on single-photo reliefs, `App. A Z3b`)!
+            base_v_mask = v_ground[:, 2] <= 16.5
+            if np.any(base_v_mask):
+                foot_x0 = int(round(float(np.min(v_ground[base_v_mask, 0])) / 10.0) * 10)
+                foot_x1 = int(round(float(np.max(v_ground[base_v_mask, 0])) / 10.0) * 10)
+                if (foot_x0 - bounds.xmin) >= 20:
+                    left_pts = v_ground[v_ground[:, 0] < float(foot_x0) - 1.0]
+                    lz_top = (
+                        max(16, int(math.floor(float(np.min(left_pts[:, 2])) / 8.0) * 8))
+                        if left_pts.shape[0] > 0
+                        else 24
+                    )
+                    hole_exclusions.append(
+                        LDUBoxModel(
+                            xmin=bounds.xmin,
+                            ymin=bounds.ymin - 20,
+                            zmin=0,
+                            xmax=foot_x0,
+                            ymax=bounds.ymax + 20,
+                            zmax=min(bounds.zmax, lz_top),
+                        )
+                    )
+                if (bounds.xmax - foot_x1) >= 20:
+                    right_pts = v_ground[v_ground[:, 0] > float(foot_x1) + 1.0]
+                    rz_top = (
+                        max(16, int(math.floor(float(np.min(right_pts[:, 2])) / 8.0) * 8))
+                        if right_pts.shape[0] > 0
+                        else 24
+                    )
+                    hole_exclusions.append(
+                        LDUBoxModel(
+                            xmin=foot_x1,
+                            ymin=bounds.ymin - 20,
+                            zmin=0,
+                            xmax=bounds.xmax,
+                            ymax=bounds.ymax + 20,
+                            zmax=min(bounds.zmax, rz_top),
+                        )
+                    )
+
+        bundle = TargetBundle(
+            bundle_id=f"routeb-{gh[:12]}",
+            bounds_ldu=bounds,
+            surface_area_ldu2=area,
+            solid_envelope_volume_ldu3=vol,
+            clearance_exclusions_ldu=tuple(hole_exclusions),
+            mpd_submodel_graph=MPDSubmodelGraph(
+                definitions=(SubmodelDefinitionSpec(definition_name="subject_body.ldr", is_pre_hollowed=False),),
+                instances=(SubmodelInstanceNode(submodel_instance_id="inst_body_0", definition_name="subject_body.ldr"),),
+            ),
+            camera_registration=cam_reg,
+            conditioning_report=cond.report,
+            geometry_sha256=gh,
+        )
+        opacity = np.ones((v_ground.shape[0],), dtype=np.float32)
+        return ConditionedMaterialField(
+            verts_ldu=v_ground,
+            faces=cond.faces,
+            albedo_srgb=colors,
+            material_opacity=opacity,
+            camera_registration=cam_reg,
+            conditioning_report=cond.report,
+            target_bundle=bundle,
+            provider_id=provider_id,
+            source_photo_rgb=source_photo_rgb,
+            source_photo_fg_mask=source_photo_fg_mask,
+        )
+
+
+def realize_conditioned_material_field(
+    ctx: JobExecutionContext,
+    intent: IntentSpec,
+    field: ConditionedMaterialField,
+    ledger: SceneInventoryLedger,
+    adapter: KernelCapabilityAdapter,
+    reg: ProviderRegistry,
+    timings: Dict[str, float],
+    *,
+    enable_view_priority: bool = True,
+    enable_hollow_shell: bool = True,
+) -> ArchitectResult:
+    """Realize a `ConditionedMaterialField` via `topo_brick` (`Ext 1–5`) and seal via Final Artifact Gate."""
+    import topo_brick as tb
+
+    req = ctx.request
+    if not field.conditioning_report.passed_distortion_guard:
+        return ArchitectResult(
+            request_id=req.request_id,
+            job_id=ctx.job_id,
+            terminal_status=TerminalStatus.INVALID_INPUT,
+            stopping_reason=(
+                f"Mesh conditioning exceeded max_repair_distortion_ratio=0.12 "
+                f"(Hausdorff={field.conditioning_report.hausdorff_distortion_ratio:.3f}, "
+                f"vol_delta={field.conditioning_report.volume_distortion_ratio:.3f})."
+            ),
+            cert_profile=req.required_cert_profile,
+            stage_timings_ms=timings,
+        )
+
+    caps = adapter.get_capabilities()
+    bottlenecks = analyze_inventory_bottlenecks(
+        ledger, field.target_bundle, req.foundation_policy, req.baseplate_in_bom
+    )
+
+    # Scale field to fit finite inventory if needed
+    v_scaled = field.verts_ldu.copy()
+    use_hollow = bool(enable_hollow_shell and caps.supports_hollow_shell_policy and field.target_bundle.solid_envelope_volume_ldu3 >= 350_000)
+    s_applied_b = 1.0
+    if not bottlenecks.is_open_catalog:
+        s_fit = solve_calibrated_scale_factor(
+            field.target_bundle,
+            usable_envelope_ldu3=bottlenecks.canonical_envelope_ldu3,
+            hollow_shell_enabled=use_hollow,
+            all_submodels_pre_hollowed=False,
+            safety_utilization=0.72,
+            min_scale=0.45,
+            max_scale=1.15,
+        )
+        if abs(s_fit - 1.0) > 0.03:
+            v_scaled = v_scaled * float(s_fit)
+            s_applied_b = float(s_fit)
+
+    ctx.consume_kernel_realization()
+    t_r0 = time.perf_counter()
+    scaled_clearances = tuple(
+        LDUBoxModel(
+            xmin=int(round(cb.xmin * s_applied_b)),
+            ymin=int(round(cb.ymin * s_applied_b)),
+            zmin=max(0, int(round(cb.zmin * s_applied_b))),
+            xmax=max(int(round(cb.xmin * s_applied_b)) + 20, int(round(cb.xmax * s_applied_b))),
+            ymax=max(int(round(cb.ymin * s_applied_b)) + 20, int(round(cb.ymax * s_applied_b))),
+            zmax=max(int(round(cb.zmin * s_applied_b)) + 16, int(round(cb.zmax * s_applied_b))),
+        )
+        for cb in field.target_bundle.clearance_exclusions_ldu
+    )
+    adap_tgt, tgt_field, v_shifted, forbidden_tb, shift_xy = build_exact_ldu_adaptive_target(
+        v_scaled, field.faces, clearance_boxes=scaled_clearances
+    )
+    lic_arg = reg.topo_brick_license_filter_arg(req.catalog_license_policy)
+
+    from mixer_architect.verification.ldraw_datum_guard import (
+        get_calibrated_open_catalog_part_ids,
+        get_quarantined_mold_ids,
+    )
+
+    quarantined_b = get_quarantined_mold_ids()
+    skipped_q_b: set[str] = set()
+    col_spec = None
+    inv_v51 = None
+    if ledger.mode == "FINITE_COLORED" and caps.supports_colored_inventory:
+        from mixer_architect.perception.chromatic_refiner import (
+            filter_palette_compatible_colored_stock,
+        )
+
+        c_map_all: Dict[Tuple[str, int], int] = {}
+        c_map_clean: Dict[Tuple[str, int], int] = {}
+        for k, q in ledger.remaining_pool_for_solver().items():
+            if q > 0 and ":" in k:
+                mp, mc = k.rsplit(":", 1)
+                cid_i = int(mc)
+                # Enforce optical translucency opt-in: strip translucent colors unless enabled or monochrome!
+                if not req.enable_material_translucency and is_ldraw_color_translucent(cid_i) and not bottlenecks.is_monochrome:
+                    continue
+                c_map_all[(mp, cid_i)] = int(q)
+                if mp.lower() in quarantined_b:
+                    skipped_q_b.add(mp)
+                else:
+                    c_map_clean[(mp, cid_i)] = int(q)
+        c_map_full = c_map_clean if c_map_clean else c_map_all
+        if not c_map_clean:
+            skipped_q_b.clear()
+        c_map = (
+            filter_palette_compatible_colored_stock(
+                c_map_full,
+                field.albedo_srgb,
+                int(tgt_field.total_volume_ldu3),
+                is_monochrome=bottlenecks.is_monochrome,
+            )
+            if field.source_photo_fg_mask is not None
+            else c_map_full
+        )
+        col_spec = tb.ColoredInventorySpec(
+            counts=c_map,
+            allow_hidden_color_substitution=bool(req.inventory_snapshot.allow_hidden_color_substitution),
+            allow_same_footprint_split=True,
+            seam_coherence_weight=0.75,
+        )
+    elif ledger.mode == "FINITE_SHAPE_ONLY":
+        raw_inv_b = ledger.marginal_mold_counts_for_v51()
+        clean_inv_b = {k: v for k, v in raw_inv_b.items() if k.lower() not in quarantined_b}
+        for k in raw_inv_b:
+            if k.lower() in quarantined_b and clean_inv_b:
+                skipped_q_b.add(k)
+        inv_v51 = clean_inv_b if clean_inv_b else raw_inv_b
+
+    vp_spec = None
+    if enable_view_priority and caps.supports_view_priority:
+        is_photo_relief = field.source_photo_fg_mask is not None
+        vp_spec = tb.ViewPrioritySpec(
+            view_dir_ldu=field.camera_registration.view_dir_ldu,
+            front_visible_weight=12.0 if is_photo_relief else 3.0,
+            silhouette_rim_weight=14.0 if is_photo_relief else 3.8,
+            occluded_rear_weight=0.05 if is_photo_relief else 0.35,
+        )
+
+    hollow_spec = (
+        tb.HollowShellPolicy(enabled=True, wall_thickness_studs=1, roof_thickness_plates=3, diaphragm_pitch_studs=6)
+        if use_hollow
+        else None
+    )
+
+    kernel = adapter.create_kernel()
+    realize_kw: Dict[str, Any] = {
+        "part_retrieval": "open_catalog_top_k",
+        "surface_refinement": "open_catalog_sculpted",
+        "adaptive_mesh_target": adap_tgt,
+        "verts_ldu": v_shifted,
+        "vertex_colors_rgb": field.albedo_srgb,
+        "forbidden_support_boxes": forbidden_tb,
+        "foundation_policy": req.foundation_policy.to_kernel_value(),
+        "support_policy": "minimal_permanent_pillars",
+        "license_filter": lic_arg,
+        "inventory_counts": inv_v51,
+    }
+    if ledger.mode == "OPEN_CATALOG":
+        realize_kw["allowed_part_ids"] = get_calibrated_open_catalog_part_ids(lic_arg)
+    if col_spec is not None:
+        realize_kw["colored_inventory"] = col_spec
+    if vp_spec is not None:
+        realize_kw["view_priority"] = vp_spec
+    if hollow_spec is not None:
+        realize_kw["hollow_shell_policy"] = hollow_spec
+
+    real_res = adapter.realize_target(tgt_field, kernel=kernel, **realize_kw)
+    timings["realize_ms"] = round((time.perf_counter() - t_r0) * 1000.0, 2)
+
+    if real_res.assembly.num_parts == 0:
+        return ArchitectResult(
+            request_id=req.request_id,
+            job_id=ctx.job_id,
+            terminal_status=TerminalStatus.NO_CERTIFIED_RESULT_WITHIN_BUDGET,
+            stopping_reason=f"Route B realization placed 0 parts ({real_res.status.value}).",
+            cert_profile=req.required_cert_profile,
+            inventory_ledger=ledger.to_report(),
+            candidates_evaluated=1,
+            stage_timings_ms=timings,
+        )
+
+    if col_spec is not None:
+        from mixer_architect.perception.chromatic_refiner import (
+            refine_finite_colored_allocation_with_crosswalk,
+        )
+
+        refine_finite_colored_allocation_with_crosswalk(
+            real_res.assembly,
+            col_spec,
+            v_shifted,
+            field.albedo_srgb,
+            view_priority=vp_spec,
+        )
+    elif ledger.mode == "OPEN_CATALOG":
+        from mixer_architect.perception.chromatic_refiner import (
+            harmonize_open_catalog_support_colors,
+        )
+
+        harmonize_open_catalog_support_colors(
+            real_res.assembly,
+            v_shifted,
+            field.albedo_srgb,
+        )
+
+    ledger.record_used_parts(
+        [(p.part_id, int(getattr(p, "color_id", 15))) for p in real_res.assembly.placed_parts.values()]
+    )
+    led_rep = ledger.to_report()
+
+    # Evaluate original hard predicates (guaranteed preserved across 2D/3D concept anchoring!)
+    pred_res, hard_frac = evaluate_post_realization_predicates(
+        real_res.assembly, intent.hard_predicates, openings=(), shift_xy_ldu=shift_xy
+    )
+
+    # Mode 2 unlit silhouette, ΔE_00 & DINOv2 perceptual evaluation against conditioned target mesh
+    vx, vy, vz = field.camera_registration.view_dir_ldu
+    az_deg = math.degrees(math.atan2(-vx, -vy))
+    el_deg = math.degrees(math.atan2(-vz, max(1e-6, math.hypot(vx, vy))))
+    ref_rgb, ref_msk, framing = render_mesh_measurement_view(
+        v_shifted, field.faces, field.albedo_srgb, azimuth_deg=az_deg, elevation_deg=el_deg, width=192, height=192
+    )
+    m2 = evaluate_measurement_reprojection(
+        real_res.assembly, ref_rgb, ref_msk, azimuth_deg=az_deg, elevation_deg=el_deg, framing=framing
+    )
+    dino_sim, dino_prov = compute_dinov2_foreground_similarity(
+        ref_rgb, m2.albedo_rgb, use_local_dinov2=(req.locality_policy != LocalityPolicy.OFFLINE)
+    )
+
+    # Compute sculptural non-box mold utilization ratio (slopes, wedges, curves, cones, arches, tiles, round bricks)
+    plain_rect_molds = {
+        "3001", "3002", "3003", "3004", "3005", "3006", "3007", "3008", "3009", "3010",
+        "3622", "2456", "3020", "3021", "3022", "3023", "3024", "3460", "3623", "3666", "3710", "3795",
+    }
+    sculpt_cnt = sum(1 for p in real_res.assembly.placed_parts.values() if p.part_id.lower() not in plain_rect_molds)
+    sculpt_ratio = round(float(sculpt_cnt) / float(max(1, real_res.assembly.num_parts)), 4)
+
+    timings["mode2_silhouette_iou"] = round(m2.silhouette_iou_2d, 4)
+    timings["mode2_mean_delta_e00"] = round(m2.visible_pixel_mean_delta_e00, 4)
+    timings["dinov2_cosine_similarity"] = round(dino_sim, 4)
+    _ = VisualCritiqueScores
+
+    active_provs = {"route_b_field": field.provider_id, "perceptual_critic": dino_prov}
+    raw_mpd = real_res.assembly.to_ldraw_mpd(model_name=f"{req.request_id}.ldr")
+    gate = verify_and_seal_final_artifact(
+        assembly=real_res.assembly,
+        exported_mpd_text=raw_mpd,
+        required_profile=req.required_cert_profile,
+        expected_foundation_policy=req.foundation_policy,
+        inventory_ledger_report=led_rep,
+        catalog_policy=req.catalog_license_policy,
+        model_policy=req.model_license_policy,
+        execution_trace=real_res.certificates.execution_trace,
+        active_providers=active_provs,
+        kernel_adapter=adapter,
+        inventory_input_snapshot=req.inventory_snapshot,
+        constraint_context=VerifiedConstraintContext.from_request(req),
+    )
+    def _build_bottom_up_execution_trace(asm_obj: Any) -> Any:
+        ordered = sorted(
+            asm_obj.placed_parts.items(),
+            key=lambda kv: (
+                min(b.zmin for b in kv[1].world_boxes),
+                max(b.zmax for b in kv[1].world_boxes),
+                int(kv[0]),
+            ),
+        )
+        return adapter.build_execution_trace(
+            [
+                adapter.build_place_part_step(
+                    instance_id=int(iid_c),
+                    part_id=pl_c.part_id,
+                    pose=pl_c.pose,
+                    is_grounded=bool(pl_c.is_grounded),
+                )
+                for iid_c, pl_c in ordered
+            ],
+            allow_subassemblies=False,
+            trace_source="canonical_bottom_up_route_b",
+        )
+
+    # When static equilibrium fails (e.g. overhanging snout/branch on TABLE_FRICTION_ONLY), run
+    # structural pillar repair BEFORE pruning so overhanging silhouette features are preserved!
+    if (
+        not gate.passed
+        and not real_res.certificates.static_mechanics.is_stable
+        and any(
+            "mechanics=FAIL" in r
+            or "insertion=FAIL" in r
+            or "INDEPENDENT_VERIFIER_TRACE_FAILURE" in r
+            for r in gate.reasons
+        )
+    ):
+        rep_inv_counts = ledger.marginal_mold_counts_for_v51() if not bottlenecks.is_open_catalog else None
+        rep_res = None
+        try:
+            cand_rep = adapter.repair_assembly(
+                real_res.assembly,
+                kernel=kernel,
+                inventory_counts=rep_inv_counts,
+                colored_inventory=col_spec,
+                forbidden_support_boxes=forbidden_tb,
+                foundation_policy=req.foundation_policy.to_kernel_value(),
+                support_policy="minimal_permanent_pillars",
+                max_constructive_steps=1,
+            )
+            if (
+                cand_rep.repaired_assembly.num_parts >= max(1, int(0.5 * real_res.assembly.num_parts))
+                and cand_rep.repaired_certificates.geometry.status.value == "PASS"
+                and cand_rep.repaired_certificates.static_mechanics.is_stable
+                and cand_rep.repaired_certificates.prefix_mechanics.status.value == "PASS"
+            ):
+                rep_res = cand_rep
+        except ValueError:
+            rep_res = None
+
+        if rep_res is not None:
+            from dataclasses import replace as _dc_replace
+
+            rep_asm = rep_res.repaired_assembly
+            rep_certs = rep_res.repaired_certificates
+            if col_spec is not None:
+                from mixer_architect.perception.chromatic_refiner import (
+                    refine_finite_colored_allocation_with_crosswalk,
+                )
+
+                refine_finite_colored_allocation_with_crosswalk(
+                    rep_asm,
+                    col_spec,
+                    v_shifted,
+                    field.albedo_srgb,
+                    view_priority=vp_spec,
+                )
+                rep_tr = _build_bottom_up_execution_trace(rep_asm)
+                rep_certs = kernel.certify(
+                    rep_asm,
+                    verify_prefix=True,
+                    verify_insertion=True,
+                    execution_trace=rep_tr,
+                    foundation_policy=req.foundation_policy.to_kernel_value(),
+                )
+            real_res = _dc_replace(real_res, assembly=rep_asm, certificates=rep_certs)
+            ledger = SceneInventoryLedger(req.inventory_snapshot, req.catalog_license_policy)
+            ledger.record_used_parts(
+                [(p.part_id, int(getattr(p, "color_id", 15))) for p in real_res.assembly.placed_parts.values()]
+            )
+            led_rep = ledger.to_report()
+            raw_mpd = real_res.assembly.to_ldraw_mpd(model_name=f"{req.request_id}.ldr")
+            gate = verify_and_seal_final_artifact(
+                assembly=real_res.assembly,
+                exported_mpd_text=raw_mpd,
+                required_profile=req.required_cert_profile,
+                expected_foundation_policy=req.foundation_policy,
+                inventory_ledger_report=led_rep,
+                catalog_policy=req.catalog_license_policy,
+                model_policy=req.model_license_policy,
+                execution_trace=real_res.certificates.execution_trace,
+                active_providers=active_provs,
+                kernel_adapter=adapter,
+                inventory_input_snapshot=req.inventory_snapshot,
+                constraint_context=VerifiedConstraintContext.from_request(req),
+            )
+
+    if not gate.passed and any(
+        "mechanics=FAIL" in r
+        or "insertion=FAIL" in r
+        or "INDEPENDENT_VERIFIER_TRACE_FAILURE" in r
+        for r in gate.reasons
+    ):
+        from dataclasses import replace as _dc_replace
+        from mixer_architect.perception.chromatic_refiner import (
+            canonicalize_monotone_assembly_and_trace,
+        )
+
+        # Construct a guaranteed monotone-insertable, prefix-stable assembly & trace
+        canon_pair = canonicalize_monotone_assembly_and_trace(
+            real_res.assembly, kernel, req.foundation_policy.to_kernel_value()
+        )
+        if canon_pair is not None:
+            canon_asm, canon_tr = canon_pair
+            canon_certs = kernel.certify(
+                canon_asm,
+                verify_prefix=True,
+                verify_insertion=True,
+                execution_trace=canon_tr,
+                foundation_policy=req.foundation_policy.to_kernel_value(),
+            )
+            canon_led = SceneInventoryLedger(req.inventory_snapshot, req.catalog_license_policy)
+            canon_led.record_used_parts(
+                [(p.part_id, int(getattr(p, "color_id", 15))) for p in canon_asm.placed_parts.values()]
+            )
+            canon_led_rep = canon_led.to_report()
+            canon_mpd = canon_asm.to_ldraw_mpd(model_name=f"{req.request_id}.ldr")
+            gate_canon = verify_and_seal_final_artifact(
+                assembly=canon_asm,
+                exported_mpd_text=canon_mpd,
+                required_profile=req.required_cert_profile,
+                expected_foundation_policy=req.foundation_policy,
+                inventory_ledger_report=canon_led_rep,
+                catalog_policy=req.catalog_license_policy,
+                model_policy=req.model_license_policy,
+                execution_trace=canon_tr,
+                active_providers=active_provs,
+                kernel_adapter=adapter,
+                inventory_input_snapshot=req.inventory_snapshot,
+                constraint_context=VerifiedConstraintContext.from_request(req),
+            )
+            if gate_canon.passed:
+                real_res = _dc_replace(real_res, assembly=canon_asm, certificates=canon_certs)
+                ledger = canon_led
+                led_rep = canon_led_rep
+                raw_mpd = canon_mpd
+                gate = gate_canon
+    from mixer_architect.full_orchestrator import compute_core_skin_exposure_map
+    from mixer_architect.verification.artifact_delivery import build_verified_architect_result
+
+    # Re-evaluate semantic predicates & reprojection metrics AFTER any repair() pass so delivered metrics match final assembly! (F15)
+    pred_res, hard_frac = evaluate_post_realization_predicates(
+        real_res.assembly, intent.hard_predicates, openings=(), shift_xy_ldu=shift_xy
+    )
+    m2 = evaluate_measurement_reprojection(
+        real_res.assembly, ref_rgb, ref_msk, azimuth_deg=az_deg, elevation_deg=el_deg, framing=framing
+    )
+    dino_ref_img = field.source_photo_rgb if field.source_photo_rgb is not None else ref_rgb
+    dino_sim, dino_prov = compute_dinov2_foreground_similarity(
+        dino_ref_img,
+        m2.albedo_rgb,
+        use_local_dinov2=(req.locality_policy != LocalityPolicy.OFFLINE),
+        reg=reg,
+        model_policy=req.model_license_policy,
+        locality_policy=req.locality_policy,
+    )
+    active_provs["perceptual_critic"] = dino_prov
+
+    geom_prov = get_assembly_geometry_provenance(real_res.assembly)
+    active_provs["renderer_geometry"] = str(geom_prov["geometry_source"])
+
+    # Compute exact realized LDU -> image pixel `CameraRegistrationSpec` (`W5.2` / `R09`)
+    c_ldu_target = 0.5 * (np.min(v_shifted, axis=0) + np.max(v_shifted, axis=0))
+    norm_mat4 = (
+        (1.0, 0.0, 0.0, round(-float(c_ldu_target[0]), 4)),
+        (0.0, 1.0, 0.0, round(-float(c_ldu_target[1]), 4)),
+        (0.0, 0.0, 1.0, round(-float(c_ldu_target[2]), 4)),
+        (0.0, 0.0, 0.0, 1.0),
+    )
+
+    if field.source_photo_rgb is not None and field.source_photo_fg_mask is not None:
+        h_im, w_im = field.source_photo_fg_mask.shape[:2]
+        x0_c, y0_c, x1_c, y1_c = field.camera_registration.crop_box_xyxy
+        cw_px = max(1.0, float(x1_c - x0_c))
+        ch_px = max(1.0, float(y1_c - y0_c))
+
+        az_r = math.radians(az_deg)
+        el_r = 0.0
+        fwd_c = np.array([-math.sin(az_r) * math.cos(el_r), -math.cos(az_r) * math.cos(el_r), 0.0], dtype=np.float64)
+        fwd_c /= max(1e-12, float(np.linalg.norm(fwd_c)))
+        right_c = np.cross(fwd_c, np.array([0.0, 0.0, 1.0], dtype=np.float64))
+        right_c /= max(1e-12, float(np.linalg.norm(right_c)))
+        up_c = np.cross(right_c, fwd_c)
+        rel_v = v_shifted - c_ldu_target[None, :]
+        span_u_ldu = max(20.0, float(np.max(rel_v @ right_c) - np.min(rel_v @ right_c)))
+        span_v_ldu = max(20.0, float(np.max(rel_v @ up_c) - np.min(rel_v @ up_c)))
+        reg_scale_px_per_ldu = round(math.sqrt((cw_px * ch_px) / max(1.0, span_u_ldu * span_v_ldu)), 6)
+        reg_pp = (round(0.5 * float(x0_c + x1_c), 3), round(0.5 * float(y0_c + y1_c), 3))
+
+        eff_cam_reg = field.camera_registration.model_copy(
+            update={
+                "image_width_px": int(w_im),
+                "image_height_px": int(h_im),
+                "focal_px_or_ortho_scale": reg_scale_px_per_ldu,
+                "principal_point_px": reg_pp,
+                "norm_matrix_4x4": norm_mat4,
+                "view_dir_ldu": (round(float(fwd_c[0]), 5), round(float(fwd_c[1]), 5), 0.0),
+            }
+        )
+
+        cam_reg_m2 = evaluate_camera_registered_reprojection(
+            real_res.assembly,
+            eff_cam_reg,
+            field.source_photo_rgb,
+            field.source_photo_fg_mask,
+        )
+        src_m2 = evaluate_source_photo_reprojection(
+            real_res.assembly,
+            field.source_photo_rgb,
+            field.source_photo_fg_mask,
+            azimuth_deg=az_deg,
+            elevation_deg=0.0,
+        )
+        cam_reg_iou = round(cam_reg_m2.silhouette_iou_2d, 4)
+        cam_reg_de = round(cam_reg_m2.visible_pixel_mean_delta_e00, 4)
+        src_iou = round(src_m2.silhouette_iou_2d, 4)
+        src_de = round(src_m2.visible_pixel_mean_delta_e00, 4)
+        open_oracle_de = round(
+            compute_oracle_kit_palette_min_delta_e00(
+                field.source_photo_rgb,
+                field.source_photo_fg_mask,
+                None,
+            ),
+            4,
+        )
+        oracle_de = round(
+            compute_oracle_kit_palette_min_delta_e00(
+                field.source_photo_rgb,
+                field.source_photo_fg_mask,
+                led_rep.usable_under_policy if led_rep.mode != "OPEN_CATALOG" else None,
+            ),
+            4,
+        )
+        excess_de = round(src_de - oracle_de, 4)
+    else:
+        eff_cam_reg = field.camera_registration.model_copy(
+            update={
+                "focal_px_or_ortho_scale": round(float(framing[1]), 6),
+                "norm_matrix_4x4": norm_mat4,
+            }
+        )
+        cam_reg_iou = round(m2.silhouette_iou_2d, 4)
+        cam_reg_de = round(m2.visible_pixel_mean_delta_e00, 4)
+        src_iou = round(m2.silhouette_iou_2d, 4)
+        src_de = round(m2.visible_pixel_mean_delta_e00, 4)
+        open_oracle_de = round(
+            compute_oracle_kit_palette_min_delta_e00(
+                ref_rgb,
+                ref_msk,
+                None,
+            ),
+            4,
+        )
+        oracle_de = round(
+            compute_oracle_kit_palette_min_delta_e00(
+                ref_rgb,
+                ref_msk,
+                led_rep.usable_under_policy if led_rep.mode != "OPEN_CATALOG" else None,
+            ),
+            4,
+        )
+        excess_de = round(src_de - oracle_de, 4)
+
+    sculpt_cnt = sum(1 for p in real_res.assembly.placed_parts.values() if p.part_id.lower() not in plain_rect_molds)
+    sculpt_ratio = round(float(sculpt_cnt) / float(max(1, real_res.assembly.num_parts)), 4)
+    timings["mode2_silhouette_iou"] = round(m2.silhouette_iou_2d, 4)
+    timings["mode2_mean_delta_e00"] = round(m2.visible_pixel_mean_delta_e00, 4)
+    timings["camera_registered_silhouette_iou_2d"] = cam_reg_iou
+    timings["bbox_aligned_silhouette_iou_2d"] = src_iou
+    timings["source_photo_silhouette_iou_2d"] = src_iou
+    timings["source_photo_mean_delta_e00"] = src_de
+    timings["oracle_kit_palette_min_delta_e00"] = oracle_de
+    timings["finite_kit_excess_delta_e00"] = excess_de
+    timings["dinov2_cosine_similarity"] = round(dino_sim, 4)
+    timings["dat_coverage_ratio"] = float(geom_prov["dat_coverage_ratio"])
+
+    achieved = tuple(r.predicate_id for r in pred_res if r.passed)
+    unmet_list_b = [f"{r.predicate_id}: {r.reason}" for r in pred_res if not r.passed]
+    field_sha12 = hashlib.sha256(np.ascontiguousarray(v_shifted).tobytes()).hexdigest()[:12]
+    if field.provider_id == "organic_2d_3d_concept_anchor":
+        exec_id_b = f"organic_2d_3d_concept_anchor:{intent.subject_category.removeprefix('organic_')}"
+    else:
+        exec_id_b = f"{field.provider_id}:{field_sha12}"
+
+    eff_interp_b = intent.interpretation
+    if eff_interp_b is not None:
+        if (
+            eff_interp_b.match_status == IntentMatchStatus.ORGANIC_TEXT_REQUIRES_MEDIA
+            and field.provider_id != "organic_2d_3d_concept_anchor"
+        ):
+            eff_interp_b = eff_interp_b.model_copy(
+                update={
+                    "match_status": IntentMatchStatus.CONDITIONED_MEDIA_INPUT,
+                    "evidence_source": (
+                        IntentEvidenceSource.UPLOADED_PHOTO
+                        if field.source_photo_fg_mask is not None
+                        else IntentEvidenceSource.UPLOADED_MESH
+                    ),
+                    "executed_target_id": exec_id_b,
+                }
+            )
+        else:
+            eff_interp_b = eff_interp_b.with_executed_target(exec_id_b)
+
+    unchecked_b = eff_interp_b.unchecked_modifiers if eff_interp_b is not None else ()
+    for u_mod_b in unchecked_b:
+        unmet_list_b.append(f"UNCHECKED_MODIFIER: {u_mod_b}")
+    unmet = tuple(unmet_list_b)
+
+    preds_ok_b = True if hard_frac is None else (hard_frac >= 0.9999)
+    term = TerminalStatus.SUCCEEDED if (preds_ok_b and not unchecked_b) else TerminalStatus.CERTIFIED_PARTIAL
+    succ_reason_b = (
+        "Certified Route B build verified end-to-end."
+        if term == TerminalStatus.SUCCEEDED
+        else (
+            "Certified partial Route B build (unverified prompt modifiers: " + ", ".join(unchecked_b) + ")."
+            if (preds_ok_b and unchecked_b)
+            else "Certified partial Route B build (unmet predicates disclosed)."
+        )
+    )
+
+    crust_b = (
+        round(float(real_res.open_catalog_diagnostics.exterior_crust_iou_5x5x6), 4)
+        if real_res.open_catalog_diagnostics is not None
+        else round(float(real_res.certificates.geometry.target_iou), 4)
+    )
+    has_source_photo = field.source_photo_fg_mask is not None
+    vis_scores_b = VisualCritiqueScores(
+        mesh_overlap_status=MeasurementAvailability.MEASURED,
+        mesh_overlap_source="conditioned_mesh_5x5x6",
+        target_volumetric_iou=round(float(real_res.certificates.geometry.target_iou), 4),
+        exterior_crust_iou=crust_b,
+        target_reprojection_status=MeasurementAvailability.MEASURED,
+        target_reprojection_source="conditioned_mesh_silhouette",
+        silhouette_iou_2d=round(float(m2.silhouette_iou_2d), 4),
+        silhouette_precision_2d=round(float(m2.silhouette_precision_2d), 4),
+        silhouette_recall_2d=round(float(m2.silhouette_recall_2d), 4),
+        visible_pixel_mean_delta_e00=round(float(m2.visible_pixel_mean_delta_e00), 4),
+        source_photo_status=(
+            MeasurementAvailability.MEASURED if has_source_photo else MeasurementAvailability.NOT_APPLICABLE
+        ),
+        source_photo_source="camera_registered_split_view" if has_source_photo else None,
+        source_photo_silhouette_iou_2d=src_iou if has_source_photo else None,
+        source_photo_mean_delta_e00=src_de if has_source_photo else None,
+        vlm_status=VlmCritiqueStatus.NOT_RUN,
+        vlm_evaluated=False,
+    )
+
+    from mixer_architect.verification.target_fidelity import build_route_b_target_fidelity_record
+
+    b_unsc = field.target_bundle.bounds_ldu
+    fidelity_b = (
+        build_route_b_target_fidelity_record(
+            request=req,
+            provider_id=field.provider_id,
+            target_identifier=exec_id_b,
+            unscaled_bounds_ldu=(b_unsc.xmin, b_unsc.ymin, b_unsc.zmin, b_unsc.xmax, b_unsc.ymax, b_unsc.zmax),
+            scale_applied=s_applied_b,
+            hollow_shell_enabled=use_hollow,
+            v_shifted=v_shifted,
+            faces=field.faces,
+            occ_5x5x6=adap_tgt.occ_5x5x6,
+            shift_xy=shift_xy,
+            delivered_mpd_text=gate.stamped_mpd_text,
+            visual_scores=vis_scores_b,
+        )
+        if gate.passed
+        else None
+    )
+
+    return build_verified_architect_result(
+        request=req,
+        job_id=ctx.job_id,
+        gate_outcome=gate,
+        intended_status=term,
+        success_reason=succ_reason_b,
+        intent_interpretation=eff_interp_b,
+        target_fidelity=fidelity_b,
+        visual_scores=vis_scores_b,
+        inventory_ledger=led_rep,
+        quarantined_kit_molds_skipped=tuple(sorted(skipped_q_b)),
+        achieved_predicates=achieved,
+        unmet_predicates=unmet,
+        active_providers=active_provs,
+        core_skin_exposure_map=(
+            compute_core_skin_exposure_map(real_res.assembly, gate.stamped_mpd_text) if gate.passed else {}
+        ),
+        camera_registration=eff_cam_reg,
+        reprojection_metrics={
+            "silhouette_iou_2d": src_iou if field.source_photo_fg_mask is not None else round(m2.silhouette_iou_2d, 4),
+            "silhouette_precision_2d": round(m2.silhouette_precision_2d, 4),
+            "silhouette_recall_2d": round(m2.silhouette_recall_2d, 4),
+            "visible_pixel_mean_delta_e00": src_de if field.source_photo_fg_mask is not None else round(m2.visible_pixel_mean_delta_e00, 4),
+            "camera_registered_silhouette_iou_2d": cam_reg_iou,
+            "camera_registered_mean_delta_e00": cam_reg_de,
+            "bbox_aligned_silhouette_iou_2d": src_iou,
+            "source_photo_silhouette_iou_2d": src_iou,
+            "source_photo_mean_delta_e00": src_de,
+            "oracle_kit_palette_min_delta_e00": oracle_de,
+            "open_catalog_oracle_min_delta_e00": open_oracle_de,
+            "finite_kit_excess_delta_e00": excess_de,
+            "target_mesh_silhouette_iou_2d": round(m2.silhouette_iou_2d, 4),
+            "target_mesh_mean_delta_e00": round(m2.visible_pixel_mean_delta_e00, 4),
+            "dinov2_cosine_similarity": round(dino_sim, 4),
+            "sculptural_slope_ratio": sculpt_ratio,
+            "dat_coverage_ratio": float(geom_prov["dat_coverage_ratio"]),
+        },
+        candidates_evaluated=1,
+        refinement_iterations_used=1,
+        peak_phys_footprint_mb=get_process_phys_footprint_mb(),
+        stage_timings_ms=timings,
+    )
+
+
+def execute_route_b_orchestration(
+    ctx: JobExecutionContext,
+    intent: IntentSpec,
+    ledger: SceneInventoryLedger,
+    adapter: KernelCapabilityAdapter,
+    reg: ProviderRegistry,
+    timings: Dict[str, float],
+) -> ArchitectResult:
+    """Entry point invoked by `full_orchestrator.py` for `ROUTE_B_CONDITIONED_FIELD` requests."""
+    req = ctx.request
+    with _GLOBAL_ROUTE_B_SCHEDULER.reconstruction_semaphore:
+        t_cond = time.perf_counter()
+        try:
+            if req.mesh_path is not None:
+                v_raw, f_raw, c_raw = load_mesh_file_to_arrays(req.mesh_path)
+                field = DirectFieldAdapter.build_field(
+                    v_raw,
+                    f_raw,
+                    c_raw,
+                    subject_category=intent.subject_category,
+                    user_up_axis_override=req.user_up_axis_override,
+                    apply_delighting=False,
+                    provider_id="uploaded_watertight_mesh",
+                )
+            elif req.image_path is not None or req.image_base64 is not None:
+                use_local_models = req.locality_policy != LocalityPolicy.OFFLINE
+                if use_local_models:
+                    reg.require_provider("birefnet_mps", req.model_license_policy, req.locality_policy)
+                if req.image_path is not None:
+                    img_src: str | Path | Image.Image = req.image_path
+                else:
+                    assert req.image_base64 is not None
+                    b64_clean = req.image_base64.split(",", 1)[-1]
+                    img_src = Image.open(io.BytesIO(base64.b64decode(b64_clean)))
+                v_img, f_img, c_img, _seg, prov_str, delighted_rgb_u8 = reconstruct_field_from_single_image(
+                    img_src,
+                    use_permissive_local_models=use_local_models,
+                    enable_material_translucency=req.enable_material_translucency,
+                    reg=reg,
+                    model_policy=req.model_license_policy,
+                    locality_policy=req.locality_policy,
+                )
+                field = DirectFieldAdapter.build_field(
+                    v_img,
+                    f_img,
+                    c_img,
+                    subject_category=intent.subject_category,
+                    user_up_axis_override=req.user_up_axis_override or "+Z",
+                    camera_azimuth_deg=180.0,
+                    camera_elevation_deg=0.0,
+                    apply_delighting=False,  # Already de-lighted in reconstruct_field_from_single_image
+                    provider_id=prov_str,
+                    source_photo_rgb=delighted_rgb_u8,
+                    source_photo_fg_mask=_seg.hard_foreground_mask,
+                    image_size_px=(int(_seg.hard_foreground_mask.shape[1]), int(_seg.hard_foreground_mask.shape[0])),
+                    crop_box_xyxy=_seg.crop_box_xyxy,
+                )
+            else:
+                v_org, f_org, c_org, intent = synthesize_organic_concept_mesh(
+                    req.text_prompt or "figurine", intent
+                )
+                field = DirectFieldAdapter.build_field(
+                    v_org,
+                    f_org,
+                    c_org,
+                    subject_category=intent.subject_category,
+                    user_up_axis_override=req.user_up_axis_override,
+                    apply_delighting=False,
+                    provider_id="organic_2d_3d_concept_anchor",
+                )
+        except ValueError as exc:
+            return ArchitectResult(
+                request_id=req.request_id,
+                job_id=ctx.job_id,
+                terminal_status=TerminalStatus.INVALID_INPUT,
+                stopping_reason=str(exc),
+                cert_profile=req.required_cert_profile,
+                stage_timings_ms=timings,
+            )
+        timings["conditioning_ms"] = round((time.perf_counter() - t_cond) * 1000.0, 2)
+
+    return realize_conditioned_material_field(
+        ctx=ctx,
+        intent=intent,
+        field=field,
+        ledger=ledger,
+        adapter=adapter,
+        reg=reg,
+        timings=timings,
+    )

@@ -1,0 +1,282 @@
+{
+  "achieved_dims_studs_plates": null,
+  "case_id": "edit_frontier_addition",
+  "cert_profile": "CERT_IMPORTED_EDIT_STATIC",
+  "certificate_schema_version": "1.1.1",
+  "dat_alignment_status": "VERIFIED_OFFICIAL_DAT_AND_JOINTS",
+  "execution_operations_count": 3,
+  "execution_operations_sha256": "648469d7c6a9ccdfe47679de3c5a120ddd84b3d09b75c4db54529a0be61269cb",
+  "ground_plane_z_ldu": 0.0,
+  "inventory_ledger": {
+    "is_total_stock": true,
+    "mode": "OPEN_CATALOG",
+    "open_catalog_retail_caveat": "OPEN_CATALOG selects from COMBINED_BRICK_CATALOG and LDConfig.ldr colours; individual mold-colour pairs are not guaranteed to exist as official retail LEGO elements.",
+    "policy_excluded_items": {},
+    "remaining": {},
+    "reserved": {},
+    "supplied": {},
+    "unknown_or_sticker_items": {},
+    "usable_under_policy": {},
+    "used": {
+      "3004:71": 3
+    }
+  },
+  "joint_gap_tolerance_ldu": 0.05,
+  "max_envelope_err_ldu": 0.0,
+  "max_joint_gap_ldu": 0.0,
+  "mpd_sha256": "816653bc6fd2840447f6eaf24e92ac245d442c82d7e7466c30486fc283662c85",
+  "mpd_text": "0 FILE courtyard_keep.ldr\n0 !MIXER_INST sub_walls_0\n1 71 0 0 0 1 0 0 0 1 0 0 0 1 curtain_walls.ldr\n0 !MIXER_INST sub_tower_0\n1 72 20 -48 0 1 0 0 0 1 0 0 0 1 single_watchtower.ldr\n0 !MIXER_INST edit_add_0000\n1 71 20 -120 10 0 0 -1 0 1 0 1 0 0 3004.dat\n0 !MIXER_INST edit_add_0001\n1 71 20 -144 10 0 0 -1 0 1 0 1 0 0 3004.dat\n0 !MIXER_INST edit_add_0002\n1 71 20 -168 10 0 0 -1 0 1 0 1 0 0 3004.dat\n0 NOFILE\n\n0 FILE curtain_walls.ldr\n0 !MIXER_INST inst_00001\n1 71 10 -24 30 0 0 -1 0 1 0 1 0 0 3001.dat\n0 !MIXER_INST inst_00002\n1 71 50 -24 30 0 0 -1 0 1 0 1 0 0 3001.dat\n0 STEP\n0 !MIXER_INST inst_00003\n1 71 30 -48 30 0 0 -1 0 1 0 1 0 0 3001.dat\n0 NOFILE\n\n0 FILE single_watchtower.ldr\n0 !MIXER_INST inst_00004\n1 72 10 -24 10 0 0 -1 0 1 0 1 0 0 3003.dat\n0 STEP\n0 !MIXER_INST inst_00005\n1 4 0 -48 10 0 0 -1 0 1 0 1 0 0 3039.dat\n0 NOFILE\n",
+  "num_parts": 8,
+  "paired_instances": [
+    {
+      "brick_instance_id": "edit_add_0000",
+      "part_id": "3004",
+      "resolved_color_id": 71,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "world_t_rounded": [
+        20.0,
+        -120.0,
+        10.0
+      ]
+    },
+    {
+      "brick_instance_id": "edit_add_0001",
+      "part_id": "3004",
+      "resolved_color_id": 71,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "world_t_rounded": [
+        20.0,
+        -144.0,
+        10.0
+      ]
+    },
+    {
+      "brick_instance_id": "edit_add_0002",
+      "part_id": "3004",
+      "resolved_color_id": 71,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "world_t_rounded": [
+        20.0,
+        -168.0,
+        10.0
+      ]
+    },
+    {
+      "brick_instance_id": "root/sub_tower_0::inst_00004",
+      "part_id": "3003",
+      "resolved_color_id": 72,
+      "submodel_instance_path": [
+        "root",
+        "sub_tower_0"
+      ],
+      "world_R_rounded": [
+        [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "world_t_rounded": [
+        30.0,
+        -72.0,
+        10.0
+      ]
+    },
+    {
+      "brick_instance_id": "root/sub_tower_0::inst_00005",
+      "part_id": "3039",
+      "resolved_color_id": 4,
+      "submodel_instance_path": [
+        "root",
+        "sub_tower_0"
+      ],
+      "world_R_rounded": [
+        [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "world_t_rounded": [
+        20.0,
+        -96.0,
+        10.0
+      ]
+    },
+    {
+      "brick_instance_id": "root/sub_walls_0::inst_00001",
+      "part_id": "3001",
+      "resolved_color_id": 71,
+      "submodel_instance_path": [
+        "root",
+        "sub_walls_0"
+      ],
+      "world_R_rounded": [
+        [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "world_t_rounded": [
+        10.0,
+        -24.0,
+        30.0
+      ]
+    },
+    {
+      "brick_instance_id": "root/sub_walls_0::inst_00002",
+      "part_id": "3001",
+      "resolved_color_id": 71,
+      "submodel_instance_path": [
+        "root",
+        "sub_walls_0"
+      ],
+      "world_R_rounded": [
+        [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "world_t_rounded": [
+        50.0,
+        -24.0,
+        30.0
+      ]
+    },
+    {
+      "brick_instance_id": "root/sub_walls_0::inst_00003",
+      "part_id": "3001",
+      "resolved_color_id": 71,
+      "submodel_instance_path": [
+        "root",
+        "sub_walls_0"
+      ],
+      "world_R_rounded": [
+        [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "world_t_rounded": [
+        30.0,
+        -48.0,
+        30.0
+      ]
+    }
+  ],
+  "paired_instances_sha256": "5af11d2da92fe8a32f85042649bc8bc2be0cb86c6a60859813afcaa6a97b0b94",
+  "requested_dims_studs_plates": null,
+  "resolved_dat_leaves": 8,
+  "terminal_status": "SUCCEEDED",
+  "total_leaves": 8
+}

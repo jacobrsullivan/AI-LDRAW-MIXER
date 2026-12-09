@@ -1,0 +1,309 @@
+{
+  "achieved_dims_studs_plates": null,
+  "case_id": "edit_structural_repair",
+  "cert_profile": "CERT_IMPORTED_EDIT_STATIC",
+  "certificate_schema_version": "1.1.1",
+  "dat_alignment_status": "VERIFIED_OFFICIAL_DAT_AND_JOINTS",
+  "execution_operations_count": 6,
+  "execution_operations_sha256": "928c6e4cae89f2e057b6edfe11650c01071cb7064a8593afc35e91c8f766e868",
+  "ground_plane_z_ldu": 0.0,
+  "inventory_ledger": {
+    "is_total_stock": true,
+    "mode": "OPEN_CATALOG",
+    "open_catalog_retail_caveat": "OPEN_CATALOG selects from COMBINED_BRICK_CATALOG and LDConfig.ldr colours; individual mold-colour pairs are not guaranteed to exist as official retail LEGO elements.",
+    "policy_excluded_items": {},
+    "remaining": {},
+    "reserved": {},
+    "supplied": {},
+    "unknown_or_sticker_items": {},
+    "usable_under_policy": {},
+    "used": {
+      "3001:4": 2,
+      "3003:71": 1,
+      "3005:15": 6
+    }
+  },
+  "joint_gap_tolerance_ldu": 0.05,
+  "max_envelope_err_ldu": 0.0,
+  "max_joint_gap_ldu": 0.0,
+  "mpd_sha256": "aaf4a6fbadba88ba1bb5952a771aea63b2e9b15991c90750306fbe2bc7d06149",
+  "mpd_text": "0 FILE repaired_scene.ldr\n0 !MIXER_INST inst_00000\n1 71 10 -24 10 0 0 -1 0 1 0 1 0 0 3003.dat\n0 STEP\n0 !MIXER_INST repair_add_0000\n1 15 80 -24 60 0 0 -1 0 1 0 1 0 0 3005.dat\n0 STEP\n0 !MIXER_INST repair_add_0001\n1 15 60 -24 60 0 0 -1 0 1 0 1 0 0 3005.dat\n0 STEP\n0 !MIXER_INST repair_add_0002\n1 15 80 -24 40 0 0 -1 0 1 0 1 0 0 3005.dat\n0 STEP\n0 !MIXER_INST inst_00001\n1 4 30 -48 30 0 0 -1 0 1 0 1 0 0 3001.dat\n0 STEP\n0 !MIXER_INST repair_add_0003\n1 15 80 -48 60 0 0 -1 0 1 0 1 0 0 3005.dat\n0 STEP\n0 !MIXER_INST repair_add_0004\n1 15 60 -48 60 0 0 -1 0 1 0 1 0 0 3005.dat\n0 STEP\n0 !MIXER_INST repair_add_0005\n1 15 80 -48 40 0 0 -1 0 1 0 1 0 0 3005.dat\n0 STEP\n0 !MIXER_INST inst_00002\n1 4 70 -72 30 0 0 -1 0 1 0 1 0 0 3001.dat\n0 STEP\n0 NOFILE\n",
+  "num_parts": 9,
+  "paired_instances": [
+    {
+      "brick_instance_id": "inst_00000",
+      "part_id": "3003",
+      "resolved_color_id": 71,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "world_t_rounded": [
+        10.0,
+        -24.0,
+        10.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00001",
+      "part_id": "3001",
+      "resolved_color_id": 4,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "world_t_rounded": [
+        30.0,
+        -48.0,
+        30.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00002",
+      "part_id": "3001",
+      "resolved_color_id": 4,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "world_t_rounded": [
+        70.0,
+        -72.0,
+        30.0
+      ]
+    },
+    {
+      "brick_instance_id": "repair_add_0000",
+      "part_id": "3005",
+      "resolved_color_id": 15,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "world_t_rounded": [
+        80.0,
+        -24.0,
+        60.0
+      ]
+    },
+    {
+      "brick_instance_id": "repair_add_0001",
+      "part_id": "3005",
+      "resolved_color_id": 15,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "world_t_rounded": [
+        60.0,
+        -24.0,
+        60.0
+      ]
+    },
+    {
+      "brick_instance_id": "repair_add_0002",
+      "part_id": "3005",
+      "resolved_color_id": 15,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "world_t_rounded": [
+        80.0,
+        -24.0,
+        40.0
+      ]
+    },
+    {
+      "brick_instance_id": "repair_add_0003",
+      "part_id": "3005",
+      "resolved_color_id": 15,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "world_t_rounded": [
+        80.0,
+        -48.0,
+        60.0
+      ]
+    },
+    {
+      "brick_instance_id": "repair_add_0004",
+      "part_id": "3005",
+      "resolved_color_id": 15,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "world_t_rounded": [
+        60.0,
+        -48.0,
+        60.0
+      ]
+    },
+    {
+      "brick_instance_id": "repair_add_0005",
+      "part_id": "3005",
+      "resolved_color_id": 15,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "world_t_rounded": [
+        80.0,
+        -48.0,
+        40.0
+      ]
+    }
+  ],
+  "paired_instances_sha256": "71fcdf0250288f3d196d2805059d7f4a3012410a266b98f0ec6ae7bdf2a00e8b",
+  "requested_dims_studs_plates": null,
+  "resolved_dat_leaves": 9,
+  "terminal_status": "SUCCEEDED",
+  "total_leaves": 9
+}

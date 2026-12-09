@@ -1,0 +1,19 @@
+name: Feature Request
+description: Propose a new procedural archetype, inventory workflow, or Studio capability
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Use Case / Problem Statement
+      description: What workflow or brick synthesis capability would this enable?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution & Verification Contract
+      description: How should the feature interact with 5-bucket inventory conservation, static equilibrium certification, and LDraw .dat alignment?
+    validations:
+      required: true

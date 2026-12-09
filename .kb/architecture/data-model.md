@@ -1,0 +1,64 @@
+---
+title: Data model
+type: architecture
+status: current
+created: 2026-11-21
+last-verified: 2026-11-29
+verified-against: e9ca040
+---
+
+# Data model
+
+`AI-LDRAW-MIXER` (`v0.8.1`) owns typed request/verification contracts, unified `IntentInterpretation` and `TargetFidelityRecord` schemas, 4-family `VisualCritiqueScores`, conserved 5-bucket brick inventory ledgers, strict canonical multi-file LDraw `.mpd` documents with persistent instance tags, `documentEpoch`-bound browser tab/save envelopes, durable local job/upload/revision state, self-contained `v3.1`/`v3.0` `.mixer.zip` archives, v2 UAT evidence manifests, and SHA-pinned model and `.dat`-audit locks. All runtime state lives in atomic local JSON/JSONL files and exported `.mpd` / `.cert.json` / `.sidecar.json` / `.bundle.json` / `.mixer.zip` artifacts.
+
+## Records and schemas
+
+- **Core Lifecycle Contracts (`src/mixer_architect/contracts.py`):**
+  - `ArchitectRequest` — User prompt, `upload_id` / `image_path` / `mesh_path`, `InventoryInputSnapshot`, `CatalogLicensePolicy`, `LocalityPolicy`, `ModelLicensePolicy`, `FoundationPolicySpec`, `CertificationProfile`, `base_scene_revision`, `locked_instance_ids`, and `JobBudget`.
+  - `VerifiedConstraintContext` — Canonical UTF-8 JSON (`sort_keys=True, separators=(",", ":"), ensure_ascii=False`) hash-bound context uniting `inventory_input_snapshot`, `foundation_policy`, `baseplate_in_bom`, `catalog_license_policy`, `model_license_policy`, deduplicated sorted `locked_instance_ids`, `edit_base_mpd_sha256`, and `edit_kind` (`constraint_context_sha256`), plus `VerificationLevel` (`COMPLETE_V3_1_BUNDLE | COMPLETE_V3_BUNDLE | LEGACY_V2_BUNDLE | STANDALONE_MPD_CERT_PAIR`).
+  - `InventoryLedgerReport` — Keyed by canonicalized `(part_id, color_code)` across five integer buckets (`supplied`, `usable_under_policy`, `reserved`, `used`, `remaining`) plus `is_total_stock`, `policy_excluded_items`, and `unknown_or_sticker_items`.
+  - `ImportedEditEvidence` — Hash-bound edit envelope (`edit_kind`: `FRONTIER_ADDITION | SUBMODEL_REPLACEMENT | STRUCTURAL_REPAIR`, `before_mpd_text`, `before_mpd_sha256`, `added_instance_ids`, `removed_instance_ids`, `retained_instance_ids`) mandatory on `CERT_IMPORTED_EDIT_STATIC`.
+  - `ProvenanceManifest` — SHA-256 digests binding `mpd_sha256`, `certificate_sha256`, `sidecar_sha256`, `reparsed_bijection_sha256`, `constraint_context_sha256`, `inventory_input_snapshot_sha256`, `inventory_ledger_sha256`, `before_mpd_sha256`, `imported_edit_evidence_sha256`, and `scene_revision`.
+  - `ArchitectResult` — Terminal status, `budget_exhaustion_kind` (`WALL_CLOCK_TIMEOUT | CANDIDATE_BUDGET_EXHAUSTED | REFINEMENT_BUDGET_EXHAUSTED | null`), `requested_dims_studs_plates` & `achieved_dims_studs_plates`, `detached_artifact_available`, `dat_alignment_status` (`DatAlignmentStatus`), `physical_validation_status` (`"UNKNOWN"`), `vlm_evaluated` (`bool`) & `vqa_advisory_score` (`float | null`), `provider_selection_diagnostics`, `human_recognition_status` (`"UNMEASURED"`), `landmark_substitutions_or_omissions`, `quarantined_kit_molds_skipped`, `constraint_context`, `constraint_context_sha256`, `mpd_text`, `certificate_json`, `instance_sidecar_json`, `inventory_ledger`, `imported_edit_evidence`, `intent_interpretation`, `target_fidelity`, `provenance_manifest`, `active_providers`, `camera_registration`, and `reprojection_metrics`.
+- **Procedural Scene AST (`src/mixer_architect/dsl/schema.py`):** `BrickSceneDSL` defining 3D `(X, Y, Z)` colored primitives, slopes, cylindrical shells, symmetry groups, and `LandmarkAttachmentRequest` (`8` catalog roles).
+- **Strict LDraw Multi-Part Document (`.mpd`):** Validated identically in Python (`src/mixer_architect/identity_and_locks.py`) and TypeScript (`frontend/src/ldraw-mpd/mpdParser.ts`), permitting only `Type 0` meta-lines and `>= 15`-token `Type 1` placements (`0` inline `Type 2..5` primitives, `0` embedded `.dat` part blocks, `0` catalog-shadowing submodels).
+- **Certificate (`.cert.json`), Persisted Bundle (`.bundle.json`) & `.mixer.zip` Archive:**
+  - `VersionedCertificateArtifact` (`schema_version = "1.1.1"` from upstream `topo_brick` `v5.4.1` via `topo_brick.api`) stores `assembly_mode == "cubic_ldu"`, `ground_plane_z_ldu`, placed parts, 6-DoF static equilibrium witnesses (`peak_utilization`), `FoundationPolicySpec.to_kernel_value()` foundation policy, bounded `tolerances <= 1e-4`, `catalog_sha256`, and color-complete `execution_operations` (reconstructable into `ExecutionTrace` via `reconstruct_execution_trace_from_operations()`).
+  - `<stem>.bundle.json` (`PersistedArtifactBundleV3_1`, `bundle_version = "3.1"`, and backward-compatible `PersistedArtifactBundleV3`, `bundle_version = "3.0"`, in `src/mixer_architect/verification/artifact_delivery.py`) persists `constraint_context`, `constraint_context_sha256`, `inventory_input_snapshot_sha256`, `inventory_ledger_sha256`, `instance_sidecar_json` (paired with mandatory external `<stem>.sidecar.json`), `imported_edit_evidence`, `intent_interpretation`, `target_fidelity` (`REPLAYABLE_PROCEDURAL_DSL` `5x5x6 LDU` target CSG replay on `Route A`, `RECORDED_MEDIA_CONDITIONED` on `Route B`, `NOT_APPLICABLE` on pure imported edits), and `provenance_manifest`.
+  - `<stem>.mixer.zip` packages `<stem>.mpd`, `<stem>.cert.json`, `<stem>.sidecar.json`, and `<stem>.bundle.json` into a deterministic single-file archive verified end-to-end by `verify_and_unpack_mixer_zip_bytes()` and repackable from loose verified companions via `POST /api/architect/pack-bundle`.
+- **Browser Tab & Save Ownership Envelopes (`frontend/src/state/documentEnvelope.ts`):**
+  - `PersistedTabDocumentEnvelope` (`sessionStorage` key `mixer_studio_tab_envelope_v1:${sceneId}`) stores `contentSha256`, `documentFilename`, `documentOrigin`, `isDirty`, `lockedInstanceIds`, `verifiedSceneRevision`, `verifiedUiSettingsFingerprint`, `verifiedArtifactContextSha256`, and `inventoryReport`, gating F5 hydration on exact content SHA-256 parity (including quota-truncated server-state fallback).
+  - `SaveOperationToken` binds `(sceneId, documentEpoch, savedMutationSeq)` at `Save` / `Save MPD As…` start so late writable-handle completion cannot hijack a newly opened or newly generated document.
+- **UAT v2 Evidence & Blinded Study Schemas (`UAT/uat_harness/schema.py`, `scripts/score_blinded_responses.py`):**
+  - `UAT/catalogue/scenarios.v1.json` (`23` scenario variants) -> preallocated `planned_ledger.json`, per-attempt `start.json`, `result.json`, and `artifact_manifest.json` (`bytes`, `raw_sha256`, separate `canonical_mpd_sha256`, plus PNG `UATAttemptId` / `UATCandidate` `tEXt` provenance), rolled up into `run_summary.v2.json` and `commissioning_summary.json` and verified offline by `UAT/scripts/verify_evidence.py`.
+  - Blinded study packs (`scripts/build_blinded_recognition_pack.py`) emit `pack_sha256`-bound stimulus manifests; `score_blinded_responses.py` accepts only `response_origin == "HUMAN_PARTICIPANT"` rows with matching `pack_sha256`, non-anonymous `participant_id`, unique `study_session_id`, and consistent between-subjects `assigned_condition`.
+- **Model & `.dat`-Frame Audit Locks:** Root `model-provenance-lock.json` (mirrored byte-for-byte in `src/mixer_architect/assets/model-provenance-lock.json`) pins each HuggingFace `asset_id` to an exact 40-char `revision` SHA and 64-char `config_sha256`; `src/mixer_architect/assets/ldraw_dat_frame_audit.json` records per-mold `.dat` envelope and connector alignment across all `16,089` catalog IDs against `topo_brick` `v5.4.1`.
+
+## Storage
+
+`default_mixer_data_dir()` (`src/mixer_architect/contracts.py`) resolves `${AI_LDRAW_MIXER_DATA_DIR}` -> `${MIXER_DATA_DIR}` -> `~/data/ai-ldraw-mixer` (when writable on macOS/Linux) -> `~/.cache/ai-ldraw-mixer`:
+
+| Store / Artifact | Location | Owner | Notes |
+| :--- | :--- | :--- | :--- |
+| Durable Job Directories | `<data_dir>/jobs/job-<id>/` | `src/mixer_architect/coordinator.py` | Contains `request_meta.json`, `status.json`, `result.json` (`.tmp + fsync + os.replace`), `events.jsonl`, and optional `detached_bundle/` on commit-time `STALE_REVISION_CONFLICT`. Evicted at finalization to `max_retained_jobs` (`200` default). |
+| Staged Media Uploads | `<data_dir>/jobs/uploads/upl_<sha20>.<ext>` | `src/mixer_studio_server/app.py` | Opaque `upload_id` files (`<= 25 MiB` decoded / `<= 36 MiB` raw HTTP stream); reconciled from disk on startup and reaped after TTL (`3600 s`). |
+| Local HF Model Snapshots | `<data_dir>/models/hub/` (or `${HF_HOME}/hub/`) | `src/mixer_architect/runtime/provider_registry.py` | `resolve_local_hf_snapshot()` checks `<data_dir>/models/hub`, `$HF_HUB_CACHE`, `$HF_HOME/hub`, and `~/.cache/huggingface/hub` for the pinned `snapshots/<revision>` directory + `config.json` SHA-256. |
+| `.dat` Render Mesh Cache | `<data_dir>/renders/dat_mesh_cache/` | `src/mixer_architect/verification/dual_renderer.py` | Content-hashed `{part_id}_{sha12}_v5.npy` triangle/normal caches; bumped on calibrated-frame updates and auto-invalidated whenever `.dat` bytes change. |
+| Pinned Kits, Crosswalk & Audit | `src/mixer_architect/assets/` | `inventory_ledger.py` & `ldraw_datum_guard.py` | Bundled `LDConfig.ldr`, `color_id_crosswalk.json`, `model-provenance-lock.json`, `ldraw_dat_frame_audit.json`, and Set `10698-1` (`150/400/790`) + adversarial JSON kits. |
+| Browser Studio Store & Tab Envelope | In-memory + `sessionStorage` (`sceneId` & `mixer_studio_tab_envelope_v1:${sceneId}`) | `frontend/src/state/useStudioStore.ts` & `documentEnvelope.ts` | Holds `sceneId`, `documentEpoch`, `mpdText`, `sceneRevision`, `lastKnownServerRevision`, `sessionSyncState`, `mutationSeq`, `lastSavedMutationSeq`, orthogonal `inventoryScope` / `referenceMode`, `verifiedSceneRevision`, `verifiedUiSettingsFingerprint`, `verifiedArtifactContextSha256`, `undoStack`, and `redoStack`. |
+| Retained UAT Evidence Packs | `UAT/evidence/<run>/` (`UAT/runs/` gitignored) | `UAT/uat_harness/runner.py` & `verifier.py` | Read-only historical archives (`2026-11-25`, `rc1`, `independent-review`, `rc2`, `rc2-v2`, `harness-remediation`) and current `2026-11-27-v0.8.1-rc3` v2 candidate pack. |
+
+## Lifecycles
+
+- **5-Bucket Inventory Conservation & Snapshot-to-Ledger Parity (`inventory_ledger.py` & `final_artifact_gate.py`):**
+  1. Reconstructs a reference `SceneInventoryLedger` from `(inventory_input_snapshot, catalog_license_policy)` verifying `mode`, `is_total_stock`, `supplied`, `usable_under_policy`, `policy_excluded_items`, `unknown_or_sticker_items`, and `0 <= reserved[k] <= usable_under_policy[k]`.
+  2. For `is_total_stock == True`, `used` equals the exact canonicalized `(mold, color)` multiset of the exported `.mpd`; for spare-only edits (`is_total_stock == False`), `used` equals the exact added brick multiset over hash-bound `before_mpd_text`.
+- **Coordinator Job Lifecycle (`coordinator.py`):**
+  `QUEUED -> ADMITTED -> TERMINAL` (`terminal_status` in `SUCCEEDED | CERTIFIED_PARTIAL | FAILED | UNSUPPORTED_CAPABILITY | INVALID_INPUT | NO_CERTIFIED_RESULT_WITHIN_BUDGET | STALE_REVISION_CONFLICT | CANCELLED`), supervised inside session-leader `spawn` workers with `ESRCH`-verified process-group termination and `0` post-`TERMINAL` events.
+- **Document Epoch, Dirty Flag & Submission-Bound Trust Lifecycle (`useStudioStore.ts`, `documentEnvelope.ts`):**
+  Every `Open model…`, built-in example load, or fresh generative build increments `documentEpoch` (detaching prior `activeHandleRef` and invalidating in-flight `SaveOperationToken`s), whereas imported edits, structural repairs, and in-place `"rev-local-*" -> "rev-*"` sync promotions preserve `documentEpoch`. Unsaved-work state is tracked monotonically via `mutationSeq !== lastSavedMutationSeq`. Green `Verified` pills require `parseError === null`, `verifiedSceneRevision === sceneRevision`, 64-hex `verifiedArtifactContextSha256`, and `verifiedUiSettingsFingerprint === computeUiSettingsFingerprint(state)`.
+
+## Migrations and compatibility
+
+- **Certificate Schema (`1.1.1` default, `1.1.0` replay compatible) & Bundle Schema (`3.1` default, `3.0` supported, `2.0` legacy opt-in):** Default `verify_persisted_artifact_bundle()` writes `bundle_version == "3.1"` (`COMPLETE_V3_1_BUNDLE`) and verifies both `"3.1"` (enforcing route-specific `intent_interpretation`, `target_fidelity`, and `5x5x6 LDU` `Route A` CSG replay) and `"3.0"` (`COMPLETE_V3_BUNDLE`, preserving absent historical fields across re-export) with `schema_version` in `{"1.1.1", "1.1.0"}` and explicit per-operation `color_id`; passing `--allow-legacy-v2` enables `bundle_version == "2.0"` (`LEGACY_V2_BUNDLE`), and `--allow-unbundled-cert` enables `STANDALONE_MPD_CERT_PAIR`.
+- **LDraw `.mpd` Compatibility:** `0 !MIXER_INST` tags use standard LDraw Type-0 comments compatible with BrickLink Studio, LDCad, LDView, and LeoCAD.

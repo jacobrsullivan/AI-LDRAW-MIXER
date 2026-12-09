@@ -1,0 +1,644 @@
+{
+  "catalogue_version": "1.0",
+  "updated_date": "2026-11-27",
+  "profiles": {
+    "pr": {
+      "description": "Pull-request packaged Chromium 1440x900 smoke and fast record/verifier checks.",
+      "default_browsers": ["chromium"],
+      "default_widths": [1440]
+    },
+    "candidate": {
+      "description": "Candidate qualification across Chromium and Firefox at 1440x900 and 768x900 covering all 13 findings plus core everyday journeys, finite-stock/reference controls, editing/portability, and keyboard accessibility.",
+      "default_browsers": ["chromium", "firefox"],
+      "default_widths": [1440, 768]
+    },
+    "installed": {
+      "description": "Workstation operator qualification exercising the native OS file picker on disposable physical files.",
+      "default_browsers": ["chromium_or_safari_native"],
+      "default_widths": [1440]
+    },
+    "deployed": {
+      "description": "Deployment operator qualification exercising an identified disposable hosted session through the packaged UI with deployed providers and parts.",
+      "default_browsers": ["chromium"],
+      "default_widths": [1440]
+    },
+    "moderated": {
+      "description": "Moderated human participant studies: 5-task first-time usability (>=8 participants across 2 cohorts) and blinded between-subjects recognition.",
+      "default_browsers": ["participant_workstation"],
+      "default_widths": [1440]
+    }
+  },
+  "guided_card_roles": {
+    "save": ["worksheet", "visual_or_saved_model"],
+    "settings": ["worksheet", "screenshot"],
+    "recovery": ["worksheet", "screenshot"],
+    "kit": ["worksheet", "exported_bom_or_bundle", "screenshot"],
+    "reference": ["worksheet", "screenshot"],
+    "restart": ["worksheet", "visual_or_saved_model"],
+    "usability": ["worksheet", "study_log"],
+    "recognition": ["worksheet", "study_log"]
+  },
+  "scenarios": [
+    {
+      "scenario_id": "open.pinned-87-and-fit",
+      "starter_card": "open",
+      "priority": "P0",
+      "title": "Open pinned 87-piece tabletop airplane, verify unattended framing, 4 clocks, orbit, and Fit model",
+      "prerequisite": "Fresh Build tab with official LDraw parts library and disposable copy of airplane_tabletop_87.mpd.",
+      "user_action": "Open airplane_tabletop_87.mpd via Open model, capture unattended frame before camera touch, check Inspect 4 clocks, orbit camera, and click Fit model.",
+      "required_assertions": [
+        "filename_matches_opened_mpd",
+        "settled_drawable_87_of_87",
+        "four_clocks_healthy",
+        "unattended_frame_unclipped",
+        "fit_after_orbit_recovers_bounds"
+      ],
+      "allowed_terminal_outcomes": ["NONE"],
+      "applicable_environments": ["local_packaged", "deployed_hosted"],
+      "default_evidence_method": "browser_download",
+      "profiles": ["candidate"],
+      "mandatory_artifact_roles": ["input_mpd", "screenshot_unattended", "screenshot_inspect", "screenshot_after_fit"],
+      "requires_human_review": true,
+      "responsible_reviewer_role": "Studio QA",
+      "related_findings": []
+    },
+    {
+      "scenario_id": "airplane.generate-bundle-reopen",
+      "starter_card": "airplane",
+      "priority": "P0",
+      "title": "Generate fresh model after opened document, verify updated title and .mixer.zip stem, CLI verify, and fresh reopen",
+      "prerequisite": "Fresh Build tab with prior_airplane.mpd on disk so prior disk preservation and title replacement are both exercised.",
+      "user_action": "Open prior_airplane.mpd, switch to All parts, build fresh prompt, verify document badge and .mixer.zip download stem update to new build while prior disk file is untouched, run CLI verify, and reopen bundle in fresh context.",
+      "required_assertions": [
+        "document_title_updated_from_prior",
+        "bundle_stem_matches_generated_subject",
+        "standalone_cli_verify_passed",
+        "prior_disk_file_untouched_sha256",
+        "reopened_bundle_verified_and_settled"
+      ],
+      "allowed_terminal_outcomes": ["SUCCEEDED"],
+      "applicable_environments": ["local_packaged", "deployed_hosted"],
+      "default_evidence_method": "browser_download",
+      "profiles": ["candidate"],
+      "mandatory_artifact_roles": ["prior_disk_mpd", "screenshot_generated", "saved_bundle_zip", "screenshot_reopened"],
+      "requires_human_review": true,
+      "responsible_reviewer_role": "Studio QA",
+      "related_findings": ["UAT-001"]
+    },
+    {
+      "scenario_id": "settings.compact-estimate-tabs-orbit",
+      "starter_card": "settings",
+      "priority": "P1",
+      "title": "Switch Standard to Compact size, verify preflight estimate, follow active job across 3 tabs, and orbit result",
+      "prerequisite": "Fresh Build tab with All parts.",
+      "user_action": "Open Settings, select MINI preset, verify preflight stud/piece estimate, return to Build, submit prompt, visit Settings/Inspect/Build while job runs, capture settled model, and orbit.",
+      "required_assertions": [
+        "compact_estimate_displayed",
+        "prompt_and_summary_preserved_across_tabs",
+        "active_job_id_consistent_across_three_tabs",
+        "new_scene_revision_settled"
+      ],
+      "allowed_terminal_outcomes": ["SUCCEEDED", "CERTIFIED_PARTIAL"],
+      "applicable_environments": ["local_packaged"],
+      "default_evidence_method": "browser_download",
+      "profiles": ["candidate"],
+      "mandatory_artifact_roles": ["screenshot_settings", "screenshot_running_tab", "screenshot_generated", "screenshot_after_orbit"],
+      "requires_human_review": false,
+      "responsible_reviewer_role": "Studio QA",
+      "related_findings": []
+    },
+    {
+      "scenario_id": "save.switch-document-during-write",
+      "starter_card": "save",
+      "priority": "P0",
+      "title": "Delayed Save MPD As on Document A while opening Document B (different count + same-count wrong-color), Save B, same-doc edit-during-save, and picker cancel",
+      "prerequisite": "Disposable copies of 87-pc red/grey airplane A, 94-pc white model B, and 87-pc blue/yellow recolored control B2.",
+      "user_action": "Hold Save MPD As close on A, open B while A writes, release A close, Save B, verify raw and canonical bytes for A and B, repeat with same-count different-color B2, exercise same-doc edit-during-save retaining first and second writes, and cancel picker preserving dirty asterisk.",
+      "required_assertions": [
+        "doc_a_copy_matches_airplane_87",
+        "doc_b_saved_matches_doc_b_not_a",
+        "same_count_color_variant_distinguished",
+        "same_doc_first_and_second_writes_retained_and_distinct",
+        "cancelled_picker_preserves_dirty_work",
+        "reopened_files_match_distinguishing_part_color_pose"
+      ],
+      "allowed_terminal_outcomes": ["NONE"],
+      "applicable_environments": ["local_packaged"],
+      "default_evidence_method_by_browser": {
+        "chromium": "chromium_opfs",
+        "firefox": "writable_handle_shim"
+      },
+      "default_evidence_method": "chromium_opfs",
+      "profiles": ["pr", "candidate"],
+      "mandatory_artifact_roles": [
+        "screenshot_doc_b_unaffected",
+        "screenshot_same_doc_resaved",
+        "saved_mpd_doc_a",
+        "saved_mpd_doc_b",
+        "saved_mpd_same_doc_first",
+        "saved_mpd_same_doc_second"
+      ],
+      "requires_human_review": false,
+      "responsible_reviewer_role": "Harness Maintainer",
+      "related_findings": ["UAT-013"]
+    },
+    {
+      "scenario_id": "save.rejected-open-clean-and-dirty",
+      "starter_card": "save",
+      "priority": "P0",
+      "title": "Rejected Open (.ldr and .mixer.zip) on clean and dirty documents preserves active bytes, disk original, and fresh reopen",
+      "prerequisite": "Disposable disk copy of airplane_tabletop_87.mpd plus malformed .ldr and corrupt .mixer.zip inputs.",
+      "user_action": "Open valid airplane, attempt malformed .ldr and corrupt .mixer.zip on clean state, Save MPD, then edit brick color, attempt rejected Open via Discard, verify dirty edit survives, Save MPD, verify disk original untouched, and reopen both saved MPDs in fresh context.",
+      "required_assertions": [
+        "clean_saved_raw_sha256_matches_stamped_airplane",
+        "dirty_saved_raw_sha256_matches_edited_airplane",
+        "original_disk_copy_untouched_sha256",
+        "zero_rejected_text_leakage",
+        "fresh_context_reopen_verifies_part_color_pose"
+      ],
+      "allowed_terminal_outcomes": ["NONE"],
+      "applicable_environments": ["local_packaged"],
+      "default_evidence_method": "browser_download",
+      "profiles": ["pr", "candidate"],
+      "mandatory_artifact_roles": [
+        "input_disk_copy_mpd",
+        "screenshot_rejected_open_banner",
+        "saved_mpd_clean_after_reject",
+        "saved_mpd_dirty_after_reject",
+        "screenshot_reopened_fresh_context"
+      ],
+      "requires_human_review": false,
+      "responsible_reviewer_role": "Studio QA",
+      "related_findings": ["UAT-010"]
+    },
+    {
+      "scenario_id": "save.dirty-refresh-and-guard",
+      "starter_card": "save",
+      "priority": "P0",
+      "title": "Edit opened model, reload page (F5), verify filename and dirty indicator survive, cancel Open guard, and Save edited MPD",
+      "prerequisite": "Opened airplane_tabletop_87.mpd with an unsaved brick color mutation.",
+      "user_action": "Edit brick color, execute browser reload, confirm airplane_tabletop_87.mpd and dirty asterisk persist, click Open model, cancel unsaved-changes guard, download/save MPD, and reopen in fresh session.",
+      "required_assertions": [
+        "filename_and_dirty_asterisk_survive_reload",
+        "unsaved_changes_guard_blocks_open_on_cancel",
+        "saved_edited_mpd_raw_sha256_matches_mutation",
+        "fresh_reopen_preserves_mutated_color_and_pose"
+      ],
+      "allowed_terminal_outcomes": ["NONE"],
+      "applicable_environments": ["local_packaged"],
+      "default_evidence_method": "browser_download",
+      "profiles": ["pr", "candidate"],
+      "mandatory_artifact_roles": [
+        "screenshot_after_reload_dirty",
+        "saved_mpd_edited_after_refresh"
+      ],
+      "requires_human_review": false,
+      "responsible_reviewer_role": "Studio QA",
+      "related_findings": ["UAT-011"]
+    },
+    {
+      "scenario_id": "save.native-workstation-picker",
+      "starter_card": "save",
+      "priority": "P0",
+      "title": "Interactive workstation native OS save dialog: Save MPD As, cancel picker, edit, Save MPD, and fresh reopen on physical files",
+      "prerequisite": "Desktop operator on supported macOS workstation browser with disposable physical MPD files.",
+      "user_action": "Open disposable physical MPD, Save MPD As via native OS dialog, make valid edit, cancel picker on dirty copy, Save MPD to physical copy, record before/after SHA-256s on worksheet, and reopen in fresh browser session.",
+      "required_assertions": [
+        "physical_original_file_untouched_sha256",
+        "physical_copy_updated_with_edit_sha256",
+        "native_picker_cancel_preserved_dirty_state",
+        "fresh_session_reopen_matches_saved_edit"
+      ],
+      "allowed_terminal_outcomes": ["NONE"],
+      "applicable_environments": ["workstation_native_os"],
+      "default_evidence_method": "native_os_picker",
+      "profiles": ["installed"],
+      "mandatory_artifact_roles": ["worksheet", "visual_or_saved_model"],
+      "requires_human_review": true,
+      "responsible_reviewer_role": "Desktop Tester",
+      "related_findings": ["UAT-003", "UAT-010", "UAT-013"]
+    },
+    {
+      "scenario_id": "restart.starter-sync-409-and-competing-writer",
+      "starter_card": "restart",
+      "priority": "P0",
+      "title": "Held starter sync 409 barrier + competing external writer 409 conflict preserving remote revision and local Save Copy As",
+      "prerequisite": "Fresh Studio tab with deterministic barrier on initial starter /api/session/*/sync.",
+      "user_action": "Hold initial starter sync, open 87-pc airplane and settle 87/87, release held starter sync, confirm 87-pc airplane survives and saves cleanly; then commit external writer revision, edit locally, verify conflict banner preserves remote revision and recovers local edit via Save local copy As.",
+      "required_assertions": [
+        "event_barrier_observed_open_before_starter_sync_release",
+        "starter_race_saved_mpd_matches_87_airplane",
+        "competing_writer_server_revision_preserved",
+        "local_conflict_copy_saved_with_user_edit"
+      ],
+      "allowed_terminal_outcomes": ["NONE"],
+      "applicable_environments": ["local_packaged"],
+      "default_evidence_method": "browser_download",
+      "profiles": ["pr", "candidate"],
+      "mandatory_artifact_roles": [
+        "screenshot_starter_race_preserved",
+        "screenshot_competing_conflict_banner",
+        "saved_mpd_after_starter_race",
+        "saved_mpd_conflict_local_copy"
+      ],
+      "requires_human_review": false,
+      "responsible_reviewer_role": "Harness Maintainer",
+      "related_findings": ["UAT-003"]
+    },
+    {
+      "scenario_id": "restart.same-store-service-restart",
+      "starter_card": "restart",
+      "priority": "P0",
+      "title": "Real Studio service stop and respawn on the same data directory with open tab, edit, resave, and fresh reopen",
+      "prerequisite": "Dedicated disposable local Studio server process and data directory.",
+      "user_action": "Open 87-pc airplane in Studio, confirm server session sync, terminate and respawn Studio server on the same port and data directory while keeping tab open, edit brick color, sync/save MPD, and reopen in fresh session checking distinguishing part, color, and pose (never 5-piece starter).",
+      "required_assertions": [
+        "service_restarted_on_same_data_dir",
+        "open_tab_preserved_87_piece_scene_across_restart",
+        "resaved_mpd_contains_post_restart_edit_not_starter",
+        "fresh_reopen_verifies_87_pieces_and_edited_color"
+      ],
+      "allowed_terminal_outcomes": ["NONE"],
+      "applicable_environments": ["local_packaged"],
+      "default_evidence_method": "browser_download",
+      "profiles": ["candidate"],
+      "mandatory_artifact_roles": [
+        "screenshot_before_restart",
+        "screenshot_after_restart_edited",
+        "saved_mpd_after_service_restart",
+        "screenshot_reopened_after_restart"
+      ],
+      "requires_human_review": false,
+      "responsible_reviewer_role": "Studio QA",
+      "related_findings": ["UAT-003"]
+    },
+    {
+      "scenario_id": "recovery.auth-valid-and-invalid-first",
+      "starter_card": "recovery",
+      "priority": "P0",
+      "title": "Protected Studio (--auth-token) zero pre-login request leak through invalid-then-valid and valid-first login transitions",
+      "prerequisite": "Dedicated Studio server started with --auth-token.",
+      "user_action": "Open protected Studio URL, audit all /api/parts/* and /api/session/* requests before login, submit invalid token first (confirm 401 error message and zero protected requests), submit valid token, observe request order through 200 OK /api/auth/session, and confirm 5/5 starter then 87/87 airplane render without page reload; also verify direct valid-first login.",
+      "required_assertions": [
+        "zero_protected_requests_prior_to_confirmed_auth_session",
+        "invalid_token_rejected_cleanly_without_protected_leak",
+        "valid_login_renders_starter_and_87_airplane_without_reload"
+      ],
+      "allowed_terminal_outcomes": ["NONE"],
+      "applicable_environments": ["local_packaged", "deployed_hosted"],
+      "default_evidence_method": "browser_download",
+      "profiles": ["pr", "candidate"],
+      "mandatory_artifact_roles": [
+        "screenshot_auth_modal",
+        "screenshot_invalid_token_error",
+        "screenshot_post_login_airplane_87"
+      ],
+      "requires_human_review": false,
+      "responsible_reviewer_role": "Studio QA",
+      "related_findings": ["UAT-012"]
+    },
+    {
+      "scenario_id": "recovery.poll-drop-and-cold-offline",
+      "starter_card": "recovery",
+      "priority": "P0",
+      "title": "Mid-build poll drop and cold whole-context offline disconnect after job admission recover same job_id and complete frame",
+      "prerequisite": "Fresh cold browser context with empty part cache.",
+      "user_action": " Exercise (A) dropped job status polls -> Retry status check -> same job_id + complete 3D frame + 4 clocks, and (B) cold context offline disconnect immediately after job admission -> reconnect -> Retry status check -> same job_id + complete 3D frame.",
+      "required_assertions": [
+        "poll_drop_retains_admitted_job_id_and_renders",
+        "cold_offline_outage_recovers_same_job_id_and_assets",
+        "four_clocks_consistent_after_reconnect"
+      ],
+      "allowed_terminal_outcomes": ["SUCCEEDED", "CERTIFIED_PARTIAL"],
+      "applicable_environments": ["local_packaged", "deployed_hosted"],
+      "default_evidence_method": "browser_download",
+      "profiles": ["pr", "candidate"],
+      "mandatory_artifact_roles": [
+        "screenshot_poll_disconnected",
+        "screenshot_poll_recovered_frame",
+        "screenshot_cold_offline_recovered_frame"
+      ],
+      "requires_human_review": false,
+      "responsible_reviewer_role": "Studio QA",
+      "related_findings": ["UAT-006"]
+    },
+    {
+      "scenario_id": "recovery.invalid-zip-missing-library-and-cancel",
+      "starter_card": "recovery",
+      "priority": "P0",
+      "title": "Invalid ZIP dismissal, unavailable-then-restored parts library Retry display, build Cancel -> rebuild, and failed-build preservation",
+      "prerequisite": "Opened 87-pc baseline model in Studio.",
+      "user_action": "(1) Reject broken.mixer.zip and reopen valid copy; (2) simulate unavailable /ldraw/ part library on cold context -> observe 0 of 87 degraded banner while Save remains usable -> restore library -> click Retry display -> recover 87/87; (3) start build, click Cancel, verify prior document preserved and submit subsequent build that succeeds.",
+      "required_assertions": [
+        "invalid_zip_rejected_preserving_87_model",
+        "missing_parts_banner_keeps_download_and_recovers_on_retry_display",
+        "cancelled_build_frees_ui_preserving_prior_doc_and_next_build_succeeds"
+      ],
+      "allowed_terminal_outcomes": ["SUCCEEDED", "CERTIFIED_PARTIAL", "CANCELLED"],
+      "applicable_environments": ["local_packaged"],
+      "default_evidence_method": "browser_download",
+      "profiles": ["candidate"],
+      "mandatory_artifact_roles": [
+        "screenshot_invalid_zip_error",
+        "screenshot_missing_parts_zero_drawable",
+        "screenshot_restored_parts_87",
+        "screenshot_after_cancel_rebuild",
+        "saved_mpd_during_degraded_display"
+      ],
+      "requires_human_review": false,
+      "responsible_reviewer_role": "Studio QA",
+      "related_findings": ["UAT-006", "UAT-010"]
+    },
+    {
+      "scenario_id": "recovery.castle-kit-and-acyclic-budget-ladder",
+      "starter_card": "recovery",
+      "priority": "P0",
+      "title": "Real 400-piece kit castle SUCCEEDED separated from injected budget exhaustion ladder stepping and acyclic termination",
+      "prerequisite": "Fresh Build tab on default 400-piece kit (EXTENDED_1).",
+      "user_action": "Build real 'castle' at Standard 400-pc kit -> verify SUCCEEDED and 0 overruns; then inject controlled budget exhaustion, toggle tabs/settings, verify Retry steps CALIBRATED -> MINI, and verify bottom-rung exhaustion terminates cleanly without cycling while preserving prior editable document.",
+      "required_assertions": [
+        "real_400pc_castle_succeeded_zero_overruns",
+        "budget_retry_advances_scale_after_tab_roundtrip",
+        "bottom_rung_terminates_acyclically_preserving_prior_scene"
+      ],
+      "allowed_terminal_outcomes": ["SUCCEEDED", "NO_CERTIFIED_RESULT_WITHIN_BUDGET"],
+      "applicable_environments": ["local_packaged"],
+      "default_evidence_method": "browser_download",
+      "profiles": ["candidate"],
+      "mandatory_artifact_roles": [
+        "screenshot_castle_succeeded",
+        "screenshot_budget_retry_mini",
+        "screenshot_budget_ladder_terminated"
+      ],
+      "requires_human_review": false,
+      "responsible_reviewer_role": "Studio QA",
+      "related_findings": ["UAT-002"]
+    },
+    {
+      "scenario_id": "recovery.gearbox-motion-refusal-vs-static-stl",
+      "starter_card": "recovery",
+      "priority": "P0",
+      "title": "Working motorised gearbox refusal banner paired with watertight 12-tooth spur-gear .stl static build",
+      "prerequisite": "Fresh Build tab and watertight 12-tooth spur_gear_static.stl fixture.",
+      "user_action": "Submit working motorised gearbox prompt -> verify UNSUPPORTED_CAPABILITY static-scope banner preserves prior editable document -> dismiss -> attach 12-tooth spur_gear_static.stl with static decorative prompt -> verify build certifies and renders.",
+      "required_assertions": [
+        "motion_prompt_refused_with_static_scope_guidance",
+        "prior_editable_document_preserved_on_refusal",
+        "static_spur_gear_stl_builds_and_renders"
+      ],
+      "allowed_terminal_outcomes": ["UNSUPPORTED_CAPABILITY", "SUCCEEDED", "CERTIFIED_PARTIAL"],
+      "applicable_environments": ["local_packaged"],
+      "default_evidence_method": "browser_download",
+      "profiles": ["candidate"],
+      "mandatory_artifact_roles": [
+        "input_spur_gear_stl",
+        "screenshot_motion_refusal_banner",
+        "screenshot_static_spur_gear_built"
+      ],
+      "requires_human_review": false,
+      "responsible_reviewer_role": "Studio QA",
+      "related_findings": ["UAT-009"]
+    },
+    {
+      "scenario_id": "kit.preset-400-custom-csv-and-xml-lots",
+      "starter_card": "kit",
+      "priority": "P1",
+      "title": "400-piece kit watchtower exact BrickLink XML lot-by-lot & 5-bucket verification, custom 130-pc CSV + mesh reopen, constrained monochrome kit, and attachment clear/replace",
+      "prerequisite": "Fresh Build tab, custom 130-pc Rebrickable CSV, and watertight plinth .stl.",
+      "user_action": "Verify EXTENDED_1 default, build 400-pc watchtower, export BrickLink Wanted XML and compare every (ITEMID, mapped BrickLink COLOR, MINQTY) lot + 5 ledger buckets against supplied stock; test All parts photo persistence across tabs, clear & replace with custom CSV + .stl mesh, build & reopen .mixer.zip verifying 130 supplied pieces, and exercise constrained monochrome preset.",
+      "required_assertions": [
+        "default_inventory_is_extended_1_400pc",
+        "bricklink_xml_exact_lots_and_mapped_colors_match_used_mpd",
+        "five_ledger_buckets_conserved_within_supplied_stock",
+        "photo_and_mesh_badges_persist_clear_and_replace_across_tabs",
+        "reopened_custom_csv_bundle_restores_130_supplied_ledger",
+        "constrained_monochrome_kit_zero_overruns"
+      ],
+      "allowed_terminal_outcomes": ["SUCCEEDED", "CERTIFIED_PARTIAL"],
+      "applicable_environments": ["local_packaged"],
+      "default_evidence_method": "browser_download",
+      "profiles": ["candidate"],
+      "mandatory_artifact_roles": [
+        "input_custom_csv",
+        "input_plinth_stl",
+        "exported_bricklink_xml",
+        "saved_custom_csv_bundle_zip",
+        "screenshot_all_parts_photo_persisted",
+        "screenshot_custom_csv_mesh_persisted",
+        "screenshot_reopened_custom_csv_ledger"
+      ],
+      "requires_human_review": false,
+      "responsible_reviewer_role": "Studio QA",
+      "related_findings": ["UAT-004", "UAT-008"]
+    },
+    {
+      "scenario_id": "reference.teapot-paired-and-second-silhouette",
+      "starter_card": "reference",
+      "priority": "P1",
+      "title": "Paired All parts and 400-pc kit teapot with co-located enclosed handle-void check, text-only control, and second photo silhouette (hippo)",
+      "prerequisite": "Official MARC-4Cmarc4c_01_teapot.jpg and marc4c_05_hippo.jpg fixtures.",
+      "user_action": "Build teapot from marc4c_01_teapot.jpg under All parts and under 400-pc kit, retain both MPDs and 4-view sheets in manifest, verify co-located enclosed handle void overlaps nonempty source handle hole plus spout overhang and >=40 LDU belly taper; run text-only teapot control and second photo subject marc4c_05_hippo.jpg checking distinct wide low-aspect silhouette.",
+      "required_assertions": [
+        "source_handle_hole_mask_nonempty",
+        "enclosed_interior_void_colocated_with_source_handle",
+        "teapot_spout_overhang_and_40ldu_belly_taper",
+        "both_open_and_kit_teapot_mpds_indexed_in_manifest",
+        "second_photo_hippo_meets_fixture_silhouette_criteria"
+      ],
+      "allowed_terminal_outcomes": ["SUCCEEDED", "CERTIFIED_PARTIAL"],
+      "applicable_environments": ["local_packaged"],
+      "default_evidence_method": "browser_download",
+      "profiles": ["candidate"],
+      "mandatory_artifact_roles": [
+        "screenshot_teapot_open_studio",
+        "screenshot_teapot_open_4view",
+        "screenshot_teapot_front",
+        "screenshot_teapot_side",
+        "screenshot_teapot_kit_4view",
+        "teapot_open_mpd",
+        "teapot_kit_mpd",
+        "second_subject_mpd",
+        "screenshot_second_subject_studio"
+      ],
+      "requires_human_review": true,
+      "responsible_reviewer_role": "Independent Visual Reviewer",
+      "related_findings": ["UAT-005", "UAT-008"]
+    },
+    {
+      "scenario_id": "editing.submodel-cow-lock-undo-collision-step",
+      "starter_card": null,
+      "priority": "P1",
+      "title": "Multi-submodel selection, locked sibling copy-on-write edit, Undo/Redo, rejected colliding move, 0 STEP scrubber, and Fit after orbit",
+      "prerequisite": "Supported multi-submodel MPD with two shared submodel instances, Hero-Lock support, and multiple 0 STEP blocks.",
+      "user_action": "Open multi-submodel MPD, lock sibling submodel B, make legal nudge edit on submodel A (triggering __cow_1 unsharing while preserving B pose), verify Verified badge revokes on edit and Undo/Redo toggles cleanly, attempt colliding move into occupied brick and confirm rejection preserves last good document, scrub 0 STEP slider, orbit, and click Fit model.",
+      "required_assertions": [
+        "submodel_edit_preserves_locked_sibling_world_pose",
+        "undo_and_redo_toggle_pose_and_verification_state",
+        "colliding_move_rejected_preserving_last_good_mpd",
+        "step_scrubber_filters_visible_bricks_monotonically",
+        "fit_after_orbit_frames_model"
+      ],
+      "allowed_terminal_outcomes": ["NONE"],
+      "applicable_environments": ["local_packaged"],
+      "default_evidence_method": "browser_download",
+      "profiles": ["candidate"],
+      "mandatory_artifact_roles": [
+        "input_multisubmodel_mpd",
+        "saved_edited_multisubmodel_mpd",
+        "screenshot_submodel_cow_edited",
+        "screenshot_collision_rejected",
+        "screenshot_step_scrubbed"
+      ],
+      "requires_human_review": false,
+      "responsible_reviewer_role": "Studio QA",
+      "related_findings": []
+    },
+    {
+      "scenario_id": "editing.bundle-loose-legacy-and-cli-reopen",
+      "starter_card": null,
+      "priority": "P1",
+      "title": "Portable verification across .mixer.zip, loose 4-file companions, legacy v3.0 bundle, mismatched companion rejection, and CLI build/edit/verify reopen",
+      "prerequisite": "Certified v3.1 loose companion set, frozen v30_biplane.mixer.zip, mismatched companion set, and CLI castle -> edit -> verify artifact.",
+      "user_action": "Open loose 4-file v3.1 companion set with server jobs cleared, verify Verified pill + locked instances + re-exported .mixer.zip passing CLI verify; open v30_biplane.mixer.zip and confirm Historical v3.0 label; attempt mismatched companion set and confirm clean error rejection preserving active model; run CLI build -> edit -> verify and reopen edited bundle in Studio.",
+      "required_assertions": [
+        "loose_companions_verify_and_reexport_passes_standalone_cli",
+        "legacy_v30_bundle_opens_with_historical_v30_label",
+        "mismatched_companions_rejected_preserving_good_document",
+        "cli_build_edit_verify_reopens_verified_in_studio"
+      ],
+      "allowed_terminal_outcomes": ["SUCCEEDED"],
+      "applicable_environments": ["local_packaged"],
+      "default_evidence_method": "browser_download",
+      "profiles": ["candidate"],
+      "mandatory_artifact_roles": [
+        "reexported_loose_bundle_zip",
+        "cli_edited_mpd",
+        "screenshot_loose_verified_inspect",
+        "screenshot_legacy_v30_inspect",
+        "screenshot_mismatched_companion_rejected",
+        "screenshot_cli_edited_reopened"
+      ],
+      "requires_human_review": false,
+      "responsible_reviewer_role": "Studio QA",
+      "related_findings": []
+    },
+    {
+      "scenario_id": "accessibility.framing-clocks-and-keyboard-walk",
+      "starter_card": null,
+      "priority": "P1",
+      "title": "Cold vs warm open/build latency baselines, 4 clocks, and keyboard-only Open -> Build -> Save & error-dismissal focus return",
+      "prerequisite": "Cold browser context followed by warm browser context at target viewport width.",
+      "user_action": "Measure action -> first_drawable_ms -> complete_frame_ms -> usable_save_ms + 4 clocks for cold vs warm open; then using keyboard only (Tab, Enter, Space, Escape — zero mouse clicks) trigger rejected Open error, dismiss via keyboard and verify focus returns to Open model button, submit Build via keyboard, and trigger Save via keyboard while confirming role=status / role=alert announcements.",
+      "required_assertions": [
+        "cold_and_warm_latency_metrics_and_four_clocks_recorded",
+        "keyboard_only_error_dismiss_returns_focus_to_trigger",
+        "keyboard_only_build_and_save_complete_without_pointer",
+        "accessible_live_regions_present_and_reachable_at_viewport"
+      ],
+      "allowed_terminal_outcomes": ["SUCCEEDED", "CERTIFIED_PARTIAL"],
+      "applicable_environments": ["local_packaged"],
+      "default_evidence_method": "browser_download",
+      "profiles": ["candidate"],
+      "mandatory_artifact_roles": [
+        "latency_and_a11y_metrics_json",
+        "screenshot_keyboard_focus_returned",
+        "saved_mpd_keyboard_only"
+      ],
+      "requires_human_review": false,
+      "responsible_reviewer_role": "Studio QA",
+      "related_findings": []
+    },
+    {
+      "scenario_id": "recognition.stimulus-chirality-and-pack-hygiene",
+      "starter_card": "recognition",
+      "priority": "P2",
+      "title": "Untouched Studio canvas vs rotatable WebGL & static starting-view chirality landmark check, occluded orbit reveal, and blinded Stage 1/2 export",
+      "prerequisite": "Asymmetric chiral fixture + airplane_tabletop_87.mpd + occluded rear red marker assembly.",
+      "user_action": "Render asymmetric probe and 87-pc airplane in live Studio viewport canvas, compare asymmetric red/white pixel centroids directly against untouched Studio canvas image as well as rotatable WebGL and unbadged static starting PNG, verify 215->35 deg orbit exposes occluded rear red brick, verify Stage 1 lock before Stage 2 reveal, and export labelled SCRIPTED_HARNESS_VALIDATION trial JSON.",
+      "required_assertions": [
+        "untouched_studio_canvas_chirality_matches_static_and_rotatable",
+        "exact_threejs_ndc_landmark_parity",
+        "zero_prelock_semantic_hints_and_zero_network_requests",
+        "occluded_rear_marker_exposed_by_orbit",
+        "stage1_locked_before_stage2_and_labelled_scripted_origin"
+      ],
+      "allowed_terminal_outcomes": ["NONE"],
+      "applicable_environments": ["local_packaged"],
+      "default_evidence_method": "browser_download",
+      "profiles": ["pr", "candidate"],
+      "mandatory_artifact_roles": [
+        "screenshot_studio_untouched_airplane",
+        "screenshot_trial_webgl_start",
+        "screenshot_static_starting_view",
+        "screenshot_occluded_front",
+        "screenshot_occluded_rear",
+        "blinded_trial_response"
+      ],
+      "requires_human_review": true,
+      "responsible_reviewer_role": "UX Moderator",
+      "related_findings": ["UAT-007"]
+    },
+    {
+      "scenario_id": "deployed.disposable-hosted-smoke",
+      "starter_card": null,
+      "priority": "P0",
+      "title": "Disposable hosted Studio origin qualification verifying /api/health build/UI/kernel digests, auth, build, save, and reopen",
+      "prerequisite": "Configured external deployed Studio HTTPS origin with disposable test session and UAT_STUDIO_TOKEN.",
+      "user_action": "Preflight /api/health on deployed origin to reconcile version, kernel_version, and static_ui_index_sha256 with candidate build; unlock session, open pinned 87-pc MPD, build compact model, download verified bundle, and reopen in fresh session.",
+      "required_assertions": [
+        "deployed_health_identity_matches_candidate_digest",
+        "hosted_auth_zero_prelogin_leaks",
+        "hosted_build_download_and_reopen_verified"
+      ],
+      "allowed_terminal_outcomes": ["SUCCEEDED", "CERTIFIED_PARTIAL"],
+      "applicable_environments": ["deployed_hosted"],
+      "default_evidence_method": "hosted_session",
+      "profiles": ["deployed"],
+      "mandatory_artifact_roles": ["worksheet", "screenshot", "saved_bundle_zip"],
+      "requires_human_review": true,
+      "responsible_reviewer_role": "Deployment Operator",
+      "related_findings": ["UAT-006", "UAT-012"]
+    },
+    {
+      "scenario_id": "study.first-time-usability",
+      "starter_card": "usability",
+      "priority": "P2",
+      "title": "Moderated 5-task first-time usability study (>=8 participants across 2 cohorts, 85% unassisted threshold)",
+      "prerequisite": "Operator-approved candidate build and >=8 recruited first-time participants split across cohorts.",
+      "user_action": "Administer the 5 uncoached task prompts from docs/assessments/usability-study-protocol.md, recording completion time, wrong turns, assistance, and verbatim quotes per participant code.",
+      "required_assertions": [
+        "minimum_eight_participants_across_two_cohorts",
+        "per_task_completion_and_wrong_turns_tabulated"
+      ],
+      "allowed_terminal_outcomes": ["NONE"],
+      "applicable_environments": ["moderated_session"],
+      "default_evidence_method": "moderated_study",
+      "profiles": ["moderated"],
+      "mandatory_artifact_roles": ["worksheet", "study_log"],
+      "requires_human_review": true,
+      "responsible_reviewer_role": "UX Moderator",
+      "related_findings": []
+    },
+    {
+      "scenario_id": "study.blinded-recognition",
+      "starter_card": "recognition",
+      "priority": "P2",
+      "title": "Moderated between-subjects blinded human recognition study (STATIC_STARTING_VIEW vs ROTATABLE_WEBGL)",
+      "prerequisite": "Operator-signed visual fidelity on candidate blinded stimulus pack (pack_sha256 pinned) and recruited human participants.",
+      "user_action": "Randomly assign each participant to exactly one viewing condition, lock spontaneous Stage 1 naming before Stage 2 category reveal, and ingest HUMAN_PARTICIPANT responses through score_blinded_responses.py.",
+      "required_assertions": [
+        "visual_fidelity_accepted_prior_to_recruitment",
+        "single_assigned_condition_per_participant",
+        "pack_sha256_verified_and_zero_synthetic_rows_in_denominator"
+      ],
+      "allowed_terminal_outcomes": ["NONE"],
+      "applicable_environments": ["moderated_session"],
+      "default_evidence_method": "moderated_study",
+      "profiles": ["moderated"],
+      "mandatory_artifact_roles": ["worksheet", "study_log"],
+      "requires_human_review": true,
+      "responsible_reviewer_role": "UX Moderator",
+      "related_findings": ["UAT-007"]
+    }
+  ]
+}

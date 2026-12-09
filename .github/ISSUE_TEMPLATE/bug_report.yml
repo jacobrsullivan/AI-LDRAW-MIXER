@@ -1,0 +1,31 @@
+name: Bug Report
+description: Report a reproducible bug in the AI-LDRAW-MIXER CLI, Studio UI, or verifier
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to file a bug report! Please do **not** report security vulnerabilities here — see `SECURITY.md`.
+  - type: input
+    id: version
+    attributes:
+      label: Version & Environment
+      description: Output of `ai-ldraw-mixer --help` / `/api/health`, OS, Python version, and browser (if Studio UI).
+      placeholder: "v0.8.1, macOS 15 arm64 / Ubuntu 24.04 x86_64, Python 3.12, Chromium"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      description: Exact CLI command, prompt, inventory preset/file, or Studio UI actions.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs. Observed Behavior
+      description: Include terminal JSON output, stopping_reason, or console error messages (scrub any local tokens or personal paths).
+    validations:
+      required: true

@@ -1,0 +1,9 @@
+{
+  "colored_counts": {
+    "3005:71": 80,
+    "3005:72": 40
+  },
+  "description": "1x1 bricks only (zero >=2-stud bridging parts; wide unsupported arches impossible).",
+  "preset_id": "adversarial-no-beams",
+  "total_pieces": 120
+}

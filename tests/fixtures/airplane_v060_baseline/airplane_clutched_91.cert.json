@@ -1,0 +1,6602 @@
+{
+  "schema_version": "1.1.0",
+  "catalog_sha256": "0e78d354627e90f6af5c1b0c827eae80ed514b7f744458878d3af9d99b0a8681",
+  "target_sha256": "no_target",
+  "assembly_mode": "cubic_ldu",
+  "foundation_policy": "clutched_baseplate",
+  "support_policy": "none",
+  "inventory_spec": null,
+  "placed_parts": [
+    {
+      "instance_id": 0,
+      "part_id": "3006",
+      "rot_id": 0,
+      "pos": [
+        110,
+        50,
+        0
+      ],
+      "is_grounded": true,
+      "color_id": 71
+    },
+    {
+      "instance_id": 1,
+      "part_id": "3006",
+      "rot_id": 0,
+      "pos": [
+        150,
+        50,
+        0
+      ],
+      "is_grounded": true,
+      "color_id": 15
+    },
+    {
+      "instance_id": 2,
+      "part_id": "3005",
+      "rot_id": 0,
+      "pos": [
+        10,
+        90,
+        0
+      ],
+      "is_grounded": true,
+      "color_id": 7
+    },
+    {
+      "instance_id": 3,
+      "part_id": "3005",
+      "rot_id": 0,
+      "pos": [
+        250,
+        90,
+        0
+      ],
+      "is_grounded": true,
+      "color_id": 7
+    },
+    {
+      "instance_id": 4,
+      "part_id": "3024",
+      "rot_id": 0,
+      "pos": [
+        170,
+        90,
+        24
+      ],
+      "is_grounded": false,
+      "color_id": 71
+    },
+    {
+      "instance_id": 5,
+      "part_id": "3020",
+      "rot_id": 9,
+      "pos": [
+        170,
+        150,
+        24
+      ],
+      "is_grounded": false,
+      "color_id": 15
+    },
+    {
+      "instance_id": 6,
+      "part_id": "3020",
+      "rot_id": 9,
+      "pos": [
+        170,
+        190,
+        24
+      ],
+      "is_grounded": false,
+      "color_id": 71
+    },
+    {
+      "instance_id": 7,
+      "part_id": "3034",
+      "rot_id": 9,
+      "pos": [
+        150,
+        110,
+        24
+      ],
+      "is_grounded": false,
+      "color_id": 15
+    },
+    {
+      "instance_id": 8,
+      "part_id": "3034",
+      "rot_id": 9,
+      "pos": [
+        150,
+        70,
+        24
+      ],
+      "is_grounded": false,
+      "color_id": 15
+    },
+    {
+      "instance_id": 9,
+      "part_id": "3795",
+      "rot_id": 9,
+      "pos": [
+        270,
+        110,
+        24
+      ],
+      "is_grounded": false,
+      "color_id": 15
+    },
+    {
+      "instance_id": 10,
+      "part_id": "3710",
+      "rot_id": 0,
+      "pos": [
+        170,
+        10,
+        24
+      ],
+      "is_grounded": false,
+      "color_id": 15
+    },
+    {
+      "instance_id": 11,
+      "part_id": "3020",
+      "rot_id": 9,
+      "pos": [
+        250,
+        70,
+        24
+      ],
+      "is_grounded": false,
+      "color_id": 15
+    },
+    {
+      "instance_id": 12,
+      "part_id": "3023",
+      "rot_id": 0,
+      "pos": [
+        110,
+        30,
+        24
+      ],
+      "is_grounded": false,
+      "color_id": 15
+    },
+    {
+      "instance_id": 13,
+      "part_id": "3020",
+      "rot_id": 9,
+      "pos": [
+        170,
+        230,
+        24
+      ],
+      "is_grounded": false,
+      "color_id": 15
+    },
+    {
+      "instance_id": 14,
+      "part_id": "3023",
+      "rot_id": 0,
+      "pos": [
+        130,
+        30,
+        24
+      ],
+      "is_grounded": false,
+      "color_id": 15
+    },
+    {
+      "instance_id": 15,
+      "part_id": "3023",
+      "rot_id": 0,
+      "pos": [
+        150,
+        30,
+        24
+      ],
+      "is_grounded": false,
+      "color_id": 15
+    },
+    {
+      "instance_id": 16,
+      "part_id": "30414",
+      "rot_id": 10,
+      "pos": [
+        110,
+        30,
+        32
+      ],
+      "is_grounded": false,
+      "color_id": 72
+    },
+    {
+      "instance_id": 17,
+      "part_id": "3004",
+      "rot_id": 0,
+      "pos": [
+        30,
+        90,
+        32
+      ],
+      "is_grounded": false,
+      "color_id": 72
+    },
+    {
+      "instance_id": 18,
+      "part_id": "3004",
+      "rot_id": 0,
+      "pos": [
+        50,
+        90,
+        32
+      ],
+      "is_grounded": false,
+      "color_id": 72
+    },
+    {
+      "instance_id": 19,
+      "part_id": "3006",
+      "rot_id": 0,
+      "pos": [
+        110,
+        50,
+        32
+      ],
+      "is_grounded": false,
+      "color_id": 72
+    },
+    {
+      "instance_id": 20,
+      "part_id": "3010",
+      "rot_id": 9,
+      "pos": [
+        170,
+        250,
+        32
+      ],
+      "is_grounded": false,
+      "color_id": 71
+    },
+    {
+      "instance_id": 21,
+      "part_id": "3006",
+      "rot_id": 0,
+      "pos": [
+        150,
+        50,
+        32
+      ],
+      "is_grounded": false,
+      "color_id": 72
+    },
+    {
+      "instance_id": 22,
+      "part_id": "3004",
+      "rot_id": 0,
+      "pos": [
+        230,
+        90,
+        32
+      ],
+      "is_grounded": false,
+      "color_id": 72
+    },
+    {
+      "instance_id": 23,
+      "part_id": "3004",
+      "rot_id": 0,
+      "pos": [
+        250,
+        90,
+        32
+      ],
+      "is_grounded": false,
+      "color_id": 72
+    },
+    {
+      "instance_id": 24,
+      "part_id": "3710",
+      "rot_id": 0,
+      "pos": [
+        10,
+        70,
+        32
+      ],
+      "is_grounded": false,
+      "color_id": 7
+    },
+    {
+      "instance_id": 25,
+      "part_id": "3710",
+      "rot_id": 9,
+      "pos": [
+        90,
+        70,
+        32
+      ],
+      "is_grounded": false,
+      "color_id": 7
+    },
+    {
+      "instance_id": 26,
+      "part_id": "3710",
+      "rot_id": 9,
+      "pos": [
+        90,
+        130,
+        32
+      ],
+      "is_grounded": false,
+      "color_id": 7
+    },
+    {
+      "instance_id": 27,
+      "part_id": "3023",
+      "rot_id": 0,
+      "pos": [
+        70,
+        90,
+        32
+      ],
+      "is_grounded": false,
+      "color_id": 7
+    },
+    {
+      "instance_id": 28,
+      "part_id": "3023",
+      "rot_id": 0,
+      "pos": [
+        90,
+        90,
+        32
+      ],
+      "is_grounded": false,
+      "color_id": 71
+    },
+    {
+      "instance_id": 29,
+      "part_id": "3020",
+      "rot_id": 0,
+      "pos": [
+        190,
+        70,
+        32
+      ],
+      "is_grounded": false,
+      "color_id": 7
+    },
+    {
+      "instance_id": 30,
+      "part_id": "3023",
+      "rot_id": 9,
+      "pos": [
+        250,
+        70,
+        32
+      ],
+      "is_grounded": false,
+      "color_id": 7
+    },
+    {
+      "instance_id": 31,
+      "part_id": "3023",
+      "rot_id": 9,
+      "pos": [
+        250,
+        130,
+        32
+      ],
+      "is_grounded": false,
+      "color_id": 7
+    },
+    {
+      "instance_id": 32,
+      "part_id": "3710",
+      "rot_id": 0,
+      "pos": [
+        270,
+        70,
+        32
+      ],
+      "is_grounded": false,
+      "color_id": 7
+    },
+    {
+      "instance_id": 33,
+      "part_id": "3710",
+      "rot_id": 9,
+      "pos": [
+        70,
+        70,
+        40
+      ],
+      "is_grounded": false,
+      "color_id": 72
+    },
+    {
+      "instance_id": 34,
+      "part_id": "3710",
+      "rot_id": 0,
+      "pos": [
+        90,
+        70,
+        40
+      ],
+      "is_grounded": false,
+      "color_id": 72
+    },
+    {
+      "instance_id": 35,
+      "part_id": "3020",
+      "rot_id": 0,
+      "pos": [
+        190,
+        70,
+        40
+      ],
+      "is_grounded": false,
+      "color_id": 72
+    },
+    {
+      "instance_id": 36,
+      "part_id": "3023",
+      "rot_id": 9,
+      "pos": [
+        250,
+        70,
+        40
+      ],
+      "is_grounded": false,
+      "color_id": 72
+    },
+    {
+      "instance_id": 37,
+      "part_id": "3710",
+      "rot_id": 0,
+      "pos": [
+        270,
+        70,
+        40
+      ],
+      "is_grounded": false,
+      "color_id": 72
+    },
+    {
+      "instance_id": 38,
+      "part_id": "3023",
+      "rot_id": 0,
+      "pos": [
+        10,
+        90,
+        40
+      ],
+      "is_grounded": false,
+      "color_id": 72
+    },
+    {
+      "instance_id": 39,
+      "part_id": "3023",
+      "rot_id": 0,
+      "pos": [
+        70,
+        90,
+        40
+      ],
+      "is_grounded": false,
+      "color_id": 72
+    },
+    {
+      "instance_id": 40,
+      "part_id": "3710",
+      "rot_id": 9,
+      "pos": [
+        70,
+        130,
+        40
+      ],
+      "is_grounded": false,
+      "color_id": 72
+    },
+    {
+      "instance_id": 41,
+      "part_id": "3023",
+      "rot_id": 9,
+      "pos": [
+        250,
+        130,
+        40
+      ],
+      "is_grounded": false,
+      "color_id": 72
+    },
+    {
+      "instance_id": 42,
+      "part_id": "3005",
+      "rot_id": 0,
+      "pos": [
+        170,
+        70,
+        56
+      ],
+      "is_grounded": false,
+      "color_id": 71
+    },
+    {
+      "instance_id": 43,
+      "part_id": "3004",
+      "rot_id": 9,
+      "pos": [
+        50,
+        90,
+        56
+      ],
+      "is_grounded": false,
+      "color_id": 71
+    },
+    {
+      "instance_id": 44,
+      "part_id": "3005",
+      "rot_id": 0,
+      "pos": [
+        130,
+        90,
+        56
+      ],
+      "is_grounded": false,
+      "color_id": 15
+    },
+    {
+      "instance_id": 45,
+      "part_id": "3004",
+      "rot_id": 9,
+      "pos": [
+        250,
+        90,
+        56
+      ],
+      "is_grounded": false,
+      "color_id": 71
+    },
+    {
+      "instance_id": 46,
+      "part_id": "3004",
+      "rot_id": 9,
+      "pos": [
+        50,
+        110,
+        56
+      ],
+      "is_grounded": false,
+      "color_id": 71
+    },
+    {
+      "instance_id": 47,
+      "part_id": "3004",
+      "rot_id": 9,
+      "pos": [
+        250,
+        110,
+        56
+      ],
+      "is_grounded": false,
+      "color_id": 71
+    },
+    {
+      "instance_id": 48,
+      "part_id": "3004",
+      "rot_id": 9,
+      "pos": [
+        150,
+        230,
+        56
+      ],
+      "is_grounded": false,
+      "color_id": 7
+    },
+    {
+      "instance_id": 49,
+      "part_id": "3004",
+      "rot_id": 9,
+      "pos": [
+        150,
+        250,
+        56
+      ],
+      "is_grounded": false,
+      "color_id": 72
+    },
+    {
+      "instance_id": 50,
+      "part_id": "4477",
+      "rot_id": 0,
+      "pos": [
+        110,
+        30,
+        56
+      ],
+      "is_grounded": false,
+      "color_id": 71
+    },
+    {
+      "instance_id": 51,
+      "part_id": "3023",
+      "rot_id": 9,
+      "pos": [
+        150,
+        30,
+        56
+      ],
+      "is_grounded": false,
+      "color_id": 7
+    },
+    {
+      "instance_id": 52,
+      "part_id": "3023",
+      "rot_id": 0,
+      "pos": [
+        170,
+        30,
+        56
+      ],
+      "is_grounded": false,
+      "color_id": 71
+    },
+    {
+      "instance_id": 53,
+      "part_id": "3023",
+      "rot_id": 9,
+      "pos": [
+        150,
+        50,
+        56
+      ],
+      "is_grounded": false,
+      "color_id": 7
+    },
+    {
+      "instance_id": 54,
+      "part_id": "3023",
+      "rot_id": 9,
+      "pos": [
+        150,
+        70,
+        56
+      ],
+      "is_grounded": false,
+      "color_id": 15
+    },
+    {
+      "instance_id": 55,
+      "part_id": "3795",
+      "rot_id": 0,
+      "pos": [
+        150,
+        90,
+        56
+      ],
+      "is_grounded": false,
+      "color_id": 71
+    },
+    {
+      "instance_id": 56,
+      "part_id": "3666",
+      "rot_id": 0,
+      "pos": [
+        130,
+        110,
+        56
+      ],
+      "is_grounded": false,
+      "color_id": 71
+    },
+    {
+      "instance_id": 57,
+      "part_id": "3023",
+      "rot_id": 9,
+      "pos": [
+        170,
+        210,
+        56
+      ],
+      "is_grounded": false,
+      "color_id": 7
+    },
+    {
+      "instance_id": 58,
+      "part_id": "3023",
+      "rot_id": 0,
+      "pos": [
+        110,
+        230,
+        56
+      ],
+      "is_grounded": false,
+      "color_id": 7
+    },
+    {
+      "instance_id": 59,
+      "part_id": "3023",
+      "rot_id": 0,
+      "pos": [
+        170,
+        230,
+        56
+      ],
+      "is_grounded": false,
+      "color_id": 7
+    },
+    {
+      "instance_id": 60,
+      "part_id": "85984",
+      "rot_id": 10,
+      "pos": [
+        130,
+        210,
+        64
+      ],
+      "is_grounded": false,
+      "color_id": 72
+    },
+    {
+      "instance_id": 61,
+      "part_id": "4477",
+      "rot_id": 0,
+      "pos": [
+        110,
+        30,
+        64
+      ],
+      "is_grounded": false,
+      "color_id": 72
+    },
+    {
+      "instance_id": 62,
+      "part_id": "3023",
+      "rot_id": 0,
+      "pos": [
+        110,
+        230,
+        64
+      ],
+      "is_grounded": false,
+      "color_id": 72
+    },
+    {
+      "instance_id": 63,
+      "part_id": "3023",
+      "rot_id": 0,
+      "pos": [
+        130,
+        30,
+        64
+      ],
+      "is_grounded": false,
+      "color_id": 71
+    },
+    {
+      "instance_id": 64,
+      "part_id": "3023",
+      "rot_id": 9,
+      "pos": [
+        150,
+        70,
+        64
+      ],
+      "is_grounded": false,
+      "color_id": 15
+    },
+    {
+      "instance_id": 65,
+      "part_id": "3020",
+      "rot_id": 0,
+      "pos": [
+        130,
+        110,
+        64
+      ],
+      "is_grounded": false,
+      "color_id": 15
+    },
+    {
+      "instance_id": 66,
+      "part_id": "3023",
+      "rot_id": 9,
+      "pos": [
+        150,
+        190,
+        64
+      ],
+      "is_grounded": false,
+      "color_id": 72
+    },
+    {
+      "instance_id": 67,
+      "part_id": "3023",
+      "rot_id": 0,
+      "pos": [
+        150,
+        30,
+        64
+      ],
+      "is_grounded": false,
+      "color_id": 71
+    },
+    {
+      "instance_id": 68,
+      "part_id": "3023",
+      "rot_id": 9,
+      "pos": [
+        170,
+        90,
+        64
+      ],
+      "is_grounded": false,
+      "color_id": 15
+    },
+    {
+      "instance_id": 69,
+      "part_id": "3023",
+      "rot_id": 0,
+      "pos": [
+        170,
+        30,
+        64
+      ],
+      "is_grounded": false,
+      "color_id": 72
+    },
+    {
+      "instance_id": 70,
+      "part_id": "3460",
+      "rot_id": 0,
+      "pos": [
+        170,
+        110,
+        64
+      ],
+      "is_grounded": false,
+      "color_id": 72
+    },
+    {
+      "instance_id": 71,
+      "part_id": "3004",
+      "rot_id": 0,
+      "pos": [
+        30,
+        90,
+        80
+      ],
+      "is_grounded": false,
+      "color_id": 15
+    },
+    {
+      "instance_id": 72,
+      "part_id": "3004",
+      "rot_id": 0,
+      "pos": [
+        50,
+        90,
+        80
+      ],
+      "is_grounded": false,
+      "color_id": 15
+    },
+    {
+      "instance_id": 73,
+      "part_id": "3005",
+      "rot_id": 0,
+      "pos": [
+        130,
+        90,
+        80
+      ],
+      "is_grounded": false,
+      "color_id": 15
+    },
+    {
+      "instance_id": 74,
+      "part_id": "3005",
+      "rot_id": 0,
+      "pos": [
+        170,
+        70,
+        80
+      ],
+      "is_grounded": false,
+      "color_id": 15
+    },
+    {
+      "instance_id": 75,
+      "part_id": "3004",
+      "rot_id": 0,
+      "pos": [
+        230,
+        90,
+        80
+      ],
+      "is_grounded": false,
+      "color_id": 15
+    },
+    {
+      "instance_id": 76,
+      "part_id": "3004",
+      "rot_id": 0,
+      "pos": [
+        250,
+        90,
+        80
+      ],
+      "is_grounded": false,
+      "color_id": 15
+    },
+    {
+      "instance_id": 77,
+      "part_id": "3023",
+      "rot_id": 0,
+      "pos": [
+        130,
+        230,
+        80
+      ],
+      "is_grounded": false,
+      "color_id": 7
+    },
+    {
+      "instance_id": 78,
+      "part_id": "3023",
+      "rot_id": 0,
+      "pos": [
+        150,
+        230,
+        80
+      ],
+      "is_grounded": false,
+      "color_id": 7
+    },
+    {
+      "instance_id": 79,
+      "part_id": "3023",
+      "rot_id": 9,
+      "pos": [
+        150,
+        230,
+        88
+      ],
+      "is_grounded": false,
+      "color_id": 7
+    },
+    {
+      "instance_id": 80,
+      "part_id": "3023",
+      "rot_id": 9,
+      "pos": [
+        150,
+        250,
+        88
+      ],
+      "is_grounded": false,
+      "color_id": 7
+    },
+    {
+      "instance_id": 81,
+      "part_id": "85984",
+      "rot_id": 10,
+      "pos": [
+        130,
+        250,
+        96
+      ],
+      "is_grounded": false,
+      "color_id": 7
+    },
+    {
+      "instance_id": 82,
+      "part_id": "3034",
+      "rot_id": 9,
+      "pos": [
+        150,
+        70,
+        104
+      ],
+      "is_grounded": false,
+      "color_id": 15
+    },
+    {
+      "instance_id": 83,
+      "part_id": "3795",
+      "rot_id": 9,
+      "pos": [
+        270,
+        70,
+        104
+      ],
+      "is_grounded": false,
+      "color_id": 15
+    },
+    {
+      "instance_id": 84,
+      "part_id": "3034",
+      "rot_id": 9,
+      "pos": [
+        150,
+        110,
+        104
+      ],
+      "is_grounded": false,
+      "color_id": 15
+    },
+    {
+      "instance_id": 85,
+      "part_id": "3795",
+      "rot_id": 9,
+      "pos": [
+        270,
+        110,
+        104
+      ],
+      "is_grounded": false,
+      "color_id": 15
+    },
+    {
+      "instance_id": 86,
+      "part_id": "3034",
+      "rot_id": 9,
+      "pos": [
+        150,
+        70,
+        112
+      ],
+      "is_grounded": false,
+      "color_id": 15
+    },
+    {
+      "instance_id": 87,
+      "part_id": "3034",
+      "rot_id": 9,
+      "pos": [
+        150,
+        110,
+        112
+      ],
+      "is_grounded": false,
+      "color_id": 15
+    },
+    {
+      "instance_id": 88,
+      "part_id": "3795",
+      "rot_id": 9,
+      "pos": [
+        270,
+        70,
+        112
+      ],
+      "is_grounded": false,
+      "color_id": 15
+    },
+    {
+      "instance_id": 89,
+      "part_id": "3795",
+      "rot_id": 9,
+      "pos": [
+        270,
+        110,
+        112
+      ],
+      "is_grounded": false,
+      "color_id": 15
+    },
+    {
+      "instance_id": 90,
+      "part_id": "3957b",
+      "rot_id": 9,
+      "pos": [
+        110,
+        70,
+        120
+      ],
+      "is_grounded": false,
+      "color_id": 15
+    }
+  ],
+  "execution_operations": [
+    {
+      "op_type": "PLACE_PART",
+      "instance_ids": [
+        0
+      ],
+      "part_id": "3006",
+      "rot_id": 0,
+      "pos": [
+        110,
+        50,
+        0
+      ],
+      "is_grounded": true,
+      "color_id": 71,
+      "temp_support_tag": "",
+      "gravity_unit": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "subtrace": []
+    },
+    {
+      "op_type": "PLACE_PART",
+      "instance_ids": [
+        1
+      ],
+      "part_id": "3006",
+      "rot_id": 0,
+      "pos": [
+        150,
+        50,
+        0
+      ],
+      "is_grounded": true,
+      "color_id": 15,
+      "temp_support_tag": "",
+      "gravity_unit": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "subtrace": []
+    },
+    {
+      "op_type": "PLACE_PART",
+      "instance_ids": [
+        2
+      ],
+      "part_id": "3005",
+      "rot_id": 0,
+      "pos": [
+        10,
+        90,
+        0
+      ],
+      "is_grounded": true,
+      "color_id": 7,
+      "temp_support_tag": "",
+      "gravity_unit": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "subtrace": []
+    },
+    {
+      "op_type": "PLACE_PART",
+      "instance_ids": [
+        3
+      ],
+      "part_id": "3005",
+      "rot_id": 0,
+      "pos": [
+        250,
+        90,
+        0
+      ],
+      "is_grounded": true,
+      "color_id": 7,
+      "temp_support_tag": "",
+      "gravity_unit": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "subtrace": []
+    },
+    {
+      "op_type": "PLACE_PART",
+      "instance_ids": [
+        4
+      ],
+      "part_id": "3024",
+      "rot_id": 0,
+      "pos": [
+        170,
+        90,
+        24
+      ],
+      "is_grounded": false,
+      "color_id": 71,
+      "temp_support_tag": "",
+      "gravity_unit": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "subtrace": []
+    },
+    {
+      "op_type": "PLACE_PART",
+      "instance_ids": [
+        5
+      ],
+      "part_id": "3020",
+      "rot_id": 9,
+      "pos": [
+        170,
+        150,
+        24
+      ],
+      "is_grounded": false,
+      "color_id": 15,
+      "temp_support_tag": "",
+      "gravity_unit": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "subtrace": []
+    },
+    {
+      "op_type": "PLACE_PART",
+      "instance_ids": [
+        6
+      ],
+      "part_id": "3020",
+      "rot_id": 9,
+      "pos": [
+        170,
+        190,
+        24
+      ],
+      "is_grounded": false,
+      "color_id": 71,
+      "temp_support_tag": "",
+      "gravity_unit": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "subtrace": []
+    },
+    {
+      "op_type": "PLACE_PART",
+      "instance_ids": [
+        7
+      ],
+      "part_id": "3034",
+      "rot_id": 9,
+      "pos": [
+        150,
+        110,
+        24
+      ],
+      "is_grounded": false,
+      "color_id": 15,
+      "temp_support_tag": "",
+      "gravity_unit": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "subtrace": []
+    },
+    {
+      "op_type": "PLACE_PART",
+      "instance_ids": [
+        8
+      ],
+      "part_id": "3034",
+      "rot_id": 9,
+      "pos": [
+        150,
+        70,
+        24
+      ],
+      "is_grounded": false,
+      "color_id": 15,
+      "temp_support_tag": "",
+      "gravity_unit": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "subtrace": []
+    },
+    {
+      "op_type": "PLACE_PART",
+      "instance_ids": [
+        9
+      ],
+      "part_id": "3795",
+      "rot_id": 9,
+      "pos": [
+        270,
+        110,
+        24
+      ],
+      "is_grounded": false,
+      "color_id": 15,
+      "temp_support_tag": "",
+      "gravity_unit": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "subtrace": []
+    },
+    {
+      "op_type": "PLACE_PART",
+      "instance_ids": [
+        10
+      ],
+      "part_id": "3710",
+      "rot_id": 0,
+      "pos": [
+        170,
+        10,
+        24
+      ],
+      "is_grounded": false,
+      "color_id": 15,
+      "temp_support_tag": "",
+      "gravity_unit": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "subtrace": []
+    },
+    {
+      "op_type": "PLACE_PART",
+      "instance_ids": [
+        11
+      ],
+      "part_id": "3020",
+      "rot_id": 9,
+      "pos": [
+        250,
+        70,
+        24
+      ],
+      "is_grounded": false,
+      "color_id": 15,
+      "temp_support_tag": "",
+      "gravity_unit": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "subtrace": []
+    },
+    {
+      "op_type": "PLACE_PART",
+      "instance_ids": [
+        12
+      ],
+      "part_id": "3023",
+      "rot_id": 0,
+      "pos": [
+        110,
+        30,
+        24
+      ],
+      "is_grounded": false,
+      "color_id": 15,
+      "temp_support_tag": "",
+      "gravity_unit": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "subtrace": []
+    },
+    {
+      "op_type": "PLACE_PART",
+      "instance_ids": [
+        13
+      ],
+      "part_id": "3020",
+      "rot_id": 9,
+      "pos": [
+        170,
+        230,
+        24
+      ],
+      "is_grounded": false,
+      "color_id": 15,
+      "temp_support_tag": "",
+      "gravity_unit": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "subtrace": []
+    },
+    {
+      "op_type": "PLACE_PART",
+      "instance_ids": [
+        14
+      ],
+      "part_id": "3023",
+      "rot_id": 0,
+      "pos": [
+        130,
+        30,
+        24
+      ],
+      "is_grounded": false,
+      "color_id": 15,
+      "temp_support_tag": "",
+      "gravity_unit": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "subtrace": []
+    },
+    {
+      "op_type": "PLACE_PART",
+      "instance_ids": [
+        15
+      ],
+      "part_id": "3023",
+      "rot_id": 0,
+      "pos": [
+        150,
+        30,
+        24
+      ],
+      "is_grounded": false,
+      "color_id": 15,
+      "temp_support_tag": "",
+      "gravity_unit": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "subtrace": []
+    },
+    {
+      "op_type": "PLACE_PART",
+      "instance_ids": [
+        16
+      ],
+      "part_id": "30414",
+      "rot_id": 10,
+      "pos": [
+        110,
+        30,
+        32
+      ],
+      "is_grounded": false,
+      "color_id": 72,
+      "temp_support_tag": "",
+      "gravity_unit": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "subtrace": []
+    },
+    {
+      "op_type": "PLACE_PART",
+      "instance_ids": [
+        17
+      ],
+      "part_id": "3004",
+      "rot_id": 0,
+      "pos": [
+        30,
+        90,
+        32
+      ],
+      "is_grounded": false,
+      "color_id": 72,
+      "temp_support_tag": "",
+      "gravity_unit": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "subtrace": []
+    },
+    {
+      "op_type": "PLACE_PART",
+      "instance_ids": [
+        18
+      ],
+      "part_id": "3004",
+      "rot_id": 0,
+      "pos": [
+        50,
+        90,
+        32
+      ],
+      "is_grounded": false,
+      "color_id": 72,
+      "temp_support_tag": "",
+      "gravity_unit": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "subtrace": []
+    },
+    {
+      "op_type": "PLACE_PART",
+      "instance_ids": [
+        19
+      ],
+      "part_id": "3006",
+      "rot_id": 0,
+      "pos": [
+        110,
+        50,
+        32
+      ],
+      "is_grounded": false,
+      "color_id": 72,
+      "temp_support_tag": "",
+      "gravity_unit": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "subtrace": []
+    },
+    {
+      "op_type": "PLACE_PART",
+      "instance_ids": [
+        20
+      ],
+      "part_id": "3010",
+      "rot_id": 9,
+      "pos": [
+        170,
+        250,
+        32
+      ],
+      "is_grounded": false,
+      "color_id": 71,
+      "temp_support_tag": "",
+      "gravity_unit": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "subtrace": []
+    },
+    {
+      "op_type": "PLACE_PART",
+      "instance_ids": [
+        21
+      ],
+      "part_id": "3006",
+      "rot_id": 0,
+      "pos": [
+        150,
+        50,
+        32
+      ],
+      "is_grounded": false,
+      "color_id": 72,
+      "temp_support_tag": "",
+      "gravity_unit": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "subtrace": []
+    },
+    {
+      "op_type": "PLACE_PART",
+      "instance_ids": [
+        22
+      ],
+      "part_id": "3004",
+      "rot_id": 0,
+      "pos": [
+        230,
+        90,
+        32
+      ],
+      "is_grounded": false,
+      "color_id": 72,
+      "temp_support_tag": "",
+      "gravity_unit": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "subtrace": []
+    },
+    {
+      "op_type": "PLACE_PART",
+      "instance_ids": [
+        23
+      ],
+      "part_id": "3004",
+      "rot_id": 0,
+      "pos": [
+        250,
+        90,
+        32
+      ],
+      "is_grounded": false,
+      "color_id": 72,
+      "temp_support_tag": "",
+      "gravity_unit": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "subtrace": []
+    },
+    {
+      "op_type": "PLACE_PART",
+      "instance_ids": [
+        24
+      ],
+      "part_id": "3710",
+      "rot_id": 0,
+      "pos": [
+        10,
+        70,
+        32
+      ],
+      "is_grounded": false,
+      "color_id": 7,
+      "temp_support_tag": "",
+      "gravity_unit": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "subtrace": []
+    },
+    {
+      "op_type": "PLACE_PART",
+      "instance_ids": [
+        25
+      ],
+      "part_id": "3710",
+      "rot_id": 9,
+      "pos": [
+        90,
+        70,
+        32
+      ],
+      "is_grounded": false,
+      "color_id": 7,
+      "temp_support_tag": "",
+      "gravity_unit": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "subtrace": []
+    },
+    {
+      "op_type": "PLACE_PART",
+      "instance_ids": [
+        26
+      ],
+      "part_id": "3710",
+      "rot_id": 9,
+      "pos": [
+        90,
+        130,
+        32
+      ],
+      "is_grounded": false,
+      "color_id": 7,
+      "temp_support_tag": "",
+      "gravity_unit": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "subtrace": []
+    },
+    {
+      "op_type": "PLACE_PART",
+      "instance_ids": [
+        27
+      ],
+      "part_id": "3023",
+      "rot_id": 0,
+      "pos": [
+        70,
+        90,
+        32
+      ],
+      "is_grounded": false,
+      "color_id": 7,
+      "temp_support_tag": "",
+      "gravity_unit": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "subtrace": []
+    },
+    {
+      "op_type": "PLACE_PART",
+      "instance_ids": [
+        28
+      ],
+      "part_id": "3023",
+      "rot_id": 0,
+      "pos": [
+        90,
+        90,
+        32
+      ],
+      "is_grounded": false,
+      "color_id": 71,
+      "temp_support_tag": "",
+      "gravity_unit": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "subtrace": []
+    },
+    {
+      "op_type": "PLACE_PART",
+      "instance_ids": [
+        29
+      ],
+      "part_id": "3020",
+      "rot_id": 0,
+      "pos": [
+        190,
+        70,
+        32
+      ],
+      "is_grounded": false,
+      "color_id": 7,
+      "temp_support_tag": "",
+      "gravity_unit": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "subtrace": []
+    },
+    {
+      "op_type": "PLACE_PART",
+      "instance_ids": [
+        30
+      ],
+      "part_id": "3023",
+      "rot_id": 9,
+      "pos": [
+        250,
+        70,
+        32
+      ],
+      "is_grounded": false,
+      "color_id": 7,
+      "temp_support_tag": "",
+      "gravity_unit": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "subtrace": []
+    },
+    {
+      "op_type": "PLACE_PART",
+      "instance_ids": [
+        31
+      ],
+      "part_id": "3023",
+      "rot_id": 9,
+      "pos": [
+        250,
+        130,
+        32
+      ],
+      "is_grounded": false,
+      "color_id": 7,
+      "temp_support_tag": "",
+      "gravity_unit": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "subtrace": []
+    },
+    {
+      "op_type": "PLACE_PART",
+      "instance_ids": [
+        32
+      ],
+      "part_id": "3710",
+      "rot_id": 0,
+      "pos": [
+        270,
+        70,
+        32
+      ],
+      "is_grounded": false,
+      "color_id": 7,
+      "temp_support_tag": "",
+      "gravity_unit": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "subtrace": []
+    },
+    {
+      "op_type": "PLACE_PART",
+      "instance_ids": [
+        33
+      ],
+      "part_id": "3710",
+      "rot_id": 9,
+      "pos": [
+        70,
+        70,
+        40
+      ],
+      "is_grounded": false,
+      "color_id": 72,
+      "temp_support_tag": "",
+      "gravity_unit": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "subtrace": []
+    },
+    {
+      "op_type": "PLACE_PART",
+      "instance_ids": [
+        34
+      ],
+      "part_id": "3710",
+      "rot_id": 0,
+      "pos": [
+        90,
+        70,
+        40
+      ],
+      "is_grounded": false,
+      "color_id": 72,
+      "temp_support_tag": "",
+      "gravity_unit": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "subtrace": []
+    },
+    {
+      "op_type": "PLACE_PART",
+      "instance_ids": [
+        35
+      ],
+      "part_id": "3020",
+      "rot_id": 0,
+      "pos": [
+        190,
+        70,
+        40
+      ],
+      "is_grounded": false,
+      "color_id": 72,
+      "temp_support_tag": "",
+      "gravity_unit": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "subtrace": []
+    },
+    {
+      "op_type": "PLACE_PART",
+      "instance_ids": [
+        36
+      ],
+      "part_id": "3023",
+      "rot_id": 9,
+      "pos": [
+        250,
+        70,
+        40
+      ],
+      "is_grounded": false,
+      "color_id": 72,
+      "temp_support_tag": "",
+      "gravity_unit": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "subtrace": []
+    },
+    {
+      "op_type": "PLACE_PART",
+      "instance_ids": [
+        37
+      ],
+      "part_id": "3710",
+      "rot_id": 0,
+      "pos": [
+        270,
+        70,
+        40
+      ],
+      "is_grounded": false,
+      "color_id": 72,
+      "temp_support_tag": "",
+      "gravity_unit": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "subtrace": []
+    },
+    {
+      "op_type": "PLACE_PART",
+      "instance_ids": [
+        38
+      ],
+      "part_id": "3023",
+      "rot_id": 0,
+      "pos": [
+        10,
+        90,
+        40
+      ],
+      "is_grounded": false,
+      "color_id": 72,
+      "temp_support_tag": "",
+      "gravity_unit": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "subtrace": []
+    },
+    {
+      "op_type": "PLACE_PART",
+      "instance_ids": [
+        39
+      ],
+      "part_id": "3023",
+      "rot_id": 0,
+      "pos": [
+        70,
+        90,
+        40
+      ],
+      "is_grounded": false,
+      "color_id": 72,
+      "temp_support_tag": "",
+      "gravity_unit": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "subtrace": []
+    },
+    {
+      "op_type": "PLACE_PART",
+      "instance_ids": [
+        40
+      ],
+      "part_id": "3710",
+      "rot_id": 9,
+      "pos": [
+        70,
+        130,
+        40
+      ],
+      "is_grounded": false,
+      "color_id": 72,
+      "temp_support_tag": "",
+      "gravity_unit": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "subtrace": []
+    },
+    {
+      "op_type": "PLACE_PART",
+      "instance_ids": [
+        41
+      ],
+      "part_id": "3023",
+      "rot_id": 9,
+      "pos": [
+        250,
+        130,
+        40
+      ],
+      "is_grounded": false,
+      "color_id": 72,
+      "temp_support_tag": "",
+      "gravity_unit": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "subtrace": []
+    },
+    {
+      "op_type": "PLACE_PART",
+      "instance_ids": [
+        42
+      ],
+      "part_id": "3005",
+      "rot_id": 0,
+      "pos": [
+        170,
+        70,
+        56
+      ],
+      "is_grounded": false,
+      "color_id": 71,
+      "temp_support_tag": "",
+      "gravity_unit": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "subtrace": []
+    },
+    {
+      "op_type": "PLACE_PART",
+      "instance_ids": [
+        43
+      ],
+      "part_id": "3004",
+      "rot_id": 9,
+      "pos": [
+        50,
+        90,
+        56
+      ],
+      "is_grounded": false,
+      "color_id": 71,
+      "temp_support_tag": "",
+      "gravity_unit": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "subtrace": []
+    },
+    {
+      "op_type": "PLACE_PART",
+      "instance_ids": [
+        44
+      ],
+      "part_id": "3005",
+      "rot_id": 0,
+      "pos": [
+        130,
+        90,
+        56
+      ],
+      "is_grounded": false,
+      "color_id": 15,
+      "temp_support_tag": "",
+      "gravity_unit": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "subtrace": []
+    },
+    {
+      "op_type": "PLACE_PART",
+      "instance_ids": [
+        45
+      ],
+      "part_id": "3004",
+      "rot_id": 9,
+      "pos": [
+        250,
+        90,
+        56
+      ],
+      "is_grounded": false,
+      "color_id": 71,
+      "temp_support_tag": "",
+      "gravity_unit": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "subtrace": []
+    },
+    {
+      "op_type": "PLACE_PART",
+      "instance_ids": [
+        46
+      ],
+      "part_id": "3004",
+      "rot_id": 9,
+      "pos": [
+        50,
+        110,
+        56
+      ],
+      "is_grounded": false,
+      "color_id": 71,
+      "temp_support_tag": "",
+      "gravity_unit": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "subtrace": []
+    },
+    {
+      "op_type": "PLACE_PART",
+      "instance_ids": [
+        47
+      ],
+      "part_id": "3004",
+      "rot_id": 9,
+      "pos": [
+        250,
+        110,
+        56
+      ],
+      "is_grounded": false,
+      "color_id": 71,
+      "temp_support_tag": "",
+      "gravity_unit": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "subtrace": []
+    },
+    {
+      "op_type": "PLACE_PART",
+      "instance_ids": [
+        48
+      ],
+      "part_id": "3004",
+      "rot_id": 9,
+      "pos": [
+        150,
+        230,
+        56
+      ],
+      "is_grounded": false,
+      "color_id": 7,
+      "temp_support_tag": "",
+      "gravity_unit": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "subtrace": []
+    },
+    {
+      "op_type": "PLACE_PART",
+      "instance_ids": [
+        49
+      ],
+      "part_id": "3004",
+      "rot_id": 9,
+      "pos": [
+        150,
+        250,
+        56
+      ],
+      "is_grounded": false,
+      "color_id": 72,
+      "temp_support_tag": "",
+      "gravity_unit": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "subtrace": []
+    },
+    {
+      "op_type": "PLACE_PART",
+      "instance_ids": [
+        50
+      ],
+      "part_id": "4477",
+      "rot_id": 0,
+      "pos": [
+        110,
+        30,
+        56
+      ],
+      "is_grounded": false,
+      "color_id": 71,
+      "temp_support_tag": "",
+      "gravity_unit": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "subtrace": []
+    },
+    {
+      "op_type": "PLACE_PART",
+      "instance_ids": [
+        51
+      ],
+      "part_id": "3023",
+      "rot_id": 9,
+      "pos": [
+        150,
+        30,
+        56
+      ],
+      "is_grounded": false,
+      "color_id": 7,
+      "temp_support_tag": "",
+      "gravity_unit": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "subtrace": []
+    },
+    {
+      "op_type": "PLACE_PART",
+      "instance_ids": [
+        52
+      ],
+      "part_id": "3023",
+      "rot_id": 0,
+      "pos": [
+        170,
+        30,
+        56
+      ],
+      "is_grounded": false,
+      "color_id": 71,
+      "temp_support_tag": "",
+      "gravity_unit": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "subtrace": []
+    },
+    {
+      "op_type": "PLACE_PART",
+      "instance_ids": [
+        53
+      ],
+      "part_id": "3023",
+      "rot_id": 9,
+      "pos": [
+        150,
+        50,
+        56
+      ],
+      "is_grounded": false,
+      "color_id": 7,
+      "temp_support_tag": "",
+      "gravity_unit": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "subtrace": []
+    },
+    {
+      "op_type": "PLACE_PART",
+      "instance_ids": [
+        54
+      ],
+      "part_id": "3023",
+      "rot_id": 9,
+      "pos": [
+        150,
+        70,
+        56
+      ],
+      "is_grounded": false,
+      "color_id": 15,
+      "temp_support_tag": "",
+      "gravity_unit": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "subtrace": []
+    },
+    {
+      "op_type": "PLACE_PART",
+      "instance_ids": [
+        55
+      ],
+      "part_id": "3795",
+      "rot_id": 0,
+      "pos": [
+        150,
+        90,
+        56
+      ],
+      "is_grounded": false,
+      "color_id": 71,
+      "temp_support_tag": "",
+      "gravity_unit": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "subtrace": []
+    },
+    {
+      "op_type": "PLACE_PART",
+      "instance_ids": [
+        56
+      ],
+      "part_id": "3666",
+      "rot_id": 0,
+      "pos": [
+        130,
+        110,
+        56
+      ],
+      "is_grounded": false,
+      "color_id": 71,
+      "temp_support_tag": "",
+      "gravity_unit": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "subtrace": []
+    },
+    {
+      "op_type": "PLACE_PART",
+      "instance_ids": [
+        57
+      ],
+      "part_id": "3023",
+      "rot_id": 9,
+      "pos": [
+        170,
+        210,
+        56
+      ],
+      "is_grounded": false,
+      "color_id": 7,
+      "temp_support_tag": "",
+      "gravity_unit": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "subtrace": []
+    },
+    {
+      "op_type": "PLACE_PART",
+      "instance_ids": [
+        58
+      ],
+      "part_id": "3023",
+      "rot_id": 0,
+      "pos": [
+        110,
+        230,
+        56
+      ],
+      "is_grounded": false,
+      "color_id": 7,
+      "temp_support_tag": "",
+      "gravity_unit": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "subtrace": []
+    },
+    {
+      "op_type": "PLACE_PART",
+      "instance_ids": [
+        59
+      ],
+      "part_id": "3023",
+      "rot_id": 0,
+      "pos": [
+        170,
+        230,
+        56
+      ],
+      "is_grounded": false,
+      "color_id": 7,
+      "temp_support_tag": "",
+      "gravity_unit": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "subtrace": []
+    },
+    {
+      "op_type": "PLACE_PART",
+      "instance_ids": [
+        60
+      ],
+      "part_id": "85984",
+      "rot_id": 10,
+      "pos": [
+        130,
+        210,
+        64
+      ],
+      "is_grounded": false,
+      "color_id": 72,
+      "temp_support_tag": "",
+      "gravity_unit": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "subtrace": []
+    },
+    {
+      "op_type": "PLACE_PART",
+      "instance_ids": [
+        61
+      ],
+      "part_id": "4477",
+      "rot_id": 0,
+      "pos": [
+        110,
+        30,
+        64
+      ],
+      "is_grounded": false,
+      "color_id": 72,
+      "temp_support_tag": "",
+      "gravity_unit": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "subtrace": []
+    },
+    {
+      "op_type": "PLACE_PART",
+      "instance_ids": [
+        62
+      ],
+      "part_id": "3023",
+      "rot_id": 0,
+      "pos": [
+        110,
+        230,
+        64
+      ],
+      "is_grounded": false,
+      "color_id": 72,
+      "temp_support_tag": "",
+      "gravity_unit": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "subtrace": []
+    },
+    {
+      "op_type": "PLACE_PART",
+      "instance_ids": [
+        63
+      ],
+      "part_id": "3023",
+      "rot_id": 0,
+      "pos": [
+        130,
+        30,
+        64
+      ],
+      "is_grounded": false,
+      "color_id": 71,
+      "temp_support_tag": "",
+      "gravity_unit": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "subtrace": []
+    },
+    {
+      "op_type": "PLACE_PART",
+      "instance_ids": [
+        64
+      ],
+      "part_id": "3023",
+      "rot_id": 9,
+      "pos": [
+        150,
+        70,
+        64
+      ],
+      "is_grounded": false,
+      "color_id": 15,
+      "temp_support_tag": "",
+      "gravity_unit": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "subtrace": []
+    },
+    {
+      "op_type": "PLACE_PART",
+      "instance_ids": [
+        65
+      ],
+      "part_id": "3020",
+      "rot_id": 0,
+      "pos": [
+        130,
+        110,
+        64
+      ],
+      "is_grounded": false,
+      "color_id": 15,
+      "temp_support_tag": "",
+      "gravity_unit": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "subtrace": []
+    },
+    {
+      "op_type": "PLACE_PART",
+      "instance_ids": [
+        66
+      ],
+      "part_id": "3023",
+      "rot_id": 9,
+      "pos": [
+        150,
+        190,
+        64
+      ],
+      "is_grounded": false,
+      "color_id": 72,
+      "temp_support_tag": "",
+      "gravity_unit": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "subtrace": []
+    },
+    {
+      "op_type": "PLACE_PART",
+      "instance_ids": [
+        67
+      ],
+      "part_id": "3023",
+      "rot_id": 0,
+      "pos": [
+        150,
+        30,
+        64
+      ],
+      "is_grounded": false,
+      "color_id": 71,
+      "temp_support_tag": "",
+      "gravity_unit": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "subtrace": []
+    },
+    {
+      "op_type": "PLACE_PART",
+      "instance_ids": [
+        68
+      ],
+      "part_id": "3023",
+      "rot_id": 9,
+      "pos": [
+        170,
+        90,
+        64
+      ],
+      "is_grounded": false,
+      "color_id": 15,
+      "temp_support_tag": "",
+      "gravity_unit": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "subtrace": []
+    },
+    {
+      "op_type": "PLACE_PART",
+      "instance_ids": [
+        69
+      ],
+      "part_id": "3023",
+      "rot_id": 0,
+      "pos": [
+        170,
+        30,
+        64
+      ],
+      "is_grounded": false,
+      "color_id": 72,
+      "temp_support_tag": "",
+      "gravity_unit": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "subtrace": []
+    },
+    {
+      "op_type": "PLACE_PART",
+      "instance_ids": [
+        70
+      ],
+      "part_id": "3460",
+      "rot_id": 0,
+      "pos": [
+        170,
+        110,
+        64
+      ],
+      "is_grounded": false,
+      "color_id": 72,
+      "temp_support_tag": "",
+      "gravity_unit": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "subtrace": []
+    },
+    {
+      "op_type": "PLACE_PART",
+      "instance_ids": [
+        71
+      ],
+      "part_id": "3004",
+      "rot_id": 0,
+      "pos": [
+        30,
+        90,
+        80
+      ],
+      "is_grounded": false,
+      "color_id": 15,
+      "temp_support_tag": "",
+      "gravity_unit": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "subtrace": []
+    },
+    {
+      "op_type": "PLACE_PART",
+      "instance_ids": [
+        72
+      ],
+      "part_id": "3004",
+      "rot_id": 0,
+      "pos": [
+        50,
+        90,
+        80
+      ],
+      "is_grounded": false,
+      "color_id": 15,
+      "temp_support_tag": "",
+      "gravity_unit": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "subtrace": []
+    },
+    {
+      "op_type": "PLACE_PART",
+      "instance_ids": [
+        73
+      ],
+      "part_id": "3005",
+      "rot_id": 0,
+      "pos": [
+        130,
+        90,
+        80
+      ],
+      "is_grounded": false,
+      "color_id": 15,
+      "temp_support_tag": "",
+      "gravity_unit": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "subtrace": []
+    },
+    {
+      "op_type": "PLACE_PART",
+      "instance_ids": [
+        74
+      ],
+      "part_id": "3005",
+      "rot_id": 0,
+      "pos": [
+        170,
+        70,
+        80
+      ],
+      "is_grounded": false,
+      "color_id": 15,
+      "temp_support_tag": "",
+      "gravity_unit": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "subtrace": []
+    },
+    {
+      "op_type": "PLACE_PART",
+      "instance_ids": [
+        75
+      ],
+      "part_id": "3004",
+      "rot_id": 0,
+      "pos": [
+        230,
+        90,
+        80
+      ],
+      "is_grounded": false,
+      "color_id": 15,
+      "temp_support_tag": "",
+      "gravity_unit": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "subtrace": []
+    },
+    {
+      "op_type": "PLACE_PART",
+      "instance_ids": [
+        76
+      ],
+      "part_id": "3004",
+      "rot_id": 0,
+      "pos": [
+        250,
+        90,
+        80
+      ],
+      "is_grounded": false,
+      "color_id": 15,
+      "temp_support_tag": "",
+      "gravity_unit": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "subtrace": []
+    },
+    {
+      "op_type": "PLACE_PART",
+      "instance_ids": [
+        77
+      ],
+      "part_id": "3023",
+      "rot_id": 0,
+      "pos": [
+        130,
+        230,
+        80
+      ],
+      "is_grounded": false,
+      "color_id": 7,
+      "temp_support_tag": "",
+      "gravity_unit": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "subtrace": []
+    },
+    {
+      "op_type": "PLACE_PART",
+      "instance_ids": [
+        78
+      ],
+      "part_id": "3023",
+      "rot_id": 0,
+      "pos": [
+        150,
+        230,
+        80
+      ],
+      "is_grounded": false,
+      "color_id": 7,
+      "temp_support_tag": "",
+      "gravity_unit": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "subtrace": []
+    },
+    {
+      "op_type": "PLACE_PART",
+      "instance_ids": [
+        79
+      ],
+      "part_id": "3023",
+      "rot_id": 9,
+      "pos": [
+        150,
+        230,
+        88
+      ],
+      "is_grounded": false,
+      "color_id": 7,
+      "temp_support_tag": "",
+      "gravity_unit": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "subtrace": []
+    },
+    {
+      "op_type": "PLACE_PART",
+      "instance_ids": [
+        80
+      ],
+      "part_id": "3023",
+      "rot_id": 9,
+      "pos": [
+        150,
+        250,
+        88
+      ],
+      "is_grounded": false,
+      "color_id": 7,
+      "temp_support_tag": "",
+      "gravity_unit": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "subtrace": []
+    },
+    {
+      "op_type": "PLACE_PART",
+      "instance_ids": [
+        81
+      ],
+      "part_id": "85984",
+      "rot_id": 10,
+      "pos": [
+        130,
+        250,
+        96
+      ],
+      "is_grounded": false,
+      "color_id": 7,
+      "temp_support_tag": "",
+      "gravity_unit": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "subtrace": []
+    },
+    {
+      "op_type": "PLACE_PART",
+      "instance_ids": [
+        82
+      ],
+      "part_id": "3034",
+      "rot_id": 9,
+      "pos": [
+        150,
+        70,
+        104
+      ],
+      "is_grounded": false,
+      "color_id": 15,
+      "temp_support_tag": "",
+      "gravity_unit": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "subtrace": []
+    },
+    {
+      "op_type": "PLACE_PART",
+      "instance_ids": [
+        83
+      ],
+      "part_id": "3795",
+      "rot_id": 9,
+      "pos": [
+        270,
+        70,
+        104
+      ],
+      "is_grounded": false,
+      "color_id": 15,
+      "temp_support_tag": "",
+      "gravity_unit": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "subtrace": []
+    },
+    {
+      "op_type": "PLACE_PART",
+      "instance_ids": [
+        84
+      ],
+      "part_id": "3034",
+      "rot_id": 9,
+      "pos": [
+        150,
+        110,
+        104
+      ],
+      "is_grounded": false,
+      "color_id": 15,
+      "temp_support_tag": "",
+      "gravity_unit": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "subtrace": []
+    },
+    {
+      "op_type": "PLACE_PART",
+      "instance_ids": [
+        85
+      ],
+      "part_id": "3795",
+      "rot_id": 9,
+      "pos": [
+        270,
+        110,
+        104
+      ],
+      "is_grounded": false,
+      "color_id": 15,
+      "temp_support_tag": "",
+      "gravity_unit": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "subtrace": []
+    },
+    {
+      "op_type": "PLACE_PART",
+      "instance_ids": [
+        86
+      ],
+      "part_id": "3034",
+      "rot_id": 9,
+      "pos": [
+        150,
+        70,
+        112
+      ],
+      "is_grounded": false,
+      "color_id": 15,
+      "temp_support_tag": "",
+      "gravity_unit": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "subtrace": []
+    },
+    {
+      "op_type": "PLACE_PART",
+      "instance_ids": [
+        87
+      ],
+      "part_id": "3034",
+      "rot_id": 9,
+      "pos": [
+        150,
+        110,
+        112
+      ],
+      "is_grounded": false,
+      "color_id": 15,
+      "temp_support_tag": "",
+      "gravity_unit": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "subtrace": []
+    },
+    {
+      "op_type": "PLACE_PART",
+      "instance_ids": [
+        88
+      ],
+      "part_id": "3795",
+      "rot_id": 9,
+      "pos": [
+        270,
+        70,
+        112
+      ],
+      "is_grounded": false,
+      "color_id": 15,
+      "temp_support_tag": "",
+      "gravity_unit": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "subtrace": []
+    },
+    {
+      "op_type": "PLACE_PART",
+      "instance_ids": [
+        89
+      ],
+      "part_id": "3795",
+      "rot_id": 9,
+      "pos": [
+        270,
+        110,
+        112
+      ],
+      "is_grounded": false,
+      "color_id": 15,
+      "temp_support_tag": "",
+      "gravity_unit": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "subtrace": []
+    },
+    {
+      "op_type": "PLACE_PART",
+      "instance_ids": [
+        90
+      ],
+      "part_id": "3957b",
+      "rot_id": 9,
+      "pos": [
+        110,
+        70,
+        120
+      ],
+      "is_grounded": false,
+      "color_id": 15,
+      "temp_support_tag": "",
+      "gravity_unit": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "subtrace": []
+    }
+  ],
+  "matched_port_pairs": [
+    [
+      [
+        0,
+        20
+      ],
+      [
+        12,
+        1
+      ]
+    ],
+    [
+      [
+        0,
+        21
+      ],
+      [
+        8,
+        2
+      ]
+    ],
+    [
+      [
+        0,
+        22
+      ],
+      [
+        8,
+        10
+      ]
+    ],
+    [
+      [
+        0,
+        23
+      ],
+      [
+        7,
+        2
+      ]
+    ],
+    [
+      [
+        0,
+        24
+      ],
+      [
+        7,
+        10
+      ]
+    ],
+    [
+      [
+        0,
+        25
+      ],
+      [
+        5,
+        3
+      ]
+    ],
+    [
+      [
+        0,
+        26
+      ],
+      [
+        5,
+        7
+      ]
+    ],
+    [
+      [
+        0,
+        27
+      ],
+      [
+        6,
+        3
+      ]
+    ],
+    [
+      [
+        0,
+        28
+      ],
+      [
+        6,
+        7
+      ]
+    ],
+    [
+      [
+        0,
+        29
+      ],
+      [
+        13,
+        3
+      ]
+    ],
+    [
+      [
+        0,
+        30
+      ],
+      [
+        14,
+        1
+      ]
+    ],
+    [
+      [
+        0,
+        31
+      ],
+      [
+        8,
+        1
+      ]
+    ],
+    [
+      [
+        0,
+        32
+      ],
+      [
+        8,
+        9
+      ]
+    ],
+    [
+      [
+        0,
+        33
+      ],
+      [
+        7,
+        1
+      ]
+    ],
+    [
+      [
+        0,
+        34
+      ],
+      [
+        7,
+        9
+      ]
+    ],
+    [
+      [
+        0,
+        35
+      ],
+      [
+        5,
+        2
+      ]
+    ],
+    [
+      [
+        0,
+        36
+      ],
+      [
+        5,
+        6
+      ]
+    ],
+    [
+      [
+        0,
+        37
+      ],
+      [
+        6,
+        2
+      ]
+    ],
+    [
+      [
+        0,
+        38
+      ],
+      [
+        6,
+        6
+      ]
+    ],
+    [
+      [
+        0,
+        39
+      ],
+      [
+        13,
+        2
+      ]
+    ],
+    [
+      [
+        1,
+        20
+      ],
+      [
+        15,
+        1
+      ]
+    ],
+    [
+      [
+        1,
+        21
+      ],
+      [
+        8,
+        0
+      ]
+    ],
+    [
+      [
+        1,
+        22
+      ],
+      [
+        8,
+        8
+      ]
+    ],
+    [
+      [
+        1,
+        23
+      ],
+      [
+        7,
+        0
+      ]
+    ],
+    [
+      [
+        1,
+        24
+      ],
+      [
+        7,
+        8
+      ]
+    ],
+    [
+      [
+        1,
+        25
+      ],
+      [
+        5,
+        1
+      ]
+    ],
+    [
+      [
+        1,
+        26
+      ],
+      [
+        5,
+        5
+      ]
+    ],
+    [
+      [
+        1,
+        27
+      ],
+      [
+        6,
+        1
+      ]
+    ],
+    [
+      [
+        1,
+        28
+      ],
+      [
+        6,
+        5
+      ]
+    ],
+    [
+      [
+        1,
+        29
+      ],
+      [
+        13,
+        1
+      ]
+    ],
+    [
+      [
+        1,
+        30
+      ],
+      [
+        10,
+        2
+      ]
+    ],
+    [
+      [
+        1,
+        31
+      ],
+      [
+        10,
+        3
+      ]
+    ],
+    [
+      [
+        1,
+        32
+      ],
+      [
+        4,
+        0
+      ]
+    ],
+    [
+      [
+        1,
+        33
+      ],
+      [
+        9,
+        5
+      ]
+    ],
+    [
+      [
+        1,
+        34
+      ],
+      [
+        9,
+        11
+      ]
+    ],
+    [
+      [
+        1,
+        35
+      ],
+      [
+        5,
+        0
+      ]
+    ],
+    [
+      [
+        1,
+        36
+      ],
+      [
+        5,
+        4
+      ]
+    ],
+    [
+      [
+        1,
+        37
+      ],
+      [
+        6,
+        0
+      ]
+    ],
+    [
+      [
+        1,
+        38
+      ],
+      [
+        6,
+        4
+      ]
+    ],
+    [
+      [
+        1,
+        39
+      ],
+      [
+        13,
+        0
+      ]
+    ],
+    [
+      [
+        2,
+        1
+      ],
+      [
+        8,
+        15
+      ]
+    ],
+    [
+      [
+        3,
+        1
+      ],
+      [
+        11,
+        4
+      ]
+    ],
+    [
+      [
+        4,
+        1
+      ],
+      [
+        21,
+        12
+      ]
+    ],
+    [
+      [
+        5,
+        8
+      ],
+      [
+        21,
+        15
+      ]
+    ],
+    [
+      [
+        5,
+        9
+      ],
+      [
+        21,
+        5
+      ]
+    ],
+    [
+      [
+        5,
+        10
+      ],
+      [
+        19,
+        15
+      ]
+    ],
+    [
+      [
+        5,
+        11
+      ],
+      [
+        19,
+        5
+      ]
+    ],
+    [
+      [
+        5,
+        12
+      ],
+      [
+        21,
+        16
+      ]
+    ],
+    [
+      [
+        5,
+        13
+      ],
+      [
+        21,
+        6
+      ]
+    ],
+    [
+      [
+        5,
+        14
+      ],
+      [
+        19,
+        16
+      ]
+    ],
+    [
+      [
+        5,
+        15
+      ],
+      [
+        19,
+        6
+      ]
+    ],
+    [
+      [
+        6,
+        8
+      ],
+      [
+        21,
+        17
+      ]
+    ],
+    [
+      [
+        6,
+        9
+      ],
+      [
+        21,
+        7
+      ]
+    ],
+    [
+      [
+        6,
+        10
+      ],
+      [
+        19,
+        17
+      ]
+    ],
+    [
+      [
+        6,
+        11
+      ],
+      [
+        19,
+        7
+      ]
+    ],
+    [
+      [
+        6,
+        12
+      ],
+      [
+        21,
+        18
+      ]
+    ],
+    [
+      [
+        6,
+        13
+      ],
+      [
+        21,
+        8
+      ]
+    ],
+    [
+      [
+        6,
+        14
+      ],
+      [
+        19,
+        18
+      ]
+    ],
+    [
+      [
+        6,
+        15
+      ],
+      [
+        19,
+        8
+      ]
+    ],
+    [
+      [
+        7,
+        16
+      ],
+      [
+        21,
+        3
+      ]
+    ],
+    [
+      [
+        7,
+        17
+      ],
+      [
+        19,
+        13
+      ]
+    ],
+    [
+      [
+        7,
+        18
+      ],
+      [
+        19,
+        3
+      ]
+    ],
+    [
+      [
+        7,
+        19
+      ],
+      [
+        28,
+        1
+      ]
+    ],
+    [
+      [
+        7,
+        20
+      ],
+      [
+        27,
+        1
+      ]
+    ],
+    [
+      [
+        7,
+        21
+      ],
+      [
+        18,
+        1
+      ]
+    ],
+    [
+      [
+        7,
+        22
+      ],
+      [
+        17,
+        1
+      ]
+    ],
+    [
+      [
+        7,
+        23
+      ],
+      [
+        24,
+        2
+      ]
+    ],
+    [
+      [
+        7,
+        24
+      ],
+      [
+        21,
+        4
+      ]
+    ],
+    [
+      [
+        7,
+        25
+      ],
+      [
+        19,
+        14
+      ]
+    ],
+    [
+      [
+        7,
+        26
+      ],
+      [
+        19,
+        4
+      ]
+    ],
+    [
+      [
+        7,
+        27
+      ],
+      [
+        26,
+        0
+      ]
+    ],
+    [
+      [
+        7,
+        28
+      ],
+      [
+        26,
+        1
+      ]
+    ],
+    [
+      [
+        7,
+        29
+      ],
+      [
+        26,
+        2
+      ]
+    ],
+    [
+      [
+        7,
+        30
+      ],
+      [
+        26,
+        3
+      ]
+    ],
+    [
+      [
+        7,
+        31
+      ],
+      [
+        24,
+        3
+      ]
+    ],
+    [
+      [
+        8,
+        16
+      ],
+      [
+        21,
+        1
+      ]
+    ],
+    [
+      [
+        8,
+        17
+      ],
+      [
+        19,
+        11
+      ]
+    ],
+    [
+      [
+        8,
+        18
+      ],
+      [
+        19,
+        1
+      ]
+    ],
+    [
+      [
+        8,
+        19
+      ],
+      [
+        25,
+        0
+      ]
+    ],
+    [
+      [
+        8,
+        20
+      ],
+      [
+        25,
+        1
+      ]
+    ],
+    [
+      [
+        8,
+        21
+      ],
+      [
+        25,
+        2
+      ]
+    ],
+    [
+      [
+        8,
+        22
+      ],
+      [
+        25,
+        3
+      ]
+    ],
+    [
+      [
+        8,
+        23
+      ],
+      [
+        24,
+        0
+      ]
+    ],
+    [
+      [
+        8,
+        24
+      ],
+      [
+        21,
+        2
+      ]
+    ],
+    [
+      [
+        8,
+        25
+      ],
+      [
+        19,
+        12
+      ]
+    ],
+    [
+      [
+        8,
+        26
+      ],
+      [
+        19,
+        2
+      ]
+    ],
+    [
+      [
+        8,
+        27
+      ],
+      [
+        28,
+        0
+      ]
+    ],
+    [
+      [
+        8,
+        28
+      ],
+      [
+        27,
+        0
+      ]
+    ],
+    [
+      [
+        8,
+        29
+      ],
+      [
+        18,
+        0
+      ]
+    ],
+    [
+      [
+        8,
+        30
+      ],
+      [
+        17,
+        0
+      ]
+    ],
+    [
+      [
+        8,
+        31
+      ],
+      [
+        24,
+        1
+      ]
+    ],
+    [
+      [
+        9,
+        12
+      ],
+      [
+        32,
+        2
+      ]
+    ],
+    [
+      [
+        9,
+        13
+      ],
+      [
+        23,
+        1
+      ]
+    ],
+    [
+      [
+        9,
+        14
+      ],
+      [
+        22,
+        1
+      ]
+    ],
+    [
+      [
+        9,
+        15
+      ],
+      [
+        29,
+        6
+      ]
+    ],
+    [
+      [
+        9,
+        16
+      ],
+      [
+        29,
+        2
+      ]
+    ],
+    [
+      [
+        9,
+        17
+      ],
+      [
+        21,
+        13
+      ]
+    ],
+    [
+      [
+        9,
+        18
+      ],
+      [
+        32,
+        3
+      ]
+    ],
+    [
+      [
+        9,
+        19
+      ],
+      [
+        31,
+        0
+      ]
+    ],
+    [
+      [
+        9,
+        20
+      ],
+      [
+        31,
+        1
+      ]
+    ],
+    [
+      [
+        9,
+        21
+      ],
+      [
+        29,
+        7
+      ]
+    ],
+    [
+      [
+        9,
+        22
+      ],
+      [
+        29,
+        3
+      ]
+    ],
+    [
+      [
+        9,
+        23
+      ],
+      [
+        21,
+        14
+      ]
+    ],
+    [
+      [
+        10,
+        5
+      ],
+      [
+        16,
+        3
+      ]
+    ],
+    [
+      [
+        10,
+        6
+      ],
+      [
+        21,
+        10
+      ]
+    ],
+    [
+      [
+        10,
+        7
+      ],
+      [
+        21,
+        11
+      ]
+    ],
+    [
+      [
+        11,
+        8
+      ],
+      [
+        30,
+        0
+      ]
+    ],
+    [
+      [
+        11,
+        9
+      ],
+      [
+        30,
+        1
+      ]
+    ],
+    [
+      [
+        11,
+        10
+      ],
+      [
+        29,
+        4
+      ]
+    ],
+    [
+      [
+        11,
+        11
+      ],
+      [
+        29,
+        0
+      ]
+    ],
+    [
+      [
+        11,
+        12
+      ],
+      [
+        23,
+        0
+      ]
+    ],
+    [
+      [
+        11,
+        13
+      ],
+      [
+        22,
+        0
+      ]
+    ],
+    [
+      [
+        11,
+        14
+      ],
+      [
+        29,
+        5
+      ]
+    ],
+    [
+      [
+        11,
+        15
+      ],
+      [
+        29,
+        1
+      ]
+    ],
+    [
+      [
+        12,
+        2
+      ],
+      [
+        16,
+        0
+      ]
+    ],
+    [
+      [
+        12,
+        3
+      ],
+      [
+        19,
+        0
+      ]
+    ],
+    [
+      [
+        13,
+        8
+      ],
+      [
+        21,
+        19
+      ]
+    ],
+    [
+      [
+        13,
+        9
+      ],
+      [
+        21,
+        9
+      ]
+    ],
+    [
+      [
+        13,
+        10
+      ],
+      [
+        19,
+        19
+      ]
+    ],
+    [
+      [
+        13,
+        11
+      ],
+      [
+        19,
+        9
+      ]
+    ],
+    [
+      [
+        13,
+        12
+      ],
+      [
+        20,
+        0
+      ]
+    ],
+    [
+      [
+        13,
+        13
+      ],
+      [
+        20,
+        1
+      ]
+    ],
+    [
+      [
+        13,
+        14
+      ],
+      [
+        20,
+        2
+      ]
+    ],
+    [
+      [
+        13,
+        15
+      ],
+      [
+        20,
+        3
+      ]
+    ],
+    [
+      [
+        14,
+        2
+      ],
+      [
+        16,
+        1
+      ]
+    ],
+    [
+      [
+        14,
+        3
+      ],
+      [
+        19,
+        10
+      ]
+    ],
+    [
+      [
+        15,
+        2
+      ],
+      [
+        16,
+        2
+      ]
+    ],
+    [
+      [
+        15,
+        3
+      ],
+      [
+        21,
+        0
+      ]
+    ],
+    [
+      [
+        16,
+        4
+      ],
+      [
+        50,
+        0
+      ]
+    ],
+    [
+      [
+        16,
+        5
+      ],
+      [
+        51,
+        1
+      ]
+    ],
+    [
+      [
+        16,
+        6
+      ],
+      [
+        51,
+        0
+      ]
+    ],
+    [
+      [
+        16,
+        7
+      ],
+      [
+        52,
+        0
+      ]
+    ],
+    [
+      [
+        17,
+        2
+      ],
+      [
+        43,
+        1
+      ]
+    ],
+    [
+      [
+        17,
+        3
+      ],
+      [
+        46,
+        1
+      ]
+    ],
+    [
+      [
+        18,
+        2
+      ],
+      [
+        43,
+        0
+      ]
+    ],
+    [
+      [
+        18,
+        3
+      ],
+      [
+        46,
+        0
+      ]
+    ],
+    [
+      [
+        19,
+        20
+      ],
+      [
+        50,
+        1
+      ]
+    ],
+    [
+      [
+        19,
+        21
+      ],
+      [
+        50,
+        2
+      ]
+    ],
+    [
+      [
+        19,
+        22
+      ],
+      [
+        50,
+        3
+      ]
+    ],
+    [
+      [
+        19,
+        23
+      ],
+      [
+        50,
+        4
+      ]
+    ],
+    [
+      [
+        19,
+        24
+      ],
+      [
+        50,
+        5
+      ]
+    ],
+    [
+      [
+        19,
+        25
+      ],
+      [
+        50,
+        6
+      ]
+    ],
+    [
+      [
+        19,
+        26
+      ],
+      [
+        50,
+        7
+      ]
+    ],
+    [
+      [
+        19,
+        27
+      ],
+      [
+        50,
+        8
+      ]
+    ],
+    [
+      [
+        19,
+        28
+      ],
+      [
+        50,
+        9
+      ]
+    ],
+    [
+      [
+        19,
+        29
+      ],
+      [
+        58,
+        0
+      ]
+    ],
+    [
+      [
+        19,
+        30
+      ],
+      [
+        53,
+        1
+      ]
+    ],
+    [
+      [
+        19,
+        31
+      ],
+      [
+        54,
+        1
+      ]
+    ],
+    [
+      [
+        19,
+        32
+      ],
+      [
+        44,
+        0
+      ]
+    ],
+    [
+      [
+        19,
+        33
+      ],
+      [
+        56,
+        0
+      ]
+    ],
+    [
+      [
+        19,
+        34
+      ],
+      [
+        56,
+        1
+      ]
+    ],
+    [
+      [
+        19,
+        35
+      ],
+      [
+        56,
+        2
+      ]
+    ],
+    [
+      [
+        19,
+        36
+      ],
+      [
+        56,
+        3
+      ]
+    ],
+    [
+      [
+        19,
+        37
+      ],
+      [
+        56,
+        4
+      ]
+    ],
+    [
+      [
+        19,
+        38
+      ],
+      [
+        56,
+        5
+      ]
+    ],
+    [
+      [
+        19,
+        39
+      ],
+      [
+        48,
+        1
+      ]
+    ],
+    [
+      [
+        20,
+        4
+      ],
+      [
+        59,
+        1
+      ]
+    ],
+    [
+      [
+        20,
+        5
+      ],
+      [
+        49,
+        0
+      ]
+    ],
+    [
+      [
+        20,
+        6
+      ],
+      [
+        49,
+        1
+      ]
+    ],
+    [
+      [
+        20,
+        7
+      ],
+      [
+        58,
+        1
+      ]
+    ],
+    [
+      [
+        21,
+        20
+      ],
+      [
+        53,
+        0
+      ]
+    ],
+    [
+      [
+        21,
+        21
+      ],
+      [
+        54,
+        0
+      ]
+    ],
+    [
+      [
+        21,
+        22
+      ],
+      [
+        55,
+        0
+      ]
+    ],
+    [
+      [
+        21,
+        23
+      ],
+      [
+        55,
+        1
+      ]
+    ],
+    [
+      [
+        21,
+        24
+      ],
+      [
+        55,
+        2
+      ]
+    ],
+    [
+      [
+        21,
+        25
+      ],
+      [
+        55,
+        3
+      ]
+    ],
+    [
+      [
+        21,
+        26
+      ],
+      [
+        55,
+        4
+      ]
+    ],
+    [
+      [
+        21,
+        27
+      ],
+      [
+        55,
+        5
+      ]
+    ],
+    [
+      [
+        21,
+        28
+      ],
+      [
+        57,
+        1
+      ]
+    ],
+    [
+      [
+        21,
+        29
+      ],
+      [
+        48,
+        0
+      ]
+    ],
+    [
+      [
+        21,
+        30
+      ],
+      [
+        52,
+        1
+      ]
+    ],
+    [
+      [
+        21,
+        31
+      ],
+      [
+        42,
+        0
+      ]
+    ],
+    [
+      [
+        21,
+        32
+      ],
+      [
+        55,
+        6
+      ]
+    ],
+    [
+      [
+        21,
+        33
+      ],
+      [
+        55,
+        7
+      ]
+    ],
+    [
+      [
+        21,
+        34
+      ],
+      [
+        55,
+        8
+      ]
+    ],
+    [
+      [
+        21,
+        35
+      ],
+      [
+        55,
+        9
+      ]
+    ],
+    [
+      [
+        21,
+        36
+      ],
+      [
+        55,
+        10
+      ]
+    ],
+    [
+      [
+        21,
+        37
+      ],
+      [
+        55,
+        11
+      ]
+    ],
+    [
+      [
+        21,
+        38
+      ],
+      [
+        57,
+        0
+      ]
+    ],
+    [
+      [
+        21,
+        39
+      ],
+      [
+        59,
+        0
+      ]
+    ],
+    [
+      [
+        22,
+        2
+      ],
+      [
+        45,
+        1
+      ]
+    ],
+    [
+      [
+        22,
+        3
+      ],
+      [
+        47,
+        1
+      ]
+    ],
+    [
+      [
+        23,
+        2
+      ],
+      [
+        45,
+        0
+      ]
+    ],
+    [
+      [
+        23,
+        3
+      ],
+      [
+        47,
+        0
+      ]
+    ],
+    [
+      [
+        24,
+        4
+      ],
+      [
+        33,
+        3
+      ]
+    ],
+    [
+      [
+        24,
+        5
+      ],
+      [
+        38,
+        0
+      ]
+    ],
+    [
+      [
+        24,
+        6
+      ],
+      [
+        38,
+        1
+      ]
+    ],
+    [
+      [
+        24,
+        7
+      ],
+      [
+        40,
+        3
+      ]
+    ],
+    [
+      [
+        25,
+        4
+      ],
+      [
+        34,
+        0
+      ]
+    ],
+    [
+      [
+        25,
+        5
+      ],
+      [
+        33,
+        0
+      ]
+    ],
+    [
+      [
+        25,
+        6
+      ],
+      [
+        33,
+        1
+      ]
+    ],
+    [
+      [
+        25,
+        7
+      ],
+      [
+        33,
+        2
+      ]
+    ],
+    [
+      [
+        26,
+        4
+      ],
+      [
+        34,
+        3
+      ]
+    ],
+    [
+      [
+        26,
+        5
+      ],
+      [
+        40,
+        0
+      ]
+    ],
+    [
+      [
+        26,
+        6
+      ],
+      [
+        40,
+        1
+      ]
+    ],
+    [
+      [
+        26,
+        7
+      ],
+      [
+        40,
+        2
+      ]
+    ],
+    [
+      [
+        27,
+        2
+      ],
+      [
+        39,
+        0
+      ]
+    ],
+    [
+      [
+        27,
+        3
+      ],
+      [
+        39,
+        1
+      ]
+    ],
+    [
+      [
+        28,
+        2
+      ],
+      [
+        34,
+        1
+      ]
+    ],
+    [
+      [
+        28,
+        3
+      ],
+      [
+        34,
+        2
+      ]
+    ],
+    [
+      [
+        29,
+        8
+      ],
+      [
+        35,
+        0
+      ]
+    ],
+    [
+      [
+        29,
+        9
+      ],
+      [
+        35,
+        1
+      ]
+    ],
+    [
+      [
+        29,
+        10
+      ],
+      [
+        35,
+        2
+      ]
+    ],
+    [
+      [
+        29,
+        11
+      ],
+      [
+        35,
+        3
+      ]
+    ],
+    [
+      [
+        29,
+        12
+      ],
+      [
+        35,
+        4
+      ]
+    ],
+    [
+      [
+        29,
+        13
+      ],
+      [
+        35,
+        5
+      ]
+    ],
+    [
+      [
+        29,
+        14
+      ],
+      [
+        35,
+        6
+      ]
+    ],
+    [
+      [
+        29,
+        15
+      ],
+      [
+        35,
+        7
+      ]
+    ],
+    [
+      [
+        30,
+        2
+      ],
+      [
+        36,
+        0
+      ]
+    ],
+    [
+      [
+        30,
+        3
+      ],
+      [
+        36,
+        1
+      ]
+    ],
+    [
+      [
+        31,
+        2
+      ],
+      [
+        41,
+        0
+      ]
+    ],
+    [
+      [
+        31,
+        3
+      ],
+      [
+        41,
+        1
+      ]
+    ],
+    [
+      [
+        32,
+        4
+      ],
+      [
+        37,
+        0
+      ]
+    ],
+    [
+      [
+        32,
+        5
+      ],
+      [
+        37,
+        1
+      ]
+    ],
+    [
+      [
+        32,
+        6
+      ],
+      [
+        37,
+        2
+      ]
+    ],
+    [
+      [
+        32,
+        7
+      ],
+      [
+        37,
+        3
+      ]
+    ],
+    [
+      [
+        42,
+        1
+      ],
+      [
+        74,
+        0
+      ]
+    ],
+    [
+      [
+        43,
+        2
+      ],
+      [
+        72,
+        0
+      ]
+    ],
+    [
+      [
+        43,
+        3
+      ],
+      [
+        71,
+        0
+      ]
+    ],
+    [
+      [
+        44,
+        1
+      ],
+      [
+        73,
+        0
+      ]
+    ],
+    [
+      [
+        45,
+        2
+      ],
+      [
+        76,
+        0
+      ]
+    ],
+    [
+      [
+        45,
+        3
+      ],
+      [
+        75,
+        0
+      ]
+    ],
+    [
+      [
+        46,
+        2
+      ],
+      [
+        72,
+        1
+      ]
+    ],
+    [
+      [
+        46,
+        3
+      ],
+      [
+        71,
+        1
+      ]
+    ],
+    [
+      [
+        47,
+        2
+      ],
+      [
+        76,
+        1
+      ]
+    ],
+    [
+      [
+        47,
+        3
+      ],
+      [
+        75,
+        1
+      ]
+    ],
+    [
+      [
+        48,
+        2
+      ],
+      [
+        78,
+        0
+      ]
+    ],
+    [
+      [
+        48,
+        3
+      ],
+      [
+        77,
+        0
+      ]
+    ],
+    [
+      [
+        49,
+        2
+      ],
+      [
+        78,
+        1
+      ]
+    ],
+    [
+      [
+        49,
+        3
+      ],
+      [
+        77,
+        1
+      ]
+    ],
+    [
+      [
+        50,
+        10
+      ],
+      [
+        61,
+        0
+      ]
+    ],
+    [
+      [
+        50,
+        11
+      ],
+      [
+        61,
+        1
+      ]
+    ],
+    [
+      [
+        50,
+        12
+      ],
+      [
+        61,
+        2
+      ]
+    ],
+    [
+      [
+        50,
+        13
+      ],
+      [
+        61,
+        3
+      ]
+    ],
+    [
+      [
+        50,
+        14
+      ],
+      [
+        61,
+        4
+      ]
+    ],
+    [
+      [
+        50,
+        15
+      ],
+      [
+        61,
+        5
+      ]
+    ],
+    [
+      [
+        50,
+        16
+      ],
+      [
+        61,
+        6
+      ]
+    ],
+    [
+      [
+        50,
+        17
+      ],
+      [
+        61,
+        7
+      ]
+    ],
+    [
+      [
+        50,
+        18
+      ],
+      [
+        61,
+        8
+      ]
+    ],
+    [
+      [
+        50,
+        19
+      ],
+      [
+        61,
+        9
+      ]
+    ],
+    [
+      [
+        51,
+        2
+      ],
+      [
+        67,
+        0
+      ]
+    ],
+    [
+      [
+        51,
+        3
+      ],
+      [
+        63,
+        0
+      ]
+    ],
+    [
+      [
+        52,
+        2
+      ],
+      [
+        69,
+        0
+      ]
+    ],
+    [
+      [
+        52,
+        3
+      ],
+      [
+        69,
+        1
+      ]
+    ],
+    [
+      [
+        53,
+        2
+      ],
+      [
+        67,
+        1
+      ]
+    ],
+    [
+      [
+        53,
+        3
+      ],
+      [
+        63,
+        1
+      ]
+    ],
+    [
+      [
+        54,
+        2
+      ],
+      [
+        64,
+        0
+      ]
+    ],
+    [
+      [
+        54,
+        3
+      ],
+      [
+        64,
+        1
+      ]
+    ],
+    [
+      [
+        55,
+        12
+      ],
+      [
+        68,
+        1
+      ]
+    ],
+    [
+      [
+        55,
+        13
+      ],
+      [
+        65,
+        4
+      ]
+    ],
+    [
+      [
+        55,
+        14
+      ],
+      [
+        65,
+        5
+      ]
+    ],
+    [
+      [
+        55,
+        15
+      ],
+      [
+        65,
+        6
+      ]
+    ],
+    [
+      [
+        55,
+        16
+      ],
+      [
+        65,
+        7
+      ]
+    ],
+    [
+      [
+        55,
+        17
+      ],
+      [
+        66,
+        0
+      ]
+    ],
+    [
+      [
+        55,
+        18
+      ],
+      [
+        68,
+        0
+      ]
+    ],
+    [
+      [
+        55,
+        19
+      ],
+      [
+        70,
+        0
+      ]
+    ],
+    [
+      [
+        55,
+        20
+      ],
+      [
+        70,
+        1
+      ]
+    ],
+    [
+      [
+        55,
+        21
+      ],
+      [
+        70,
+        2
+      ]
+    ],
+    [
+      [
+        55,
+        22
+      ],
+      [
+        70,
+        3
+      ]
+    ],
+    [
+      [
+        55,
+        23
+      ],
+      [
+        70,
+        4
+      ]
+    ],
+    [
+      [
+        56,
+        6
+      ],
+      [
+        65,
+        0
+      ]
+    ],
+    [
+      [
+        56,
+        7
+      ],
+      [
+        65,
+        1
+      ]
+    ],
+    [
+      [
+        56,
+        8
+      ],
+      [
+        65,
+        2
+      ]
+    ],
+    [
+      [
+        56,
+        9
+      ],
+      [
+        65,
+        3
+      ]
+    ],
+    [
+      [
+        56,
+        10
+      ],
+      [
+        66,
+        1
+      ]
+    ],
+    [
+      [
+        56,
+        11
+      ],
+      [
+        60,
+        0
+      ]
+    ],
+    [
+      [
+        57,
+        2
+      ],
+      [
+        70,
+        5
+      ]
+    ],
+    [
+      [
+        57,
+        3
+      ],
+      [
+        60,
+        1
+      ]
+    ],
+    [
+      [
+        58,
+        2
+      ],
+      [
+        62,
+        0
+      ]
+    ],
+    [
+      [
+        58,
+        3
+      ],
+      [
+        62,
+        1
+      ]
+    ],
+    [
+      [
+        59,
+        2
+      ],
+      [
+        70,
+        6
+      ]
+    ],
+    [
+      [
+        59,
+        3
+      ],
+      [
+        70,
+        7
+      ]
+    ],
+    [
+      [
+        71,
+        2
+      ],
+      [
+        82,
+        14
+      ]
+    ],
+    [
+      [
+        71,
+        3
+      ],
+      [
+        84,
+        6
+      ]
+    ],
+    [
+      [
+        72,
+        2
+      ],
+      [
+        82,
+        13
+      ]
+    ],
+    [
+      [
+        72,
+        3
+      ],
+      [
+        84,
+        5
+      ]
+    ],
+    [
+      [
+        73,
+        1
+      ],
+      [
+        82,
+        9
+      ]
+    ],
+    [
+      [
+        74,
+        1
+      ],
+      [
+        83,
+        5
+      ]
+    ],
+    [
+      [
+        75,
+        2
+      ],
+      [
+        83,
+        8
+      ]
+    ],
+    [
+      [
+        75,
+        3
+      ],
+      [
+        85,
+        2
+      ]
+    ],
+    [
+      [
+        76,
+        2
+      ],
+      [
+        83,
+        7
+      ]
+    ],
+    [
+      [
+        76,
+        3
+      ],
+      [
+        85,
+        1
+      ]
+    ],
+    [
+      [
+        77,
+        2
+      ],
+      [
+        79,
+        1
+      ]
+    ],
+    [
+      [
+        77,
+        3
+      ],
+      [
+        80,
+        1
+      ]
+    ],
+    [
+      [
+        78,
+        2
+      ],
+      [
+        79,
+        0
+      ]
+    ],
+    [
+      [
+        78,
+        3
+      ],
+      [
+        80,
+        0
+      ]
+    ],
+    [
+      [
+        80,
+        2
+      ],
+      [
+        81,
+        1
+      ]
+    ],
+    [
+      [
+        80,
+        3
+      ],
+      [
+        81,
+        0
+      ]
+    ],
+    [
+      [
+        82,
+        16
+      ],
+      [
+        86,
+        0
+      ]
+    ],
+    [
+      [
+        82,
+        17
+      ],
+      [
+        86,
+        1
+      ]
+    ],
+    [
+      [
+        82,
+        18
+      ],
+      [
+        86,
+        2
+      ]
+    ],
+    [
+      [
+        82,
+        19
+      ],
+      [
+        86,
+        3
+      ]
+    ],
+    [
+      [
+        82,
+        20
+      ],
+      [
+        86,
+        4
+      ]
+    ],
+    [
+      [
+        82,
+        21
+      ],
+      [
+        86,
+        5
+      ]
+    ],
+    [
+      [
+        82,
+        22
+      ],
+      [
+        86,
+        6
+      ]
+    ],
+    [
+      [
+        82,
+        23
+      ],
+      [
+        86,
+        7
+      ]
+    ],
+    [
+      [
+        82,
+        24
+      ],
+      [
+        86,
+        8
+      ]
+    ],
+    [
+      [
+        82,
+        25
+      ],
+      [
+        86,
+        9
+      ]
+    ],
+    [
+      [
+        82,
+        26
+      ],
+      [
+        86,
+        10
+      ]
+    ],
+    [
+      [
+        82,
+        27
+      ],
+      [
+        86,
+        11
+      ]
+    ],
+    [
+      [
+        82,
+        28
+      ],
+      [
+        86,
+        12
+      ]
+    ],
+    [
+      [
+        82,
+        29
+      ],
+      [
+        86,
+        13
+      ]
+    ],
+    [
+      [
+        82,
+        30
+      ],
+      [
+        86,
+        14
+      ]
+    ],
+    [
+      [
+        82,
+        31
+      ],
+      [
+        86,
+        15
+      ]
+    ],
+    [
+      [
+        83,
+        12
+      ],
+      [
+        88,
+        0
+      ]
+    ],
+    [
+      [
+        83,
+        13
+      ],
+      [
+        88,
+        1
+      ]
+    ],
+    [
+      [
+        83,
+        14
+      ],
+      [
+        88,
+        2
+      ]
+    ],
+    [
+      [
+        83,
+        15
+      ],
+      [
+        88,
+        3
+      ]
+    ],
+    [
+      [
+        83,
+        16
+      ],
+      [
+        88,
+        4
+      ]
+    ],
+    [
+      [
+        83,
+        17
+      ],
+      [
+        88,
+        5
+      ]
+    ],
+    [
+      [
+        83,
+        18
+      ],
+      [
+        88,
+        6
+      ]
+    ],
+    [
+      [
+        83,
+        19
+      ],
+      [
+        88,
+        7
+      ]
+    ],
+    [
+      [
+        83,
+        20
+      ],
+      [
+        88,
+        8
+      ]
+    ],
+    [
+      [
+        83,
+        21
+      ],
+      [
+        88,
+        9
+      ]
+    ],
+    [
+      [
+        83,
+        22
+      ],
+      [
+        88,
+        10
+      ]
+    ],
+    [
+      [
+        83,
+        23
+      ],
+      [
+        88,
+        11
+      ]
+    ],
+    [
+      [
+        84,
+        16
+      ],
+      [
+        87,
+        0
+      ]
+    ],
+    [
+      [
+        84,
+        17
+      ],
+      [
+        87,
+        1
+      ]
+    ],
+    [
+      [
+        84,
+        18
+      ],
+      [
+        87,
+        2
+      ]
+    ],
+    [
+      [
+        84,
+        19
+      ],
+      [
+        87,
+        3
+      ]
+    ],
+    [
+      [
+        84,
+        20
+      ],
+      [
+        87,
+        4
+      ]
+    ],
+    [
+      [
+        84,
+        21
+      ],
+      [
+        87,
+        5
+      ]
+    ],
+    [
+      [
+        84,
+        22
+      ],
+      [
+        87,
+        6
+      ]
+    ],
+    [
+      [
+        84,
+        23
+      ],
+      [
+        87,
+        7
+      ]
+    ],
+    [
+      [
+        84,
+        24
+      ],
+      [
+        87,
+        8
+      ]
+    ],
+    [
+      [
+        84,
+        25
+      ],
+      [
+        87,
+        9
+      ]
+    ],
+    [
+      [
+        84,
+        26
+      ],
+      [
+        87,
+        10
+      ]
+    ],
+    [
+      [
+        84,
+        27
+      ],
+      [
+        87,
+        11
+      ]
+    ],
+    [
+      [
+        84,
+        28
+      ],
+      [
+        87,
+        12
+      ]
+    ],
+    [
+      [
+        84,
+        29
+      ],
+      [
+        87,
+        13
+      ]
+    ],
+    [
+      [
+        84,
+        30
+      ],
+      [
+        87,
+        14
+      ]
+    ],
+    [
+      [
+        84,
+        31
+      ],
+      [
+        87,
+        15
+      ]
+    ],
+    [
+      [
+        85,
+        12
+      ],
+      [
+        89,
+        0
+      ]
+    ],
+    [
+      [
+        85,
+        13
+      ],
+      [
+        89,
+        1
+      ]
+    ],
+    [
+      [
+        85,
+        14
+      ],
+      [
+        89,
+        2
+      ]
+    ],
+    [
+      [
+        85,
+        15
+      ],
+      [
+        89,
+        3
+      ]
+    ],
+    [
+      [
+        85,
+        16
+      ],
+      [
+        89,
+        4
+      ]
+    ],
+    [
+      [
+        85,
+        17
+      ],
+      [
+        89,
+        5
+      ]
+    ],
+    [
+      [
+        85,
+        18
+      ],
+      [
+        89,
+        6
+      ]
+    ],
+    [
+      [
+        85,
+        19
+      ],
+      [
+        89,
+        7
+      ]
+    ],
+    [
+      [
+        85,
+        20
+      ],
+      [
+        89,
+        8
+      ]
+    ],
+    [
+      [
+        85,
+        21
+      ],
+      [
+        89,
+        9
+      ]
+    ],
+    [
+      [
+        85,
+        22
+      ],
+      [
+        89,
+        10
+      ]
+    ],
+    [
+      [
+        85,
+        23
+      ],
+      [
+        89,
+        11
+      ]
+    ],
+    [
+      [
+        86,
+        18
+      ],
+      [
+        90,
+        0
+      ]
+    ]
+  ],
+  "joint_assumptions": {
+    "clutch_force_capacity_grams": 99.9,
+    "moment_arm_capacity_ldu": 40.0,
+    "friction_coeff": 0.5,
+    "coulomb_friction_coeff": 0.6,
+    "normal_crush_ratio": 25.0,
+    "locking_hinge_detent_moment_ldu_g": 380.0,
+    "ball_joint_friction_moment_ldu_g": 220.0
+  },
+  "tolerances": {
+    "eq_residual_tol_g": 1e-05,
+    "ub_violation_tol": 1e-05,
+    "fine_csg_voxel_ldu": 2.0
+  },
+  "lp_witness_summary": {
+    "is_stable": true,
+    "peak_utilization": 0.22859594288165716,
+    "max_eq_residual_g": 0.0,
+    "max_ub_violation": 0.0,
+    "eta_value": 0.22859594288165716,
+    "num_variables": 806,
+    "num_equality_rows": 522,
+    "num_inequality_rows": 1150,
+    "patch_count": 115
+  },
+  "cached_dependencies": [
+    "scipy.optimize.linprog:highs",
+    "EXTENDED_BRICK_CATALOG"
+  ],
+  "claimed_certificates": {
+    "geometry": "PASS",
+    "static_mechanics": "PASS",
+    "prefix_mechanics": "PASS",
+    "insertion": "PASS",
+    "physical_validation": "UNKNOWN",
+    "perturbation_mechanics": "NOT_APPLICABLE",
+    "model_agreement": "NOT_APPLICABLE",
+    "loop_closure": "NOT_APPLICABLE",
+    "inventory": "NOT_APPLICABLE"
+  },
+  "colored_inventory_spec": null,
+  "forbidden_support_boxes": [],
+  "license_filter": "all"
+}

@@ -1,0 +1,310 @@
+{
+  "schema_version": "2.0",
+  "generated_at": "2026-11-20T05:50:00Z",
+  "strict_permissive_allowlist": [
+    "MIT",
+    "Apache-2.0",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "CC0-1.0"
+  ],
+  "catalog_artifacts": {
+    "LDConfig.ldr": {
+      "version": "2026-05-29",
+      "license": "CC-BY-4.0",
+      "sharealike_derived": false
+    },
+    "TIER_A_PARAMETRIC": {
+      "version": "2026.11.r7",
+      "license": "MIT",
+      "sharealike_derived": false
+    },
+    "TIER_C_LDRAW_GEOMETRY": {
+      "version": "2610",
+      "license": "CC-BY-4.0",
+      "sharealike_derived": false
+    },
+    "TIER_B_LDCAD_SHADOW": {
+      "version": "2026-shadow",
+      "license": "CC-BY-SA-4.0",
+      "sharealike_derived": true
+    }
+  },
+  "providers": {
+    "rule_based_offline_dsl": {
+      "role": "INTENT_AND_DSL",
+      "locality": "OFFLINE",
+      "device": "cpu",
+      "est_memory_mb": 64,
+      "trust_remote_code": false,
+      "supports_cancellation": true,
+      "material_channels": [],
+      "transitive_assets": [
+        {
+          "asset_id": "mixer_architect.dsl.macros",
+          "kind": "code",
+          "revision": "v0.2.0",
+          "license": "MIT"
+        }
+      ]
+    },
+    "qwen3_vl_8b_mlx": {
+      "role": "INTENT_AND_VQA",
+      "locality": "LOCAL_ONLY",
+      "device": "mlx_gpu",
+      "est_memory_mb": 6399,
+      "trust_remote_code": false,
+      "supports_cancellation": true,
+      "material_channels": [],
+      "transitive_assets": [
+        {
+          "asset_id": "mlx-community/Qwen3-VL-8B-Instruct-4bit",
+          "kind": "model_weights",
+          "revision": "defcdea7cc7a4b0858fea563cbbce171d328e457",
+          "config_sha256": "cb750ae5688f3df07b110381d3dd54a7f2bfa9ec5175ae11e41305b516f3059a",
+          "license": "Apache-2.0"
+        },
+        {
+          "asset_id": "Qwen/Qwen3-VL-8B-Instruct",
+          "kind": "upstream_base_weights",
+          "revision": "main",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    "qwen3_vl_30b_a3b_mlx": {
+      "role": "INTENT_AND_VQA",
+      "locality": "LOCAL_ONLY",
+      "device": "mlx_gpu",
+      "est_memory_mb": 17800,
+      "trust_remote_code": false,
+      "supports_cancellation": true,
+      "material_channels": [],
+      "transitive_assets": [
+        {
+          "asset_id": "mlx-community/Qwen3-VL-30B-A3B-Instruct-4bit",
+          "kind": "model_weights",
+          "revision": "main",
+          "license": "Apache-2.0"
+        },
+        {
+          "asset_id": "Qwen/Qwen3-VL-30B-A3B-Instruct",
+          "kind": "upstream_base_weights",
+          "revision": "main",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    "ollama_tailnet_llm": {
+      "role": "INTENT_AND_DSL",
+      "locality": "ALLOW_REMOTE",
+      "device": "remote_http",
+      "est_memory_mb": 32,
+      "trust_remote_code": false,
+      "supports_cancellation": true,
+      "material_channels": [],
+      "transitive_assets": [
+        {
+          "asset_id": "Qwen/Qwen2.5-7B-Instruct",
+          "kind": "model_weights",
+          "revision": "qwen2.5:7b",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    "birefnet_mps": {
+      "role": "FOREGROUND_SEGMENTATION",
+      "locality": "LOCAL_ONLY",
+      "device": "mps_or_cpu",
+      "est_memory_mb": 1387,
+      "trust_remote_code": true,
+      "supports_cancellation": true,
+      "material_channels": [
+        "coverage_matte"
+      ],
+      "transitive_assets": [
+        {
+          "asset_id": "ZhengPeng7/BiRefNet_lite",
+          "kind": "model_weights_and_arch",
+          "revision": "aa62cd87eafb9cc43056d08ef3615a14628b831d",
+          "config_sha256": "9dc8614fccddd40c601aeadc69b9db6dd820598179b2a2198492e6ffa016a824",
+          "license": "MIT"
+        }
+      ]
+    },
+    "sam2_hiera_small": {
+      "role": "FOREGROUND_SEGMENTATION",
+      "locality": "LOCAL_ONLY",
+      "device": "mps_or_cpu",
+      "est_memory_mb": 650,
+      "trust_remote_code": false,
+      "supports_cancellation": true,
+      "material_channels": [
+        "coverage_matte"
+      ],
+      "transitive_assets": [
+        {
+          "asset_id": "facebook/sam2.1-hiera-small",
+          "kind": "model_weights",
+          "revision": "main",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    "uploaded_mesh_conditioner": {
+      "role": "TARGET_3D_CONDITIONER",
+      "locality": "OFFLINE",
+      "device": "cpu",
+      "est_memory_mb": 256,
+      "trust_remote_code": false,
+      "supports_cancellation": true,
+      "material_channels": [
+        "geometry",
+        "srgb_albedo",
+        "material_opacity"
+      ],
+      "transitive_assets": [
+        {
+          "asset_id": "mixer_architect.perception.mesh_conditioning",
+          "kind": "code",
+          "revision": "v0.2.0",
+          "license": "MIT"
+        }
+      ]
+    },
+    "silhouette_depth_relief_permissive": {
+      "role": "IMAGE_TO_3D_RECONSTRUCTOR",
+      "locality": "LOCAL_ONLY",
+      "device": "mps_or_cpu",
+      "est_memory_mb": 1387,
+      "trust_remote_code": false,
+      "supports_cancellation": true,
+      "material_channels": [
+        "geometry",
+        "srgb_albedo",
+        "coverage_matte"
+      ],
+      "transitive_assets": [
+        {
+          "asset_id": "depth-anything/Depth-Anything-V2-Small-hf",
+          "kind": "vision_depth_backbone",
+          "revision": "5426e4f0f36572d16453bbda7a8389317b1bef99",
+          "config_sha256": "c56698d3643dde1f83ea2212759e6b31a22b8f827246a36dd007ee8a22b3ff75",
+          "license": "Apache-2.0"
+        },
+        {
+          "asset_id": "ZhengPeng7/BiRefNet_lite",
+          "kind": "foreground_matte",
+          "revision": "aa62cd87eafb9cc43056d08ef3615a14628b831d",
+          "config_sha256": "9dc8614fccddd40c601aeadc69b9db6dd820598179b2a2198492e6ffa016a824",
+          "license": "MIT"
+        }
+      ]
+    },
+    "trellis_silicon_mps_opt_in": {
+      "role": "IMAGE_TO_3D_RECONSTRUCTOR",
+      "locality": "LOCAL_ONLY",
+      "device": "mps_metal",
+      "est_memory_mb": 18500,
+      "trust_remote_code": true,
+      "supports_cancellation": false,
+      "material_channels": [
+        "geometry",
+        "srgb_albedo",
+        "material_opacity",
+        "coverage_matte"
+      ],
+      "transitive_assets": [
+        {
+          "asset_id": "sanchez-kim/trellis-silicon",
+          "kind": "port_code",
+          "revision": "main",
+          "license": "MIT"
+        },
+        {
+          "asset_id": "microsoft/TRELLIS.2-4B",
+          "kind": "backbone_weights",
+          "revision": "main",
+          "license": "MIT"
+        },
+        {
+          "asset_id": "ZhengPeng7/BiRefNet",
+          "kind": "foreground_segmenter",
+          "revision": "main",
+          "license": "MIT"
+        },
+        {
+          "asset_id": "facebook/dinov3-vitl16-pretrain-lvd1689m",
+          "kind": "image_encoder_weights",
+          "revision": "main",
+          "license": "Meta-DINOv3-Custom"
+        }
+      ]
+    },
+    "marigold_iid_opt_in": {
+      "role": "INTRINSIC_DELIGHTING",
+      "locality": "LOCAL_ONLY",
+      "device": "mps_or_cuda",
+      "est_memory_mb": 4200,
+      "trust_remote_code": false,
+      "supports_cancellation": true,
+      "material_channels": [
+        "srgb_albedo"
+      ],
+      "transitive_assets": [
+        {
+          "asset_id": "prs-eth/marigold-iid-appearance-v1-1",
+          "kind": "diffusion_weights",
+          "revision": "main",
+          "license": "CreativeML-Open-RAIL++-M"
+        }
+      ]
+    },
+    "remote_cuda_3d_worker": {
+      "role": "IMAGE_TO_3D_RECONSTRUCTOR",
+      "locality": "ALLOW_REMOTE",
+      "device": "remote_cuda",
+      "est_memory_mb": 64,
+      "trust_remote_code": false,
+      "supports_cancellation": true,
+      "material_channels": [
+        "geometry",
+        "srgb_albedo",
+        "material_opacity",
+        "coverage_matte"
+      ],
+      "transitive_assets": [
+        {
+          "asset_id": "Tencent/Step1X-3D",
+          "kind": "remote_backbone_weights",
+          "revision": "main",
+          "license": "Apache-2.0"
+        },
+        {
+          "asset_id": "facebook/dinov2-large",
+          "kind": "image_encoder_weights",
+          "revision": "main",
+          "license": "Apache-2.0"
+        }
+      ]
+    },
+    "dinov2_perceptual_critic": {
+      "role": "PERCEPTUAL_SIMILARITY_CRITIC",
+      "locality": "LOCAL_ONLY",
+      "device": "mps_or_cpu",
+      "est_memory_mb": 420,
+      "trust_remote_code": false,
+      "supports_cancellation": true,
+      "material_channels": [],
+      "transitive_assets": [
+        {
+          "asset_id": "facebook/dinov2-base",
+          "kind": "vision_backbone_weights",
+          "revision": "f9e44c814b77203eaa57a6bdbbd535f21ede1415",
+          "config_sha256": "f7ff4cfa73d2f70647dbf6950541ad25d73082d54c2e7e9bded160c7656b2a70",
+          "license": "Apache-2.0"
+        }
+      ]
+    }
+  }
+}

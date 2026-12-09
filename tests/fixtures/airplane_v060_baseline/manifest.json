@@ -1,0 +1,34 @@
+{
+  "baseline_commit": "19cbae90f13acdb4b3af64e13e977b9d34c7c860",
+  "baseline_version": "0.6.0",
+  "upstream_topo_brick_version": "5.2.0",
+  "prompt": "airplane",
+  "studio_initial_viewport_capture": "../../../docs/assessments/airplane-studio-22Nov.png",
+  "four_view_render_capture": "../../../docs/assessments/airplane-assessment-22Nov.png",
+  "fixtures": {
+    "tabletop_87": {
+      "foundation_policy": "TABLE_FRICTION_ONLY",
+      "locality_policy": "OFFLINE",
+      "num_parts": 87,
+      "distinct_part_ids": 16,
+      "mpd_file": "airplane_tabletop_87.mpd",
+      "mpd_sha256": "823821f811b5a8e122f494fba0481b7be5269e37b0f5741154f24d9bce048a5c",
+      "cert_file": "airplane_tabletop_87.cert.json",
+      "cert_sha256": "ad6fa02f03eba3c084225039a56edf4b554180a5e6bfd2202cd35ebf2aed7dd7",
+      "known_defects_captured": [
+        "3957b.dat exported at Y=-216 (lowest vertex 213.0 LDU vs 127.6 LDU body stud top = 85.4 LDU daylight gap)",
+        "0 red fuselage bricks (30 white color 15 + 57 grey colors 7/71/72 due to Z-only CSG color mask)"
+      ]
+    },
+    "clutched_91": {
+      "foundation_policy": "CLUTCHED_BASEPLATE",
+      "locality_policy": "OFFLINE",
+      "num_parts": 91,
+      "distinct_part_ids": 16,
+      "mpd_file": "airplane_clutched_91.mpd",
+      "mpd_sha256": "ed8721f71b505a547d9c49745b1e5483f2477d188632ddc2d112b3df236e5850",
+      "cert_file": "airplane_clutched_91.cert.json",
+      "cert_sha256": "92b14c1476bafa9b3f5d192d788d91bcf39c20ee90aab67252989f29f1e785c9"
+    }
+  }
+}

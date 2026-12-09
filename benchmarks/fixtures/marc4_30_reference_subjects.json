@@ -1,0 +1,788 @@
+{
+  "count": 30,
+  "feasible_multicolor_count": 25,
+  "items": [
+    {
+      "accent_albedo_srgb": [
+        240,
+        240,
+        240
+      ],
+      "ambient_intensity": 0.28,
+      "camera_azimuth_deg": 25.0,
+      "camera_elevation_deg": 20.0,
+      "inventory_preset": "10698-1",
+      "is_monochrome_ceiling_control": false,
+      "item_id": "MARC4_01",
+      "primary_albedo_srgb": [
+        210,
+        55,
+        45
+      ],
+      "scale_variant": 0,
+      "shape_family": "sloped_cabin",
+      "stratum": "BLOCKY_CABIN",
+      "sun_light_dir": [
+        0.65,
+        0.45,
+        0.61
+      ]
+    },
+    {
+      "accent_albedo_srgb": [
+        240,
+        240,
+        240
+      ],
+      "ambient_intensity": 0.28,
+      "camera_azimuth_deg": 37.0,
+      "camera_elevation_deg": 23.0,
+      "inventory_preset": "10698-1",
+      "is_monochrome_ceiling_control": false,
+      "item_id": "MARC4_02",
+      "primary_albedo_srgb": [
+        210,
+        55,
+        45
+      ],
+      "scale_variant": 1,
+      "shape_family": "sloped_cabin",
+      "stratum": "BLOCKY_CABIN",
+      "sun_light_dir": [
+        -0.7,
+        0.4,
+        0.59
+      ]
+    },
+    {
+      "accent_albedo_srgb": [
+        240,
+        240,
+        240
+      ],
+      "ambient_intensity": 0.28,
+      "camera_azimuth_deg": 49.0,
+      "camera_elevation_deg": 26.0,
+      "inventory_preset": "10698-1",
+      "is_monochrome_ceiling_control": false,
+      "item_id": "MARC4_03",
+      "primary_albedo_srgb": [
+        210,
+        55,
+        45
+      ],
+      "scale_variant": 2,
+      "shape_family": "sloped_cabin",
+      "stratum": "BLOCKY_CABIN",
+      "sun_light_dir": [
+        0.65,
+        0.45,
+        0.61
+      ]
+    },
+    {
+      "accent_albedo_srgb": [
+        240,
+        240,
+        240
+      ],
+      "ambient_intensity": 0.28,
+      "camera_azimuth_deg": 61.0,
+      "camera_elevation_deg": 20.0,
+      "inventory_preset": "10698-1",
+      "is_monochrome_ceiling_control": false,
+      "item_id": "MARC4_04",
+      "primary_albedo_srgb": [
+        210,
+        55,
+        45
+      ],
+      "scale_variant": 3,
+      "shape_family": "sloped_cabin",
+      "stratum": "BLOCKY_CABIN",
+      "sun_light_dir": [
+        -0.7,
+        0.4,
+        0.59
+      ]
+    },
+    {
+      "accent_albedo_srgb": [
+        240,
+        240,
+        240
+      ],
+      "ambient_intensity": 0.28,
+      "camera_azimuth_deg": 73.0,
+      "camera_elevation_deg": 23.0,
+      "inventory_preset": "adversarial-monochrome",
+      "is_monochrome_ceiling_control": true,
+      "item_id": "MARC4_05",
+      "primary_albedo_srgb": [
+        210,
+        55,
+        45
+      ],
+      "scale_variant": 4,
+      "shape_family": "sloped_cabin",
+      "stratum": "BLOCKY_CABIN",
+      "sun_light_dir": [
+        0.65,
+        0.45,
+        0.61
+      ]
+    },
+    {
+      "accent_albedo_srgb": [
+        180,
+        50,
+        40
+      ],
+      "ambient_intensity": 0.28,
+      "camera_azimuth_deg": 25.0,
+      "camera_elevation_deg": 20.0,
+      "inventory_preset": "10698-1",
+      "is_monochrome_ceiling_control": false,
+      "item_id": "MARC4_06",
+      "primary_albedo_srgb": [
+        215,
+        186,
+        140
+      ],
+      "scale_variant": 0,
+      "shape_family": "stepped_shrine",
+      "stratum": "STEPPED_SHRINE",
+      "sun_light_dir": [
+        0.65,
+        0.45,
+        0.61
+      ]
+    },
+    {
+      "accent_albedo_srgb": [
+        180,
+        50,
+        40
+      ],
+      "ambient_intensity": 0.28,
+      "camera_azimuth_deg": 37.0,
+      "camera_elevation_deg": 23.0,
+      "inventory_preset": "10698-1",
+      "is_monochrome_ceiling_control": false,
+      "item_id": "MARC4_07",
+      "primary_albedo_srgb": [
+        215,
+        186,
+        140
+      ],
+      "scale_variant": 1,
+      "shape_family": "stepped_shrine",
+      "stratum": "STEPPED_SHRINE",
+      "sun_light_dir": [
+        -0.7,
+        0.4,
+        0.59
+      ]
+    },
+    {
+      "accent_albedo_srgb": [
+        180,
+        50,
+        40
+      ],
+      "ambient_intensity": 0.28,
+      "camera_azimuth_deg": 49.0,
+      "camera_elevation_deg": 26.0,
+      "inventory_preset": "10698-1",
+      "is_monochrome_ceiling_control": false,
+      "item_id": "MARC4_08",
+      "primary_albedo_srgb": [
+        215,
+        186,
+        140
+      ],
+      "scale_variant": 2,
+      "shape_family": "stepped_shrine",
+      "stratum": "STEPPED_SHRINE",
+      "sun_light_dir": [
+        0.65,
+        0.45,
+        0.61
+      ]
+    },
+    {
+      "accent_albedo_srgb": [
+        180,
+        50,
+        40
+      ],
+      "ambient_intensity": 0.28,
+      "camera_azimuth_deg": 61.0,
+      "camera_elevation_deg": 20.0,
+      "inventory_preset": "10698-1",
+      "is_monochrome_ceiling_control": false,
+      "item_id": "MARC4_09",
+      "primary_albedo_srgb": [
+        215,
+        186,
+        140
+      ],
+      "scale_variant": 3,
+      "shape_family": "stepped_shrine",
+      "stratum": "STEPPED_SHRINE",
+      "sun_light_dir": [
+        -0.7,
+        0.4,
+        0.59
+      ]
+    },
+    {
+      "accent_albedo_srgb": [
+        180,
+        50,
+        40
+      ],
+      "ambient_intensity": 0.28,
+      "camera_azimuth_deg": 73.0,
+      "camera_elevation_deg": 23.0,
+      "inventory_preset": "adversarial-monochrome",
+      "is_monochrome_ceiling_control": true,
+      "item_id": "MARC4_10",
+      "primary_albedo_srgb": [
+        215,
+        186,
+        140
+      ],
+      "scale_variant": 4,
+      "shape_family": "stepped_shrine",
+      "stratum": "STEPPED_SHRINE",
+      "sun_light_dir": [
+        0.65,
+        0.45,
+        0.61
+      ]
+    },
+    {
+      "accent_albedo_srgb": [
+        190,
+        30,
+        30
+      ],
+      "ambient_intensity": 0.28,
+      "camera_azimuth_deg": 25.0,
+      "camera_elevation_deg": 20.0,
+      "inventory_preset": "10698-1",
+      "is_monochrome_ceiling_control": false,
+      "item_id": "MARC4_11",
+      "primary_albedo_srgb": [
+        240,
+        240,
+        240
+      ],
+      "scale_variant": 0,
+      "shape_family": "lighthouse_column",
+      "stratum": "CYLINDER_LIGHTHOUSE",
+      "sun_light_dir": [
+        0.65,
+        0.45,
+        0.61
+      ]
+    },
+    {
+      "accent_albedo_srgb": [
+        190,
+        30,
+        30
+      ],
+      "ambient_intensity": 0.28,
+      "camera_azimuth_deg": 37.0,
+      "camera_elevation_deg": 23.0,
+      "inventory_preset": "10698-1",
+      "is_monochrome_ceiling_control": false,
+      "item_id": "MARC4_12",
+      "primary_albedo_srgb": [
+        240,
+        240,
+        240
+      ],
+      "scale_variant": 1,
+      "shape_family": "lighthouse_column",
+      "stratum": "CYLINDER_LIGHTHOUSE",
+      "sun_light_dir": [
+        -0.7,
+        0.4,
+        0.59
+      ]
+    },
+    {
+      "accent_albedo_srgb": [
+        190,
+        30,
+        30
+      ],
+      "ambient_intensity": 0.28,
+      "camera_azimuth_deg": 49.0,
+      "camera_elevation_deg": 26.0,
+      "inventory_preset": "10698-1",
+      "is_monochrome_ceiling_control": false,
+      "item_id": "MARC4_13",
+      "primary_albedo_srgb": [
+        240,
+        240,
+        240
+      ],
+      "scale_variant": 2,
+      "shape_family": "lighthouse_column",
+      "stratum": "CYLINDER_LIGHTHOUSE",
+      "sun_light_dir": [
+        0.65,
+        0.45,
+        0.61
+      ]
+    },
+    {
+      "accent_albedo_srgb": [
+        190,
+        30,
+        30
+      ],
+      "ambient_intensity": 0.28,
+      "camera_azimuth_deg": 61.0,
+      "camera_elevation_deg": 20.0,
+      "inventory_preset": "10698-1",
+      "is_monochrome_ceiling_control": false,
+      "item_id": "MARC4_14",
+      "primary_albedo_srgb": [
+        240,
+        240,
+        240
+      ],
+      "scale_variant": 3,
+      "shape_family": "lighthouse_column",
+      "stratum": "CYLINDER_LIGHTHOUSE",
+      "sun_light_dir": [
+        -0.7,
+        0.4,
+        0.59
+      ]
+    },
+    {
+      "accent_albedo_srgb": [
+        190,
+        30,
+        30
+      ],
+      "ambient_intensity": 0.28,
+      "camera_azimuth_deg": 73.0,
+      "camera_elevation_deg": 23.0,
+      "inventory_preset": "adversarial-monochrome",
+      "is_monochrome_ceiling_control": true,
+      "item_id": "MARC4_15",
+      "primary_albedo_srgb": [
+        240,
+        240,
+        240
+      ],
+      "scale_variant": 4,
+      "shape_family": "lighthouse_column",
+      "stratum": "CYLINDER_LIGHTHOUSE",
+      "sun_light_dir": [
+        0.65,
+        0.45,
+        0.61
+      ]
+    },
+    {
+      "accent_albedo_srgb": [
+        215,
+        186,
+        140
+      ],
+      "ambient_intensity": 0.28,
+      "camera_azimuth_deg": 25.0,
+      "camera_elevation_deg": 20.0,
+      "inventory_preset": "10698-1",
+      "is_monochrome_ceiling_control": false,
+      "item_id": "MARC4_16",
+      "primary_albedo_srgb": [
+        160,
+        165,
+        169
+      ],
+      "scale_variant": 0,
+      "shape_family": "triumphal_arch",
+      "stratum": "ARCH_MONUMENT",
+      "sun_light_dir": [
+        0.65,
+        0.45,
+        0.61
+      ]
+    },
+    {
+      "accent_albedo_srgb": [
+        215,
+        186,
+        140
+      ],
+      "ambient_intensity": 0.28,
+      "camera_azimuth_deg": 37.0,
+      "camera_elevation_deg": 23.0,
+      "inventory_preset": "10698-1",
+      "is_monochrome_ceiling_control": false,
+      "item_id": "MARC4_17",
+      "primary_albedo_srgb": [
+        160,
+        165,
+        169
+      ],
+      "scale_variant": 1,
+      "shape_family": "triumphal_arch",
+      "stratum": "ARCH_MONUMENT",
+      "sun_light_dir": [
+        -0.7,
+        0.4,
+        0.59
+      ]
+    },
+    {
+      "accent_albedo_srgb": [
+        215,
+        186,
+        140
+      ],
+      "ambient_intensity": 0.28,
+      "camera_azimuth_deg": 49.0,
+      "camera_elevation_deg": 26.0,
+      "inventory_preset": "10698-1",
+      "is_monochrome_ceiling_control": false,
+      "item_id": "MARC4_18",
+      "primary_albedo_srgb": [
+        160,
+        165,
+        169
+      ],
+      "scale_variant": 2,
+      "shape_family": "triumphal_arch",
+      "stratum": "ARCH_MONUMENT",
+      "sun_light_dir": [
+        0.65,
+        0.45,
+        0.61
+      ]
+    },
+    {
+      "accent_albedo_srgb": [
+        215,
+        186,
+        140
+      ],
+      "ambient_intensity": 0.28,
+      "camera_azimuth_deg": 61.0,
+      "camera_elevation_deg": 20.0,
+      "inventory_preset": "10698-1",
+      "is_monochrome_ceiling_control": false,
+      "item_id": "MARC4_19",
+      "primary_albedo_srgb": [
+        160,
+        165,
+        169
+      ],
+      "scale_variant": 3,
+      "shape_family": "triumphal_arch",
+      "stratum": "ARCH_MONUMENT",
+      "sun_light_dir": [
+        -0.7,
+        0.4,
+        0.59
+      ]
+    },
+    {
+      "accent_albedo_srgb": [
+        215,
+        186,
+        140
+      ],
+      "ambient_intensity": 0.28,
+      "camera_azimuth_deg": 73.0,
+      "camera_elevation_deg": 23.0,
+      "inventory_preset": "adversarial-monochrome",
+      "is_monochrome_ceiling_control": true,
+      "item_id": "MARC4_20",
+      "primary_albedo_srgb": [
+        160,
+        165,
+        169
+      ],
+      "scale_variant": 4,
+      "shape_family": "triumphal_arch",
+      "stratum": "ARCH_MONUMENT",
+      "sun_light_dir": [
+        0.65,
+        0.45,
+        0.61
+      ]
+    },
+    {
+      "accent_albedo_srgb": [
+        40,
+        90,
+        180
+      ],
+      "ambient_intensity": 0.28,
+      "camera_azimuth_deg": 25.0,
+      "camera_elevation_deg": 20.0,
+      "inventory_preset": "10698-1",
+      "is_monochrome_ceiling_control": false,
+      "item_id": "MARC4_21",
+      "primary_albedo_srgb": [
+        250,
+        200,
+        10
+      ],
+      "scale_variant": 0,
+      "shape_family": "quadruped_figurine",
+      "stratum": "CREATURE_TOTEM",
+      "sun_light_dir": [
+        0.65,
+        0.45,
+        0.61
+      ]
+    },
+    {
+      "accent_albedo_srgb": [
+        40,
+        90,
+        180
+      ],
+      "ambient_intensity": 0.28,
+      "camera_azimuth_deg": 37.0,
+      "camera_elevation_deg": 23.0,
+      "inventory_preset": "10698-1",
+      "is_monochrome_ceiling_control": false,
+      "item_id": "MARC4_22",
+      "primary_albedo_srgb": [
+        250,
+        200,
+        10
+      ],
+      "scale_variant": 1,
+      "shape_family": "quadruped_figurine",
+      "stratum": "CREATURE_TOTEM",
+      "sun_light_dir": [
+        -0.7,
+        0.4,
+        0.59
+      ]
+    },
+    {
+      "accent_albedo_srgb": [
+        40,
+        90,
+        180
+      ],
+      "ambient_intensity": 0.28,
+      "camera_azimuth_deg": 49.0,
+      "camera_elevation_deg": 26.0,
+      "inventory_preset": "10698-1",
+      "is_monochrome_ceiling_control": false,
+      "item_id": "MARC4_23",
+      "primary_albedo_srgb": [
+        250,
+        200,
+        10
+      ],
+      "scale_variant": 2,
+      "shape_family": "quadruped_figurine",
+      "stratum": "CREATURE_TOTEM",
+      "sun_light_dir": [
+        0.65,
+        0.45,
+        0.61
+      ]
+    },
+    {
+      "accent_albedo_srgb": [
+        40,
+        90,
+        180
+      ],
+      "ambient_intensity": 0.28,
+      "camera_azimuth_deg": 61.0,
+      "camera_elevation_deg": 20.0,
+      "inventory_preset": "10698-1",
+      "is_monochrome_ceiling_control": false,
+      "item_id": "MARC4_24",
+      "primary_albedo_srgb": [
+        250,
+        200,
+        10
+      ],
+      "scale_variant": 3,
+      "shape_family": "quadruped_figurine",
+      "stratum": "CREATURE_TOTEM",
+      "sun_light_dir": [
+        -0.7,
+        0.4,
+        0.59
+      ]
+    },
+    {
+      "accent_albedo_srgb": [
+        40,
+        90,
+        180
+      ],
+      "ambient_intensity": 0.28,
+      "camera_azimuth_deg": 73.0,
+      "camera_elevation_deg": 23.0,
+      "inventory_preset": "adversarial-monochrome",
+      "is_monochrome_ceiling_control": true,
+      "item_id": "MARC4_25",
+      "primary_albedo_srgb": [
+        250,
+        200,
+        10
+      ],
+      "scale_variant": 4,
+      "shape_family": "quadruped_figurine",
+      "stratum": "CREATURE_TOTEM",
+      "sun_light_dir": [
+        0.65,
+        0.45,
+        0.61
+      ]
+    },
+    {
+      "accent_albedo_srgb": [
+        88,
+        171,
+        65
+      ],
+      "ambient_intensity": 0.28,
+      "camera_azimuth_deg": 25.0,
+      "camera_elevation_deg": 20.0,
+      "inventory_preset": "10698-1",
+      "is_monochrome_ceiling_control": false,
+      "item_id": "MARC4_26",
+      "primary_albedo_srgb": [
+        95,
+        49,
+        9
+      ],
+      "scale_variant": 0,
+      "shape_family": "tiered_lantern",
+      "stratum": "PAGODA_LANTERN",
+      "sun_light_dir": [
+        0.65,
+        0.45,
+        0.61
+      ]
+    },
+    {
+      "accent_albedo_srgb": [
+        88,
+        171,
+        65
+      ],
+      "ambient_intensity": 0.28,
+      "camera_azimuth_deg": 37.0,
+      "camera_elevation_deg": 23.0,
+      "inventory_preset": "10698-1",
+      "is_monochrome_ceiling_control": false,
+      "item_id": "MARC4_27",
+      "primary_albedo_srgb": [
+        95,
+        49,
+        9
+      ],
+      "scale_variant": 1,
+      "shape_family": "tiered_lantern",
+      "stratum": "PAGODA_LANTERN",
+      "sun_light_dir": [
+        -0.7,
+        0.4,
+        0.59
+      ]
+    },
+    {
+      "accent_albedo_srgb": [
+        88,
+        171,
+        65
+      ],
+      "ambient_intensity": 0.28,
+      "camera_azimuth_deg": 49.0,
+      "camera_elevation_deg": 26.0,
+      "inventory_preset": "10698-1",
+      "is_monochrome_ceiling_control": false,
+      "item_id": "MARC4_28",
+      "primary_albedo_srgb": [
+        95,
+        49,
+        9
+      ],
+      "scale_variant": 2,
+      "shape_family": "tiered_lantern",
+      "stratum": "PAGODA_LANTERN",
+      "sun_light_dir": [
+        0.65,
+        0.45,
+        0.61
+      ]
+    },
+    {
+      "accent_albedo_srgb": [
+        88,
+        171,
+        65
+      ],
+      "ambient_intensity": 0.28,
+      "camera_azimuth_deg": 61.0,
+      "camera_elevation_deg": 20.0,
+      "inventory_preset": "10698-1",
+      "is_monochrome_ceiling_control": false,
+      "item_id": "MARC4_29",
+      "primary_albedo_srgb": [
+        95,
+        49,
+        9
+      ],
+      "scale_variant": 3,
+      "shape_family": "tiered_lantern",
+      "stratum": "PAGODA_LANTERN",
+      "sun_light_dir": [
+        -0.7,
+        0.4,
+        0.59
+      ]
+    },
+    {
+      "accent_albedo_srgb": [
+        88,
+        171,
+        65
+      ],
+      "ambient_intensity": 0.28,
+      "camera_azimuth_deg": 73.0,
+      "camera_elevation_deg": 23.0,
+      "inventory_preset": "adversarial-monochrome",
+      "is_monochrome_ceiling_control": true,
+      "item_id": "MARC4_30",
+      "primary_albedo_srgb": [
+        95,
+        49,
+        9
+      ],
+      "scale_variant": 4,
+      "shape_family": "tiered_lantern",
+      "stratum": "PAGODA_LANTERN",
+      "sun_light_dir": [
+        0.65,
+        0.45,
+        0.61
+      ]
+    }
+  ],
+  "monochrome_control_count": 5,
+  "suite_id": "MARC-4-Controlled-30-Single-Subject-Suite-v2"
+}

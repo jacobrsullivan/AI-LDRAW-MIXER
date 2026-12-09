@@ -1,0 +1,67 @@
+{
+  "ablation_1_macro_library_on_vs_off": {
+    "budget_matched": true,
+    "lift_pp": 33.33,
+    "macro_off_expert_pass_rate": 0.6667,
+    "macro_on_expert_pass_rate": 1.0,
+    "matched_budget": {
+      "max_kernel_realizations": 3,
+      "max_refinement_iterations": 2
+    },
+    "n_prompts": 12
+  },
+  "ablation_2_pre_realization_sanity_filter_on_vs_off": {
+    "sanity_filter_off_wasted_kernel_calls": 1,
+    "sanity_filter_on_kernel_calls": 0,
+    "sanity_filter_on_ms": 0.214,
+    "sanity_filter_on_rejected_early": true
+  },
+  "ablation_3_deterministic_plus_vqa_vs_vqa_only": {
+    "deterministic_plus_vqa_caught_blocked_gate": true,
+    "metric_families": {
+      "target_reprojection_silhouette_iou_2d": {
+        "available_denominator": 1,
+        "mean": 0.9788,
+        "sample_count": 1,
+        "source": "mode2_dat_mesh_reprojection",
+        "unavailable_count": 0
+      },
+      "vlm_advisory_score": {
+        "available_denominator": 0,
+        "mean": null,
+        "sample_count": 2,
+        "source": "offline_not_run",
+        "unavailable_count": 2
+      }
+    },
+    "vlm_calls_executed": 0,
+    "vqa_execution_mode": "UNQUALIFIED_OFFLINE_PROXY",
+    "vqa_model_revision": null,
+    "vqa_only_false_pass_on_blocked_gate": false
+  },
+  "ablation_4_single_scale_vs_hypothesis_portfolio": {
+    "portfolio_certified_volume_ldu3": 2713600,
+    "portfolio_geq_single_scale": false,
+    "single_scale_certified_volume_ldu3": 2720000
+  },
+  "ablation_5_hollow_shell_policy_on_vs_off": {
+    "exterior_crust_iou_5x5x6": 1.0,
+    "hollow_certified_table_friction": true,
+    "hollow_shell_volume_ldu3": 5203200,
+    "solid_volume_ldu3": 8294400,
+    "volume_savings_ratio": 0.3727
+  },
+  "ablation_6_direct_field_vs_simulated_coarse_uv_bake": {
+    "comparator_scope": "SIMULATED_8X8_COARSE_UV_ATLAS_WITH_SEAM_BLUR",
+    "delta_e00_reduction": 10.2071,
+    "direct_field_mean_delta_e00": 10.2163,
+    "simulated_coarse_uv_bake_mean_delta_e00": 20.4234
+  },
+  "ablation_7_view_priority_spec_on_vs_off": {
+    "delta_e00_improvement": 22.7631,
+    "view_priority_off_camera_delta_e00": 33.5387,
+    "view_priority_on_camera_delta_e00": 10.7756
+  },
+  "model_provenance_lock_sha256": "2d55a0b4956dacc29399ea1c8a889f5a45a51f31e3f1c21083cc70501b8cf0e1",
+  "suite": "mixer_architect_7_controlled_ablations_rev4"
+}

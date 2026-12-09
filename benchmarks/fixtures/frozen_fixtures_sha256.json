@@ -1,0 +1,18 @@
+{
+  "marc1_adversarial_mutations.json": "0762038b2c19157a55957f4603a41800ddef32984b48971f251f6d8a99507fd0",
+  "marc2_heldout_50_prompts.json": "102150a1c5fe561e0275f9b58cf754c12dbde5a1f4e18de64c2debe2f71a9302",
+  "marc4_30_reference_subjects.json": "78b3186429c362dd2ed4aa50e69f7738aea623e7efdb058b99714dc26f775399",
+  "marc4c_real_photos/manifest.json": "6331d771a51128433416f52ea3f04a15ec620246cdb262ed7daf3da3f090b85a",
+  "marc4c_real_photos/marc4c_01_teapot.jpg": "9c1ad067cad2055a9c872753704fa7a233037c3b865240d2fe9812290552d148",
+  "marc4c_real_photos/marc4c_01_teapot_mask.png": "844ac28d085c3fb725f85766f569325b32bd018a1d27b3fdd23fd0003de50def",
+  "marc4c_real_photos/marc4c_02_vase.jpg": "01eaa78c0aee4c17dd10e2425df2b0a28f233f9e669ed01387e71dc44f54f5d1",
+  "marc4c_real_photos/marc4c_02_vase_mask.png": "f5465ee585cb37841b6fc1602dc1883085e7d0cac318b40d8c12b029ecdf48fc",
+  "marc4c_real_photos/marc4c_03_pitcher.jpg": "dbacb3839c4de4579c5bb2ed88ffdb1d718e987d2317db564581c302f1d9e97e",
+  "marc4c_real_photos/marc4c_03_pitcher_mask.png": "c6d84e0366ad6c611a2867ba157188eaaa6b10c394a4391f7bbd9fca3c473bb5",
+  "marc4c_real_photos/marc4c_04_jar.jpg": "5bf81e57af4068a137fde63e469026c9236a40fe84971d26543e2ae4ca377578",
+  "marc4c_real_photos/marc4c_04_jar_mask.png": "d9713031a16b6ee78435817480ddcc1594bba893a1cbf674206369dafa3d7433",
+  "marc4c_real_photos/marc4c_05_hippo.jpg": "4097d4a30c9d63e66b6317d1443be9645ddebe3cd70865f571a19285a506a069",
+  "marc4c_real_photos/marc4c_05_hippo_mask.png": "911632ae2ab4add537d816c5df96c677e3935fe438c9aedf8adff683923e8523",
+  "marc4c_real_photos/marc4c_06_bottle.jpg": "344b5f2bf757e143d35b4c5516d6f651e92c0c45aee281d448c3d20ddbdf50c0",
+  "marc4c_real_photos/marc4c_06_bottle_mask.png": "fa02846338e1fcb1803c57adc6bb751344e7917ab0cc5d983197fa1b07c17b62"
+}

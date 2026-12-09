@@ -1,0 +1,27 @@
+# macOS & OS files
+.DS_Store
+._*
+
+# Node / Frontend
+node_modules/
+dist/
+.env
+.env.local
+
+# Python / Backend
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# External LDraw Parts Library (~478MB, served via LDRAW_DIR)
+/ldraw/
+
+# Local & archived UAT browser evidence / run packs (retained out-of-tree / release archives)
+UAT/runs/
+UAT/evidence/
+
+*.egg-info/
+build/
+dist-*/

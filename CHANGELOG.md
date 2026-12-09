@@ -1,0 +1,19 @@
+# Changelog
+
+All notable changes to `AI-LDRAW-MIXER` are documented in this file.
+
+## [0.8.1] — 2026-12-09 (Initial Public Beta Open-Source Release)
+
+### Highlights
+- **Unified Generative 3D Brick Studio & CLI (`mixer_architect` + `mixer_studio_server`):**
+  - `Route A` typed `BrickSceneDSL` procedural & architectural synthesis (`23` parametric archetypes including `biplane`, `airliner`, `glider`, `delta_jet`, castles, bridges, vessels, vehicles, and mechs) with 3D `(X, Y, Z)` region coloring and envelope sizing.
+  - `Route B` watertight 3D mesh conditioning and single-photo 2.5D sculptural relief synthesis (`MARC-4C` museum photograph benchmark).
+  - 5-bucket colored brick inventory conservation (`OPEN_CATALOG`, `FINITE_COLORED`, `FINITE_SHAPE_ONLY` across retail presets like Set `10698-1`, Rebrickable CSV, BrickLink XML, and `.mpd` kits) with zero `(part_id, color_id)` overruns and 1-click BrickLink/Rebrickable BOM export.
+- **Fail-Closed `v3.1` Verification & Verbatim `topo_brick` `v5.4.1` Kernel:**
+  - Torch-free core dependency closure via `topo_brick.api` (`schema 1.1.1`), independent delivered-MPD `.dat` envelope & signed connector-orientation checks (`verify_delivered_mpd_dat_and_joints()` across `16,089` catalog IDs), deterministic `5x5x6 LDU` target CSG replay, constructive `ImportedEditEvidence` delta replay, and self-contained `.mixer.zip` bundles.
+  - Everyday 3-tab WebGL Studio (`Build · Settings · Inspect`) with `< 25 ms` warm WebSocket port snapping, progressive 4-clock framing, single-flight `/sync` compare-and-swap conflict recovery, and same-store restart resilience.
+- **Open-Source Packaging, Security & Cross-Platform Hardening:**
+  - Decoupled `"torch>=2.4"` from core `pyproject.toml` `dependencies` into the optional `vision-permissive` extra for fast, lightweight CPU/HiGHS installs.
+  - Added `ai-ldraw-mixer bootstrap-ldraw` CLI command to download and safely extract official LDraw `complete.zip` (`CC-BY-4.0`) into `MIXER_DATA_DIR/ldraw/official`.
+  - Hardened `.mixer.zip` stream decompression byte/member/symlink limits, `POST /api/auth/session` per-IP failed-login throttling, `/ldraw/*` post-symlink containment, and Windows `import resource` compatibility.
+  - Documented dual `MIT` software + `CC-BY-4.0` / `CC-BY-SA-4.0` catalog provenance ([`DATA_LICENSE.md`](DATA_LICENSE.md)) and attribution-only (`0 CC-BY-SA-4.0`) wheel builds (`scripts/build_attribution_only_wheel.py`).

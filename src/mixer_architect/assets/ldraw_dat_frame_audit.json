@@ -1,0 +1,8968 @@
+{
+  "schema_version": "1.0.0",
+  "upstream_topo_brick_version": "5.4.1",
+  "ldraw_library_identity": {
+    "ldconfig_org_header": "0 !LDRAW_ORG Configuration UPDATE 2026-05-29",
+    "ldconfig_sha256": "0178cd14fba46acb9df049c835e60e223b134d178f7e928ace0be1dfbe78895d",
+    "official_parts_dat_count": 24297,
+    "official_primitives_dat_count": 1775
+  },
+  "audit_elapsed_s": 16.87,
+  "thresholds_ldu": {
+    "pass_max_ldu": 4.5,
+    "borderline_band_ldu": [
+      4.5,
+      6.0
+    ],
+    "outlier_gt_ldu": 6.0
+  },
+  "counts": {
+    "total_catalog_ids": 16089,
+    "checked_with_official_dat": 15603,
+    "missing_official_dat": 486,
+    "pass_le_4_5_ldu": 13314,
+    "borderline_4_5_to_6_0_ldu": 841,
+    "gt_6_0_frame_or_zmin_errors": 347,
+    "gt_6_0_conservative_shadow_envelopes": 1101,
+    "total_quarantined_molds": 351,
+    "tier_a_quarantined_molds": 75,
+    "landmark_quarantined_molds": 23
+  },
+  "quarantined_mold_ids": [
+    "105162",
+    "105162p01",
+    "105645",
+    "105645p01",
+    "105645p02",
+    "110100",
+    "110638",
+    "110638p01",
+    "11094",
+    "11215",
+    "11476",
+    "11767",
+    "125c01",
+    "13459",
+    "14417",
+    "14418",
+    "14704",
+    "15336p01",
+    "15336p02",
+    "16965",
+    "18859",
+    "18940",
+    "18942",
+    "18944",
+    "18969",
+    "19478-f2",
+    "2038",
+    "2038d01",
+    "21700",
+    "21700p01",
+    "21987",
+    "22172c01",
+    "22253",
+    "22900",
+    "22969a",
+    "23321",
+    "23397",
+    "2350c",
+    "2350cd01",
+    "2372c01",
+    "2372c01d01",
+    "23800c01",
+    "24118",
+    "24118p01",
+    "24118p02",
+    "2429",
+    "2430",
+    "24314p01",
+    "24314p02",
+    "2432",
+    "2458",
+    "2540",
+    "2555",
+    "26604",
+    "2671",
+    "2672",
+    "2677",
+    "2678",
+    "2695",
+    "2704",
+    "27254",
+    "27255",
+    "2775c03",
+    "2780",
+    "2842c01",
+    "2842c02",
+    "285c01",
+    "2869c01",
+    "2869c02",
+    "2891",
+    "2892",
+    "2921",
+    "2926",
+    "2996",
+    "2998",
+    "30044",
+    "30046",
+    "30083",
+    "30151b",
+    "30165",
+    "30215",
+    "30262",
+    "30357",
+    "30367c",
+    "30387",
+    "303c01",
+    "3045",
+    "304c02",
+    "304c06",
+    "30565",
+    "30587c01",
+    "30587c01p01",
+    "3183a",
+    "32004b",
+    "32020",
+    "32028",
+    "32057",
+    "32057c01",
+    "32140",
+    "32197",
+    "32288c02",
+    "3229ac04",
+    "3229bc04",
+    "3241ac04",
+    "32495c01",
+    "32530",
+    "33763",
+    "34993c01",
+    "35",
+    "35007",
+    "35010",
+    "35020c01",
+    "35189",
+    "35197",
+    "35c01",
+    "3647",
+    "3660bp05",
+    "3673",
+    "3730",
+    "37383",
+    "37383c01",
+    "37383p01",
+    "37383p01c01",
+    "3888ac01",
+    "3888ac02",
+    "39367",
+    "39367p01",
+    "39367p02",
+    "39370c01",
+    "3938",
+    "3942c",
+    "3961",
+    "3961p20",
+    "3961pb0",
+    "3961pn0",
+    "3961ps0",
+    "3961px0",
+    "4000",
+    "4019",
+    "4081b",
+    "41531",
+    "41767",
+    "41768",
+    "41896",
+    "42545",
+    "42545p01",
+    "42545p02",
+    "42545p03",
+    "42545p04",
+    "42716c01",
+    "4274",
+    "43093",
+    "4362ac01",
+    "43675",
+    "43898",
+    "43898p02",
+    "43898p04",
+    "44375a",
+    "44375b",
+    "4459",
+    "44728",
+    "44772",
+    "448",
+    "448p01",
+    "448p02",
+    "4492",
+    "4492p01",
+    "4492p02",
+    "4492p03",
+    "4492p04",
+    "4492p05",
+    "4492pw1",
+    "4492pw2",
+    "4510",
+    "4527",
+    "46334",
+    "46334c01",
+    "46434",
+    "46490c02",
+    "4727",
+    "4733",
+    "47643",
+    "4796c01",
+    "49295",
+    "49295p01",
+    "49295p02",
+    "49295p03",
+    "49737",
+    "50450",
+    "51378",
+    "52258p01c01",
+    "53400",
+    "53400c04",
+    "5426",
+    "54272",
+    "54779",
+    "54779c01",
+    "54779c02",
+    "55767",
+    "55981",
+    "567c06",
+    "56904",
+    "57046a",
+    "57046b",
+    "57046c",
+    "57786",
+    "57915",
+    "58121c01",
+    "58176",
+    "59278",
+    "59278p01",
+    "6019",
+    "60208",
+    "6026c01",
+    "60471",
+    "60478",
+    "60596",
+    "60598",
+    "60599",
+    "60601",
+    "60602",
+    "60607",
+    "60608",
+    "60621",
+    "60623",
+    "6081",
+    "6091",
+    "61252",
+    "61810",
+    "6215",
+    "6232",
+    "6246",
+    "6272",
+    "62812",
+    "62840",
+    "63868",
+    "64713",
+    "6536",
+    "65416",
+    "6558",
+    "6571",
+    "6580b",
+    "65834",
+    "65834p01",
+    "65834p02",
+    "6595",
+    "67141",
+    "67142",
+    "68196",
+    "68327",
+    "68577",
+    "68577c01",
+    "69911",
+    "70423c02",
+    "715",
+    "715c01",
+    "715c02",
+    "71689",
+    "71711",
+    "71711p01",
+    "71923",
+    "71945",
+    "71946",
+    "71947",
+    "72039",
+    "73696c01",
+    "73696c02",
+    "73696c03",
+    "73696c04",
+    "73697c01",
+    "73697c02",
+    "73697c03",
+    "73697c04",
+    "73741",
+    "73741d01",
+    "73741d03",
+    "73742",
+    "74013",
+    "74747c04",
+    "74780-f1",
+    "74780-f2",
+    "74781-f1",
+    "74781-f2",
+    "75541-f1",
+    "75541-f2",
+    "75541c01-f1",
+    "75541c01-f2",
+    "75902",
+    "76442c01",
+    "766bc03",
+    "794a",
+    "794ap01",
+    "794ap02",
+    "85080",
+    "85489a",
+    "85489ac01",
+    "85976c02",
+    "86501",
+    "86652",
+    "866c04",
+    "87081",
+    "87580",
+    "88517c03",
+    "89509",
+    "91501",
+    "91884",
+    "91884p01",
+    "92280",
+    "92340",
+    "92582",
+    "92593",
+    "92709",
+    "92709c01",
+    "92709c02",
+    "92709c03",
+    "92709c04",
+    "92709c05",
+    "92710",
+    "92851",
+    "948ac01",
+    "948ac02",
+    "948bc01",
+    "948bc02",
+    "948cc01",
+    "948cc02",
+    "949ac01",
+    "949ac02",
+    "949bc01",
+    "949bc02",
+    "949cc01",
+    "949cc02",
+    "96874",
+    "98262",
+    "99206",
+    "99207",
+    "99550c01",
+    "99780",
+    "ms1049",
+    "t1071",
+    "t1111c01",
+    "t43303",
+    "u9165",
+    "u9228c04",
+    "u9231c01",
+    "u9231c02",
+    "u9232c01",
+    "u9232c02",
+    "u9233c01",
+    "u9233c02",
+    "u9234c01",
+    "u9234c02"
+  ],
+  "tier_a_quarantined_mold_ids": [
+    "11215",
+    "11476",
+    "14417",
+    "14418",
+    "14704",
+    "2429",
+    "2430",
+    "2432",
+    "2458",
+    "2540",
+    "2555",
+    "26604",
+    "2780",
+    "2921",
+    "2926",
+    "30044",
+    "30046",
+    "30151b",
+    "30165",
+    "30357",
+    "30367c",
+    "30387",
+    "3045",
+    "30565",
+    "32028",
+    "32140",
+    "32530",
+    "3647",
+    "3673",
+    "3938",
+    "3942c",
+    "4019",
+    "4081b",
+    "41767",
+    "41768",
+    "4274",
+    "43093",
+    "4459",
+    "44728",
+    "4510",
+    "4727",
+    "4733",
+    "55981",
+    "6019",
+    "60471",
+    "60478",
+    "60596",
+    "60598",
+    "60599",
+    "60601",
+    "60602",
+    "60607",
+    "60608",
+    "60621",
+    "60623",
+    "6081",
+    "6091",
+    "61252",
+    "6215",
+    "6232",
+    "63868",
+    "6536",
+    "6558",
+    "85080",
+    "87081",
+    "87580",
+    "91501",
+    "92280",
+    "92582",
+    "92593",
+    "96874",
+    "98262",
+    "99206",
+    "99207",
+    "99780"
+  ],
+  "landmark_quarantined_mold_ids": [
+    "11476",
+    "2429",
+    "2430",
+    "2540",
+    "2555",
+    "30044",
+    "30151b",
+    "30367c",
+    "30387",
+    "3938",
+    "3942c",
+    "58176",
+    "60471",
+    "60478",
+    "60596",
+    "60598",
+    "60599",
+    "60601",
+    "60607",
+    "60621",
+    "60623",
+    "61252",
+    "92582"
+  ],
+  "missing_official_dat_sample": [
+    "101117p08",
+    "10202d0d",
+    "10202d0e",
+    "10202d0g",
+    "1021704p08",
+    "1022968p02",
+    "1023035p05",
+    "1023035p06",
+    "1023035p07",
+    "1023035p08",
+    "1023035p09",
+    "1023035p0a",
+    "1023035p0b",
+    "102525",
+    "105181",
+    "105191",
+    "110100p04",
+    "1126p01",
+    "11291dy1",
+    "11477d1h",
+    "11477d1i",
+    "11602p03",
+    "12610",
+    "13252ds0",
+    "13565",
+    "13565p01",
+    "1410",
+    "14769d0y",
+    "14769p15",
+    "15068d0h",
+    "15068d0i",
+    "15068d0j",
+    "15068d0k",
+    "15068d0l",
+    "15068d0m",
+    "15210d01",
+    "15210d0g",
+    "15210d0h",
+    "15500",
+    "16360p0v",
+    "18603c02p0r",
+    "18675ps8",
+    "20460bpx4",
+    "20461bpx4",
+    "20606",
+    "20606p01",
+    "20606p02",
+    "20606p03",
+    "20606p04",
+    "20606p05"
+  ],
+  "borderline_4_5_to_6_0_records": [
+    {
+      "part_id": "10128p01c01",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 5.4,
+      "center_shift_xy_ldu": 1.78,
+      "zmin_shift_ldu": 3.98,
+      "dat_aabb_zup": [
+        -92.7,
+        -78.2,
+        -0.0,
+        92.7,
+        42.6,
+        177.8
+      ],
+      "hull_aabb_tb": [
+        -92,
+        -80,
+        -4,
+        92,
+        48,
+        180
+      ],
+      "connector_subfile_count": 16,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "10130c01",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 5.0,
+      "center_shift_xy_ldu": 2.5,
+      "zmin_shift_ldu": 2.5,
+      "dat_aabb_zup": [
+        -30.0,
+        0.0,
+        -29.5,
+        30.0,
+        139.0,
+        69.5
+      ],
+      "hull_aabb_tb": [
+        -32,
+        0,
+        -32,
+        32,
+        144,
+        72
+      ],
+      "connector_subfile_count": 14,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "10354c01",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 5.46,
+      "center_shift_xy_ldu": 2.43,
+      "zmin_shift_ldu": 1.5,
+      "dat_aabb_zup": [
+        -20.0,
+        -39.4,
+        -70.5,
+        20.0,
+        42.5,
+        21.7
+      ],
+      "hull_aabb_tb": [
+        -20,
+        -40,
+        -72,
+        20,
+        48,
+        24
+      ],
+      "connector_subfile_count": 0,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "105196",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 5.8,
+      "center_shift_xy_ldu": 1.85,
+      "zmin_shift_ldu": 0.0,
+      "dat_aabb_zup": [
+        -24.3,
+        -33.9,
+        0.0,
+        24.3,
+        22.2,
+        43.0
+      ],
+      "hull_aabb_tb": [
+        -28,
+        -36,
+        0,
+        28,
+        28,
+        48
+      ],
+      "connector_subfile_count": 0,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "105196p01",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 5.8,
+      "center_shift_xy_ldu": 1.85,
+      "zmin_shift_ldu": 0.0,
+      "dat_aabb_zup": [
+        -24.3,
+        -33.9,
+        0.0,
+        24.3,
+        22.2,
+        43.0
+      ],
+      "hull_aabb_tb": [
+        -28,
+        -36,
+        0,
+        28,
+        28,
+        48
+      ],
+      "connector_subfile_count": 0,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "10677",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 5.17,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 0.82,
+      "dat_aabb_zup": [
+        -55.9,
+        -10.0,
+        -36.8,
+        55.9,
+        10.0,
+        22.8
+      ],
+      "hull_aabb_tb": [
+        -60,
+        -12,
+        -36,
+        60,
+        12,
+        28
+      ],
+      "connector_subfile_count": 0,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "11146",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 6.0,
+      "center_shift_xy_ldu": 2.75,
+      "zmin_shift_ldu": 3.5,
+      "dat_aabb_zup": [
+        -78.0,
+        -83.5,
+        -12.5,
+        88.0,
+        78.0,
+        12.5
+      ],
+      "hull_aabb_tb": [
+        -80,
+        -84,
+        -16,
+        88,
+        84,
+        16
+      ],
+      "connector_subfile_count": 0,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "11241",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 4.65,
+      "center_shift_xy_ldu": 0.87,
+      "zmin_shift_ldu": 0.0,
+      "dat_aabb_zup": [
+        -19.4,
+        -57.6,
+        0.0,
+        19.4,
+        39.8,
+        99.3
+      ],
+      "hull_aabb_tb": [
+        -20,
+        -60,
+        0,
+        20,
+        44,
+        104
+      ],
+      "connector_subfile_count": 1,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "11241p01",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 4.65,
+      "center_shift_xy_ldu": 0.87,
+      "zmin_shift_ldu": 0.0,
+      "dat_aabb_zup": [
+        -19.4,
+        -57.6,
+        0.0,
+        19.4,
+        39.8,
+        99.3
+      ],
+      "hull_aabb_tb": [
+        -20,
+        -60,
+        0,
+        20,
+        44,
+        104
+      ],
+      "connector_subfile_count": 1,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "11241p02",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 4.65,
+      "center_shift_xy_ldu": 0.87,
+      "zmin_shift_ldu": 0.0,
+      "dat_aabb_zup": [
+        -19.4,
+        -57.6,
+        0.0,
+        19.4,
+        39.8,
+        99.3
+      ],
+      "hull_aabb_tb": [
+        -20,
+        -60,
+        0,
+        20,
+        44,
+        104
+      ],
+      "connector_subfile_count": 1,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "11267",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 4.83,
+      "center_shift_xy_ldu": 2.42,
+      "zmin_shift_ldu": 0.0,
+      "dat_aabb_zup": [
+        -120.0,
+        -20.0,
+        -152.0,
+        120.0,
+        119.2,
+        47.8
+      ],
+      "hull_aabb_tb": [
+        -120,
+        -20,
+        -152,
+        120,
+        124,
+        48
+      ],
+      "connector_subfile_count": 7,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "11289",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 6.0,
+      "center_shift_xy_ldu": 2.0,
+      "zmin_shift_ldu": 2.0,
+      "dat_aabb_zup": [
+        -40.0,
+        -90.0,
+        -110.0,
+        40.0,
+        6.0,
+        6.0
+      ],
+      "hull_aabb_tb": [
+        -40,
+        -92,
+        -112,
+        40,
+        12,
+        8
+      ],
+      "connector_subfile_count": 0,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "11299",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 6.0,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 0.0,
+      "dat_aabb_zup": [
+        -160.0,
+        -34.0,
+        0.0,
+        160.0,
+        34.0,
+        42.0
+      ],
+      "hull_aabb_tb": [
+        -160,
+        -40,
+        0,
+        160,
+        40,
+        48
+      ],
+      "connector_subfile_count": 0,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "11467",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 4.98,
+      "center_shift_xy_ldu": 1.06,
+      "zmin_shift_ldu": 0.0,
+      "dat_aabb_zup": [
+        -34.0,
+        -85.1,
+        -72.0,
+        34.0,
+        99.0,
+        5.4
+      ],
+      "hull_aabb_tb": [
+        -36,
+        -88,
+        -72,
+        36,
+        104,
+        0
+      ],
+      "connector_subfile_count": 5,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "11467p01",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 4.98,
+      "center_shift_xy_ldu": 1.06,
+      "zmin_shift_ldu": 0.0,
+      "dat_aabb_zup": [
+        -34.0,
+        -85.1,
+        -72.0,
+        34.0,
+        99.0,
+        5.4
+      ],
+      "hull_aabb_tb": [
+        -36,
+        -88,
+        -72,
+        36,
+        104,
+        0
+      ],
+      "connector_subfile_count": 5,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "11467p02",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 4.98,
+      "center_shift_xy_ldu": 1.06,
+      "zmin_shift_ldu": 0.0,
+      "dat_aabb_zup": [
+        -34.0,
+        -85.1,
+        -72.0,
+        34.0,
+        99.0,
+        5.4
+      ],
+      "hull_aabb_tb": [
+        -36,
+        -88,
+        -72,
+        36,
+        104,
+        0
+      ],
+      "connector_subfile_count": 5,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "11777",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 5.86,
+      "center_shift_xy_ldu": 1.38,
+      "zmin_shift_ldu": 1.6,
+      "dat_aabb_zup": [
+        -208.4,
+        -48.9,
+        -6.4,
+        6.2,
+        30.1,
+        12.5
+      ],
+      "hull_aabb_tb": [
+        -212,
+        -52,
+        -8,
+        12,
+        36,
+        16
+      ],
+      "connector_subfile_count": 0,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "11777p01",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 5.86,
+      "center_shift_xy_ldu": 1.38,
+      "zmin_shift_ldu": 1.6,
+      "dat_aabb_zup": [
+        -208.4,
+        -48.9,
+        -6.4,
+        6.2,
+        30.1,
+        12.5
+      ],
+      "hull_aabb_tb": [
+        -212,
+        -52,
+        -8,
+        12,
+        36,
+        16
+      ],
+      "connector_subfile_count": 0,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "11777p02",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 5.86,
+      "center_shift_xy_ldu": 1.38,
+      "zmin_shift_ldu": 1.6,
+      "dat_aabb_zup": [
+        -208.4,
+        -48.9,
+        -6.4,
+        6.2,
+        30.1,
+        12.5
+      ],
+      "hull_aabb_tb": [
+        -212,
+        -52,
+        -8,
+        12,
+        36,
+        16
+      ],
+      "connector_subfile_count": 0,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "11954",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 6.0,
+      "center_shift_xy_ldu": 2.0,
+      "zmin_shift_ldu": 2.0,
+      "dat_aabb_zup": [
+        -30.0,
+        -110.0,
+        -10.0,
+        10.0,
+        110.0,
+        49.0
+      ],
+      "hull_aabb_tb": [
+        -32,
+        -112,
+        -12,
+        16,
+        112,
+        52
+      ],
+      "connector_subfile_count": 29,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "122c05",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 5.0,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 1.0,
+      "dat_aabb_zup": [
+        -41.0,
+        -25.0,
+        -31.0,
+        41.0,
+        25.0,
+        19.0
+      ],
+      "hull_aabb_tb": [
+        -44,
+        -28,
+        -32,
+        44,
+        28,
+        24
+      ],
+      "connector_subfile_count": 6,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "122c06",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 5.0,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 1.0,
+      "dat_aabb_zup": [
+        -41.0,
+        -25.0,
+        -31.0,
+        41.0,
+        25.0,
+        19.0
+      ],
+      "hull_aabb_tb": [
+        -44,
+        -28,
+        -32,
+        44,
+        28,
+        24
+      ],
+      "connector_subfile_count": 6,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "127c03-f2",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 6.0,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 2.0,
+      "dat_aabb_zup": [
+        -20.0,
+        -36.0,
+        -14.0,
+        20.0,
+        20.0,
+        250.0
+      ],
+      "hull_aabb_tb": [
+        -24,
+        -40,
+        -16,
+        24,
+        24,
+        256
+      ],
+      "connector_subfile_count": 5,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "13459d01",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 5.0,
+      "center_shift_xy_ldu": 2.5,
+      "zmin_shift_ldu": 0.0,
+      "dat_aabb_zup": [
+        -8.0,
+        -8.0,
+        -72.0,
+        83.0,
+        8.0,
+        4.0
+      ],
+      "hull_aabb_tb": [
+        -8,
+        -8,
+        -72,
+        88,
+        8,
+        0
+      ],
+      "connector_subfile_count": 2,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "13809",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 4.86,
+      "center_shift_xy_ldu": 0.4,
+      "zmin_shift_ldu": 1.55,
+      "dat_aabb_zup": [
+        -22.2,
+        -18.9,
+        -30.5,
+        22.4,
+        19.7,
+        35.1
+      ],
+      "hull_aabb_tb": [
+        -24,
+        -20,
+        -32,
+        24,
+        20,
+        40
+      ],
+      "connector_subfile_count": 0,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "13809p01",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 4.86,
+      "center_shift_xy_ldu": 0.4,
+      "zmin_shift_ldu": 1.55,
+      "dat_aabb_zup": [
+        -22.2,
+        -18.9,
+        -30.5,
+        22.4,
+        19.7,
+        35.1
+      ],
+      "hull_aabb_tb": [
+        -24,
+        -20,
+        -32,
+        24,
+        20,
+        40
+      ],
+      "connector_subfile_count": 0,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "13809p02",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 4.86,
+      "center_shift_xy_ldu": 0.4,
+      "zmin_shift_ldu": 1.55,
+      "dat_aabb_zup": [
+        -22.2,
+        -18.9,
+        -30.5,
+        22.4,
+        19.7,
+        35.1
+      ],
+      "hull_aabb_tb": [
+        -24,
+        -20,
+        -32,
+        24,
+        20,
+        40
+      ],
+      "connector_subfile_count": 0,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "13809p03",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 4.86,
+      "center_shift_xy_ldu": 0.4,
+      "zmin_shift_ldu": 1.55,
+      "dat_aabb_zup": [
+        -22.2,
+        -18.9,
+        -30.5,
+        22.4,
+        19.7,
+        35.1
+      ],
+      "hull_aabb_tb": [
+        -24,
+        -20,
+        -32,
+        24,
+        20,
+        40
+      ],
+      "connector_subfile_count": 0,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "14520",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 6.0,
+      "center_shift_xy_ldu": 2.0,
+      "zmin_shift_ldu": 0.0,
+      "dat_aabb_zup": [
+        -40.0,
+        -14.0,
+        -40.0,
+        40.0,
+        10.0,
+        4.0
+      ],
+      "hull_aabb_tb": [
+        -40,
+        -16,
+        -40,
+        40,
+        16,
+        0
+      ],
+      "connector_subfile_count": 9,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "15107",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 5.4,
+      "center_shift_xy_ldu": 1.01,
+      "zmin_shift_ldu": 0.0,
+      "dat_aabb_zup": [
+        -12.5,
+        -120.0,
+        -20.0,
+        12.5,
+        14.0,
+        174.6
+      ],
+      "hull_aabb_tb": [
+        -16,
+        -120,
+        -20,
+        16,
+        16,
+        180
+      ],
+      "connector_subfile_count": 1,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "15108",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 5.0,
+      "center_shift_xy_ldu": 1.0,
+      "zmin_shift_ldu": 0.0,
+      "dat_aabb_zup": [
+        -20.0,
+        -20.0,
+        -20.0,
+        20.0,
+        50.0,
+        15.0
+      ],
+      "hull_aabb_tb": [
+        -20,
+        -20,
+        -20,
+        20,
+        52,
+        20
+      ],
+      "connector_subfile_count": 9,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "15391c02",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 4.59,
+      "center_shift_xy_ldu": 1.44,
+      "zmin_shift_ldu": 0.0,
+      "dat_aabb_zup": [
+        -10.0,
+        -31.4,
+        0.0,
+        10.0,
+        18.3,
+        48.1
+      ],
+      "hull_aabb_tb": [
+        -12,
+        -36,
+        0,
+        12,
+        20,
+        48
+      ],
+      "connector_subfile_count": 3,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "15466c01",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 6.0,
+      "center_shift_xy_ldu": 3.0,
+      "zmin_shift_ldu": 0.0,
+      "dat_aabb_zup": [
+        -20.0,
+        -40.0,
+        -24.0,
+        20.0,
+        50.0,
+        4.0
+      ],
+      "hull_aabb_tb": [
+        -20,
+        -40,
+        -24,
+        20,
+        56,
+        0
+      ],
+      "connector_subfile_count": 8,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "15466c02",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 6.0,
+      "center_shift_xy_ldu": 2.0,
+      "zmin_shift_ldu": 0.0,
+      "dat_aabb_zup": [
+        -20.0,
+        -70.0,
+        -24.0,
+        20.0,
+        50.0,
+        4.0
+      ],
+      "hull_aabb_tb": [
+        -20,
+        -72,
+        -24,
+        20,
+        56,
+        0
+      ],
+      "connector_subfile_count": 8,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "15466p01c01",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 6.0,
+      "center_shift_xy_ldu": 3.0,
+      "zmin_shift_ldu": 0.0,
+      "dat_aabb_zup": [
+        -20.0,
+        -40.0,
+        -24.0,
+        20.0,
+        50.0,
+        4.0
+      ],
+      "hull_aabb_tb": [
+        -20,
+        -40,
+        -24,
+        20,
+        56,
+        0
+      ],
+      "connector_subfile_count": 8,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "15466p01c02",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 6.0,
+      "center_shift_xy_ldu": 2.0,
+      "zmin_shift_ldu": 0.0,
+      "dat_aabb_zup": [
+        -20.0,
+        -70.0,
+        -24.0,
+        20.0,
+        50.0,
+        4.0
+      ],
+      "hull_aabb_tb": [
+        -20,
+        -72,
+        -24,
+        20,
+        56,
+        0
+      ],
+      "connector_subfile_count": 8,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "15536",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 6.0,
+      "center_shift_xy_ldu": 2.0,
+      "zmin_shift_ldu": 0.0,
+      "dat_aabb_zup": [
+        -60.0,
+        -270.0,
+        -176.0,
+        60.0,
+        10.0,
+        4.0
+      ],
+      "hull_aabb_tb": [
+        -64,
+        -272,
+        -176,
+        64,
+        16,
+        0
+      ],
+      "connector_subfile_count": 7,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "15540",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 5.0,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 4.0,
+      "dat_aabb_zup": [
+        -14.0,
+        -60.0,
+        -8.0,
+        14.0,
+        60.0,
+        23.0
+      ],
+      "hull_aabb_tb": [
+        -16,
+        -60,
+        -12,
+        16,
+        60,
+        28
+      ],
+      "connector_subfile_count": 8,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "15677",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 5.71,
+      "center_shift_xy_ldu": 0.93,
+      "zmin_shift_ldu": 2.92,
+      "dat_aabb_zup": [
+        -21.6,
+        -18.0,
+        -45.1,
+        20.6,
+        24.1,
+        10.3
+      ],
+      "hull_aabb_tb": [
+        -24,
+        -20,
+        -48,
+        24,
+        28,
+        16
+      ],
+      "connector_subfile_count": 0,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "15706",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 5.29,
+      "center_shift_xy_ldu": 2.64,
+      "zmin_shift_ldu": 0.0,
+      "dat_aabb_zup": [
+        -80.0,
+        -20.0,
+        -8.0,
+        14.1,
+        70.7,
+        4.0
+      ],
+      "hull_aabb_tb": [
+        -80,
+        -20,
+        -8,
+        16,
+        76,
+        0
+      ],
+      "connector_subfile_count": 14,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "15864",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 5.48,
+      "center_shift_xy_ldu": 1.74,
+      "zmin_shift_ldu": 2.0,
+      "dat_aabb_zup": [
+        -60.0,
+        -22.0,
+        -18.0,
+        60.0,
+        34.5,
+        46.0
+      ],
+      "hull_aabb_tb": [
+        -60,
+        -24,
+        -20,
+        60,
+        40,
+        44
+      ],
+      "connector_subfile_count": 4,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "15864p01",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 5.48,
+      "center_shift_xy_ldu": 1.74,
+      "zmin_shift_ldu": 2.0,
+      "dat_aabb_zup": [
+        -60.0,
+        -22.0,
+        -18.0,
+        60.0,
+        34.5,
+        46.0
+      ],
+      "hull_aabb_tb": [
+        -60,
+        -24,
+        -20,
+        60,
+        40,
+        44
+      ],
+      "connector_subfile_count": 4,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "1613",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 5.0,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 5.0,
+      "dat_aabb_zup": [
+        -18.5,
+        -4.0,
+        -5.0,
+        18.5,
+        4.0,
+        20.5
+      ],
+      "hull_aabb_tb": [
+        -20,
+        -4,
+        0,
+        20,
+        4,
+        22
+      ],
+      "connector_subfile_count": 0,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "164c01",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 6.0,
+      "center_shift_xy_ldu": 3.0,
+      "zmin_shift_ldu": 0.0,
+      "dat_aabb_zup": [
+        -76.0,
+        -80.0,
+        -80.0,
+        76.0,
+        66.0,
+        16.0
+      ],
+      "hull_aabb_tb": [
+        -76,
+        -80,
+        -80,
+        76,
+        72,
+        16
+      ],
+      "connector_subfile_count": 36,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "164c01d01",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 6.0,
+      "center_shift_xy_ldu": 3.0,
+      "zmin_shift_ldu": 0.0,
+      "dat_aabb_zup": [
+        -76.2,
+        -80.0,
+        -80.0,
+        76.2,
+        66.0,
+        16.0
+      ],
+      "hull_aabb_tb": [
+        -80,
+        -80,
+        -80,
+        80,
+        72,
+        16
+      ],
+      "connector_subfile_count": 36,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "164c01d02",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 6.0,
+      "center_shift_xy_ldu": 3.0,
+      "zmin_shift_ldu": 0.0,
+      "dat_aabb_zup": [
+        -76.2,
+        -80.0,
+        -80.0,
+        76.2,
+        66.0,
+        16.0
+      ],
+      "hull_aabb_tb": [
+        -80,
+        -80,
+        -80,
+        80,
+        72,
+        16
+      ],
+      "connector_subfile_count": 36,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "164c01d03",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 6.0,
+      "center_shift_xy_ldu": 3.0,
+      "zmin_shift_ldu": 0.0,
+      "dat_aabb_zup": [
+        -76.2,
+        -80.0,
+        -80.0,
+        76.2,
+        66.0,
+        16.0
+      ],
+      "hull_aabb_tb": [
+        -80,
+        -80,
+        -80,
+        80,
+        72,
+        16
+      ],
+      "connector_subfile_count": 36,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "164c02",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 6.0,
+      "center_shift_xy_ldu": 3.0,
+      "zmin_shift_ldu": 0.0,
+      "dat_aabb_zup": [
+        -76.0,
+        -80.0,
+        -80.0,
+        76.0,
+        66.0,
+        16.0
+      ],
+      "hull_aabb_tb": [
+        -76,
+        -80,
+        -80,
+        76,
+        72,
+        16
+      ],
+      "connector_subfile_count": 36,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "1686",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 6.0,
+      "center_shift_xy_ldu": 1.84,
+      "zmin_shift_ldu": 1.81,
+      "dat_aabb_zup": [
+        -39.8,
+        -49.7,
+        -70.2,
+        39.8,
+        6.0,
+        6.0
+      ],
+      "hull_aabb_tb": [
+        -40,
+        -52,
+        -72,
+        40,
+        12,
+        8
+      ],
+      "connector_subfile_count": 0,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "17454",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 6.0,
+      "center_shift_xy_ldu": 2.0,
+      "zmin_shift_ldu": 0.0,
+      "dat_aabb_zup": [
+        -60.0,
+        -10.0,
+        -48.0,
+        60.0,
+        30.0,
+        4.0
+      ],
+      "hull_aabb_tb": [
+        -60,
+        -12,
+        -48,
+        60,
+        36,
+        0
+      ],
+      "connector_subfile_count": 9,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "17454c01",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 6.0,
+      "center_shift_xy_ldu": 2.0,
+      "zmin_shift_ldu": 0.0,
+      "dat_aabb_zup": [
+        -60.0,
+        -10.0,
+        -48.0,
+        60.0,
+        30.0,
+        4.0
+      ],
+      "hull_aabb_tb": [
+        -60,
+        -12,
+        -48,
+        60,
+        36,
+        0
+      ],
+      "connector_subfile_count": 9,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "17454c02",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 6.0,
+      "center_shift_xy_ldu": 2.0,
+      "zmin_shift_ldu": 0.0,
+      "dat_aabb_zup": [
+        -60.0,
+        -10.0,
+        -48.0,
+        60.0,
+        30.0,
+        4.0
+      ],
+      "hull_aabb_tb": [
+        -60,
+        -12,
+        -48,
+        60,
+        36,
+        0
+      ],
+      "connector_subfile_count": 9,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "18386",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 5.25,
+      "center_shift_xy_ldu": 1.25,
+      "zmin_shift_ldu": 0.0,
+      "dat_aabb_zup": [
+        -20.0,
+        -21.2,
+        -112.0,
+        20.0,
+        18.8,
+        11.0
+      ],
+      "hull_aabb_tb": [
+        -20,
+        -24,
+        -112,
+        20,
+        24,
+        16
+      ],
+      "connector_subfile_count": 0,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "18455",
+      "in_tier_a": false,
+      "in_landmarks": true,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 4.65,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 0.0,
+      "dat_aabb_zup": [
+        -40.0,
+        -20.0,
+        -24.0,
+        40.0,
+        20.0,
+        27.4
+      ],
+      "hull_aabb_tb": [
+        -40,
+        -20,
+        -24,
+        40,
+        20,
+        32
+      ],
+      "connector_subfile_count": 8,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "1849",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 4.51,
+      "center_shift_xy_ldu": 0.33,
+      "zmin_shift_ldu": 1.65,
+      "dat_aabb_zup": [
+        -25.5,
+        -25.7,
+        -18.4,
+        25.2,
+        26.4,
+        15.5
+      ],
+      "hull_aabb_tb": [
+        -28,
+        -28,
+        -20,
+        28,
+        28,
+        20
+      ],
+      "connector_subfile_count": 0,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "1849p01",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 4.51,
+      "center_shift_xy_ldu": 0.33,
+      "zmin_shift_ldu": 1.65,
+      "dat_aabb_zup": [
+        -25.5,
+        -25.7,
+        -18.4,
+        25.2,
+        26.4,
+        15.5
+      ],
+      "hull_aabb_tb": [
+        -28,
+        -28,
+        -20,
+        28,
+        28,
+        20
+      ],
+      "connector_subfile_count": 0,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "18603c02p01",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 4.9,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 4.9,
+      "dat_aabb_zup": [
+        -40.0,
+        -40.0,
+        -11.1,
+        40.0,
+        40.0,
+        4.0
+      ],
+      "hull_aabb_tb": [
+        -40,
+        -40,
+        -16,
+        40,
+        40,
+        0
+      ],
+      "connector_subfile_count": 2,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "18603c02p02",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 4.9,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 4.9,
+      "dat_aabb_zup": [
+        -40.0,
+        -40.0,
+        -11.1,
+        40.0,
+        40.0,
+        4.0
+      ],
+      "hull_aabb_tb": [
+        -40,
+        -40,
+        -16,
+        40,
+        40,
+        0
+      ],
+      "connector_subfile_count": 2,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "18603c02p03",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 4.9,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 4.9,
+      "dat_aabb_zup": [
+        -40.0,
+        -40.0,
+        -11.1,
+        40.0,
+        40.0,
+        4.0
+      ],
+      "hull_aabb_tb": [
+        -40,
+        -40,
+        -16,
+        40,
+        40,
+        0
+      ],
+      "connector_subfile_count": 2,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "18603c02p04",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 4.9,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 4.9,
+      "dat_aabb_zup": [
+        -40.0,
+        -40.0,
+        -11.1,
+        40.0,
+        40.0,
+        4.0
+      ],
+      "hull_aabb_tb": [
+        -40,
+        -40,
+        -16,
+        40,
+        40,
+        0
+      ],
+      "connector_subfile_count": 2,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "18603c02p05",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 4.9,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 4.9,
+      "dat_aabb_zup": [
+        -40.0,
+        -40.0,
+        -11.1,
+        40.0,
+        40.0,
+        4.0
+      ],
+      "hull_aabb_tb": [
+        -40,
+        -40,
+        -16,
+        40,
+        40,
+        0
+      ],
+      "connector_subfile_count": 2,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "18603c02p06",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 4.9,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 4.9,
+      "dat_aabb_zup": [
+        -40.0,
+        -40.0,
+        -11.1,
+        40.0,
+        40.0,
+        4.0
+      ],
+      "hull_aabb_tb": [
+        -40,
+        -40,
+        -16,
+        40,
+        40,
+        0
+      ],
+      "connector_subfile_count": 2,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "18603c02p07",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 4.9,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 4.9,
+      "dat_aabb_zup": [
+        -40.0,
+        -40.0,
+        -11.1,
+        40.0,
+        40.0,
+        4.0
+      ],
+      "hull_aabb_tb": [
+        -40,
+        -40,
+        -16,
+        40,
+        40,
+        0
+      ],
+      "connector_subfile_count": 2,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "18603c02p08",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 4.9,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 4.9,
+      "dat_aabb_zup": [
+        -40.0,
+        -40.0,
+        -11.1,
+        40.0,
+        40.0,
+        4.0
+      ],
+      "hull_aabb_tb": [
+        -40,
+        -40,
+        -16,
+        40,
+        40,
+        0
+      ],
+      "connector_subfile_count": 2,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "18603c02p09",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 4.9,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 4.9,
+      "dat_aabb_zup": [
+        -40.0,
+        -40.0,
+        -11.1,
+        40.0,
+        40.0,
+        4.0
+      ],
+      "hull_aabb_tb": [
+        -40,
+        -40,
+        -16,
+        40,
+        40,
+        0
+      ],
+      "connector_subfile_count": 2,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "18603c02p0a",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 4.9,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 4.9,
+      "dat_aabb_zup": [
+        -40.0,
+        -40.0,
+        -11.1,
+        40.0,
+        40.0,
+        4.0
+      ],
+      "hull_aabb_tb": [
+        -40,
+        -40,
+        -16,
+        40,
+        40,
+        0
+      ],
+      "connector_subfile_count": 2,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "18603c02p0b",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 4.9,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 4.9,
+      "dat_aabb_zup": [
+        -40.0,
+        -40.0,
+        -11.1,
+        40.0,
+        40.0,
+        4.0
+      ],
+      "hull_aabb_tb": [
+        -40,
+        -40,
+        -16,
+        40,
+        40,
+        0
+      ],
+      "connector_subfile_count": 2,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "18603c02p0c",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 4.9,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 4.9,
+      "dat_aabb_zup": [
+        -40.0,
+        -40.0,
+        -11.1,
+        40.0,
+        40.0,
+        4.0
+      ],
+      "hull_aabb_tb": [
+        -40,
+        -40,
+        -16,
+        40,
+        40,
+        0
+      ],
+      "connector_subfile_count": 2,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "18603c02p0d",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 4.9,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 4.9,
+      "dat_aabb_zup": [
+        -40.0,
+        -40.0,
+        -11.1,
+        40.0,
+        40.0,
+        4.0
+      ],
+      "hull_aabb_tb": [
+        -40,
+        -40,
+        -16,
+        40,
+        40,
+        0
+      ],
+      "connector_subfile_count": 2,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "18603c02p0e",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 4.9,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 4.9,
+      "dat_aabb_zup": [
+        -40.0,
+        -40.0,
+        -11.1,
+        40.0,
+        40.0,
+        4.0
+      ],
+      "hull_aabb_tb": [
+        -40,
+        -40,
+        -16,
+        40,
+        40,
+        0
+      ],
+      "connector_subfile_count": 2,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "18603c02p0f",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 4.9,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 4.9,
+      "dat_aabb_zup": [
+        -40.0,
+        -40.0,
+        -11.1,
+        40.0,
+        40.0,
+        4.0
+      ],
+      "hull_aabb_tb": [
+        -40,
+        -40,
+        -16,
+        40,
+        40,
+        0
+      ],
+      "connector_subfile_count": 2,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "18603c02p0g",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 4.9,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 4.9,
+      "dat_aabb_zup": [
+        -40.0,
+        -40.0,
+        -11.1,
+        40.0,
+        40.0,
+        4.0
+      ],
+      "hull_aabb_tb": [
+        -40,
+        -40,
+        -16,
+        40,
+        40,
+        0
+      ],
+      "connector_subfile_count": 2,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "18603c02p0h",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 4.9,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 4.9,
+      "dat_aabb_zup": [
+        -40.0,
+        -40.0,
+        -11.1,
+        40.0,
+        40.0,
+        4.0
+      ],
+      "hull_aabb_tb": [
+        -40,
+        -40,
+        -16,
+        40,
+        40,
+        0
+      ],
+      "connector_subfile_count": 2,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "18603c02p0i",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 4.9,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 4.9,
+      "dat_aabb_zup": [
+        -40.0,
+        -40.0,
+        -11.1,
+        40.0,
+        40.0,
+        4.0
+      ],
+      "hull_aabb_tb": [
+        -40,
+        -40,
+        -16,
+        40,
+        40,
+        0
+      ],
+      "connector_subfile_count": 2,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "18603c02p0j",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 4.9,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 4.9,
+      "dat_aabb_zup": [
+        -40.0,
+        -40.0,
+        -11.1,
+        40.0,
+        40.0,
+        4.0
+      ],
+      "hull_aabb_tb": [
+        -40,
+        -40,
+        -16,
+        40,
+        40,
+        0
+      ],
+      "connector_subfile_count": 2,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "18603c02p0k",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 4.9,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 4.9,
+      "dat_aabb_zup": [
+        -40.0,
+        -40.0,
+        -11.1,
+        40.0,
+        40.0,
+        4.0
+      ],
+      "hull_aabb_tb": [
+        -40,
+        -40,
+        -16,
+        40,
+        40,
+        0
+      ],
+      "connector_subfile_count": 2,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "18603c02p0l",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 4.9,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 4.9,
+      "dat_aabb_zup": [
+        -40.0,
+        -40.0,
+        -11.1,
+        40.0,
+        40.0,
+        4.0
+      ],
+      "hull_aabb_tb": [
+        -40,
+        -40,
+        -16,
+        40,
+        40,
+        0
+      ],
+      "connector_subfile_count": 2,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "18603c02p0n",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 4.9,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 4.9,
+      "dat_aabb_zup": [
+        -40.0,
+        -40.0,
+        -11.1,
+        40.0,
+        40.0,
+        4.0
+      ],
+      "hull_aabb_tb": [
+        -40,
+        -40,
+        -16,
+        40,
+        40,
+        0
+      ],
+      "connector_subfile_count": 2,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "18603c02p0o",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 4.9,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 4.9,
+      "dat_aabb_zup": [
+        -40.0,
+        -40.0,
+        -11.1,
+        40.0,
+        40.0,
+        4.0
+      ],
+      "hull_aabb_tb": [
+        -40,
+        -40,
+        -16,
+        40,
+        40,
+        0
+      ],
+      "connector_subfile_count": 2,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "18603c02p0z",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 4.9,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 4.9,
+      "dat_aabb_zup": [
+        -40.0,
+        -40.0,
+        -11.1,
+        40.0,
+        40.0,
+        4.0
+      ],
+      "hull_aabb_tb": [
+        -40,
+        -40,
+        -16,
+        40,
+        40,
+        0
+      ],
+      "connector_subfile_count": 2,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "18603c02p12",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 4.9,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 4.9,
+      "dat_aabb_zup": [
+        -40.0,
+        -40.0,
+        -11.1,
+        40.0,
+        40.0,
+        4.0
+      ],
+      "hull_aabb_tb": [
+        -40,
+        -40,
+        -16,
+        40,
+        40,
+        0
+      ],
+      "connector_subfile_count": 2,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "18603c02p13",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 4.9,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 4.9,
+      "dat_aabb_zup": [
+        -40.0,
+        -40.0,
+        -11.1,
+        40.0,
+        40.0,
+        4.0
+      ],
+      "hull_aabb_tb": [
+        -40,
+        -40,
+        -16,
+        40,
+        40,
+        0
+      ],
+      "connector_subfile_count": 2,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "18603c02p1k",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 4.9,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 4.9,
+      "dat_aabb_zup": [
+        -40.0,
+        -40.0,
+        -11.1,
+        40.0,
+        40.0,
+        4.0
+      ],
+      "hull_aabb_tb": [
+        -40,
+        -40,
+        -16,
+        40,
+        40,
+        0
+      ],
+      "connector_subfile_count": 2,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "18603c02p1n",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 4.9,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 4.9,
+      "dat_aabb_zup": [
+        -40.0,
+        -40.0,
+        -11.1,
+        40.0,
+        40.0,
+        4.0
+      ],
+      "hull_aabb_tb": [
+        -40,
+        -40,
+        -16,
+        40,
+        40,
+        0
+      ],
+      "connector_subfile_count": 2,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "18603c02p1o",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 4.9,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 4.9,
+      "dat_aabb_zup": [
+        -40.0,
+        -40.0,
+        -11.1,
+        40.0,
+        40.0,
+        4.0
+      ],
+      "hull_aabb_tb": [
+        -40,
+        -40,
+        -16,
+        40,
+        40,
+        0
+      ],
+      "connector_subfile_count": 2,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "18603c02p1p",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 4.9,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 4.9,
+      "dat_aabb_zup": [
+        -40.0,
+        -40.0,
+        -11.1,
+        40.0,
+        40.0,
+        4.0
+      ],
+      "hull_aabb_tb": [
+        -40,
+        -40,
+        -16,
+        40,
+        40,
+        0
+      ],
+      "connector_subfile_count": 2,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "18603c02p1t",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 4.9,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 4.9,
+      "dat_aabb_zup": [
+        -40.0,
+        -40.0,
+        -11.1,
+        40.0,
+        40.0,
+        4.0
+      ],
+      "hull_aabb_tb": [
+        -40,
+        -40,
+        -16,
+        40,
+        40,
+        0
+      ],
+      "connector_subfile_count": 2,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "18603c02p1v",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 4.9,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 4.9,
+      "dat_aabb_zup": [
+        -40.0,
+        -40.0,
+        -11.1,
+        40.0,
+        40.0,
+        4.0
+      ],
+      "hull_aabb_tb": [
+        -40,
+        -40,
+        -16,
+        40,
+        40,
+        0
+      ],
+      "connector_subfile_count": 2,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "18603c02p1x",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 4.9,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 4.9,
+      "dat_aabb_zup": [
+        -40.0,
+        -40.0,
+        -11.1,
+        40.0,
+        40.0,
+        4.0
+      ],
+      "hull_aabb_tb": [
+        -40,
+        -40,
+        -16,
+        40,
+        40,
+        0
+      ],
+      "connector_subfile_count": 2,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "18603c02p1z",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 4.9,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 4.9,
+      "dat_aabb_zup": [
+        -40.0,
+        -40.0,
+        -11.1,
+        40.0,
+        40.0,
+        4.0
+      ],
+      "hull_aabb_tb": [
+        -40,
+        -40,
+        -16,
+        40,
+        40,
+        0
+      ],
+      "connector_subfile_count": 2,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "18603c02p22",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 4.9,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 4.9,
+      "dat_aabb_zup": [
+        -40.0,
+        -40.0,
+        -11.1,
+        40.0,
+        40.0,
+        4.0
+      ],
+      "hull_aabb_tb": [
+        -40,
+        -40,
+        -16,
+        40,
+        40,
+        0
+      ],
+      "connector_subfile_count": 2,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "1872",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 4.68,
+      "center_shift_xy_ldu": 1.97,
+      "zmin_shift_ldu": 4.68,
+      "dat_aabb_zup": [
+        -18.8,
+        -6.5,
+        -22.7,
+        22.7,
+        4.0,
+        18.8
+      ],
+      "hull_aabb_tb": [
+        -20,
+        -8,
+        -18,
+        20,
+        4,
+        20
+      ],
+      "connector_subfile_count": 1,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "18853",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 5.0,
+      "center_shift_xy_ldu": 0.8,
+      "zmin_shift_ldu": 5.0,
+      "dat_aabb_zup": [
+        -12.1,
+        -12.3,
+        -5.0,
+        13.2,
+        12.7,
+        6.8
+      ],
+      "hull_aabb_tb": [
+        -14,
+        -12,
+        0,
+        14,
+        14,
+        8
+      ],
+      "connector_subfile_count": 0,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "18895",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 4.62,
+      "center_shift_xy_ldu": 1.0,
+      "zmin_shift_ldu": 3.97,
+      "dat_aabb_zup": [
+        -27.1,
+        -80.0,
+        -8.0,
+        27.1,
+        70.0,
+        79.4
+      ],
+      "hull_aabb_tb": [
+        -28,
+        -80,
+        -12,
+        28,
+        72,
+        84
+      ],
+      "connector_subfile_count": 2,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "18895p01",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 4.62,
+      "center_shift_xy_ldu": 1.0,
+      "zmin_shift_ldu": 3.97,
+      "dat_aabb_zup": [
+        -27.1,
+        -80.0,
+        -8.0,
+        27.1,
+        70.0,
+        79.4
+      ],
+      "hull_aabb_tb": [
+        -28,
+        -80,
+        -12,
+        28,
+        72,
+        84
+      ],
+      "connector_subfile_count": 2,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "18895p02",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 4.62,
+      "center_shift_xy_ldu": 1.0,
+      "zmin_shift_ldu": 3.97,
+      "dat_aabb_zup": [
+        -27.1,
+        -80.0,
+        -8.0,
+        27.1,
+        70.0,
+        79.4
+      ],
+      "hull_aabb_tb": [
+        -28,
+        -80,
+        -12,
+        28,
+        72,
+        84
+      ],
+      "connector_subfile_count": 2,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "18904",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 5.6,
+      "center_shift_xy_ldu": 2.38,
+      "zmin_shift_ldu": 0.0,
+      "dat_aabb_zup": [
+        -39.9,
+        -111.2,
+        -32.0,
+        39.9,
+        74.4,
+        4.0
+      ],
+      "hull_aabb_tb": [
+        -40,
+        -112,
+        -32,
+        40,
+        80,
+        0
+      ],
+      "connector_subfile_count": 7,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "18926",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 6.0,
+      "center_shift_xy_ldu": 2.0,
+      "zmin_shift_ldu": 0.0,
+      "dat_aabb_zup": [
+        -80.0,
+        -10.0,
+        -112.0,
+        80.0,
+        230.0,
+        4.0
+      ],
+      "hull_aabb_tb": [
+        -80,
+        -12,
+        -112,
+        80,
+        236,
+        0
+      ],
+      "connector_subfile_count": 56,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "18938",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 6.0,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 2.0,
+      "dat_aabb_zup": [
+        -83.7,
+        -83.7,
+        -10.0,
+        83.7,
+        83.7,
+        30.0
+      ],
+      "hull_aabb_tb": [
+        -80,
+        -80,
+        -12,
+        80,
+        80,
+        36
+      ],
+      "connector_subfile_count": 6,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "19001",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 6.0,
+      "center_shift_xy_ldu": 2.0,
+      "zmin_shift_ldu": 2.0,
+      "dat_aabb_zup": [
+        -80.0,
+        -190.0,
+        -14.0,
+        80.0,
+        50.0,
+        102.0
+      ],
+      "hull_aabb_tb": [
+        -80,
+        -192,
+        -16,
+        80,
+        56,
+        104
+      ],
+      "connector_subfile_count": 70,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "19001p01",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 6.0,
+      "center_shift_xy_ldu": 2.0,
+      "zmin_shift_ldu": 2.0,
+      "dat_aabb_zup": [
+        -80.0,
+        -190.0,
+        -14.0,
+        80.0,
+        50.0,
+        102.0
+      ],
+      "hull_aabb_tb": [
+        -80,
+        -192,
+        -16,
+        80,
+        56,
+        104
+      ],
+      "connector_subfile_count": 70,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "19476-f2",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 6.0,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 6.0,
+      "dat_aabb_zup": [
+        -10.0,
+        -26.0,
+        -10.0,
+        10.0,
+        10.0,
+        330.0
+      ],
+      "hull_aabb_tb": [
+        -16,
+        -32,
+        -16,
+        16,
+        16,
+        336
+      ],
+      "connector_subfile_count": 4,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "20309",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 5.0,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 0.0,
+      "dat_aabb_zup": [
+        -40.0,
+        -10.0,
+        -8.0,
+        40.0,
+        10.0,
+        27.0
+      ],
+      "hull_aabb_tb": [
+        -40,
+        -12,
+        -8,
+        40,
+        12,
+        32
+      ],
+      "connector_subfile_count": 3,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "20312",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 5.88,
+      "center_shift_xy_ldu": 1.13,
+      "zmin_shift_ldu": 2.0,
+      "dat_aabb_zup": [
+        -127.1,
+        -36.8,
+        -6.0,
+        6.4,
+        39.1,
+        18.1
+      ],
+      "hull_aabb_tb": [
+        -128,
+        -40,
+        -8,
+        8,
+        40,
+        24
+      ],
+      "connector_subfile_count": 0,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "20313",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 5.88,
+      "center_shift_xy_ldu": 1.13,
+      "zmin_shift_ldu": 2.0,
+      "dat_aabb_zup": [
+        -6.4,
+        -36.8,
+        -6.0,
+        127.1,
+        39.1,
+        18.1
+      ],
+      "hull_aabb_tb": [
+        -8,
+        -40,
+        -8,
+        128,
+        40,
+        24
+      ],
+      "connector_subfile_count": 0,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "21",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 6.0,
+      "center_shift_xy_ldu": 2.0,
+      "zmin_shift_ldu": 0.0,
+      "dat_aabb_zup": [
+        -40.0,
+        -30.0,
+        -40.0,
+        40.0,
+        10.0,
+        4.0
+      ],
+      "hull_aabb_tb": [
+        -40,
+        -32,
+        -40,
+        40,
+        16,
+        0
+      ],
+      "connector_subfile_count": 4,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "21019bpckc",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 5.0,
+      "center_shift_xy_ldu": 0.62,
+      "zmin_shift_ldu": 0.0,
+      "dat_aabb_zup": [
+        -19.2,
+        -11.2,
+        -40.0,
+        19.2,
+        10.0,
+        11.0
+      ],
+      "hull_aabb_tb": [
+        -20,
+        -12,
+        -40,
+        20,
+        12,
+        16
+      ],
+      "connector_subfile_count": 0,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "21019bpd87",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 5.0,
+      "center_shift_xy_ldu": 0.62,
+      "zmin_shift_ldu": 0.0,
+      "dat_aabb_zup": [
+        -19.2,
+        -11.2,
+        -40.0,
+        19.2,
+        10.0,
+        11.0
+      ],
+      "hull_aabb_tb": [
+        -20,
+        -12,
+        -40,
+        20,
+        12,
+        16
+      ],
+      "connector_subfile_count": 0,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "21019bpdg3",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 5.0,
+      "center_shift_xy_ldu": 0.62,
+      "zmin_shift_ldu": 0.0,
+      "dat_aabb_zup": [
+        -19.2,
+        -11.2,
+        -40.0,
+        19.2,
+        10.0,
+        11.0
+      ],
+      "hull_aabb_tb": [
+        -20,
+        -12,
+        -40,
+        20,
+        12,
+        16
+      ],
+      "connector_subfile_count": 0,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "21019bpdgc",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 5.0,
+      "center_shift_xy_ldu": 0.62,
+      "zmin_shift_ldu": 0.0,
+      "dat_aabb_zup": [
+        -19.2,
+        -11.2,
+        -40.0,
+        19.2,
+        10.0,
+        11.0
+      ],
+      "hull_aabb_tb": [
+        -20,
+        -12,
+        -40,
+        20,
+        12,
+        16
+      ],
+      "connector_subfile_count": 0,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "2142",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 5.75,
+      "center_shift_xy_ldu": 0.26,
+      "zmin_shift_ldu": 0.0,
+      "dat_aabb_zup": [
+        -19.0,
+        -34.5,
+        0.0,
+        19.0,
+        19.0,
+        74.2
+      ],
+      "hull_aabb_tb": [
+        -20,
+        -36,
+        0,
+        20,
+        20,
+        80
+      ],
+      "connector_subfile_count": 0,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "21849",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 6.0,
+      "center_shift_xy_ldu": 2.0,
+      "zmin_shift_ldu": 2.0,
+      "dat_aabb_zup": [
+        -40.0,
+        -170.0,
+        -30.0,
+        40.0,
+        6.0,
+        22.0
+      ],
+      "hull_aabb_tb": [
+        -40,
+        -172,
+        -32,
+        40,
+        12,
+        24
+      ],
+      "connector_subfile_count": 2,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "21849ps1",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 6.0,
+      "center_shift_xy_ldu": 2.0,
+      "zmin_shift_ldu": 2.0,
+      "dat_aabb_zup": [
+        -40.0,
+        -170.0,
+        -30.0,
+        40.0,
+        6.0,
+        22.0
+      ],
+      "hull_aabb_tb": [
+        -40,
+        -172,
+        -32,
+        40,
+        12,
+        24
+      ],
+      "connector_subfile_count": 2,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "21849ps2",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 6.0,
+      "center_shift_xy_ldu": 2.0,
+      "zmin_shift_ldu": 2.0,
+      "dat_aabb_zup": [
+        -40.0,
+        -170.0,
+        -30.0,
+        40.0,
+        6.0,
+        22.0
+      ],
+      "hull_aabb_tb": [
+        -40,
+        -172,
+        -32,
+        40,
+        12,
+        24
+      ],
+      "connector_subfile_count": 2,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "22169",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 6.0,
+      "center_shift_xy_ldu": 2.0,
+      "zmin_shift_ldu": 1.0,
+      "dat_aabb_zup": [
+        -30.0,
+        -10.0,
+        -39.0,
+        30.0,
+        150.0,
+        39.0
+      ],
+      "hull_aabb_tb": [
+        -32,
+        -12,
+        -40,
+        32,
+        156,
+        40
+      ],
+      "connector_subfile_count": 21,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "22172",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 6.0,
+      "center_shift_xy_ldu": 2.0,
+      "zmin_shift_ldu": 3.0,
+      "dat_aabb_zup": [
+        -50.0,
+        -10.0,
+        -49.0,
+        50.0,
+        150.0,
+        49.0
+      ],
+      "hull_aabb_tb": [
+        -52,
+        -12,
+        -52,
+        52,
+        156,
+        52
+      ],
+      "connector_subfile_count": 57,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "22409",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 6.0,
+      "center_shift_xy_ldu": 0.82,
+      "zmin_shift_ldu": 1.22,
+      "dat_aabb_zup": [
+        -29.7,
+        -21.6,
+        -50.8,
+        29.7,
+        3.9,
+        30.0
+      ],
+      "hull_aabb_tb": [
+        -32,
+        -24,
+        -52,
+        32,
+        8,
+        36
+      ],
+      "connector_subfile_count": 3,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "2347",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 5.0,
+      "center_shift_xy_ldu": 1.03,
+      "zmin_shift_ldu": 3.0,
+      "dat_aabb_zup": [
+        -60.0,
+        -74.0,
+        -13.0,
+        60.0,
+        7.9,
+        43.0
+      ],
+      "hull_aabb_tb": [
+        -60,
+        -76,
+        -16,
+        60,
+        12,
+        48
+      ],
+      "connector_subfile_count": 0,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "2399",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 6.0,
+      "center_shift_xy_ldu": 1.5,
+      "zmin_shift_ldu": 0.0,
+      "dat_aabb_zup": [
+        -40.0,
+        -61.0,
+        -24.0,
+        40.0,
+        10.0,
+        4.0
+      ],
+      "hull_aabb_tb": [
+        -40,
+        -64,
+        -24,
+        40,
+        16,
+        0
+      ],
+      "connector_subfile_count": 7,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    },
+    {
+      "part_id": "23996",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 6.0,
+      "center_shift_xy_ldu": 2.0,
+      "zmin_shift_ldu": 0.0,
+      "dat_aabb_zup": [
+        -50.0,
+        -110.0,
+        -144.0,
+        110.0,
+        50.0,
+        4.0
+      ],
+      "hull_aabb_tb": [
+        -52,
+        -112,
+        -144,
+        116,
+        56,
+        0
+      ],
+      "connector_subfile_count": 45,
+      "classification": "STUD_PROTRUSION_OR_QUANTIZED_ENVELOPE"
+    }
+  ],
+  "tier_a_and_landmark_error_records": [
+    {
+      "part_id": "11215",
+      "in_tier_a": true,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": false,
+      "max_aabb_err_ldu": 24.0,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 16.0,
+      "dat_aabb_zup": [
+        -10.0,
+        -10.0,
+        -16.0,
+        30.0,
+        90.0,
+        20.0
+      ],
+      "hull_aabb_tb": [
+        -10,
+        -10,
+        0,
+        30,
+        90,
+        16
+      ],
+      "connector_subfile_count": 12,
+      "classification": "HAND_AUTHORED_TIER_A_FRAME_ERROR"
+    },
+    {
+      "part_id": "11476",
+      "in_tier_a": true,
+      "in_landmarks": true,
+      "is_ldraw_native_frame": false,
+      "max_aabb_err_ldu": 14.03,
+      "center_shift_xy_ldu": 7.01,
+      "zmin_shift_ldu": 1.45,
+      "dat_aabb_zup": [
+        -10.0,
+        -10.0,
+        -1.4,
+        24.0,
+        30.0,
+        13.4
+      ],
+      "hull_aabb_tb": [
+        -10,
+        -10,
+        0,
+        10,
+        30,
+        8
+      ],
+      "connector_subfile_count": 3,
+      "classification": "HAND_AUTHORED_TIER_A_FRAME_ERROR"
+    },
+    {
+      "part_id": "14417",
+      "in_tier_a": true,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": false,
+      "max_aabb_err_ldu": 18.0,
+      "center_shift_xy_ldu": 9.0,
+      "zmin_shift_ldu": 4.0,
+      "dat_aabb_zup": [
+        -10.0,
+        -10.0,
+        -4.0,
+        28.0,
+        30.0,
+        12.0
+      ],
+      "hull_aabb_tb": [
+        -10,
+        -10,
+        0,
+        10,
+        30,
+        8
+      ],
+      "connector_subfile_count": 3,
+      "classification": "HAND_AUTHORED_TIER_A_FRAME_ERROR"
+    },
+    {
+      "part_id": "14418",
+      "in_tier_a": true,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": false,
+      "max_aabb_err_ldu": 15.0,
+      "center_shift_xy_ldu": 7.5,
+      "zmin_shift_ldu": 3.75,
+      "dat_aabb_zup": [
+        -10.0,
+        -10.0,
+        -3.8,
+        10.0,
+        45.0,
+        12.0
+      ],
+      "hull_aabb_tb": [
+        -10,
+        -10,
+        0,
+        10,
+        30,
+        8
+      ],
+      "connector_subfile_count": 3,
+      "classification": "HAND_AUTHORED_TIER_A_FRAME_ERROR"
+    },
+    {
+      "part_id": "14704",
+      "in_tier_a": true,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": false,
+      "max_aabb_err_ldu": 15.0,
+      "center_shift_xy_ldu": 7.5,
+      "zmin_shift_ldu": 3.75,
+      "dat_aabb_zup": [
+        -10.0,
+        -10.0,
+        -3.8,
+        25.0,
+        30.0,
+        12.0
+      ],
+      "hull_aabb_tb": [
+        -10,
+        -10,
+        0,
+        10,
+        30,
+        8
+      ],
+      "connector_subfile_count": 3,
+      "classification": "HAND_AUTHORED_TIER_A_FRAME_ERROR"
+    },
+    {
+      "part_id": "2429",
+      "in_tier_a": true,
+      "in_landmarks": true,
+      "is_ldraw_native_frame": false,
+      "max_aabb_err_ldu": 13.0,
+      "center_shift_xy_ldu": 6.5,
+      "zmin_shift_ldu": 0.0,
+      "dat_aabb_zup": [
+        -10.0,
+        -10.0,
+        0.0,
+        18.0,
+        38.0,
+        12.0
+      ],
+      "hull_aabb_tb": [
+        -10,
+        -10,
+        0,
+        10,
+        25,
+        8
+      ],
+      "connector_subfile_count": 3,
+      "classification": "HAND_AUTHORED_TIER_A_FRAME_ERROR"
+    },
+    {
+      "part_id": "2430",
+      "in_tier_a": true,
+      "in_landmarks": true,
+      "is_ldraw_native_frame": false,
+      "max_aabb_err_ldu": 13.0,
+      "center_shift_xy_ldu": 6.5,
+      "zmin_shift_ldu": 0.0,
+      "dat_aabb_zup": [
+        -10.0,
+        22.0,
+        0.0,
+        18.0,
+        70.0,
+        12.0
+      ],
+      "hull_aabb_tb": [
+        -10,
+        35,
+        0,
+        10,
+        70,
+        8
+      ],
+      "connector_subfile_count": 3,
+      "classification": "HAND_AUTHORED_TIER_A_FRAME_ERROR"
+    },
+    {
+      "part_id": "2432",
+      "in_tier_a": true,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": false,
+      "max_aabb_err_ldu": 12.0,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 12.0,
+      "dat_aabb_zup": [
+        -10.0,
+        -10.0,
+        -12.0,
+        10.0,
+        30.0,
+        20.0
+      ],
+      "hull_aabb_tb": [
+        -10,
+        -10,
+        0,
+        10,
+        30,
+        8
+      ],
+      "connector_subfile_count": 1,
+      "classification": "HAND_AUTHORED_TIER_A_FRAME_ERROR"
+    },
+    {
+      "part_id": "2458",
+      "in_tier_a": true,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": false,
+      "max_aabb_err_ldu": 20.0,
+      "center_shift_xy_ldu": 10.0,
+      "zmin_shift_ldu": 0.0,
+      "dat_aabb_zup": [
+        -10.0,
+        -10.0,
+        0.0,
+        30.0,
+        30.0,
+        28.0
+      ],
+      "hull_aabb_tb": [
+        -10,
+        -10,
+        0,
+        10,
+        30,
+        24
+      ],
+      "connector_subfile_count": 4,
+      "classification": "HAND_AUTHORED_TIER_A_FRAME_ERROR"
+    },
+    {
+      "part_id": "2540",
+      "in_tier_a": true,
+      "in_landmarks": true,
+      "is_ldraw_native_frame": false,
+      "max_aabb_err_ldu": 16.0,
+      "center_shift_xy_ldu": 8.0,
+      "zmin_shift_ldu": 0.0,
+      "dat_aabb_zup": [
+        -10.0,
+        -10.0,
+        0.0,
+        26.0,
+        30.0,
+        12.0
+      ],
+      "hull_aabb_tb": [
+        -10,
+        -10,
+        0,
+        10,
+        30,
+        8
+      ],
+      "connector_subfile_count": 3,
+      "classification": "HAND_AUTHORED_TIER_A_FRAME_ERROR"
+    },
+    {
+      "part_id": "26604",
+      "in_tier_a": true,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": false,
+      "max_aabb_err_ldu": 16.0,
+      "center_shift_xy_ldu": 2.0,
+      "zmin_shift_ldu": 0.0,
+      "dat_aabb_zup": [
+        -10.0,
+        -12.0,
+        0.0,
+        14.0,
+        12.0,
+        28.0
+      ],
+      "hull_aabb_tb": [
+        -10,
+        -10,
+        0,
+        10,
+        10,
+        24
+      ],
+      "connector_subfile_count": 3,
+      "classification": "HAND_AUTHORED_TIER_A_FRAME_ERROR"
+    },
+    {
+      "part_id": "2780",
+      "in_tier_a": true,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": false,
+      "max_aabb_err_ldu": 16.0,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 16.0,
+      "dat_aabb_zup": [
+        -7.8,
+        -8.0,
+        -20.0,
+        7.8,
+        8.0,
+        20.0
+      ],
+      "hull_aabb_tb": [
+        -4,
+        -4,
+        -4,
+        4,
+        4,
+        4
+      ],
+      "connector_subfile_count": 0,
+      "classification": "HAND_AUTHORED_TIER_A_FRAME_ERROR"
+    },
+    {
+      "part_id": "2921",
+      "in_tier_a": true,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": false,
+      "max_aabb_err_ldu": 14.0,
+      "center_shift_xy_ldu": 7.0,
+      "zmin_shift_ldu": 0.0,
+      "dat_aabb_zup": [
+        -10.0,
+        -10.0,
+        0.0,
+        24.0,
+        10.0,
+        28.0
+      ],
+      "hull_aabb_tb": [
+        -10,
+        -10,
+        0,
+        10,
+        10,
+        24
+      ],
+      "connector_subfile_count": 1,
+      "classification": "HAND_AUTHORED_TIER_A_FRAME_ERROR"
+    },
+    {
+      "part_id": "2926",
+      "in_tier_a": true,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": false,
+      "max_aabb_err_ldu": 14.0,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 1.99,
+      "dat_aabb_zup": [
+        -10.0,
+        -24.0,
+        -2.0,
+        10.0,
+        84.0,
+        12.0
+      ],
+      "hull_aabb_tb": [
+        -10,
+        -10,
+        0,
+        10,
+        70,
+        8
+      ],
+      "connector_subfile_count": 7,
+      "classification": "HAND_AUTHORED_TIER_A_FRAME_ERROR"
+    },
+    {
+      "part_id": "30044",
+      "in_tier_a": true,
+      "in_landmarks": true,
+      "is_ldraw_native_frame": false,
+      "max_aabb_err_ldu": 12.81,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 8.0,
+      "dat_aabb_zup": [
+        -10.0,
+        -10.0,
+        -8.0,
+        10.0,
+        30.0,
+        60.0
+      ],
+      "hull_aabb_tb": [
+        -10,
+        -10,
+        0,
+        10,
+        30,
+        48
+      ],
+      "connector_subfile_count": 1,
+      "classification": "HAND_AUTHORED_TIER_A_FRAME_ERROR"
+    },
+    {
+      "part_id": "30046",
+      "in_tier_a": true,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": false,
+      "max_aabb_err_ldu": 27.5,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 19.25,
+      "dat_aabb_zup": [
+        -2.0,
+        -6.8,
+        23.2,
+        2.0,
+        26.8,
+        76.0
+      ],
+      "hull_aabb_tb": [
+        -2,
+        -6,
+        4,
+        2,
+        26,
+        44
+      ],
+      "connector_subfile_count": 0,
+      "classification": "HAND_AUTHORED_TIER_A_FRAME_ERROR"
+    },
+    {
+      "part_id": "30151b",
+      "in_tier_a": true,
+      "in_landmarks": true,
+      "is_ldraw_native_frame": false,
+      "max_aabb_err_ldu": 14.14,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 0.0,
+      "dat_aabb_zup": [
+        -10.0,
+        -10.0,
+        0.0,
+        30.0,
+        30.0,
+        44.0
+      ],
+      "hull_aabb_tb": [
+        -10,
+        -10,
+        0,
+        30,
+        30,
+        40
+      ],
+      "connector_subfile_count": 1,
+      "classification": "HAND_AUTHORED_TIER_A_FRAME_ERROR"
+    },
+    {
+      "part_id": "30165",
+      "in_tier_a": true,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": false,
+      "max_aabb_err_ldu": 10.0,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 0.0,
+      "dat_aabb_zup": [
+        -10.0,
+        -10.0,
+        0.0,
+        30.0,
+        30.0,
+        28.0
+      ],
+      "hull_aabb_tb": [
+        -10,
+        -10,
+        0,
+        30,
+        30,
+        24
+      ],
+      "connector_subfile_count": 3,
+      "classification": "HAND_AUTHORED_TIER_A_FRAME_ERROR"
+    },
+    {
+      "part_id": "30357",
+      "in_tier_a": true,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": false,
+      "max_aabb_err_ldu": 20.0,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 0.0,
+      "dat_aabb_zup": [
+        -10.0,
+        -10.0,
+        0.0,
+        50.0,
+        50.0,
+        12.0
+      ],
+      "hull_aabb_tb": [
+        -10,
+        -10,
+        0,
+        50,
+        50,
+        8
+      ],
+      "connector_subfile_count": 12,
+      "classification": "HAND_AUTHORED_TIER_A_FRAME_ERROR"
+    },
+    {
+      "part_id": "30367c",
+      "in_tier_a": true,
+      "in_landmarks": true,
+      "is_ldraw_native_frame": false,
+      "max_aabb_err_ldu": 14.14,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 0.0,
+      "dat_aabb_zup": [
+        -10.0,
+        -10.0,
+        0.0,
+        30.0,
+        30.0,
+        28.0
+      ],
+      "hull_aabb_tb": [
+        -10,
+        -10,
+        0,
+        30,
+        30,
+        24
+      ],
+      "connector_subfile_count": 2,
+      "classification": "HAND_AUTHORED_TIER_A_FRAME_ERROR"
+    },
+    {
+      "part_id": "30387",
+      "in_tier_a": true,
+      "in_landmarks": true,
+      "is_ldraw_native_frame": false,
+      "max_aabb_err_ldu": 16.0,
+      "center_shift_xy_ldu": 0.32,
+      "zmin_shift_ldu": 0.0,
+      "dat_aabb_zup": [
+        -10.0,
+        -25.4,
+        0.0,
+        10.0,
+        86.0,
+        28.0
+      ],
+      "hull_aabb_tb": [
+        -10,
+        -10,
+        0,
+        10,
+        70,
+        24
+      ],
+      "connector_subfile_count": 7,
+      "classification": "HAND_AUTHORED_TIER_A_FRAME_ERROR"
+    },
+    {
+      "part_id": "3045",
+      "in_tier_a": true,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": false,
+      "max_aabb_err_ldu": 20.0,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 0.0,
+      "dat_aabb_zup": [
+        -10.0,
+        -10.0,
+        0.0,
+        30.0,
+        30.0,
+        28.0
+      ],
+      "hull_aabb_tb": [
+        -10,
+        -10,
+        0,
+        30,
+        30,
+        24
+      ],
+      "connector_subfile_count": 2,
+      "classification": "HAND_AUTHORED_TIER_A_FRAME_ERROR"
+    },
+    {
+      "part_id": "30565",
+      "in_tier_a": true,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": false,
+      "max_aabb_err_ldu": 28.28,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 0.0,
+      "dat_aabb_zup": [
+        -10.0,
+        -10.0,
+        0.0,
+        70.0,
+        70.0,
+        12.0
+      ],
+      "hull_aabb_tb": [
+        -10,
+        -10,
+        0,
+        70,
+        70,
+        8
+      ],
+      "connector_subfile_count": 17,
+      "classification": "HAND_AUTHORED_TIER_A_FRAME_ERROR"
+    },
+    {
+      "part_id": "32028",
+      "in_tier_a": true,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": false,
+      "max_aabb_err_ldu": 9.0,
+      "center_shift_xy_ldu": 4.5,
+      "zmin_shift_ldu": 0.0,
+      "dat_aabb_zup": [
+        -10.0,
+        -10.0,
+        0.0,
+        19.0,
+        30.0,
+        12.0
+      ],
+      "hull_aabb_tb": [
+        -10,
+        -10,
+        0,
+        10,
+        30,
+        8
+      ],
+      "connector_subfile_count": 3,
+      "classification": "HAND_AUTHORED_TIER_A_FRAME_ERROR"
+    },
+    {
+      "part_id": "32140",
+      "in_tier_a": true,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": false,
+      "max_aabb_err_ldu": 14.5,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 1.0,
+      "dat_aabb_zup": [
+        -10.0,
+        -9.0,
+        1.0,
+        10.0,
+        69.0,
+        39.0
+      ],
+      "hull_aabb_tb": [
+        -10,
+        -10,
+        0,
+        10,
+        70,
+        20
+      ],
+      "connector_subfile_count": 9,
+      "classification": "HAND_AUTHORED_TIER_A_FRAME_ERROR"
+    },
+    {
+      "part_id": "32530",
+      "in_tier_a": true,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": false,
+      "max_aabb_err_ldu": 10.5,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 0.0,
+      "dat_aabb_zup": [
+        -10.0,
+        -10.0,
+        0.0,
+        10.0,
+        30.0,
+        39.0
+      ],
+      "hull_aabb_tb": [
+        -10,
+        -10,
+        0,
+        10,
+        30,
+        24
+      ],
+      "connector_subfile_count": 4,
+      "classification": "HAND_AUTHORED_TIER_A_FRAME_ERROR"
+    },
+    {
+      "part_id": "3647",
+      "in_tier_a": true,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": false,
+      "max_aabb_err_ldu": 7.5,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 0.0,
+      "dat_aabb_zup": [
+        -12.4,
+        -12.4,
+        0.0,
+        12.4,
+        12.4,
+        20.0
+      ],
+      "hull_aabb_tb": [
+        -10,
+        -10,
+        0,
+        10,
+        10,
+        8
+      ],
+      "connector_subfile_count": 3,
+      "classification": "HAND_AUTHORED_TIER_A_FRAME_ERROR"
+    },
+    {
+      "part_id": "3673",
+      "in_tier_a": true,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": false,
+      "max_aabb_err_ldu": 16.0,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 16.0,
+      "dat_aabb_zup": [
+        -8.0,
+        -8.0,
+        -20.0,
+        8.0,
+        8.0,
+        20.0
+      ],
+      "hull_aabb_tb": [
+        -4,
+        -4,
+        -4,
+        4,
+        4,
+        4
+      ],
+      "connector_subfile_count": 2,
+      "classification": "HAND_AUTHORED_TIER_A_FRAME_ERROR"
+    },
+    {
+      "part_id": "3938",
+      "in_tier_a": true,
+      "in_landmarks": true,
+      "is_ldraw_native_frame": false,
+      "max_aabb_err_ldu": 11.0,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 11.0,
+      "dat_aabb_zup": [
+        -10.0,
+        -10.0,
+        11.0,
+        10.0,
+        30.0,
+        31.0
+      ],
+      "hull_aabb_tb": [
+        -10,
+        -10,
+        22,
+        10,
+        30,
+        24
+      ],
+      "connector_subfile_count": 2,
+      "classification": "HAND_AUTHORED_TIER_A_FRAME_ERROR"
+    },
+    {
+      "part_id": "3942c",
+      "in_tier_a": true,
+      "in_landmarks": true,
+      "is_ldraw_native_frame": false,
+      "max_aabb_err_ldu": 14.14,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 0.0,
+      "dat_aabb_zup": [
+        -10.0,
+        -10.0,
+        0.0,
+        30.0,
+        30.0,
+        52.0
+      ],
+      "hull_aabb_tb": [
+        -10,
+        -10,
+        0,
+        30,
+        30,
+        48
+      ],
+      "connector_subfile_count": 2,
+      "classification": "HAND_AUTHORED_TIER_A_FRAME_ERROR"
+    },
+    {
+      "part_id": "4081b",
+      "in_tier_a": true,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": false,
+      "max_aabb_err_ldu": 20.49,
+      "center_shift_xy_ldu": 8.0,
+      "zmin_shift_ldu": 2.0,
+      "dat_aabb_zup": [
+        -10.0,
+        -10.0,
+        -2.0,
+        28.0,
+        10.0,
+        14.0
+      ],
+      "hull_aabb_tb": [
+        -10,
+        -10,
+        0,
+        12,
+        10,
+        8
+      ],
+      "connector_subfile_count": 3,
+      "classification": "HAND_AUTHORED_TIER_A_FRAME_ERROR"
+    },
+    {
+      "part_id": "41767",
+      "in_tier_a": true,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": false,
+      "max_aabb_err_ldu": 21.54,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 8.0,
+      "dat_aabb_zup": [
+        -10.0,
+        -10.0,
+        -8.0,
+        30.0,
+        70.0,
+        20.0
+      ],
+      "hull_aabb_tb": [
+        -10,
+        -10,
+        0,
+        30,
+        70,
+        8
+      ],
+      "connector_subfile_count": 5,
+      "classification": "HAND_AUTHORED_TIER_A_FRAME_ERROR"
+    },
+    {
+      "part_id": "41768",
+      "in_tier_a": true,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": false,
+      "max_aabb_err_ldu": 21.54,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 8.0,
+      "dat_aabb_zup": [
+        -10.0,
+        -10.0,
+        -8.0,
+        30.0,
+        70.0,
+        20.0
+      ],
+      "hull_aabb_tb": [
+        -10,
+        -10,
+        0,
+        30,
+        70,
+        8
+      ],
+      "connector_subfile_count": 5,
+      "classification": "HAND_AUTHORED_TIER_A_FRAME_ERROR"
+    },
+    {
+      "part_id": "4274",
+      "in_tier_a": true,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": false,
+      "max_aabb_err_ldu": 12.0,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 12.0,
+      "dat_aabb_zup": [
+        -8.0,
+        -8.0,
+        -16.0,
+        8.0,
+        8.0,
+        8.0
+      ],
+      "hull_aabb_tb": [
+        -4,
+        -4,
+        -4,
+        4,
+        4,
+        4
+      ],
+      "connector_subfile_count": 2,
+      "classification": "HAND_AUTHORED_TIER_A_FRAME_ERROR"
+    },
+    {
+      "part_id": "43093",
+      "in_tier_a": true,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": false,
+      "max_aabb_err_ldu": 15.5,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 15.5,
+      "dat_aabb_zup": [
+        -8.0,
+        -8.0,
+        -19.5,
+        8.0,
+        8.0,
+        20.0
+      ],
+      "hull_aabb_tb": [
+        -4,
+        -4,
+        -4,
+        4,
+        4,
+        14
+      ],
+      "connector_subfile_count": 3,
+      "classification": "HAND_AUTHORED_TIER_A_FRAME_ERROR"
+    },
+    {
+      "part_id": "4459",
+      "in_tier_a": true,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": false,
+      "max_aabb_err_ldu": 16.0,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 16.0,
+      "dat_aabb_zup": [
+        -8.0,
+        -8.0,
+        -20.0,
+        8.0,
+        8.0,
+        20.0
+      ],
+      "hull_aabb_tb": [
+        -4,
+        -4,
+        -4,
+        4,
+        4,
+        4
+      ],
+      "connector_subfile_count": 0,
+      "classification": "HAND_AUTHORED_TIER_A_FRAME_ERROR"
+    },
+    {
+      "part_id": "44728",
+      "in_tier_a": true,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": false,
+      "max_aabb_err_ldu": 17.2,
+      "center_shift_xy_ldu": 2.0,
+      "zmin_shift_ldu": 2.0,
+      "dat_aabb_zup": [
+        -10.0,
+        -10.0,
+        2.0,
+        18.0,
+        30.0,
+        46.0
+      ],
+      "hull_aabb_tb": [
+        -10,
+        -10,
+        0,
+        14,
+        30,
+        40
+      ],
+      "connector_subfile_count": 7,
+      "classification": "HAND_AUTHORED_TIER_A_FRAME_ERROR"
+    },
+    {
+      "part_id": "4510",
+      "in_tier_a": true,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": false,
+      "max_aabb_err_ldu": 9.0,
+      "center_shift_xy_ldu": 4.5,
+      "zmin_shift_ldu": 0.0,
+      "dat_aabb_zup": [
+        -10.0,
+        -10.0,
+        0.0,
+        19.0,
+        150.0,
+        12.0
+      ],
+      "hull_aabb_tb": [
+        -10,
+        -10,
+        0,
+        10,
+        150,
+        8
+      ],
+      "connector_subfile_count": 15,
+      "classification": "HAND_AUTHORED_TIER_A_FRAME_ERROR"
+    },
+    {
+      "part_id": "4727",
+      "in_tier_a": true,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": false,
+      "max_aabb_err_ldu": 16.25,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 8.0,
+      "dat_aabb_zup": [
+        -10.0,
+        -10.0,
+        -8.0,
+        30.0,
+        30.0,
+        20.0
+      ],
+      "hull_aabb_tb": [
+        -10,
+        -10,
+        0,
+        30,
+        30,
+        8
+      ],
+      "connector_subfile_count": 2,
+      "classification": "HAND_AUTHORED_TIER_A_FRAME_ERROR"
+    },
+    {
+      "part_id": "4733",
+      "in_tier_a": true,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": false,
+      "max_aabb_err_ldu": 16.0,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 2.0,
+      "dat_aabb_zup": [
+        -14.0,
+        -14.0,
+        2.0,
+        14.0,
+        14.0,
+        30.0
+      ],
+      "hull_aabb_tb": [
+        -10,
+        -10,
+        0,
+        10,
+        10,
+        24
+      ],
+      "connector_subfile_count": 5,
+      "classification": "HAND_AUTHORED_TIER_A_FRAME_ERROR"
+    },
+    {
+      "part_id": "55981",
+      "in_tier_a": true,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": false,
+      "max_aabb_err_ldu": 10.0,
+      "center_shift_xy_ldu": 4.0,
+      "zmin_shift_ldu": 3.0,
+      "dat_aabb_zup": [
+        0.0,
+        -21.0,
+        -21.0,
+        40.0,
+        21.0,
+        21.0
+      ],
+      "hull_aabb_tb": [
+        2,
+        -18,
+        -18,
+        30,
+        18,
+        18
+      ],
+      "connector_subfile_count": 0,
+      "classification": "HAND_AUTHORED_TIER_A_FRAME_ERROR"
+    },
+    {
+      "part_id": "58176",
+      "in_tier_a": false,
+      "in_landmarks": true,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 10.0,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 10.0,
+      "dat_aabb_zup": [
+        -8.0,
+        -8.0,
+        0.0,
+        8.0,
+        8.0,
+        28.0
+      ],
+      "hull_aabb_tb": [
+        -8,
+        -8,
+        10,
+        8,
+        8,
+        28
+      ],
+      "connector_subfile_count": 0,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "6019",
+      "in_tier_a": true,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": false,
+      "max_aabb_err_ldu": 12.0,
+      "center_shift_xy_ldu": 6.0,
+      "zmin_shift_ldu": 2.0,
+      "dat_aabb_zup": [
+        -10.0,
+        -10.0,
+        -2.0,
+        24.0,
+        10.0,
+        14.0
+      ],
+      "hull_aabb_tb": [
+        -10,
+        -10,
+        0,
+        12,
+        10,
+        8
+      ],
+      "connector_subfile_count": 1,
+      "classification": "HAND_AUTHORED_TIER_A_FRAME_ERROR"
+    },
+    {
+      "part_id": "60471",
+      "in_tier_a": true,
+      "in_landmarks": true,
+      "is_ldraw_native_frame": false,
+      "max_aabb_err_ldu": 16.0,
+      "center_shift_xy_ldu": 8.0,
+      "zmin_shift_ldu": 0.0,
+      "dat_aabb_zup": [
+        -10.0,
+        -10.0,
+        0.0,
+        26.0,
+        30.0,
+        12.0
+      ],
+      "hull_aabb_tb": [
+        -10,
+        -10,
+        0,
+        10,
+        30,
+        8
+      ],
+      "connector_subfile_count": 3,
+      "classification": "HAND_AUTHORED_TIER_A_FRAME_ERROR"
+    },
+    {
+      "part_id": "60478",
+      "in_tier_a": true,
+      "in_landmarks": true,
+      "is_ldraw_native_frame": false,
+      "max_aabb_err_ldu": 16.0,
+      "center_shift_xy_ldu": 8.0,
+      "zmin_shift_ldu": 0.0,
+      "dat_aabb_zup": [
+        -10.0,
+        -10.0,
+        0.0,
+        10.0,
+        46.0,
+        12.0
+      ],
+      "hull_aabb_tb": [
+        -10,
+        -10,
+        0,
+        10,
+        30,
+        8
+      ],
+      "connector_subfile_count": 3,
+      "classification": "HAND_AUTHORED_TIER_A_FRAME_ERROR"
+    },
+    {
+      "part_id": "60596",
+      "in_tier_a": true,
+      "in_landmarks": true,
+      "is_ldraw_native_frame": false,
+      "max_aabb_err_ldu": 20.0,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 0.0,
+      "dat_aabb_zup": [
+        -10.0,
+        -10.0,
+        0.0,
+        10.0,
+        70.0,
+        148.0
+      ],
+      "hull_aabb_tb": [
+        -10,
+        -10,
+        0,
+        10,
+        70,
+        144
+      ],
+      "connector_subfile_count": 5,
+      "classification": "HAND_AUTHORED_TIER_A_FRAME_ERROR"
+    },
+    {
+      "part_id": "60598",
+      "in_tier_a": true,
+      "in_landmarks": true,
+      "is_ldraw_native_frame": false,
+      "max_aabb_err_ldu": 20.0,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 0.0,
+      "dat_aabb_zup": [
+        -10.0,
+        -10.0,
+        0.0,
+        30.0,
+        70.0,
+        76.0
+      ],
+      "hull_aabb_tb": [
+        -10,
+        -10,
+        0,
+        30,
+        70,
+        72
+      ],
+      "connector_subfile_count": 9,
+      "classification": "HAND_AUTHORED_TIER_A_FRAME_ERROR"
+    },
+    {
+      "part_id": "60599",
+      "in_tier_a": true,
+      "in_landmarks": true,
+      "is_ldraw_native_frame": false,
+      "max_aabb_err_ldu": 20.0,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 0.0,
+      "dat_aabb_zup": [
+        -10.0,
+        -10.0,
+        0.0,
+        30.0,
+        70.0,
+        148.0
+      ],
+      "hull_aabb_tb": [
+        -10,
+        -10,
+        0,
+        30,
+        70,
+        144
+      ],
+      "connector_subfile_count": 9,
+      "classification": "HAND_AUTHORED_TIER_A_FRAME_ERROR"
+    },
+    {
+      "part_id": "60607",
+      "in_tier_a": true,
+      "in_landmarks": true,
+      "is_ldraw_native_frame": false,
+      "max_aabb_err_ldu": 29.5,
+      "center_shift_xy_ldu": 13.88,
+      "zmin_shift_ldu": 7.0,
+      "dat_aabb_zup": [
+        -3.8,
+        6.2,
+        11.0,
+        31.5,
+        13.8,
+        73.0
+      ],
+      "hull_aabb_tb": [
+        -2,
+        -6,
+        4,
+        2,
+        26,
+        68
+      ],
+      "connector_subfile_count": 0,
+      "classification": "HAND_AUTHORED_TIER_A_FRAME_ERROR"
+    },
+    {
+      "part_id": "60608",
+      "in_tier_a": true,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": false,
+      "max_aabb_err_ldu": 30.0,
+      "center_shift_xy_ldu": 14.0,
+      "zmin_shift_ldu": 7.0,
+      "dat_aabb_zup": [
+        -4.0,
+        6.0,
+        11.0,
+        32.0,
+        14.0,
+        73.0
+      ],
+      "hull_aabb_tb": [
+        -2,
+        -6,
+        4,
+        2,
+        26,
+        68
+      ],
+      "connector_subfile_count": 0,
+      "classification": "HAND_AUTHORED_TIER_A_FRAME_ERROR"
+    },
+    {
+      "part_id": "60621",
+      "in_tier_a": true,
+      "in_landmarks": true,
+      "is_ldraw_native_frame": false,
+      "max_aabb_err_ldu": 16.0,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 1.25,
+      "dat_aabb_zup": [
+        -8.0,
+        -6.0,
+        2.8,
+        8.0,
+        66.0,
+        137.2
+      ],
+      "hull_aabb_tb": [
+        -2,
+        -6,
+        4,
+        2,
+        66,
+        140
+      ],
+      "connector_subfile_count": 2,
+      "classification": "HAND_AUTHORED_TIER_A_FRAME_ERROR"
+    },
+    {
+      "part_id": "60623",
+      "in_tier_a": true,
+      "in_landmarks": true,
+      "is_ldraw_native_frame": false,
+      "max_aabb_err_ldu": 16.0,
+      "center_shift_xy_ldu": 0.5,
+      "zmin_shift_ldu": 1.0,
+      "dat_aabb_zup": [
+        -7.0,
+        -6.0,
+        3.0,
+        7.0,
+        65.0,
+        137.0
+      ],
+      "hull_aabb_tb": [
+        -2,
+        -6,
+        4,
+        2,
+        66,
+        140
+      ],
+      "connector_subfile_count": 2,
+      "classification": "HAND_AUTHORED_TIER_A_FRAME_ERROR"
+    },
+    {
+      "part_id": "6081",
+      "in_tier_a": true,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": false,
+      "max_aabb_err_ldu": 60.53,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 0.0,
+      "dat_aabb_zup": [
+        -10.0,
+        -10.0,
+        0.0,
+        70.0,
+        30.0,
+        32.0
+      ],
+      "hull_aabb_tb": [
+        -10,
+        -10,
+        0,
+        70,
+        30,
+        32
+      ],
+      "connector_subfile_count": 7,
+      "classification": "HAND_AUTHORED_TIER_A_FRAME_ERROR"
+    },
+    {
+      "part_id": "6091",
+      "in_tier_a": true,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": false,
+      "max_aabb_err_ldu": 8.0,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 0.0,
+      "dat_aabb_zup": [
+        -10.0,
+        -10.0,
+        0.0,
+        30.0,
+        10.0,
+        32.0
+      ],
+      "hull_aabb_tb": [
+        -10,
+        -10,
+        0,
+        30,
+        10,
+        32
+      ],
+      "connector_subfile_count": 1,
+      "classification": "HAND_AUTHORED_TIER_A_FRAME_ERROR"
+    },
+    {
+      "part_id": "61252",
+      "in_tier_a": true,
+      "in_landmarks": true,
+      "is_ldraw_native_frame": false,
+      "max_aabb_err_ldu": 12.03,
+      "center_shift_xy_ldu": 6.01,
+      "zmin_shift_ldu": 1.45,
+      "dat_aabb_zup": [
+        -10.0,
+        -10.0,
+        -1.4,
+        24.0,
+        10.0,
+        13.4
+      ],
+      "hull_aabb_tb": [
+        -10,
+        -10,
+        0,
+        12,
+        10,
+        8
+      ],
+      "connector_subfile_count": 1,
+      "classification": "HAND_AUTHORED_TIER_A_FRAME_ERROR"
+    },
+    {
+      "part_id": "6215",
+      "in_tier_a": true,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": false,
+      "max_aabb_err_ldu": 20.0,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 0.0,
+      "dat_aabb_zup": [
+        -10.0,
+        -10.0,
+        0.0,
+        50.0,
+        30.0,
+        28.0
+      ],
+      "hull_aabb_tb": [
+        -10,
+        -10,
+        0,
+        50,
+        30,
+        24
+      ],
+      "connector_subfile_count": 6,
+      "classification": "HAND_AUTHORED_TIER_A_FRAME_ERROR"
+    },
+    {
+      "part_id": "6232",
+      "in_tier_a": true,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": false,
+      "max_aabb_err_ldu": 20.0,
+      "center_shift_xy_ldu": 10.0,
+      "zmin_shift_ldu": 0.0,
+      "dat_aabb_zup": [
+        -10.0,
+        -10.0,
+        0.0,
+        50.0,
+        30.0,
+        28.0
+      ],
+      "hull_aabb_tb": [
+        -10,
+        -10,
+        0,
+        30,
+        30,
+        24
+      ],
+      "connector_subfile_count": 9,
+      "classification": "HAND_AUTHORED_TIER_A_FRAME_ERROR"
+    },
+    {
+      "part_id": "63868",
+      "in_tier_a": true,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": false,
+      "max_aabb_err_ldu": 14.03,
+      "center_shift_xy_ldu": 7.01,
+      "zmin_shift_ldu": 1.45,
+      "dat_aabb_zup": [
+        -10.0,
+        -10.0,
+        -1.4,
+        10.0,
+        44.0,
+        13.4
+      ],
+      "hull_aabb_tb": [
+        -10,
+        -10,
+        0,
+        10,
+        30,
+        8
+      ],
+      "connector_subfile_count": 3,
+      "classification": "HAND_AUTHORED_TIER_A_FRAME_ERROR"
+    },
+    {
+      "part_id": "6536",
+      "in_tier_a": true,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": false,
+      "max_aabb_err_ldu": 11.0,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 0.0,
+      "dat_aabb_zup": [
+        -19.0,
+        -10.0,
+        0.0,
+        19.0,
+        10.0,
+        20.0
+      ],
+      "hull_aabb_tb": [
+        -8,
+        -8,
+        0,
+        8,
+        8,
+        20
+      ],
+      "connector_subfile_count": 3,
+      "classification": "HAND_AUTHORED_TIER_A_FRAME_ERROR"
+    },
+    {
+      "part_id": "6558",
+      "in_tier_a": true,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": false,
+      "max_aabb_err_ldu": 16.0,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 16.0,
+      "dat_aabb_zup": [
+        -8.0,
+        -7.8,
+        -20.0,
+        8.0,
+        7.8,
+        40.0
+      ],
+      "hull_aabb_tb": [
+        -4,
+        -4,
+        -4,
+        4,
+        4,
+        24
+      ],
+      "connector_subfile_count": 0,
+      "classification": "HAND_AUTHORED_TIER_A_FRAME_ERROR"
+    },
+    {
+      "part_id": "85080",
+      "in_tier_a": true,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": false,
+      "max_aabb_err_ldu": 20.0,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 0.0,
+      "dat_aabb_zup": [
+        -10.0,
+        -10.0,
+        0.0,
+        30.0,
+        30.0,
+        28.0
+      ],
+      "hull_aabb_tb": [
+        -10,
+        -10,
+        0,
+        30,
+        30,
+        24
+      ],
+      "connector_subfile_count": 2,
+      "classification": "HAND_AUTHORED_TIER_A_FRAME_ERROR"
+    },
+    {
+      "part_id": "87081",
+      "in_tier_a": true,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": false,
+      "max_aabb_err_ldu": 20.0,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 0.0,
+      "dat_aabb_zup": [
+        -10.0,
+        -10.0,
+        -0.0,
+        70.0,
+        70.0,
+        28.0
+      ],
+      "hull_aabb_tb": [
+        -10,
+        -10,
+        0,
+        70,
+        70,
+        24
+      ],
+      "connector_subfile_count": 16,
+      "classification": "HAND_AUTHORED_TIER_A_FRAME_ERROR"
+    },
+    {
+      "part_id": "87580",
+      "in_tier_a": true,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": false,
+      "max_aabb_err_ldu": 14.14,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 0.0,
+      "dat_aabb_zup": [
+        -10.0,
+        -10.0,
+        0.0,
+        30.0,
+        30.0,
+        12.0
+      ],
+      "hull_aabb_tb": [
+        -10,
+        -10,
+        0,
+        30,
+        30,
+        8
+      ],
+      "connector_subfile_count": 2,
+      "classification": "HAND_AUTHORED_TIER_A_FRAME_ERROR"
+    },
+    {
+      "part_id": "91501",
+      "in_tier_a": true,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": false,
+      "max_aabb_err_ldu": 10.0,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 0.0,
+      "dat_aabb_zup": [
+        -20.0,
+        -20.0,
+        0.0,
+        20.0,
+        20.0,
+        24.0
+      ],
+      "hull_aabb_tb": [
+        -10,
+        -10,
+        0,
+        10,
+        10,
+        24
+      ],
+      "connector_subfile_count": 2,
+      "classification": "HAND_AUTHORED_TIER_A_FRAME_ERROR"
+    },
+    {
+      "part_id": "92280",
+      "in_tier_a": true,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": false,
+      "max_aabb_err_ldu": 20.0,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 0.0,
+      "dat_aabb_zup": [
+        -10.0,
+        -10.0,
+        0.0,
+        10.0,
+        30.0,
+        18.0
+      ],
+      "hull_aabb_tb": [
+        -10,
+        -10,
+        0,
+        10,
+        30,
+        8
+      ],
+      "connector_subfile_count": 2,
+      "classification": "HAND_AUTHORED_TIER_A_FRAME_ERROR"
+    },
+    {
+      "part_id": "92582",
+      "in_tier_a": true,
+      "in_landmarks": true,
+      "is_ldraw_native_frame": false,
+      "max_aabb_err_ldu": 6.85,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 0.0,
+      "dat_aabb_zup": [
+        -10.0,
+        -10.0,
+        0.0,
+        30.0,
+        30.0,
+        19.4
+      ],
+      "hull_aabb_tb": [
+        -10,
+        -10,
+        0,
+        30,
+        30,
+        8
+      ],
+      "connector_subfile_count": 3,
+      "classification": "HAND_AUTHORED_TIER_A_FRAME_ERROR"
+    },
+    {
+      "part_id": "92593",
+      "in_tier_a": true,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": false,
+      "max_aabb_err_ldu": 20.0,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 0.0,
+      "dat_aabb_zup": [
+        -10.0,
+        -10.0,
+        0.0,
+        10.0,
+        70.0,
+        12.0
+      ],
+      "hull_aabb_tb": [
+        -10,
+        -10,
+        0,
+        10,
+        70,
+        8
+      ],
+      "connector_subfile_count": 5,
+      "classification": "HAND_AUTHORED_TIER_A_FRAME_ERROR"
+    },
+    {
+      "part_id": "96874",
+      "in_tier_a": true,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": false,
+      "max_aabb_err_ldu": 70.0,
+      "center_shift_xy_ldu": 35.0,
+      "zmin_shift_ldu": 16.0,
+      "dat_aabb_zup": [
+        -10.0,
+        -10.0,
+        -16.0,
+        30.0,
+        160.0,
+        67.3
+      ],
+      "hull_aabb_tb": [
+        -10,
+        -10,
+        0,
+        30,
+        90,
+        8
+      ],
+      "connector_subfile_count": 5,
+      "classification": "HAND_AUTHORED_TIER_A_FRAME_ERROR"
+    },
+    {
+      "part_id": "98262",
+      "in_tier_a": true,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": false,
+      "max_aabb_err_ldu": 16.25,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 8.0,
+      "dat_aabb_zup": [
+        -9.7,
+        -10.0,
+        -8.0,
+        29.7,
+        30.0,
+        20.0
+      ],
+      "hull_aabb_tb": [
+        -10,
+        -10,
+        0,
+        30,
+        30,
+        8
+      ],
+      "connector_subfile_count": 2,
+      "classification": "HAND_AUTHORED_TIER_A_FRAME_ERROR"
+    },
+    {
+      "part_id": "99206",
+      "in_tier_a": true,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": false,
+      "max_aabb_err_ldu": 16.0,
+      "center_shift_xy_ldu": 2.0,
+      "zmin_shift_ldu": 0.0,
+      "dat_aabb_zup": [
+        -10.0,
+        -10.0,
+        0.0,
+        34.0,
+        30.0,
+        20.0
+      ],
+      "hull_aabb_tb": [
+        -10,
+        -10,
+        0,
+        30,
+        30,
+        16
+      ],
+      "connector_subfile_count": 7,
+      "classification": "HAND_AUTHORED_TIER_A_FRAME_ERROR"
+    },
+    {
+      "part_id": "99207",
+      "in_tier_a": true,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": false,
+      "max_aabb_err_ldu": 18.44,
+      "center_shift_xy_ldu": 2.0,
+      "zmin_shift_ldu": 2.0,
+      "dat_aabb_zup": [
+        -10.0,
+        -10.0,
+        -34.0,
+        18.0,
+        30.0,
+        6.0
+      ],
+      "hull_aabb_tb": [
+        -10,
+        -10,
+        -32,
+        14,
+        30,
+        8
+      ],
+      "connector_subfile_count": 7,
+      "classification": "HAND_AUTHORED_TIER_A_FRAME_ERROR"
+    },
+    {
+      "part_id": "99780",
+      "in_tier_a": true,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": false,
+      "max_aabb_err_ldu": 12.0,
+      "center_shift_xy_ldu": 2.0,
+      "zmin_shift_ldu": 4.0,
+      "dat_aabb_zup": [
+        -10.0,
+        -10.0,
+        -12.0,
+        18.0,
+        30.0,
+        8.0
+      ],
+      "hull_aabb_tb": [
+        -10,
+        -10,
+        -16,
+        14,
+        30,
+        8
+      ],
+      "connector_subfile_count": 5,
+      "classification": "HAND_AUTHORED_TIER_A_FRAME_ERROR"
+    }
+  ],
+  "native_shadow_zmin_or_envelope_sample": [
+    {
+      "part_id": "105162",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 9.62,
+      "center_shift_xy_ldu": 1.75,
+      "zmin_shift_ldu": 9.62,
+      "dat_aabb_zup": [
+        -22.6,
+        -18.5,
+        -22.4,
+        23.7,
+        10.0,
+        23.7
+      ],
+      "hull_aabb_tb": [
+        -32,
+        -24,
+        -32,
+        32,
+        12,
+        32
+      ],
+      "connector_subfile_count": 1,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "105162p01",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 9.62,
+      "center_shift_xy_ldu": 1.75,
+      "zmin_shift_ldu": 9.62,
+      "dat_aabb_zup": [
+        -22.6,
+        -18.5,
+        -22.4,
+        23.7,
+        10.0,
+        23.7
+      ],
+      "hull_aabb_tb": [
+        -32,
+        -24,
+        -32,
+        32,
+        12,
+        32
+      ],
+      "connector_subfile_count": 1,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "105645",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 34.6,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 34.6,
+      "dat_aabb_zup": [
+        -32.8,
+        -10.0,
+        -29.4,
+        32.8,
+        10.0,
+        29.4
+      ],
+      "hull_aabb_tb": [
+        -64,
+        -28,
+        -64,
+        64,
+        28,
+        64
+      ],
+      "connector_subfile_count": 3,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "105645p01",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 34.6,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 34.6,
+      "dat_aabb_zup": [
+        -32.8,
+        -10.0,
+        -29.4,
+        32.8,
+        10.0,
+        29.4
+      ],
+      "hull_aabb_tb": [
+        -64,
+        -28,
+        -64,
+        64,
+        28,
+        64
+      ],
+      "connector_subfile_count": 3,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "105645p02",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 18.0,
+      "center_shift_xy_ldu": 8.75,
+      "zmin_shift_ldu": 10.84,
+      "dat_aabb_zup": [
+        -46.0,
+        -27.5,
+        -53.2,
+        49.1,
+        10.0,
+        53.2
+      ],
+      "hull_aabb_tb": [
+        -64,
+        -28,
+        -64,
+        64,
+        28,
+        64
+      ],
+      "connector_subfile_count": 3,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "110100",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 9.8,
+      "center_shift_xy_ldu": 3.9,
+      "zmin_shift_ldu": 9.62,
+      "dat_aabb_zup": [
+        -22.6,
+        -22.2,
+        -22.4,
+        23.7,
+        10.0,
+        23.7
+      ],
+      "hull_aabb_tb": [
+        -32,
+        -32,
+        -32,
+        32,
+        12,
+        32
+      ],
+      "connector_subfile_count": 1,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "110638",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 42.0,
+      "center_shift_xy_ldu": 12.0,
+      "zmin_shift_ldu": 34.6,
+      "dat_aabb_zup": [
+        -32.8,
+        -10.0,
+        -29.4,
+        32.8,
+        10.0,
+        29.4
+      ],
+      "hull_aabb_tb": [
+        -64,
+        -28,
+        -64,
+        64,
+        52,
+        64
+      ],
+      "connector_subfile_count": 3,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "110638p01",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 42.0,
+      "center_shift_xy_ldu": 20.75,
+      "zmin_shift_ldu": 10.84,
+      "dat_aabb_zup": [
+        -46.0,
+        -27.5,
+        -53.2,
+        49.1,
+        10.0,
+        53.2
+      ],
+      "hull_aabb_tb": [
+        -64,
+        -28,
+        -64,
+        64,
+        52,
+        64
+      ],
+      "connector_subfile_count": 3,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "11094",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 6.9,
+      "center_shift_xy_ldu": 2.0,
+      "zmin_shift_ldu": 6.9,
+      "dat_aabb_zup": [
+        -77.9,
+        -46.0,
+        -86.9,
+        77.9,
+        26.0,
+        86.9
+      ],
+      "hull_aabb_tb": [
+        -80,
+        -48,
+        -80,
+        80,
+        32,
+        80
+      ],
+      "connector_subfile_count": 14,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "11767",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 8.41,
+      "center_shift_xy_ldu": 1.11,
+      "zmin_shift_ldu": 8.41,
+      "dat_aabb_zup": [
+        -39.5,
+        -20.0,
+        -48.4,
+        39.5,
+        118.2,
+        35.1
+      ],
+      "hull_aabb_tb": [
+        -40,
+        -20,
+        -40,
+        40,
+        116,
+        40
+      ],
+      "connector_subfile_count": 9,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "125c01",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 52.0,
+      "center_shift_xy_ldu": 27.34,
+      "zmin_shift_ldu": 6.68,
+      "dat_aabb_zup": [
+        -68.0,
+        -341.3,
+        -89.3,
+        68.0,
+        220.0,
+        4.0
+      ],
+      "hull_aabb_tb": [
+        -72,
+        -344,
+        -96,
+        72,
+        168,
+        0
+      ],
+      "connector_subfile_count": 132,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "13459",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 44.08,
+      "center_shift_xy_ldu": 22.04,
+      "zmin_shift_ldu": 0.0,
+      "dat_aabb_zup": [
+        -8.0,
+        -8.0,
+        -72.0,
+        43.9,
+        8.0,
+        4.0
+      ],
+      "hull_aabb_tb": [
+        -8,
+        -8,
+        -72,
+        88,
+        8,
+        0
+      ],
+      "connector_subfile_count": 2,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "15336p01",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 6.41,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 6.41,
+      "dat_aabb_zup": [
+        -40.0,
+        -59.0,
+        -58.4,
+        40.0,
+        59.0,
+        25.1
+      ],
+      "hull_aabb_tb": [
+        -40,
+        -60,
+        -52,
+        40,
+        60,
+        28
+      ],
+      "connector_subfile_count": 6,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "15336p02",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 6.41,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 6.41,
+      "dat_aabb_zup": [
+        -40.0,
+        -59.0,
+        -58.4,
+        40.0,
+        59.0,
+        25.1
+      ],
+      "hull_aabb_tb": [
+        -40,
+        -60,
+        -52,
+        40,
+        60,
+        28
+      ],
+      "connector_subfile_count": 6,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "16965",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 193.09,
+      "center_shift_xy_ldu": 100.04,
+      "zmin_shift_ldu": 6.0,
+      "dat_aabb_zup": [
+        -9.0,
+        -46.7,
+        -10.0,
+        689.1,
+        46.7,
+        10.0
+      ],
+      "hull_aabb_tb": [
+        -16,
+        -48,
+        -16,
+        496,
+        48,
+        16
+      ],
+      "connector_subfile_count": 7,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "18859",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 57.0,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 16.0,
+      "dat_aabb_zup": [
+        -23.0,
+        -23.0,
+        -8.0,
+        23.0,
+        23.0,
+        4.0
+      ],
+      "hull_aabb_tb": [
+        -80,
+        -80,
+        -24,
+        80,
+        80,
+        0
+      ],
+      "connector_subfile_count": 5,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "18940",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 15.0,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 7.0,
+      "dat_aabb_zup": [
+        -149.0,
+        -20.0,
+        -9.0,
+        149.0,
+        20.0,
+        49.0
+      ],
+      "hull_aabb_tb": [
+        -152,
+        -24,
+        -16,
+        152,
+        24,
+        64
+      ],
+      "connector_subfile_count": 12,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "18942",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 7.0,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 7.0,
+      "dat_aabb_zup": [
+        -139.0,
+        -10.0,
+        -9.0,
+        139.0,
+        10.0,
+        29.0
+      ],
+      "hull_aabb_tb": [
+        -144,
+        -16,
+        -16,
+        144,
+        16,
+        32
+      ],
+      "connector_subfile_count": 18,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "18944",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 7.0,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 7.0,
+      "dat_aabb_zup": [
+        -30.0,
+        -129.0,
+        -9.0,
+        30.0,
+        129.0,
+        28.4
+      ],
+      "hull_aabb_tb": [
+        -32,
+        -136,
+        -16,
+        32,
+        136,
+        32
+      ],
+      "connector_subfile_count": 2,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "18969",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 6.22,
+      "center_shift_xy_ldu": 1.22,
+      "zmin_shift_ldu": 6.22,
+      "dat_aabb_zup": [
+        -38.7,
+        -70.4,
+        -249.8,
+        38.7,
+        4.0,
+        7.5
+      ],
+      "hull_aabb_tb": [
+        -40,
+        -72,
+        -256,
+        40,
+        8,
+        8
+      ],
+      "connector_subfile_count": 1,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "19478-f2",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 7.0,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 7.0,
+      "dat_aabb_zup": [
+        -20.0,
+        -36.0,
+        -9.0,
+        20.0,
+        20.0,
+        330.0
+      ],
+      "hull_aabb_tb": [
+        -24,
+        -40,
+        -16,
+        24,
+        24,
+        336
+      ],
+      "connector_subfile_count": 4,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "2038",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 30.0,
+      "center_shift_xy_ldu": 15.0,
+      "zmin_shift_ldu": 0.0,
+      "dat_aabb_zup": [
+        -8.0,
+        -8.0,
+        -80.0,
+        70.0,
+        8.0,
+        12.0
+      ],
+      "hull_aabb_tb": [
+        -8,
+        -8,
+        -80,
+        100,
+        8,
+        16
+      ],
+      "connector_subfile_count": 2,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "2038d01",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 30.0,
+      "center_shift_xy_ldu": 15.0,
+      "zmin_shift_ldu": 0.0,
+      "dat_aabb_zup": [
+        -8.0,
+        -8.0,
+        -80.0,
+        70.0,
+        8.0,
+        12.0
+      ],
+      "hull_aabb_tb": [
+        -8,
+        -8,
+        -80,
+        100,
+        8,
+        16
+      ],
+      "connector_subfile_count": 2,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "21700",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 6.5,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 6.5,
+      "dat_aabb_zup": [
+        -6.8,
+        -6.8,
+        -18.5,
+        6.8,
+        6.8,
+        30.2
+      ],
+      "hull_aabb_tb": [
+        -8,
+        -8,
+        -12,
+        8,
+        8,
+        32
+      ],
+      "connector_subfile_count": 0,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "21700p01",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 6.5,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 6.5,
+      "dat_aabb_zup": [
+        -6.8,
+        -6.8,
+        -18.5,
+        6.8,
+        6.8,
+        30.2
+      ],
+      "hull_aabb_tb": [
+        -8,
+        -8,
+        -12,
+        8,
+        8,
+        32
+      ],
+      "connector_subfile_count": 0,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "21987",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 7.0,
+      "center_shift_xy_ldu": 0.25,
+      "zmin_shift_ldu": 7.0,
+      "dat_aabb_zup": [
+        -9.0,
+        -10.0,
+        -9.0,
+        9.0,
+        289.5,
+        9.0
+      ],
+      "hull_aabb_tb": [
+        -16,
+        -16,
+        -16,
+        16,
+        296,
+        16
+      ],
+      "connector_subfile_count": 2,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "22172c01",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 8.9,
+      "center_shift_xy_ldu": 1.0,
+      "zmin_shift_ldu": 7.0,
+      "dat_aabb_zup": [
+        -50.0,
+        -10.0,
+        -49.0,
+        65.0,
+        312.0,
+        79.1
+      ],
+      "hull_aabb_tb": [
+        -56,
+        -16,
+        -56,
+        72,
+        320,
+        88
+      ],
+      "connector_subfile_count": 57,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "22253",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 18.0,
+      "center_shift_xy_ldu": 0.5,
+      "zmin_shift_ldu": 18.0,
+      "dat_aabb_zup": [
+        -30.0,
+        -20.0,
+        -30.0,
+        30.0,
+        19.0,
+        30.0
+      ],
+      "hull_aabb_tb": [
+        -48,
+        -32,
+        -48,
+        48,
+        32,
+        48
+      ],
+      "connector_subfile_count": 15,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "22900",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 7.88,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 7.0,
+      "dat_aabb_zup": [
+        -168.1,
+        -9.0,
+        -9.0,
+        168.1,
+        9.0,
+        9.0
+      ],
+      "hull_aabb_tb": [
+        -176,
+        -16,
+        -16,
+        176,
+        16,
+        16
+      ],
+      "connector_subfile_count": 0,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "22969a",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 29.0,
+      "center_shift_xy_ldu": 1.5,
+      "zmin_shift_ldu": 16.0,
+      "dat_aabb_zup": [
+        -77.9,
+        -34.0,
+        -60.0,
+        77.9,
+        31.0,
+        75.0
+      ],
+      "hull_aabb_tb": [
+        -76,
+        -60,
+        -76,
+        76,
+        60,
+        76
+      ],
+      "connector_subfile_count": 6,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "23321",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 8.0,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 8.0,
+      "dat_aabb_zup": [
+        -180.0,
+        -89.0,
+        -0.0,
+        180.0,
+        89.0,
+        104.0
+      ],
+      "hull_aabb_tb": [
+        -184,
+        -96,
+        -8,
+        184,
+        96,
+        104
+      ],
+      "connector_subfile_count": 124,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "23397",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 7.0,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 7.0,
+      "dat_aabb_zup": [
+        -236.9,
+        -9.0,
+        -9.0,
+        236.9,
+        9.0,
+        9.0
+      ],
+      "hull_aabb_tb": [
+        -240,
+        -16,
+        -16,
+        240,
+        16,
+        16
+      ],
+      "connector_subfile_count": 0,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "2350c",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 8.0,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 8.0,
+      "dat_aabb_zup": [
+        -20.0,
+        -160.0,
+        -24.0,
+        20.0,
+        160.0,
+        4.0
+      ],
+      "hull_aabb_tb": [
+        -24,
+        -160,
+        -32,
+        24,
+        160,
+        0
+      ],
+      "connector_subfile_count": 17,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "2350cd01",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 8.0,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 8.0,
+      "dat_aabb_zup": [
+        -20.0,
+        -160.0,
+        -24.0,
+        20.0,
+        160.0,
+        4.0
+      ],
+      "hull_aabb_tb": [
+        -24,
+        -160,
+        -32,
+        24,
+        160,
+        0
+      ],
+      "connector_subfile_count": 17,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "2372c01",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 33.9,
+      "center_shift_xy_ldu": 19.75,
+      "zmin_shift_ldu": 6.0,
+      "dat_aabb_zup": [
+        -107.2,
+        -354.4,
+        -90.0,
+        107.2,
+        185.9,
+        14.0
+      ],
+      "hull_aabb_tb": [
+        -112,
+        -360,
+        -96,
+        112,
+        152,
+        16
+      ],
+      "connector_subfile_count": 210,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "2372c01d01",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 33.9,
+      "center_shift_xy_ldu": 19.75,
+      "zmin_shift_ldu": 6.0,
+      "dat_aabb_zup": [
+        -107.2,
+        -354.4,
+        -90.0,
+        107.2,
+        185.9,
+        14.0
+      ],
+      "hull_aabb_tb": [
+        -112,
+        -360,
+        -96,
+        112,
+        152,
+        16
+      ],
+      "connector_subfile_count": 210,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "23800c01",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 28.48,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 23.48,
+      "dat_aabb_zup": [
+        -132.5,
+        -55.0,
+        -127.5,
+        132.5,
+        55.0,
+        127.5
+      ],
+      "hull_aabb_tb": [
+        -104,
+        -56,
+        -104,
+        104,
+        56,
+        104
+      ],
+      "connector_subfile_count": 1,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "24118",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 7.0,
+      "center_shift_xy_ldu": 2.25,
+      "zmin_shift_ldu": 7.0,
+      "dat_aabb_zup": [
+        -30.0,
+        -150.0,
+        -9.0,
+        9.5,
+        150.0,
+        89.0
+      ],
+      "hull_aabb_tb": [
+        -32,
+        -152,
+        -16,
+        16,
+        152,
+        96
+      ],
+      "connector_subfile_count": 8,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "24118p01",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 7.0,
+      "center_shift_xy_ldu": 2.25,
+      "zmin_shift_ldu": 7.0,
+      "dat_aabb_zup": [
+        -30.0,
+        -150.0,
+        -9.0,
+        9.5,
+        150.0,
+        89.0
+      ],
+      "hull_aabb_tb": [
+        -32,
+        -152,
+        -16,
+        16,
+        152,
+        96
+      ],
+      "connector_subfile_count": 8,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "24118p02",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 7.0,
+      "center_shift_xy_ldu": 2.25,
+      "zmin_shift_ldu": 7.0,
+      "dat_aabb_zup": [
+        -30.0,
+        -150.0,
+        -9.0,
+        9.5,
+        150.0,
+        89.0
+      ],
+      "hull_aabb_tb": [
+        -32,
+        -152,
+        -16,
+        16,
+        152,
+        96
+      ],
+      "connector_subfile_count": 8,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "24314p01",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 15.29,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 15.29,
+      "dat_aabb_zup": [
+        -12.7,
+        -5.5,
+        -12.7,
+        12.7,
+        5.5,
+        12.7
+      ],
+      "hull_aabb_tb": [
+        -28,
+        -8,
+        -28,
+        28,
+        8,
+        28
+      ],
+      "connector_subfile_count": 0,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "24314p02",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 15.29,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 15.29,
+      "dat_aabb_zup": [
+        -12.7,
+        -5.5,
+        -12.7,
+        12.7,
+        5.5,
+        12.7
+      ],
+      "hull_aabb_tb": [
+        -28,
+        -8,
+        -28,
+        28,
+        8,
+        28
+      ],
+      "connector_subfile_count": 0,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "2671",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 137.5,
+      "center_shift_xy_ldu": 72.0,
+      "zmin_shift_ldu": 7.0,
+      "dat_aabb_zup": [
+        -321.5,
+        -40.0,
+        -25.0,
+        321.5,
+        40.0,
+        7.0
+      ],
+      "hull_aabb_tb": [
+        -328,
+        -40,
+        -32,
+        184,
+        40,
+        16
+      ],
+      "connector_subfile_count": 9,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "2672",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 96.0,
+      "center_shift_xy_ldu": 51.25,
+      "zmin_shift_ldu": 7.0,
+      "dat_aabb_zup": [
+        -401.5,
+        -401.5,
+        -25.0,
+        200.0,
+        200.0,
+        7.0
+      ],
+      "hull_aabb_tb": [
+        -408,
+        -408,
+        -32,
+        104,
+        104,
+        16
+      ],
+      "connector_subfile_count": 9,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "2677",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 137.5,
+      "center_shift_xy_ldu": 72.0,
+      "zmin_shift_ldu": 7.0,
+      "dat_aabb_zup": [
+        -1.5,
+        -40.0,
+        -25.0,
+        641.5,
+        40.0,
+        126.5
+      ],
+      "hull_aabb_tb": [
+        -8,
+        -40,
+        -32,
+        504,
+        40,
+        128
+      ],
+      "connector_subfile_count": 10,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "2678",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 138.55,
+      "center_shift_xy_ldu": 72.52,
+      "zmin_shift_ldu": 7.0,
+      "dat_aabb_zup": [
+        -1.5,
+        -40.0,
+        -145.0,
+        642.5,
+        40.0,
+        7.0
+      ],
+      "hull_aabb_tb": [
+        -8,
+        -40,
+        -152,
+        504,
+        40,
+        8
+      ],
+      "connector_subfile_count": 9,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "2695",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 16.0,
+      "center_shift_xy_ldu": 8.0,
+      "zmin_shift_ldu": 12.0,
+      "dat_aabb_zup": [
+        -28.0,
+        -8.0,
+        -28.0,
+        28.0,
+        8.0,
+        28.0
+      ],
+      "hull_aabb_tb": [
+        -40,
+        -24,
+        -40,
+        40,
+        8,
+        40
+      ],
+      "connector_subfile_count": 0,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "2704",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 10.0,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 10.0,
+      "dat_aabb_zup": [
+        -10.0,
+        -10.0,
+        -50.0,
+        10.0,
+        10.0,
+        10.0
+      ],
+      "hull_aabb_tb": [
+        -12,
+        -12,
+        -40,
+        12,
+        12,
+        12
+      ],
+      "connector_subfile_count": 2,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "27254",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 26.32,
+      "center_shift_xy_ldu": 14.26,
+      "zmin_shift_ldu": 2.16,
+      "dat_aabb_zup": [
+        -106.3,
+        -64.4,
+        -77.8,
+        77.8,
+        30.0,
+        106.3
+      ],
+      "hull_aabb_tb": [
+        -80,
+        -68,
+        -80,
+        80,
+        36,
+        80
+      ],
+      "connector_subfile_count": 14,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "27255",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 35.0,
+      "center_shift_xy_ldu": 19.5,
+      "zmin_shift_ldu": 0.0,
+      "dat_aabb_zup": [
+        -82.6,
+        -83.0,
+        -24.0,
+        61.2,
+        60.0,
+        4.0
+      ],
+      "hull_aabb_tb": [
+        -64,
+        -48,
+        -24,
+        64,
+        64,
+        0
+      ],
+      "connector_subfile_count": 15,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "2775c03",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 6.5,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 6.5,
+      "dat_aabb_zup": [
+        -28.0,
+        -198.0,
+        -9.5,
+        28.0,
+        198.0,
+        9.5
+      ],
+      "hull_aabb_tb": [
+        -32,
+        -200,
+        -16,
+        32,
+        200,
+        16
+      ],
+      "connector_subfile_count": 0,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "2842c01",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 128.0,
+      "center_shift_xy_ldu": 64.0,
+      "zmin_shift_ldu": 6.4,
+      "dat_aabb_zup": [
+        -320.0,
+        -229.8,
+        -129.6,
+        320.0,
+        80.0,
+        25.6
+      ],
+      "hull_aabb_tb": [
+        -320,
+        -232,
+        -136,
+        192,
+        88,
+        40
+      ],
+      "connector_subfile_count": 92,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "2842c02",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 128.0,
+      "center_shift_xy_ldu": 64.0,
+      "zmin_shift_ldu": 6.4,
+      "dat_aabb_zup": [
+        -320.0,
+        -229.8,
+        -129.6,
+        320.0,
+        80.0,
+        25.6
+      ],
+      "hull_aabb_tb": [
+        -320,
+        -232,
+        -136,
+        192,
+        88,
+        40
+      ],
+      "connector_subfile_count": 84,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "285c01",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 7.0,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 7.0,
+      "dat_aabb_zup": [
+        -196.0,
+        -60.0,
+        -49.0,
+        196.0,
+        60.0,
+        4.0
+      ],
+      "hull_aabb_tb": [
+        -200,
+        -64,
+        -56,
+        200,
+        64,
+        8
+      ],
+      "connector_subfile_count": 86,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "2869c01",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 12.0,
+      "center_shift_xy_ldu": 5.83,
+      "zmin_shift_ldu": 7.0,
+      "dat_aabb_zup": [
+        -240.0,
+        -271.7,
+        -129.0,
+        240.0,
+        4.0,
+        36.3
+      ],
+      "hull_aabb_tb": [
+        -240,
+        -272,
+        -136,
+        240,
+        16,
+        40
+      ],
+      "connector_subfile_count": 65,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "2869c02",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 12.0,
+      "center_shift_xy_ldu": 5.83,
+      "zmin_shift_ldu": 7.0,
+      "dat_aabb_zup": [
+        -240.0,
+        -271.7,
+        -129.0,
+        240.0,
+        4.0,
+        36.3
+      ],
+      "hull_aabb_tb": [
+        -240,
+        -272,
+        -136,
+        240,
+        16,
+        40
+      ],
+      "connector_subfile_count": 65,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "2891",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 16.0,
+      "center_shift_xy_ldu": 6.96,
+      "zmin_shift_ldu": 7.0,
+      "dat_aabb_zup": [
+        -21.9,
+        -21.9,
+        -25.0,
+        401.5,
+        200.0,
+        7.0
+      ],
+      "hull_aabb_tb": [
+        -24,
+        -24,
+        -32,
+        408,
+        216,
+        16
+      ],
+      "connector_subfile_count": 8,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "2892",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 10.08,
+      "center_shift_xy_ldu": 2.21,
+      "zmin_shift_ldu": 7.0,
+      "dat_aabb_zup": [
+        -21.9,
+        -200.0,
+        -25.0,
+        401.5,
+        21.9,
+        7.0
+      ],
+      "hull_aabb_tb": [
+        -24,
+        -208,
+        -32,
+        408,
+        32,
+        16
+      ],
+      "connector_subfile_count": 8,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "2996",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 28.2,
+      "center_shift_xy_ldu": 9.1,
+      "zmin_shift_ldu": 26.0,
+      "dat_aabb_zup": [
+        -31.0,
+        -11.8,
+        -30.0,
+        31.0,
+        30.0,
+        30.0
+      ],
+      "hull_aabb_tb": [
+        -56,
+        -40,
+        -56,
+        56,
+        40,
+        56
+      ],
+      "connector_subfile_count": 15,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "2998",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 9.28,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 9.28,
+      "dat_aabb_zup": [
+        -80.0,
+        -40.0,
+        -89.3,
+        80.0,
+        40.0,
+        89.3
+      ],
+      "hull_aabb_tb": [
+        -80,
+        -40,
+        -80,
+        80,
+        40,
+        80
+      ],
+      "connector_subfile_count": 8,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "30083",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 99.6,
+      "center_shift_xy_ldu": 17.86,
+      "zmin_shift_ldu": 0.0,
+      "dat_aabb_zup": [
+        -42.4,
+        -24.3,
+        -4.0,
+        42.4,
+        4.0,
+        16.4
+      ],
+      "hull_aabb_tb": [
+        -60,
+        -64,
+        -4,
+        60,
+        8,
+        116
+      ],
+      "connector_subfile_count": 0,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "30215",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 536.0,
+      "center_shift_xy_ldu": 272.0,
+      "zmin_shift_ldu": 0.0,
+      "dat_aabb_zup": [
+        -160.0,
+        -520.0,
+        -128.0,
+        160.0,
+        520.0,
+        4.0
+      ],
+      "hull_aabb_tb": [
+        -160,
+        -528,
+        -128,
+        160,
+        -16,
+        0
+      ],
+      "connector_subfile_count": 610,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "30262",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 6.01,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 6.01,
+      "dat_aabb_zup": [
+        -140.0,
+        -40.0,
+        -42.0,
+        140.0,
+        40.0,
+        4.0
+      ],
+      "hull_aabb_tb": [
+        -144,
+        -40,
+        -48,
+        144,
+        40,
+        0
+      ],
+      "connector_subfile_count": 64,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "303c01",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 7.5,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 7.5,
+      "dat_aabb_zup": [
+        -227.0,
+        -60.0,
+        -48.5,
+        227.0,
+        60.0,
+        4.0
+      ],
+      "hull_aabb_tb": [
+        -232,
+        -64,
+        -56,
+        232,
+        64,
+        8
+      ],
+      "connector_subfile_count": 116,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "304c02",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 14.0,
+      "center_shift_xy_ldu": 10.4,
+      "zmin_shift_ldu": 3.42,
+      "dat_aabb_zup": [
+        -110.8,
+        -94.0,
+        -11.4,
+        90.0,
+        94.0,
+        347.1
+      ],
+      "hull_aabb_tb": [
+        -104,
+        -96,
+        -8,
+        104,
+        96,
+        360
+      ],
+      "connector_subfile_count": 20,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "304c06",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 14.0,
+      "center_shift_xy_ldu": 10.4,
+      "zmin_shift_ldu": 3.42,
+      "dat_aabb_zup": [
+        -110.8,
+        -94.0,
+        -11.4,
+        90.0,
+        94.0,
+        347.1
+      ],
+      "hull_aabb_tb": [
+        -104,
+        -96,
+        -8,
+        104,
+        96,
+        360
+      ],
+      "connector_subfile_count": 20,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "30587c01",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 24.0,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 24.0,
+      "dat_aabb_zup": [
+        -132.0,
+        -132.0,
+        -72.0,
+        132.0,
+        132.0,
+        184.0
+      ],
+      "hull_aabb_tb": [
+        -136,
+        -136,
+        -96,
+        136,
+        136,
+        192
+      ],
+      "connector_subfile_count": 0,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "30587c01p01",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 24.0,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 24.0,
+      "dat_aabb_zup": [
+        -132.0,
+        -132.0,
+        -72.0,
+        132.0,
+        132.0,
+        184.0
+      ],
+      "hull_aabb_tb": [
+        -136,
+        -136,
+        -96,
+        136,
+        136,
+        192
+      ],
+      "connector_subfile_count": 0,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "3183a",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 8.0,
+      "center_shift_xy_ldu": 2.0,
+      "zmin_shift_ldu": 8.0,
+      "dat_aabb_zup": [
+        -40.0,
+        -30.0,
+        -16.0,
+        40.0,
+        10.0,
+        8.0
+      ],
+      "hull_aabb_tb": [
+        -40,
+        -32,
+        -8,
+        40,
+        16,
+        8
+      ],
+      "connector_subfile_count": 7,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "32004b",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 13.0,
+      "center_shift_xy_ldu": 4.5,
+      "zmin_shift_ldu": 11.81,
+      "dat_aabb_zup": [
+        -45.0,
+        -11.0,
+        -44.2,
+        45.0,
+        20.0,
+        44.2
+      ],
+      "hull_aabb_tb": [
+        -56,
+        -24,
+        -56,
+        56,
+        24,
+        56
+      ],
+      "connector_subfile_count": 17,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "32020",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 15.5,
+      "center_shift_xy_ldu": 3.0,
+      "zmin_shift_ldu": 15.5,
+      "dat_aabb_zup": [
+        -45.1,
+        -20.0,
+        -40.5,
+        45.1,
+        10.0,
+        40.5
+      ],
+      "hull_aabb_tb": [
+        -56,
+        -32,
+        -56,
+        56,
+        16,
+        56
+      ],
+      "connector_subfile_count": 16,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "32057",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 20.13,
+      "center_shift_xy_ldu": 9.25,
+      "zmin_shift_ldu": 20.13,
+      "dat_aabb_zup": [
+        -92.5,
+        -17.5,
+        -96.1,
+        74.0,
+        17.5,
+        96.1
+      ],
+      "hull_aabb_tb": [
+        -76,
+        -20,
+        -76,
+        76,
+        20,
+        76
+      ],
+      "connector_subfile_count": 0,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "32057c01",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 9.27,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 9.27,
+      "dat_aabb_zup": [
+        -97.3,
+        -17.5,
+        -97.3,
+        97.3,
+        17.5,
+        97.3
+      ],
+      "hull_aabb_tb": [
+        -88,
+        -20,
+        -88,
+        88,
+        20,
+        88
+      ],
+      "connector_subfile_count": 0,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "32197",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 29.48,
+      "center_shift_xy_ldu": 15.74,
+      "zmin_shift_ldu": 2.0,
+      "dat_aabb_zup": [
+        -86.0,
+        -37.0,
+        -86.0,
+        117.5,
+        37.0,
+        117.5
+      ],
+      "hull_aabb_tb": [
+        -88,
+        -40,
+        -88,
+        88,
+        40,
+        88
+      ],
+      "connector_subfile_count": 0,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "32288c02",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 12.0,
+      "center_shift_xy_ldu": 6.0,
+      "zmin_shift_ldu": 7.6,
+      "dat_aabb_zup": [
+        -60.0,
+        -280.0,
+        -96.4,
+        60.0,
+        60.0,
+        28.0
+      ],
+      "hull_aabb_tb": [
+        -64,
+        -280,
+        -104,
+        64,
+        72,
+        40
+      ],
+      "connector_subfile_count": 97,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "3229ac04",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 372.2,
+      "center_shift_xy_ldu": 181.49,
+      "zmin_shift_ldu": 0.0,
+      "dat_aabb_zup": [
+        -23.0,
+        -796.8,
+        -24.0,
+        876.2,
+        55.8,
+        0.0
+      ],
+      "hull_aabb_tb": [
+        -8,
+        -808,
+        -24,
+        504,
+        -296,
+        0
+      ],
+      "connector_subfile_count": 93,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "3229bc04",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 391.82,
+      "center_shift_xy_ldu": 187.87,
+      "zmin_shift_ldu": 0.0,
+      "dat_aabb_zup": [
+        -24.1,
+        -800.0,
+        -24.0,
+        895.8,
+        67.0,
+        0.0
+      ],
+      "hull_aabb_tb": [
+        -8,
+        -808,
+        -24,
+        504,
+        -296,
+        0
+      ],
+      "connector_subfile_count": 130,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "3241ac04",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 399.82,
+      "center_shift_xy_ldu": 194.42,
+      "zmin_shift_ldu": 0.0,
+      "dat_aabb_zup": [
+        -27.0,
+        -800.0,
+        -24.0,
+        895.8,
+        56.2,
+        0.0
+      ],
+      "hull_aabb_tb": [
+        -16,
+        -808,
+        -24,
+        496,
+        -296,
+        0
+      ],
+      "connector_subfile_count": 134,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "32495c01",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 6.93,
+      "center_shift_xy_ldu": 2.0,
+      "zmin_shift_ldu": 6.93,
+      "dat_aabb_zup": [
+        -48.0,
+        -60.0,
+        -34.9,
+        48.0,
+        8.0,
+        35.9
+      ],
+      "hull_aabb_tb": [
+        -48,
+        -60,
+        -28,
+        48,
+        12,
+        28
+      ],
+      "connector_subfile_count": 3,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "33763",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 10.75,
+      "center_shift_xy_ldu": 8.0,
+      "zmin_shift_ldu": 7.0,
+      "dat_aabb_zup": [
+        -258.8,
+        -9.0,
+        -9.0,
+        258.8,
+        9.0,
+        9.0
+      ],
+      "hull_aabb_tb": [
+        -264,
+        -16,
+        -16,
+        248,
+        16,
+        16
+      ],
+      "connector_subfile_count": 0,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "34993c01",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 368.0,
+      "center_shift_xy_ldu": 184.0,
+      "zmin_shift_ldu": 8.0,
+      "dat_aabb_zup": [
+        -440.0,
+        -320.0,
+        0.0,
+        440.0,
+        320.0,
+        256.0
+      ],
+      "hull_aabb_tb": [
+        -440,
+        -320,
+        -8,
+        72,
+        192,
+        264
+      ],
+      "connector_subfile_count": 24,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "35",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 6.05,
+      "center_shift_xy_ldu": 1.0,
+      "zmin_shift_ldu": 6.05,
+      "dat_aabb_zup": [
+        -38.0,
+        -16.0,
+        -38.0,
+        38.0,
+        30.0,
+        38.0
+      ],
+      "hull_aabb_tb": [
+        -44,
+        -16,
+        -44,
+        44,
+        32,
+        44
+      ],
+      "connector_subfile_count": 1,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "35007",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 128.0,
+      "center_shift_xy_ldu": 64.0,
+      "zmin_shift_ldu": 5.0,
+      "dat_aabb_zup": [
+        -320.0,
+        -20.0,
+        -115.0,
+        320.0,
+        23.0,
+        136.0
+      ],
+      "hull_aabb_tb": [
+        -320,
+        -24,
+        -120,
+        192,
+        24,
+        136
+      ],
+      "connector_subfile_count": 6,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "35010",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 331.0,
+      "center_shift_xy_ldu": 168.0,
+      "zmin_shift_ldu": 5.0,
+      "dat_aabb_zup": [
+        -419.0,
+        -20.0,
+        -115.0,
+        419.0,
+        23.0,
+        136.0
+      ],
+      "hull_aabb_tb": [
+        -424,
+        -24,
+        -120,
+        88,
+        24,
+        136
+      ],
+      "connector_subfile_count": 6,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "35020c01",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 128.0,
+      "center_shift_xy_ldu": 64.0,
+      "zmin_shift_ldu": 8.0,
+      "dat_aabb_zup": [
+        -320.0,
+        -220.0,
+        0.0,
+        320.0,
+        220.0,
+        256.0
+      ],
+      "hull_aabb_tb": [
+        -320,
+        -224,
+        -8,
+        192,
+        224,
+        264
+      ],
+      "connector_subfile_count": 24,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "35189",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 6.67,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 6.67,
+      "dat_aabb_zup": [
+        -49.3,
+        -20.0,
+        -49.3,
+        49.3,
+        36.0,
+        53.0
+      ],
+      "hull_aabb_tb": [
+        -56,
+        -20,
+        -56,
+        56,
+        36,
+        56
+      ],
+      "connector_subfile_count": 5,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "35197",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 91.0,
+      "center_shift_xy_ldu": 48.0,
+      "zmin_shift_ldu": 5.0,
+      "dat_aabb_zup": [
+        -299.0,
+        -20.0,
+        -115.0,
+        299.0,
+        23.0,
+        136.0
+      ],
+      "hull_aabb_tb": [
+        -304,
+        -24,
+        -120,
+        208,
+        24,
+        136
+      ],
+      "connector_subfile_count": 6,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "35c01",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 18.05,
+      "center_shift_xy_ldu": 1.0,
+      "zmin_shift_ldu": 18.05,
+      "dat_aabb_zup": [
+        -38.0,
+        -16.0,
+        -38.0,
+        38.0,
+        30.0,
+        38.0
+      ],
+      "hull_aabb_tb": [
+        -56,
+        -16,
+        -56,
+        56,
+        32,
+        56
+      ],
+      "connector_subfile_count": 1,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "3660bp05",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 20.0,
+      "center_shift_xy_ldu": 10.0,
+      "zmin_shift_ldu": 0.0,
+      "dat_aabb_zup": [
+        -20.0,
+        -50.0,
+        -24.0,
+        20.0,
+        10.0,
+        4.0
+      ],
+      "hull_aabb_tb": [
+        -20,
+        -30,
+        -24,
+        20,
+        10,
+        0
+      ],
+      "connector_subfile_count": 4,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "3730",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 6.82,
+      "center_shift_xy_ldu": 0.75,
+      "zmin_shift_ldu": 6.82,
+      "dat_aabb_zup": [
+        -20.0,
+        -37.5,
+        -14.8,
+        20.0,
+        20.0,
+        7.8
+      ],
+      "hull_aabb_tb": [
+        -20,
+        -40,
+        -8,
+        20,
+        24,
+        8
+      ],
+      "connector_subfile_count": 5,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "37383",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 18.6,
+      "center_shift_xy_ldu": 8.1,
+      "zmin_shift_ldu": 1.05,
+      "dat_aabb_zup": [
+        -88.4,
+        -33.6,
+        -83.0,
+        88.4,
+        65.4,
+        90.1
+      ],
+      "hull_aabb_tb": [
+        -84,
+        -36,
+        -84,
+        84,
+        84,
+        84
+      ],
+      "connector_subfile_count": 4,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "37383c01",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 28.48,
+      "center_shift_xy_ldu": 0.1,
+      "zmin_shift_ldu": 23.48,
+      "dat_aabb_zup": [
+        -132.5,
+        -33.6,
+        -127.5,
+        132.5,
+        81.4,
+        127.5
+      ],
+      "hull_aabb_tb": [
+        -104,
+        -36,
+        -104,
+        104,
+        84,
+        104
+      ],
+      "connector_subfile_count": 4,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "37383p01",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 18.6,
+      "center_shift_xy_ldu": 8.1,
+      "zmin_shift_ldu": 1.05,
+      "dat_aabb_zup": [
+        -88.4,
+        -33.6,
+        -83.0,
+        88.4,
+        65.4,
+        90.1
+      ],
+      "hull_aabb_tb": [
+        -84,
+        -36,
+        -84,
+        84,
+        84,
+        84
+      ],
+      "connector_subfile_count": 4,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "37383p01c01",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 28.48,
+      "center_shift_xy_ldu": 0.1,
+      "zmin_shift_ldu": 23.48,
+      "dat_aabb_zup": [
+        -132.5,
+        -33.6,
+        -127.5,
+        132.5,
+        81.4,
+        127.5
+      ],
+      "hull_aabb_tb": [
+        -104,
+        -36,
+        -104,
+        104,
+        84,
+        104
+      ],
+      "connector_subfile_count": 4,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "3888ac01",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 13.0,
+      "center_shift_xy_ldu": 3.5,
+      "zmin_shift_ldu": 7.64,
+      "dat_aabb_zup": [
+        -66.0,
+        -170.0,
+        -32.4,
+        66.0,
+        163.0,
+        20.0
+      ],
+      "hull_aabb_tb": [
+        -72,
+        -176,
+        -40,
+        72,
+        176,
+        24
+      ],
+      "connector_subfile_count": 66,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "3888ac02",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 13.0,
+      "center_shift_xy_ldu": 3.5,
+      "zmin_shift_ldu": 7.64,
+      "dat_aabb_zup": [
+        -62.0,
+        -170.0,
+        -32.4,
+        62.0,
+        163.0,
+        20.0
+      ],
+      "hull_aabb_tb": [
+        -64,
+        -176,
+        -40,
+        64,
+        176,
+        24
+      ],
+      "connector_subfile_count": 62,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "39367",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 16.4,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 16.4,
+      "dat_aabb_zup": [
+        -55.6,
+        -17.5,
+        -55.6,
+        55.6,
+        17.5,
+        60.2
+      ],
+      "hull_aabb_tb": [
+        -72,
+        -20,
+        -72,
+        72,
+        20,
+        72
+      ],
+      "connector_subfile_count": 15,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "39367p01",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 16.4,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 16.4,
+      "dat_aabb_zup": [
+        -55.6,
+        -17.5,
+        -55.6,
+        55.6,
+        17.5,
+        60.2
+      ],
+      "hull_aabb_tb": [
+        -72,
+        -20,
+        -72,
+        72,
+        20,
+        72
+      ],
+      "connector_subfile_count": 15,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "39367p02",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 16.4,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 16.4,
+      "dat_aabb_zup": [
+        -55.6,
+        -17.5,
+        -55.6,
+        55.6,
+        17.5,
+        60.2
+      ],
+      "hull_aabb_tb": [
+        -72,
+        -20,
+        -72,
+        72,
+        20,
+        72
+      ],
+      "connector_subfile_count": 15,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "39370c01",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 14.0,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 14.0,
+      "dat_aabb_zup": [
+        -33.7,
+        -49.0,
+        -58.0,
+        33.7,
+        49.0,
+        29.0
+      ],
+      "hull_aabb_tb": [
+        -28,
+        -52,
+        -72,
+        28,
+        52,
+        32
+      ],
+      "connector_subfile_count": 16,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "3961",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 57.0,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 16.0,
+      "dat_aabb_zup": [
+        -23.0,
+        -23.0,
+        -8.0,
+        23.0,
+        23.0,
+        4.0
+      ],
+      "hull_aabb_tb": [
+        -80,
+        -80,
+        -24,
+        80,
+        80,
+        0
+      ],
+      "connector_subfile_count": 5,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "3961p20",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 8.0,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 8.0,
+      "dat_aabb_zup": [
+        -82.6,
+        -82.6,
+        -16.0,
+        82.6,
+        82.6,
+        4.0
+      ],
+      "hull_aabb_tb": [
+        -80,
+        -80,
+        -24,
+        80,
+        80,
+        0
+      ],
+      "connector_subfile_count": 5,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "3961pb0",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 8.0,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 8.0,
+      "dat_aabb_zup": [
+        -80.0,
+        -80.0,
+        -16.0,
+        80.0,
+        80.0,
+        4.0
+      ],
+      "hull_aabb_tb": [
+        -80,
+        -80,
+        -24,
+        80,
+        80,
+        0
+      ],
+      "connector_subfile_count": 5,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "3961pn0",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 8.0,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 8.0,
+      "dat_aabb_zup": [
+        -80.0,
+        -80.0,
+        -16.0,
+        80.0,
+        80.0,
+        4.0
+      ],
+      "hull_aabb_tb": [
+        -80,
+        -80,
+        -24,
+        80,
+        80,
+        0
+      ],
+      "connector_subfile_count": 5,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "3961ps0",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 8.0,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 8.0,
+      "dat_aabb_zup": [
+        -80.0,
+        -80.0,
+        -16.0,
+        80.0,
+        80.0,
+        4.0
+      ],
+      "hull_aabb_tb": [
+        -80,
+        -80,
+        -24,
+        80,
+        80,
+        0
+      ],
+      "connector_subfile_count": 5,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "3961px0",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 57.0,
+      "center_shift_xy_ldu": 28.5,
+      "zmin_shift_ldu": 8.0,
+      "dat_aabb_zup": [
+        -56.6,
+        -80.0,
+        -16.0,
+        56.6,
+        23.0,
+        4.0
+      ],
+      "hull_aabb_tb": [
+        -80,
+        -80,
+        -24,
+        80,
+        80,
+        0
+      ],
+      "connector_subfile_count": 5,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "4000",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 14.0,
+      "center_shift_xy_ldu": 2.0,
+      "zmin_shift_ldu": 14.0,
+      "dat_aabb_zup": [
+        -266.0,
+        -35.0,
+        -26.0,
+        46.0,
+        35.0,
+        21.0
+      ],
+      "hull_aabb_tb": [
+        -272,
+        -40,
+        -40,
+        48,
+        40,
+        24
+      ],
+      "connector_subfile_count": 0,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "41531",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 24.69,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 24.69,
+      "dat_aabb_zup": [
+        -38.6,
+        -20.0,
+        -15.3,
+        38.6,
+        20.0,
+        15.3
+      ],
+      "hull_aabb_tb": [
+        -40,
+        -20,
+        -40,
+        40,
+        20,
+        40
+      ],
+      "connector_subfile_count": 2,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "41896",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 16.0,
+      "center_shift_xy_ldu": 0.5,
+      "zmin_shift_ldu": 8.0,
+      "dat_aabb_zup": [
+        -62.4,
+        -21.0,
+        -48.0,
+        62.4,
+        20.0,
+        60.0
+      ],
+      "hull_aabb_tb": [
+        -56,
+        -36,
+        -56,
+        56,
+        36,
+        56
+      ],
+      "connector_subfile_count": 9,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "42545",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 7.0,
+      "center_shift_xy_ldu": 2.25,
+      "zmin_shift_ldu": 7.0,
+      "dat_aabb_zup": [
+        -30.0,
+        -130.0,
+        -9.0,
+        9.5,
+        130.0,
+        89.0
+      ],
+      "hull_aabb_tb": [
+        -32,
+        -136,
+        -16,
+        16,
+        136,
+        96
+      ],
+      "connector_subfile_count": 8,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "42545p01",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 7.0,
+      "center_shift_xy_ldu": 2.25,
+      "zmin_shift_ldu": 7.0,
+      "dat_aabb_zup": [
+        -30.0,
+        -130.0,
+        -9.0,
+        9.5,
+        130.0,
+        89.0
+      ],
+      "hull_aabb_tb": [
+        -32,
+        -136,
+        -16,
+        16,
+        136,
+        96
+      ],
+      "connector_subfile_count": 8,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "42545p02",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 7.0,
+      "center_shift_xy_ldu": 2.25,
+      "zmin_shift_ldu": 7.0,
+      "dat_aabb_zup": [
+        -30.0,
+        -130.0,
+        -9.0,
+        9.5,
+        130.0,
+        89.0
+      ],
+      "hull_aabb_tb": [
+        -32,
+        -136,
+        -16,
+        16,
+        136,
+        96
+      ],
+      "connector_subfile_count": 8,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "42545p03",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 7.0,
+      "center_shift_xy_ldu": 2.25,
+      "zmin_shift_ldu": 7.0,
+      "dat_aabb_zup": [
+        -30.0,
+        -130.0,
+        -9.0,
+        9.5,
+        130.0,
+        89.0
+      ],
+      "hull_aabb_tb": [
+        -32,
+        -136,
+        -16,
+        16,
+        136,
+        96
+      ],
+      "connector_subfile_count": 8,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "42545p04",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 7.0,
+      "center_shift_xy_ldu": 2.25,
+      "zmin_shift_ldu": 7.0,
+      "dat_aabb_zup": [
+        -30.0,
+        -130.0,
+        -9.0,
+        9.5,
+        130.0,
+        89.0
+      ],
+      "hull_aabb_tb": [
+        -32,
+        -136,
+        -16,
+        16,
+        136,
+        96
+      ],
+      "connector_subfile_count": 8,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "42716c01",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 20.53,
+      "center_shift_xy_ldu": 11.36,
+      "zmin_shift_ldu": 2.08,
+      "dat_aabb_zup": [
+        -84.5,
+        -25.2,
+        -61.9,
+        61.8,
+        25.2,
+        84.5
+      ],
+      "hull_aabb_tb": [
+        -64,
+        -28,
+        -64,
+        64,
+        28,
+        64
+      ],
+      "connector_subfile_count": 0,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "4362ac01",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 9.0,
+      "center_shift_xy_ldu": 3.5,
+      "zmin_shift_ldu": 7.64,
+      "dat_aabb_zup": [
+        -60.0,
+        -150.0,
+        -32.4,
+        60.0,
+        143.0,
+        20.0
+      ],
+      "hull_aabb_tb": [
+        -64,
+        -152,
+        -40,
+        64,
+        152,
+        24
+      ],
+      "connector_subfile_count": 54,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "43675",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 7.0,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 7.0,
+      "dat_aabb_zup": [
+        -186.9,
+        -9.0,
+        -9.0,
+        186.9,
+        9.0,
+        9.0
+      ],
+      "hull_aabb_tb": [
+        -192,
+        -16,
+        -16,
+        192,
+        16,
+        16
+      ],
+      "connector_subfile_count": 0,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "43898",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 26.0,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 8.0,
+      "dat_aabb_zup": [
+        -6.0,
+        -6.0,
+        -8.0,
+        6.0,
+        6.0,
+        4.0
+      ],
+      "hull_aabb_tb": [
+        -32,
+        -32,
+        -16,
+        32,
+        32,
+        0
+      ],
+      "connector_subfile_count": 2,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "43898p02",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 26.0,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 8.0,
+      "dat_aabb_zup": [
+        -6.0,
+        -6.0,
+        -8.0,
+        6.0,
+        6.0,
+        4.0
+      ],
+      "hull_aabb_tb": [
+        -32,
+        -32,
+        -16,
+        32,
+        32,
+        0
+      ],
+      "connector_subfile_count": 2,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    },
+    {
+      "part_id": "43898p04",
+      "in_tier_a": false,
+      "in_landmarks": false,
+      "is_ldraw_native_frame": true,
+      "max_aabb_err_ldu": 7.42,
+      "center_shift_xy_ldu": 0.0,
+      "zmin_shift_ldu": 7.42,
+      "dat_aabb_zup": [
+        -27.0,
+        -27.0,
+        -8.6,
+        27.0,
+        27.0,
+        4.0
+      ],
+      "hull_aabb_tb": [
+        -32,
+        -32,
+        -16,
+        32,
+        32,
+        0
+      ],
+      "connector_subfile_count": 2,
+      "classification": "NATIVE_SHADOW_HULL_ZMIN_OR_ENVELOPE_OFFSET"
+    }
+  ]
+}

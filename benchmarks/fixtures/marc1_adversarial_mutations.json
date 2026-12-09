@@ -1,0 +1,35 @@
+{
+  "mutations": [
+    {
+      "description": "Mutate a placed brick's LDraw color code in exported .mpd after certificate generation.",
+      "expected_rejection": "MPD_REPARSE_OR_INVENTORY_COLOR_MISMATCH",
+      "id": "M1_POST_CERT_COLOR_SWAP"
+    },
+    {
+      "description": "Translate parent submodel Type-1 reference by +20 LDU while keeping locked child Type-1 line identical.",
+      "expected_rejection": "LOCKED_WORLD_POSE_VIOLATION",
+      "id": "M2_ANCESTOR_SUBMODEL_POSE_SHIFT"
+    },
+    {
+      "description": "Delete one PLACE_PART / subtrace step from VersionedCertificateArtifact.execution_operations.",
+      "expected_rejection": "INDEPENDENT_VERIFIER_TRACE_FAILURE",
+      "id": "M3_DELETED_TRACE_STEP"
+    },
+    {
+      "description": "Duplicate a 0 !MIXER_INST tag across two distinct Type-1 lines.",
+      "expected_rejection": "DUPLICATE_INSTANCE_ID_REJECTED",
+      "id": "M4_DUPLICATE_PERSISTENT_INSTANCE_ID"
+    },
+    {
+      "description": "Claim TABLE_FRICTION_ONLY on request while certificate used CLUTCHED_BASEPLATE.",
+      "expected_rejection": "FOUNDATION_POLICY_MISMATCH",
+      "id": "M5_FOUNDATION_POLICY_MISMATCH"
+    },
+    {
+      "description": "Use N+1 bricks of (part_id, color_id) when finite ledger supplies N.",
+      "expected_rejection": "INVENTORY_LEDGER_OVERRUN",
+      "id": "M6_PLUS_ONE_COLOR_INVENTORY_OVERRUN"
+    }
+  ],
+  "suite_id": "MARC-1-Adversarial-Tamper-Suite-v2"
+}
