@@ -119,6 +119,28 @@ def test_v4_readme_and_kb_cli_commands_smoke_execution(tmp_path: Path, monkeypat
     monkeypatch.setenv("MIXER_DATA_DIR", str(tmp_path / "smoke_data"))
     runner = CliRunner()
 
+    r_ver_flag = runner.invoke(cli_app, ["--version"])
+    assert r_ver_flag.exit_code == 0, r_ver_flag.stdout
+    assert r_ver_flag.stdout.strip() == "0.8.1"
+
+    preset_mpd = tmp_path / "castle_preset.mpd"
+    r_preset = runner.invoke(
+        cli_app,
+        [
+            "build",
+            "--prompt",
+            "stone castle with a single watchtower and arched gate",
+            "--inventory-preset",
+            "10698-1",
+            "--foundation",
+            "TABLE_FRICTION_ONLY",
+            "--offline",
+            "--output",
+            str(preset_mpd),
+        ],
+    )
+    assert r_preset.exit_code == 0, r_preset.stdout
+
     inv_790 = repo_root / "src" / "mixer_architect" / "assets" / "inventories" / "set_10698_1_790.json"
     castle_mpd = tmp_path / "castle.mpd"
     r_build = runner.invoke(

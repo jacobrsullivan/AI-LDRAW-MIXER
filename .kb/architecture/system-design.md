@@ -3,8 +3,8 @@ title: System design
 type: architecture
 status: current
 created: 2026-11-21
-last-verified: 2026-11-29
-verified-against: e9ca040
+last-verified: 2026-12-11
+verified-against: v0.8.1 (a4c1442)
 ---
 
 # System design
@@ -18,14 +18,14 @@ verified-against: e9ca040
 - **Vendored 3D Brick Kernel (`vendor/topo_brick/`):** Verbatim published `topo_brick` (`v5.4.1`, tag `v5.4.1` -> `079733a8e337cbb75f45b4f7f3999752cf7bf2ba`, `80` files locked in `vendor/UPSTREAM_LOCK.json` with `0` local shims) from `jacobrsullivan/topographical-tensors`, providing a 45-symbol torch-free consumer boundary (`topo_brick.api`), SE(3) port kinematics, per-mold calibrated LDraw `.dat` frames (`ldraw_calibrated_frames.py`), official `LDConfig.ldr` CIELAB palette distances (`ldraw_palette.py`, `solid_54_default`), `16,089`-part catalog retrieval, colored finite-kit conservation, ribbed hollow shells (`HollowShellPolicy`), modular sculpted stages (`kernel/sculpted_stages/*`), origin-invariant `(10, 10, 2) LDU` world workbench frames (`kernel/workbench_frame.py`), compositional `.mpd` & `LandmarkDetailIndex` realization with cooperative `max_wall_clock_s` solver deadlines, `HierarchicalMacroBlockPlanner`, static equilibrium solving (`ground_plane_z_ldu`), and AST-isolated independent certificate & MPD round-trip verification (`verify_certificate_independently()`, `build_relying_party_obligations()`, `verify_exported_mpd_roundtrip()`, schema `1.1.1`).
 - **Integrated Browser Viewport (`frontend/src/core-viewer/`):** Extended viewport modules from `jacobrsullivan/LDRAW-CORE-VIEWER` (`v1.0.4`, MIT), wrapped by React 18, Three.js 0.179, Zustand, brick-only NDC camera framing (`SceneManager.ts`), mold/color-aware incremental reconciliation (`reconcileScene.ts` + `PieceManager.ts`), epoch-isolated `.dat` loading (`PartGeometryLoader.ts`), persistent `DocumentBar.tsx` + `Build · Settings · Inspect` workspace tabs + `StudioStatusBanner.tsx`, centralized Studio transport (`frontend/src/api/studioClient.ts`), and strict canonical multi-file `.mpd` (`0 FILE ... 0 NOFILE`) state management.
 - **External & Local Runtime Inputs:**
-  - Optional local LDraw parts library via `LDRAW_DIR` (`src/mixer_studio_server/routes_ldraw_assets.py`), with subpart normalization (`/ldraw/unofficial/*`, `s/`, `48/`, `8/`) and automatic fallback to bundled `LDConfig.ldr` colors and catalog bounding proxies when absent.
+  - Official LDraw parts library (`CC-BY-4.0`) resolved via `--ldraw` / `LDRAW_DIR` or automatically downloaded & extracted on first 1-command launch (`uvx ai-ldraw-mixer` / `ai-ldraw-mixer` or `ai-ldraw-mixer bootstrap-ldraw`) into `<data_dir>/ldraw/official/` (`src/mixer_studio_server/routes_ldraw_assets.py`, post-symlink `is_relative_to(ld_root)` containment, subpart normalization for `/ldraw/unofficial/*`, `s/`, `48/`, `8/`, and fallback to bundled `LDConfig.ldr` colors and catalog bounding proxies when absent).
   - Optional local SHA-pinned model snapshots resolved under `${AI_LDRAW_MIXER_DATA_DIR:-${MIXER_DATA_DIR}}/models/hub` or `HF_HOME` (`model-provenance-lock.json`): `mlx-community/Qwen3-VL-8B-Instruct-4bit` (`Apache-2.0`), `ZhengPeng7/BiRefNet_lite` (`MIT`), `depth-anything/Depth-Anything-V2-Small-hf` (`Apache-2.0`), and `facebook/dinov2-base` (`Apache-2.0`).
 
 ```text
 Browser 3D Studio (frontend/src/)          Typer CLI (src/mixer_architect/cli.py)
-  ├─ DocumentBar + Build · Settings · Inspect├─ build / edit / verify / serve
-  ├─ Three.js 0.179 + Brick-Only NDC Fit     └─ models / catalog governance
-  ├─ Strict MPD Parser + Copy-on-Write
+  ├─ DocumentBar + Build · Settings · Inspect├─ 1-command Studio launcher (ai-ldraw-mixer)
+  ├─ Three.js 0.179 + Brick-Only NDC Fit     ├─ build / edit / verify / serve / bootstrap-ldraw
+  ├─ Strict MPD Parser + Copy-on-Write       └─ models / catalog governance
   └─ studioClient.ts + sessionSyncHelper.ts
           │  REST + SSE (/api/*) + <25ms WS (/api/session/{id}/live)
           ▼
@@ -80,7 +80,8 @@ Architect Engine (src/mixer_architect/)
 
 ## Decisions
 
-- **2026-11-28 (`v0.8.1-rc3` Backlog Closure & `100×` Commissioning, `e9ca040`):** Unified same-tab `/sync` single-flight joining + SHA-256 writer-provenance `409` reconciliation (`UAT-001`, `UAT-003`, `UAT-009`), fixed cross-document Three.js `reconcileScene` `(partId, colorCode)` replacement and in-place `"rev-local-*"` promotion (`UAT-007`), switched `Open model…` to native `<label htmlFor>` activation (`UAT-013`), harmonized `OPEN_CATALOG` ceramic support pillars (`UAT-005`), and verified `100/100` `10×` commissioning + `80`-cell `v0.8.1-rc3` matrix (`0 FAIL`; [2026-11-28-v081-rc3-backlog-closure-and-100x-commissioning.md](../investigations/2026-11-28-v081-rc3-backlog-closure-and-100x-commissioning.md)).
+- **2026-12-11 (`v0.8.1` Open-Source Public Beta & PyPI Release, `22cca68`..`a4c1442`):** Decoupled `"torch>=2.4"` from core `dependencies` into `vision-permissive` (`38`-wheel isolated dependency closure), hardened `.mixer.zip` streamed decompression (`64 MiB` / `<= 16` members / `0` symlinks), added `/api/auth/session` per-IP failed-login throttling (`HTTP 429`) & `X-Forwarded-Proto: https` `Secure` cookies plus `/ldraw/*` post-symlink containment, shipped `LDRAW-CORE-VIEWER`-parity zero-subcommand Studio launching (`uvx ai-ldraw-mixer` auto-bootstrapping official LDraw `complete.zip` + readiness-gated browser open), and published `v0.8.1` to [PyPI](https://pypi.org/project/ai-ldraw-mixer/) via OIDC Trusted Publishing (`.github/workflows/release.yml`, `environment: pypi`) and [GitHub Releases](https://github.com/jacobrsullivan/AI-LDRAW-MIXER/releases/tag/v0.8.1) (including the PEP 427 `0attribution_only` `0 CC-BY-SA-4.0` wheel).
+- **2026-11-28 (`v0.8.1-rc3` Backlog Closure & `100×` Commissioning):** Unified same-tab `/sync` single-flight joining + SHA-256 writer-provenance `409` reconciliation (`UAT-001`, `UAT-003`, `UAT-009`), fixed cross-document Three.js `reconcileScene` `(partId, colorCode)` replacement and in-place `"rev-local-*"` promotion (`UAT-007`), switched `Open model…` to native `<label htmlFor>` activation (`UAT-013`), harmonized `OPEN_CATALOG` ceramic support pillars (`UAT-005`), and verified `100/100` `10×` commissioning + `80`-cell `v0.8.1-rc3` matrix (`0 FAIL`; [2026-11-28-v081-rc3-backlog-closure-and-100x-commissioning.md](../investigations/2026-11-28-v081-rc3-backlog-closure-and-100x-commissioning.md)).
 - **2026-11-27 (`UAT v2` Traceability & Evidence Harness, `Stages 1–4`):** Introduced `UAT/catalogue/scenarios.v1.json`, `0`-`assert` `AssertionRecorder` + `6` paired good/bad oracles, `artifact_manifest.json` + PNG `UATAttemptId` offline verification (`verify_evidence.py`), read-only legacy archive import, `/api/health` candidate/UI/backend/kernel SHA-256 binding, and `pack_sha256`-bound blinded study scorer hygiene ([2026-11-27-uat-capability-and-evidence-hardening.md](../investigations/2026-11-27-uat-capability-and-evidence-hardening.md)).
 - **2026-11-26 (`Phases Z0–Z5` & `R0–R5`, `v0.8.1-rc1/rc2`):** Shipped atomic side-effect-free `Open model…`, `documentEpoch`-bound `SaveOperationToken`, SHA-256-gated F5 refresh recovery, `<slug>.mpd` fresh-build handle detachment, pre-auth gating + epoch-isolated `PartGeometryLoader`, orthogonal `EXTENDED_1`-default stock/media controls, 3-feature domed `teapot` relief, `"castle"` trace reconstruction + acyclic retry ladder + 12-tooth spur-gear `.stl` control, and Studio-aligned Three.js 3D WebGL blinded study packs ([2026-11-26-v081-uat-signoff-remediation.md](../investigations/2026-11-26-v081-uat-signoff-remediation.md)).
 - **2026-11-24 (`v5.4.1` Kernel Cutover):** Synced `vendor/topo_brick/` verbatim to `jacobrsullivan/topographical-tensors@v5.4.1` (`80` files, `0` shims), wiring torch-free `topo_brick.api`, `build_relying_party_obligations()`, and `verify_exported_mpd_roundtrip()` ([2026-11-24-upstream-v541-cutover.md](../investigations/2026-11-24-upstream-v541-cutover.md)).

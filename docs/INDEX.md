@@ -91,10 +91,10 @@ docs/
 ## Related Repository Indexes
 
 - [`../.kb/INDEX.md`](../.kb/INDEX.md) — Developer & agent knowledge base (current architecture, data model, operations, principles, and dated investigations)
-- [`../UAT/README.md`](../UAT/README.md) — Studio user acceptance testing harness, scenario catalogue, retained `v0.8.1-rc3` evidence, and candidate reports
+- [`../UAT/README.md`](../UAT/README.md) — Studio user acceptance testing harness, scenario catalogue, and retained `v0.8.1-rc3` candidate reports
 - [`../src/INDEX.md`](../src/INDEX.md) — Python backend packages (`mixer_architect` & `mixer_studio_server`)
 - [`../frontend/INDEX.md`](../frontend/INDEX.md) — Browser 3D Studio application
-- [`../tests/INDEX.md`](../tests/INDEX.md) — Automated unit, server, remediation, and Playwright E2E suites (`167` pytest + `50` Vitest tests)
+- [`../tests/INDEX.md`](../tests/INDEX.md) — Automated unit, server, remediation, and Playwright E2E suites (`173` pytest + `50` Vitest tests)
 - [`../benchmarks/INDEX.md`](../benchmarks/INDEX.md) — `MARC-1..5` (`v0.8.1`) benchmarks and 7 controlled ablations
 - [`../scripts/INDEX.md`](../scripts/INDEX.md) — Packaging, dataset pinning, UAT matrix, and wheelhouse closure utilities
 - [`../vendor/INDEX.md`](../vendor/INDEX.md) — Vendored `topo_brick` (`v5.4.1`, `80` files) kernel boundary

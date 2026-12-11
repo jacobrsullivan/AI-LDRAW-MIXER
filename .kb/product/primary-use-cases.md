@@ -3,8 +3,8 @@ title: Primary use cases
 type: product
 status: current
 created: 2026-11-21
-last-verified: 2026-11-29
-verified-against: e9ca040
+last-verified: 2026-12-11
+verified-against: v0.8.1 (a4c1442)
 ---
 
 # Primary use cases

@@ -2,8 +2,8 @@
 
 This directory houses the two first-party Python packages shipped inside the `ai-ldraw-mixer` (`v0.8.1`) wheel:
 
-1. **`mixer_architect/`** — Semantic intent compiler, 2D/3D target conditioner, conserved 5-bucket inventory planner, modular workflow orchestrators, fail-closed verifier, and CLI (`ai-ldraw-mixer`).
-2. **`mixer_studio_server/`** — FastAPI + SSE + WebSocket + session auth + bundled static 3D Studio UI server (`ai-ldraw-mixer serve`).
+1. **`mixer_architect/`** — Semantic intent compiler, 2D/3D target conditioner, conserved 5-bucket inventory planner, modular workflow orchestrators, fail-closed verifier, and 1-command Studio launcher / CLI (`ai-ldraw-mixer`).
+2. **`mixer_studio_server/`** — FastAPI + SSE + WebSocket + session auth + bundled static 3D Studio UI server (`ai-ldraw-mixer` or headless `ai-ldraw-mixer serve`).
 
 Both packages build on top of the certified 3D brick construction kernel in [`../vendor/topo_brick/`](../vendor/INDEX.md).
 
@@ -15,7 +15,7 @@ Both packages build on top of the certified 3D brick construction kernel in [`..
 src/
 ├── INDEX.md                           # This navigation guide
 ├── mixer_architect/                   # Core generative & verification engine
-│   ├── cli.py                         # Typer CLI (build, edit, verify, serve, models, catalog)
+│   ├── cli.py                         # Typer 1-command Studio launcher & CLI (build, edit, verify, serve, bootstrap-ldraw, models, catalog)
 │   ├── contracts.py                   # Canonical LDU, IntentInterpretation, 4-family VisualCritiqueScores & request schemas
 │   ├── intent_interpretation.py       # Shared preflight/CLI/build intent resolver, synonym map & motion honesty
 │   ├── router.py                      # Intent classifier (Route A vs. Route B vs. deferred blocks)
@@ -63,8 +63,8 @@ src/
 | File | Responsibility |
 | :--- | :--- |
 | [`mixer_studio_server/app.py`](mixer_studio_server/app.py) | FastAPI factory, pure-ASGI security & streamed `36 MiB` (`HTTP 413`) body limit middlewares, `/api/auth/*` session endpoints, restart-resilient `UploadMediaStore`, and static UI serving. |
-| [`mixer_studio_server/security.py`](mixer_studio_server/security.py) | Shared `is_allowed_origin()` (`urlparse` exact hostname check) and `StudioAuthManager` supporting both `Authorization: Bearer` and `HttpOnly; SameSite=Strict` signed session cookies with CSRF `Origin` checks. |
+| [`mixer_studio_server/security.py`](mixer_studio_server/security.py) | Shared `is_allowed_origin()` (`urlparse` exact hostname check) and `StudioAuthManager` supporting both `Authorization: Bearer` and `HttpOnly; SameSite=Strict` signed session cookies (`Secure` under `https` / `X-Forwarded-Proto: https`) with CSRF `Origin` checks and per-IP failed-login throttling (`HTTP 429`). |
 | [`mixer_studio_server/ws_session.py`](mixer_studio_server/ws_session.py) | Warm per-`scene_id` physics sessions, side-effect-free `/validate-trial`, CAS-guarded `/sync` (including `EMPTY_SCENE` updates), and off-loop `asyncio.to_thread` `WS /live` port-snapping. |
 | [`mixer_studio_server/routes_preflight.py`](mixer_studio_server/routes_preflight.py) | Sub-`80 ms` `/api/architect/preflight` endpoint returning target scale envelope, estimated piece range, and part/color deficit warnings before building. |
 | [`mixer_studio_server/routes_inventory.py`](mixer_studio_server/routes_inventory.py) | `/api/inventory/parse` and `/api/inventory/export-bom` endpoints for Rebrickable CSV, BrickLink Wanted XML, and LDraw `.mpd` kits. |
-| [`mixer_studio_server/routes_ldraw_assets.py`](mixer_studio_server/routes_ldraw_assets.py) | Serves official/shadow LDraw `.dat` part files and `LDConfig.ldr` colors to the Three.js browser viewport. |
+| [`mixer_studio_server/routes_ldraw_assets.py`](mixer_studio_server/routes_ldraw_assets.py) | Serves official/shadow LDraw `.dat` part files and `LDConfig.ldr` colors to the Three.js browser viewport with post-symlink `is_relative_to(ld_root)` containment. |

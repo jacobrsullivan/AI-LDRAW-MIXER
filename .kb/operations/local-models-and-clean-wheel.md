@@ -3,8 +3,8 @@ title: Provision local models and build attribution-only wheels
 type: operations
 status: current
 created: 2026-11-21
-last-verified: 2026-11-29
-verified-against: e9ca040
+last-verified: 2026-12-11
+verified-against: v0.8.1 (a4c1442)
 ---
 
 # Provision local models and build attribution-only wheels
@@ -48,7 +48,7 @@ verified-against: e9ca040
    ```bash
    .venv/bin/python scripts/build_attribution_only_wheel.py --out-dir dist-attribution-only
    ```
-   `build_attribution_only_wheel.py` strips all `TIER_B_*` (`CC-BY-SA-4.0` LDCad Shadow) records from `topo_brick/interface/compiled_ldraw_catalog.json.gz`, stamps `attribution_only_catalog_lock.json` (`S8` `trusted_custom_catalog_sha256` for schema `1.1.1` independent verification), updates `compiled_catalog_manifest.json`, builds the wheel, and verifies inside the `.whl` zip that `cc_by_sa_records_included == 0` while leaving the repository working tree clean.
+   `build_attribution_only_wheel.py` strips all `TIER_B_*` (`CC-BY-SA-4.0` LDCad Shadow) records from `topo_brick/interface/compiled_ldraw_catalog.json.gz`, stamps `attribution_only_catalog_lock.json` (`S8` `trusted_custom_catalog_sha256` for schema `1.1.1` independent verification), updates `compiled_catalog_manifest.json`, builds the wheel, and verifies inside the `.whl` zip that `cc_by_sa_records_included == 0` while leaving the repository working tree clean. (On tagged GitHub Releases, `.github/workflows/release.yml` also publishes this wheel with a valid PEP 427 build tag as `ai_ldraw_mixer-<version>-0attribution_only-py3-none-any.whl` alongside automated OIDC Trusted Publishing to PyPI under `environment: pypi`.)
 
 ## Verify
 

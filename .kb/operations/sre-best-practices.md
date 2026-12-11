@@ -3,28 +3,33 @@ title: SRE best practices
 type: operations
 status: current
 created: 2026-11-21
-last-verified: 2026-11-29
-verified-against: e9ca040
+last-verified: 2026-12-11
+verified-against: v0.8.1 (a4c1442)
 ---
 
 # SRE best practices
 
-`AI-LDRAW-MIXER` (`v0.8.1`) runs as a single-authority local workstation daemon (`ai-ldraw-mixer serve --workers 1` on `127.0.0.1:8765`; multi-worker `--workers > 1` or `WEB_CONCURRENCY > 1` launches fail closed with `SINGLE_AUTHORITY_VIOLATION`) or standalone CLI (`ai-ldraw-mixer build|edit|verify`), with an opt-in authenticated LAN Studio mode (`--allow-lan --auth-token`).
+`AI-LDRAW-MIXER` (`v0.8.1`) runs as a single-authority local workstation daemon—launched either in one command (`uvx ai-ldraw-mixer` or `ai-ldraw-mixer`, which auto-downloads official LDraw `complete.zip` on first launch and opens the browser) or headlessly (`ai-ldraw-mixer serve --workers 1` on `127.0.0.1:8765`; multi-worker `--workers > 1` or `WEB_CONCURRENCY > 1` launches fail closed with `SINGLE_AUTHORITY_VIOLATION`)—or standalone CLI (`ai-ldraw-mixer build|edit|verify`), with an opt-in authenticated LAN Studio mode (`--allow-lan --auth-token`).
 
 ## Deployment
 
-- **Standard Workstation / Venv Install:**
+- **End-User PyPI / `uvx` Install (`torch`-free `38`-wheel core):**
+  ```bash
+  uvx ai-ldraw-mixer          # Ephemeral 1-command Studio launch from PyPI
+  pip install ai-ldraw-mixer  # Persistent environment install
+  ```
+- **Contributor Workstation / Venv Install:**
   ```bash
   uv sync --extra dev --extra e2e
   # Optional Apple Silicon MLX & local permissive vision backbones:
   uv sync --extra dev --extra e2e --extra mlx --extra vision-permissive
   ```
-- **Standalone Python Wheel:** `uv build --wheel` packages `mixer_architect`, `mixer_studio_server` (including prebuilt `static_ui/`), `topo_brick` (`v5.4.1`, torch-free `topo_brick.api`), `LICENSE`, `DATA_LICENSE.md`, and `THIRD_PARTY_NOTICES.md`. For commercial-safe distribution stripped of `CC-BY-SA-4.0` LDCad Shadow records, run `scripts/build_attribution_only_wheel.py` (see [local-models-and-clean-wheel.md](local-models-and-clean-wheel.md)).
+- **Standalone Python Wheel & Automated Release Pipeline (`.github/workflows/release.yml`):** `uv build --wheel` packages `mixer_architect`, `mixer_studio_server` (including prebuilt `static_ui/`), `topo_brick` (`v5.4.1`, torch-free `topo_brick.api`), `LICENSE`, `DATA_LICENSE.md`, and `THIRD_PARTY_NOTICES.md`. For commercial-safe distribution stripped of `CC-BY-SA-4.0` LDCad Shadow records, `scripts/build_attribution_only_wheel.py` emits a PEP 427 `0attribution_only` wheel (see [local-models-and-clean-wheel.md](local-models-and-clean-wheel.md)). Pushing a `v*` tag triggers `.github/workflows/release.yml` to verify wheelhouse closure, publish all 4 artifacts + `SHA256SUMS.txt` to GitHub Releases, and publish to PyPI via OIDC Trusted Publishing (`environment: pypi`).
 - **Runtime Environment Variables:**
-  - `AI_LDRAW_MIXER_DATA_DIR` / `MIXER_DATA_DIR` — Root directory for `jobs/`, `jobs/uploads/`, `models/hub/`, `renders/dat_mesh_cache/`, and `benchmarks/` (`AI_LDRAW_MIXER_DATA_DIR` takes precedence; defaults to `~/data/ai-ldraw-mixer` or `~/.cache/ai-ldraw-mixer`).
-  - `LDRAW_DIR` — Path to official LDraw parts directory (`parts/`, `p/`, `LDConfig.ldr`).
+  - `AI_LDRAW_MIXER_DATA_DIR` / `MIXER_DATA_DIR` — Root directory for `ldraw/official/`, `jobs/`, `jobs/uploads/`, `models/hub/`, `renders/dat_mesh_cache/`, and `benchmarks/` (`AI_LDRAW_MIXER_DATA_DIR` takes precedence; defaults to `~/data/ai-ldraw-mixer` or `~/.cache/ai-ldraw-mixer`).
+  - `LDRAW_DIR` — Path to official LDraw parts directory (`parts/`, `p/`, `LDConfig.ldr`); populated automatically into `<data_dir>/ldraw/official` on first `ai-ldraw-mixer` launch (or `ai-ldraw-mixer bootstrap-ldraw`).
   - `HF_HOME` / `HF_HUB_CACHE` — Optional HuggingFace snapshot cache override checked alongside `<data_dir>/models/hub/`.
-  - `MIXER_STUDIO_TOKEN` — Required secret whenever `--allow-lan` / non-loopback `--host` is used (accepted via `Authorization: Bearer <token>` for APIs or exchanged at `POST /api/auth/session` for an `HttpOnly; SameSite=Strict` browser session cookie; Studio withholds all protected `/api/parts/*` and `/api/session/*` calls until authenticated).
+  - `MIXER_STUDIO_TOKEN` — Required secret whenever `--allow-lan` / non-loopback `--host` is used (accepted via `Authorization: Bearer <token>` for APIs or exchanged at `POST /api/auth/session`—with per-IP `HTTP 429` failed-login throttling and `Secure` cookies under `https` / `X-Forwarded-Proto: https`—for an `HttpOnly; SameSite=Strict` browser session cookie; Studio withholds all protected `/api/parts/*` and `/api/session/*` calls until authenticated).
   - `MIXER_DISABLE_MLX=1` — Forces deterministic/non-MLX execution on headless, Linux, or Metal-sandboxed hosts.
   - `OMP_NUM_THREADS=1` — Recommended on Apple Silicon / multi-core hosts to avoid BLAS thread contention.
 

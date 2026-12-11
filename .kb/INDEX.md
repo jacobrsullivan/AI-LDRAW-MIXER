@@ -11,14 +11,14 @@ rules of the road are in [README.md](README.md).
 - [Data model](architecture/data-model.md) (current) — 6-stage contracts,
   `IntentInterpretation`, `TargetFidelityRecord`, 5-bucket inventory ledgers, `documentEpoch` tab/save envelopes, schema `1.1.1` `.cert.json` / `v3.1` `.mixer.zip` bundles, UAT v2 manifests, storage and lifecycles
 - [Engineering best practices](architecture/engineering-best-practices.md)
-  (current) — toolchain, `167`-test `pytest` + `50`-test `Vitest` gates, UAT v2 `100/100` `10×` commissioning & `0`-`assert` offline verifier rules, AST import-direction & LOC ceilings, fail-closed conventions, and change checklist
+  (current) — toolchain, `.github/workflows/{ci,release}.yml` (GitHub Release + PyPI OIDC Trusted Publishing), `173`-test `pytest` + `50`-test `Vitest` gates, UAT v2 `100/100` `10×` commissioning & `0`-`assert` offline verifier rules, AST import-direction & LOC ceilings, fail-closed conventions, and change checklist
 
 ## Operations
 
 - [SRE best practices](operations/sre-best-practices.md) (current) —
-  single-authority worker guard (`workers == 1`), workstation/LAN deployment, `/api/health` `candidate_digest` probes, `.mixer.zip` safety, and Studio recovery runbook (`v0.8.1`, `topo_brick` `v5.4.1`)
+  1-command `uvx ai-ldraw-mixer` / PyPI launch & headless `serve`, single-authority worker guard (`workers == 1`), workstation/LAN deployment, `/api/health` `candidate_digest` probes, `.mixer.zip` safety, and Studio recovery runbook (`v0.8.1`, `topo_brick` `v5.4.1`)
 - [Provision local models and build attribution-only wheels](operations/local-models-and-clean-wheel.md)
-  (current) — runnable steps for SHA-pinned weight setup, `0 CC-BY-SA` wheel packaging (`S8` provenance), and `COMPLETE_V3_1_BUNDLE` wheelhouse verification
+  (current) — runnable steps for SHA-pinned weight setup, `0 CC-BY-SA` wheel packaging (`0attribution_only`, `S8` provenance), PyPI OIDC Trusted Publishing (`release.yml`), and `COMPLETE_V3_1_BUNDLE` wheelhouse verification
 
 ## Product
 

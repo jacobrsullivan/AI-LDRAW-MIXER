@@ -1,5 +1,9 @@
 # AI-LDRAW-MIXER
 
+[![PyPI version](https://img.shields.io/pypi/v/ai-ldraw-mixer.svg)](https://pypi.org/project/ai-ldraw-mixer/)
+[![GitHub Release](https://img.shields.io/github/v/release/jacobrsullivan/AI-LDRAW-MIXER?include_prereleases)](https://github.com/jacobrsullivan/AI-LDRAW-MIXER/releases)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 **AI-LDRAW-MIXER** (`v0.8.1`) is an interactive, AI-assisted 3D virtual brick studio and CLI that turns text prompts, 3D meshes, or reference photos into **physically certified, buildable LDraw (`.mpd`) models**—either across the `16,089`-part LDraw catalog or strictly within the exact colored bricks you already own.
 
 It unites the **[`LDRAW-CORE-VIEWER`](https://github.com/jacobrsullivan/LDRAW-CORE-VIEWER)** browser 3D viewport with the **[`topographical-tensors`](https://github.com/jacobrsullivan/topographical-tensors)** (`topo_brick` `v5.4.1`) construction and static-equilibrium kernel behind a single FastAPI + WebSocket + Three.js studio.
@@ -29,8 +33,8 @@ Every major folder includes an `INDEX.md` explaining its contents, architecture,
 | **`docs/`** | [`docs/INDEX.md`](docs/INDEX.md) | Vision, use cases, technical requirements, system design, implementation plans, research, and audits |
 | **`src/`** | [`src/INDEX.md`](src/INDEX.md) | `mixer_architect` (compiler, planner, workflows, verifier, CLI) & `mixer_studio_server` (FastAPI/SSE/WS/auth) |
 | **`frontend/`** | [`frontend/INDEX.md`](frontend/INDEX.md) | React 18 + Three.js 0.179 + TypeScript 5.7 3D Studio UI, strict `.mpd` parser/serializer, and Zustand store |
-| **`UAT/`** | [`UAT/README.md`](UAT/README.md) | Studio user acceptance testing: versioned scenario catalogue (`scenarios.v1.json`), `0`-`assert` `uat_harness` oracles & runner, `100/100` `10×` race commissioning, offline byte/PNG-provenance verifier (`verify_evidence.py`), operator worksheets, and retained `25–27 Nov` (`v0.8.1-rc3`) evidence & candidate reports |
-| **`tests/`** | [`tests/INDEX.md`](tests/INDEX.md) | Automated pytest backend, server, `Phase E0` parity, security/packaging (`Gates M1–M4`, `V1–V4`, `W1–W5`, `X0–X5`, `Y0–Y5`, `Z0–Z5`, `R0–R5` & `27 Nov Stages 1–4`), and Playwright WebGL E2E tests (`167` pytest + `50` Vitest tests) |
+| **`UAT/`** | [`UAT/README.md`](UAT/README.md) | Studio user acceptance testing: versioned scenario catalogue (`scenarios.v1.json`), `0`-`assert` `uat_harness` oracles & runner, `100/100` `10×` race commissioning, offline byte/PNG-provenance verifier (`verify_evidence.py`), operator worksheets, and retained `25–27 Nov` (`v0.8.1-rc3`) candidate verification reports |
+| **`tests/`** | [`tests/INDEX.md`](tests/INDEX.md) | Automated pytest backend, server, `Phase E0` parity, security/packaging (`Gates M1–M4`, `V1–V4`, `W1–W5`, `X0–X5`, `Y0–Y5`, `Z0–Z5`, `R0–R5`, `27 Nov Stages 1–4` & OSS release hardening), and Playwright WebGL E2E tests (`173` pytest + `50` Vitest tests) |
 | **`benchmarks/`** | [`benchmarks/INDEX.md`](benchmarks/INDEX.md) | Frozen `MARC-1..5` (Rev 5, incl. dual-arm `MARC-4C` single-subject museum photo regression) & 7 matched-budget ablations |
 | **`scripts/`** | [`scripts/INDEX.md`](scripts/INDEX.md) | Upstream `topo_brick` `v5.4.1` verbatim sync/parity checker, golden fixture capturer, `16,089`-mold `.dat` frame/connector auditor, blinded recognition study kit, attribution-only wheel builder & isolated wheelhouse closure gate |
 | **`vendor/`** | [`vendor/INDEX.md`](vendor/INDEX.md) | Verbatim published `topo_brick` (`v5.4.1`, `UPSTREAM_LOCK.json`, `0` local shims) 3D brick construction & static equilibrium kernel |
@@ -58,7 +62,7 @@ pip install ai-ldraw-mixer
 ai-ldraw-mixer
 ```
 
-*(Running directly from a pinned GitHub Release tag before/without PyPI also works in one command: `uvx --from git+https://github.com/jacobrsullivan/AI-LDRAW-MIXER@v0.8.1 ai-ldraw-mixer`.)*
+*(Published on [PyPI](https://pypi.org/project/ai-ldraw-mixer/) and [GitHub Releases](https://github.com/jacobrsullivan/AI-LDRAW-MIXER/releases). Each GitHub Release also provides an attribution-only `MIT` + `CC-BY-4.0` wheel stripped of `CC-BY-SA-4.0` LDCad Shadow records: `uvx --from https://github.com/jacobrsullivan/AI-LDRAW-MIXER/releases/download/v0.8.1/ai_ldraw_mixer-0.8.1-0attribution_only-py3-none-any.whl ai-ldraw-mixer`.)*
 
 #### Studio Launcher Options
 
@@ -76,22 +80,23 @@ ai-ldraw-mixer --ldraw /path/to/ldraw      # Use an existing local LDraw parts f
 
 ```bash
 # Build a certified model strictly within the 790-piece LEGO Classic 10698-1 inventory
-.venv/bin/ai-ldraw-mixer build \
+# (or pass --inventory-file my_parts.csv for a custom Rebrickable CSV, BrickLink XML, JSON, or .mpd kit)
+ai-ldraw-mixer build \
   --prompt "stone castle with a single watchtower and arched gate" \
-  --inventory-file src/mixer_architect/assets/inventories/set_10698_1_790.json \
+  --inventory-preset 10698-1 \
   --foundation TABLE_FRICTION_ONLY \
   --offline \
   --output /tmp/castle.mpd
 
 # Apply a transactional edit (inherits finite stock from castle.bundle.json & emits CERT_IMPORTED_EDIT_STATIC)
-.venv/bin/ai-ldraw-mixer edit \
+ai-ldraw-mixer edit \
   --mpd /tmp/castle.mpd \
   --prompt "add turret brick on top" \
   --offline \
   --output /tmp/castle_edited.mpd
 
 # Independently re-verify all SHA-256 digests, static equilibrium, delta trace, and 5-bucket conservation
-.venv/bin/ai-ldraw-mixer verify /tmp/castle_edited.mpd
+ai-ldraw-mixer verify /tmp/castle_edited.mpd
 ```
 
 ### Option 3: Optional Local AI Model Cache & Contributor Setup
@@ -145,7 +150,7 @@ For deep dives into contracts, coordinate conventions (`1 stud = 20 LDU`, `1 pla
 # Run frontend Vitest unit, strict MPD, framing, persistence & 3-tab recovery tests (50 tests across 16 files, 0 warnings)
 cd frontend && npm test && cd ..
 
-# Run full Python + FastAPI/WS + Remediation + Playwright Chromium E2E test suite (167 tests)
+# Run full Python + FastAPI/WS + Remediation + Playwright Chromium E2E test suite (173 tests)
 OMP_NUM_THREADS=1 .venv/bin/pytest tests/ -q
 ```
 

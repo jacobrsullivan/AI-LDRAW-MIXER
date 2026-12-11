@@ -3,8 +3,8 @@ title: UX overview
 type: product
 status: current
 created: 2026-11-21
-last-verified: 2026-11-29
-verified-against: e9ca040
+last-verified: 2026-12-11
+verified-against: v0.8.1 (a4c1442)
 ---
 
 # UX overview
@@ -20,7 +20,7 @@ Users and agents interact with `AI-LDRAW-MIXER` (`v0.8.1`) across three synchron
     - **`Build` (default):** Reserves `>= 65%` of viewport width for the 3D scene (`StudioViewport.tsx` with progressive `SceneManager.onAfterRender` framing, status pill `"Loading parts" -> "First pieces visible" -> "Loaded X of Y"`, persistent **Fit model**, **Retry display**, and **Save MPD** buttons, camera orbit ownership preserved while late `.dat` molds load, and `Undo` / `Redo`), paired with prompt input, **Build** button, orthogonal stock pills (`My kit · 400 pcs` default / `All parts`), persistent `ReferenceAttachmentControl` (`+ Add reference` for Photo Reference or 3D Mesh `.stl`/`.obj`, keeping active filenames visible across tab switches), and compact settings summary.
     - **`Settings`:** Scale preset (`MINI`, `CALIBRATED`, `MAX_HOLLOW_SHELL`, `MEGASTRUCTURE`), surface style, foundation policy, catalog license (`FULL_COMPILED_CATALOG` / `ATTRIBUTION_ONLY_CATALOG`), locality (`OFFLINE` / `LOCAL_ONLY`), and live `< 80 ms` pre-flight preview driven by the shared `IntentInterpretation` contract.
     - **`Inspect`:** `IntentInterpretationCard` + `TargetFidelityRecord` provenance (`Route A` `5x5x6 LDU` replayable target vs. `Route B` `"Recorded at build time"`), `InspectDiagnosticsCard` & revision-bound `SceneClockDiagnosticsCard` (`workerBuildClock`, `jobStatusPollClock`, `sessionSyncClock`, `viewportAssetClock`, `reused`/`newlyLoaded`/`failed` instances, `missingPartIds`, `stalledPartIds`), 5-bucket conserved `InventoryLedgerPanel` + custom CSV/XML/JSON parts-list import + BrickLink XML export, `SubmodelTreePanel` (per-submodel lock & re-prompting), X-ray core cutaway & stress heatmap toggles, and raw `.mpd` source inspection.
-- **Typer CLI (`ai-ldraw-mixer`, `src/mixer_architect/cli.py`):** Scriptable commands (`build`, `edit`, `verify`, `serve`, `models status|setup`, `catalog export-attribution-only`) emitting Rich/JSON summaries and `.mpd` + `.cert.json` + `.sidecar.json` + `.bundle.json` (`v3.1`) artifact sets.
+- **Typer 1-Command Launcher & CLI (`ai-ldraw-mixer`, `src/mixer_architect/cli.py`):** Zero-subcommand `uvx ai-ldraw-mixer` / `ai-ldraw-mixer` Studio launcher (`LDRAW-CORE-VIEWER` parity: auto-downloads official LDraw `complete.zip` on first run, starts Studio on `:8765`, opens browser once `/api/health` is ready; `--port`, `--no-open`, `--ldraw`, `--version`) plus scriptable subcommands (`build`, `edit`, `verify`, `serve`, `bootstrap-ldraw`, `models status|setup`, `catalog export-attribution-only`) emitting Rich/JSON summaries and `.mpd` + `.cert.json` + `.sidecar.json` + `.bundle.json` (`v3.1`) artifact sets.
 - **Local HTTP + SSE + Warm WebSocket API (`src/mixer_studio_server/`):** REST endpoints (`/api/health`, `/api/auth/*`, `/api/architect/*`, `/api/inventory/*`, `/api/parts/*`), `EventSource`-compatible SSE progress streams (`/api/architect/jobs/{id}/events`), and `< 25 ms` warm physics WebSockets (`WS /api/session/{scene_id}/live`).
 
 ## Key journeys
