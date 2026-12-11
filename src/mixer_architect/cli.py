@@ -2,6 +2,9 @@
 `ai-ldraw-mixer` Command-Line Interface (`mixer_architect/cli.py`, `v0.8.1`).
 
 Commands:
+  - `(default / no subcommand)`: 1-command Studio launcher (`uvx ai-ldraw-mixer` / `ai-ldraw-mixer`):
+    auto-downloads official LDraw `complete.zip` (`CC-BY-4.0`) on first launch if needed, starts the
+    3D Studio server, and opens `http://127.0.0.1:8765` in the default browser (`--port`, `--no-open`, `--ldraw`).
   - `models status`: Inspect host RAM, disk, Metal compiler, `topo_brick` capabilities, and
     `model-provenance-lock.json` license/cache status.
   - `models setup`: Explicit license-gated model weight setup with `STRICT_PERMISSIVE_DEFAULT` vs.
@@ -54,7 +57,7 @@ from mixer_architect.verification.artifact_delivery import (
     write_persisted_artifact_bundle,
 )
 
-app = typer.Typer(name="ai-ldraw-mixer", no_args_is_help=True, add_completion=False)
+app = typer.Typer(name="ai-ldraw-mixer", no_args_is_help=False, add_completion=False)
 models_app = typer.Typer(name="models", no_args_is_help=True)
 catalog_app = typer.Typer(name="catalog", no_args_is_help=True)
 app.add_typer(models_app, name="models")
@@ -704,6 +707,340 @@ def cli_verify(
         raise typer.Exit(code=1)
 
 
+LDRAW_CC_BY_4_ATTRIBUTION = (
+    "LDraw Parts Library & LDConfig.ldr Copyright (c) LDraw.org and contributors, licensed under "
+    "Creative Commons Attribution 4.0 International (CC-BY-4.0, https://creativecommons.org/licenses/by/4.0/). "
+    "LDraw is a trademark owned and licensed by the Estate of James Jessiman."
+)
+
+
+def _perform_ldraw_bootstrap(
+    *,
+    dest: Optional[Path] = None,
+    archive: Optional[Path] = None,
+    url: str = "https://library.ldraw.org/library/updates/complete.zip",
+    force: bool = False,
+    show_progress: bool = False,
+) -> Dict[str, Any]:
+    """Download or extract official LDraw `complete.zip` (`CC-BY-4.0`) safely into `target_dir`."""
+    import tempfile
+    import zipfile
+
+    target_dir = (dest or (default_mixer_data_dir() / "ldraw" / "official")).expanduser().resolve()
+    if (target_dir / "parts").is_dir() and not force:
+        return {
+            "status": "ALREADY_INSTALLED",
+            "dest": str(target_dir),
+            "license": "CC-BY-4.0",
+            "license_uri": "https://creativecommons.org/licenses/by/4.0/",
+            "attribution": LDRAW_CC_BY_4_ATTRIBUTION,
+        }
+
+    max_uncompressed_bytes = 1536 * 1024 * 1024  # 1.5 GiB ceiling for complete.zip (~480 MB uncompressed)
+    max_download_bytes = 256 * 1024 * 1024  # 256 MiB ceiling for compressed complete.zip (~85 MB)
+
+    with tempfile.TemporaryDirectory(prefix="mixer_ldraw_bootstrap_") as tmp_s:
+        tmp_dir = Path(tmp_s)
+        if archive is not None:
+            if not archive.is_file():
+                raise typer.BadParameter(f"Archive file does not exist: {archive}")
+            zip_path = archive
+        else:
+            import httpx
+
+            zip_path = tmp_dir / "complete.zip"
+            downloaded = 0
+            if show_progress:
+                from rich.console import Console
+                from rich.progress import (
+                    BarColumn,
+                    DownloadColumn,
+                    Progress,
+                    SpinnerColumn,
+                    TextColumn,
+                    TransferSpeedColumn,
+                )
+
+                err_console = Console(stderr=True)
+                err_console.print(
+                    "\n[bold cyan]================================================================================[/bold cyan]\n"
+                    "  [bold]AI-LDRAW-MIXER — First-Run LDraw Parts Library Setup[/bold]\n"
+                    "[bold cyan]================================================================================[/bold cyan]\n"
+                    f"Downloading official LDraw complete.zip (~85 MB -> ~478 MB extracted) to:\n  [green]{target_dir}[/green]\n"
+                    f"[dim]{LDRAW_CC_BY_4_ATTRIBUTION}[/dim]\n"
+                )
+                with httpx.stream("GET", url, follow_redirects=True, timeout=180.0) as resp:
+                    resp.raise_for_status()
+                    total_hdr = int(resp.headers.get("content-length", "0") or "0") or None
+                    with Progress(
+                        SpinnerColumn(),
+                        TextColumn("[progress.description]{task.description}"),
+                        BarColumn(),
+                        DownloadColumn(),
+                        TransferSpeedColumn(),
+                        console=err_console,
+                    ) as progress:
+                        dl_task = progress.add_task("Downloading complete.zip", total=total_hdr)
+                        with zip_path.open("wb") as out_fp:
+                            for chunk in resp.iter_bytes(chunk_size=65536):
+                                downloaded += len(chunk)
+                                if downloaded > max_download_bytes:
+                                    raise RuntimeError(
+                                        f"Downloaded archive exceeded {max_download_bytes} byte safety limit."
+                                    )
+                                out_fp.write(chunk)
+                                progress.update(dl_task, advance=len(chunk))
+            else:
+                with httpx.stream("GET", url, follow_redirects=True, timeout=180.0) as resp:
+                    resp.raise_for_status()
+                    with zip_path.open("wb") as out_fp:
+                        for chunk in resp.iter_bytes(chunk_size=65536):
+                            downloaded += len(chunk)
+                            if downloaded > max_download_bytes:
+                                raise RuntimeError(
+                                    f"Downloaded archive exceeded {max_download_bytes} byte safety limit."
+                                )
+                            out_fp.write(chunk)
+
+        stage_extract = (tmp_dir / "extracted").resolve()
+        stage_extract.mkdir(parents=True, exist_ok=True)
+        extracted_files = 0
+        extracted_bytes = 0
+
+        with zipfile.ZipFile(zip_path, mode="r") as zf:
+            infos = zf.infolist()
+            if show_progress:
+                from rich.console import Console
+                from rich.progress import BarColumn, MofNCompleteColumn, Progress, SpinnerColumn, TextColumn
+
+                err_console = Console(stderr=True)
+                progress_ctx: Any = Progress(
+                    SpinnerColumn(),
+                    TextColumn("[progress.description]{task.description}"),
+                    BarColumn(),
+                    MofNCompleteColumn(),
+                    console=err_console,
+                )
+            else:
+                from contextlib import nullcontext
+
+                progress_ctx = nullcontext(None)
+
+            with progress_ctx as prog:
+                ex_task = prog.add_task("Extracting LDraw parts", total=len(infos)) if prog is not None else None
+                for info in infos:
+                    if prog is not None and ex_task is not None:
+                        prog.update(ex_task, advance=1)
+                    unix_mode = (int(info.external_attr) >> 16) & 0o170000
+                    if unix_mode == 0o120000:
+                        raise ValueError(f"Refusing symlink entry in LDraw archive: {info.filename!r}")
+                    if info.is_dir():
+                        continue
+                    norm = info.filename.replace("\\", "/").lstrip("/")
+                    parts_rel = [seg for seg in norm.split("/") if seg]
+                    if not parts_rel or ".." in parts_rel:
+                        raise ValueError(f"Unsafe path in LDraw archive: {info.filename!r}")
+                    if parts_rel[0].lower() == "ldraw" and len(parts_rel) > 1:
+                        parts_rel = parts_rel[1:]
+                    out_file = (stage_extract / Path(*parts_rel)).resolve()
+                    if not out_file.is_relative_to(stage_extract):
+                        raise ValueError(f"Archive entry escaped staging root: {info.filename!r}")
+                    out_file.parent.mkdir(parents=True, exist_ok=True)
+                    with zf.open(info, mode="r") as src_fp, out_file.open("wb") as dst_fp:
+                        while True:
+                            buf = src_fp.read(65536)
+                            if not buf:
+                                break
+                            extracted_bytes += len(buf)
+                            if extracted_bytes > max_uncompressed_bytes:
+                                raise ValueError("Uncompressed LDraw archive exceeded 1.5 GiB safety ceiling.")
+                            dst_fp.write(buf)
+                    extracted_files += 1
+
+        if not (stage_extract / "parts").is_dir():
+            raise ValueError("Extracted archive did not contain a top-level 'parts/' directory.")
+
+        target_dir.parent.mkdir(parents=True, exist_ok=True)
+        if target_dir.exists():
+            shutil.rmtree(target_dir)
+        shutil.move(str(stage_extract), str(target_dir))
+
+    return {
+        "status": "INSTALLED",
+        "dest": str(target_dir),
+        "extracted_files": extracted_files,
+        "extracted_bytes": extracted_bytes,
+        "ldconfig_present": (target_dir / "LDConfig.ldr").is_file(),
+        "license": "CC-BY-4.0",
+        "license_uri": "https://creativecommons.org/licenses/by/4.0/",
+        "attribution": LDRAW_CC_BY_4_ATTRIBUTION,
+    }
+
+
+def _schedule_browser_open_when_healthy(host: str, port: int, timeout_s: float = 15.0) -> None:
+    """Poll `/api/health` in a background thread and open the default browser as soon as Studio is ready."""
+    import threading
+    import time
+    import urllib.request
+    import webbrowser
+
+    connect_host = "127.0.0.1" if host in ("0.0.0.0", "::", "[::]") else host
+    base_url = f"http://{connect_host}:{port}"
+    health_url = f"{base_url}/api/health"
+
+    def _wait_and_open() -> None:
+        deadline = time.monotonic() + timeout_s
+        while time.monotonic() < deadline:
+            try:
+                with urllib.request.urlopen(health_url, timeout=1.0) as resp:
+                    if resp.status == 200:
+                        break
+            except Exception:
+                time.sleep(0.15)
+        try:
+            webbrowser.open(base_url)
+        except Exception:
+            typer.echo(f"Open your browser to: {base_url}", err=True)
+
+    threading.Thread(target=_wait_and_open, name="mixer-browser-open", daemon=True).start()
+
+
+def _launch_studio_server(
+    *,
+    host: str = "127.0.0.1",
+    port: int = 8765,
+    workers: int = 1,
+    ldraw: Optional[Path] = None,
+    open_browser: bool = False,
+    bootstrap_ldraw: bool = False,
+    ldraw_archive: Optional[Path] = None,
+    allow_lan: bool = False,
+    auth_token: Optional[str] = None,
+) -> None:
+    from mixer_architect.verification.ldraw_datum_guard import resolve_ldraw_library_dir
+    from mixer_studio_server.app import create_studio_server_app, enforce_single_worker_authority
+
+    try:
+        enforce_single_worker_authority(explicit_workers=workers)
+    except RuntimeError as exc:
+        typer.echo(str(exc), err=True)
+        raise typer.Exit(code=1) from exc
+
+    is_loopback = host in ("127.0.0.1", "localhost", "::1")
+    if not is_loopback and not (allow_lan and auth_token):
+        raise typer.BadParameter(
+            f"Refusing to bind non-loopback host {host!r} without both --allow-lan and --auth-token (or MIXER_STUDIO_TOKEN)."
+        )
+
+    if ldraw is not None:
+        resolved_custom = ldraw.expanduser().resolve()
+        if not (resolved_custom / "parts").is_dir():
+            raise typer.BadParameter(
+                f"Custom LDraw directory does not contain 'parts/': {resolved_custom}"
+            )
+        os.environ["LDRAW_DIR"] = str(resolved_custom)
+
+    active_ldraw = resolve_ldraw_library_dir()
+    if active_ldraw is None and bootstrap_ldraw:
+        try:
+            boot_res = _perform_ldraw_bootstrap(archive=ldraw_archive, show_progress=True)
+            os.environ["LDRAW_DIR"] = str(boot_res["dest"])
+            active_ldraw = Path(boot_res["dest"])
+        except Exception as exc:
+            typer.echo(
+                f"Warning: Automatic LDraw library download did not complete ({exc}). "
+                "Starting Studio with fallback geometry; run 'ai-ldraw-mixer bootstrap-ldraw' when online "
+                "or pass '--ldraw /path/to/ldraw'.",
+                err=True,
+            )
+
+    connect_host = "127.0.0.1" if host in ("0.0.0.0", "::", "[::]") else host
+    typer.echo(
+        f"\nStarting AI-LDRAW-MIXER 3D Studio (v0.8.1)...\n"
+        f"  URL:   http://{connect_host}:{port}\n"
+        f"  LDraw: {active_ldraw if active_ldraw is not None else 'not installed (fallback geometry)'}\n",
+        err=True,
+    )
+
+    import uvicorn
+
+    api_app = create_studio_server_app(allow_lan=allow_lan, auth_token=auth_token)
+    if open_browser:
+        _schedule_browser_open_when_healthy(host=host, port=port)
+    uvicorn.run(api_app, host=host, port=port, workers=1)
+
+
+@app.callback(invoke_without_command=True)
+def cli_root_launcher(
+    ctx: typer.Context,
+    version: bool = typer.Option(
+        False,
+        "--version",
+        "-v",
+        help="Print the ai-ldraw-mixer version and exit.",
+        is_eager=True,
+    ),
+    host: str = typer.Option("127.0.0.1", "--host", help="Bind address when launching Studio directly."),
+    port: int = typer.Option(8765, "--port", help="Port to run the 3D Studio server on."),
+    ldraw: Optional[Path] = typer.Option(
+        None,
+        "--ldraw",
+        help="Path to an existing LDraw parts library directory (containing parts/).",
+    ),
+    open_browser: bool = typer.Option(
+        True,
+        "--open/--no-open",
+        help="Automatically open the 3D Studio in your web browser once ready.",
+    ),
+    bootstrap_ldraw: bool = typer.Option(
+        True,
+        "--bootstrap-ldraw/--no-bootstrap-ldraw",
+        help="Automatically download official LDraw complete.zip (CC-BY-4.0) on first run if missing.",
+    ),
+    ldraw_archive: Optional[Path] = typer.Option(
+        None,
+        "--ldraw-archive",
+        hidden=True,
+        help="Optional local LDraw complete.zip archive for offline first-run setup.",
+    ),
+    allow_lan: bool = typer.Option(
+        False, "--allow-lan", help="Allow binding outside loopback (requires --auth-token)."
+    ),
+    auth_token: Optional[str] = typer.Option(
+        None,
+        "--auth-token",
+        envvar="MIXER_STUDIO_TOKEN",
+        help="Bearer/session token required on /api/* and WebSocket.",
+    ),
+) -> None:
+    """
+    AI-LDRAW-MIXER 3D Virtual Brick Studio & Certified CLI (`v0.8.1`).
+
+    Running `ai-ldraw-mixer` with no subcommand automatically downloads the official LDraw parts
+    library on first launch (if needed), starts the 3D Studio server, and opens your browser.
+    """
+    if version:
+        from mixer_architect import __version__
+
+        typer.echo(__version__)
+        raise typer.Exit(code=0)
+
+    if ctx.invoked_subcommand is not None:
+        return
+
+    _launch_studio_server(
+        host=host,
+        port=port,
+        workers=1,
+        ldraw=ldraw,
+        open_browser=open_browser,
+        bootstrap_ldraw=bootstrap_ldraw,
+        ldraw_archive=ldraw_archive,
+        allow_lan=allow_lan,
+        auth_token=auth_token,
+    )
+
+
 @app.command("bootstrap-ldraw")
 def cli_bootstrap_ldraw(
     dest: Optional[Path] = typer.Option(
@@ -733,15 +1070,7 @@ def cli_bootstrap_ldraw(
     ),
 ) -> None:
     """Download or extract official LDraw `complete.zip` (`CC-BY-4.0`) into `MIXER_DATA_DIR/ldraw/official`."""
-    import tempfile
-    import zipfile
-
     target_dir = (dest or (default_mixer_data_dir() / "ldraw" / "official")).expanduser().resolve()
-    attribution = (
-        "LDraw Parts Library & LDConfig.ldr Copyright (c) LDraw.org and contributors, licensed under "
-        "Creative Commons Attribution 4.0 International (CC-BY-4.0, https://creativecommons.org/licenses/by/4.0/). "
-        "LDraw is a trademark owned and licensed by the Estate of James Jessiman."
-    )
     if dry_run:
         typer.echo(
             json.dumps(
@@ -752,109 +1081,21 @@ def cli_bootstrap_ldraw(
                     "already_installed": (target_dir / "parts").is_dir(),
                     "license": "CC-BY-4.0",
                     "license_uri": "https://creativecommons.org/licenses/by/4.0/",
-                    "attribution": attribution,
+                    "attribution": LDRAW_CC_BY_4_ATTRIBUTION,
                 },
                 indent=2,
             )
         )
         return
 
-    if (target_dir / "parts").is_dir() and not force:
-        typer.echo(
-            json.dumps(
-                {
-                    "status": "ALREADY_INSTALLED",
-                    "dest": str(target_dir),
-                    "license": "CC-BY-4.0",
-                    "license_uri": "https://creativecommons.org/licenses/by/4.0/",
-                    "attribution": attribution,
-                },
-                indent=2,
-            )
-        )
-        return
-
-    max_uncompressed_bytes = 1536 * 1024 * 1024  # 1.5 GiB ceiling for complete.zip (~480 MB uncompressed)
-    max_download_bytes = 256 * 1024 * 1024  # 256 MiB ceiling for compressed complete.zip (~85 MB)
-
-    with tempfile.TemporaryDirectory(prefix="mixer_ldraw_bootstrap_") as tmp_s:
-        tmp_dir = Path(tmp_s)
-        if archive is not None:
-            if not archive.is_file():
-                raise typer.BadParameter(f"Archive file does not exist: {archive}")
-            zip_path = archive
-        else:
-            import httpx
-
-            zip_path = tmp_dir / "complete.zip"
-            downloaded = 0
-            with httpx.stream("GET", url, follow_redirects=True, timeout=180.0) as resp:
-                resp.raise_for_status()
-                with zip_path.open("wb") as out_fp:
-                    for chunk in resp.iter_bytes(chunk_size=65536):
-                        downloaded += len(chunk)
-                        if downloaded > max_download_bytes:
-                            raise RuntimeError(
-                                f"Downloaded archive exceeded {max_download_bytes} byte safety limit."
-                            )
-                        out_fp.write(chunk)
-
-        stage_extract = (tmp_dir / "extracted").resolve()
-        stage_extract.mkdir(parents=True, exist_ok=True)
-        extracted_files = 0
-        extracted_bytes = 0
-
-        with zipfile.ZipFile(zip_path, mode="r") as zf:
-            for info in zf.infolist():
-                unix_mode = (int(info.external_attr) >> 16) & 0o170000
-                if unix_mode == 0o120000:
-                    raise ValueError(f"Refusing symlink entry in LDraw archive: {info.filename!r}")
-                if info.is_dir():
-                    continue
-                norm = info.filename.replace("\\", "/").lstrip("/")
-                parts_rel = [seg for seg in norm.split("/") if seg]
-                if not parts_rel or ".." in parts_rel:
-                    raise ValueError(f"Unsafe path in LDraw archive: {info.filename!r}")
-                if parts_rel[0].lower() == "ldraw" and len(parts_rel) > 1:
-                    parts_rel = parts_rel[1:]
-                out_file = (stage_extract / Path(*parts_rel)).resolve()
-                if not out_file.is_relative_to(stage_extract):
-                    raise ValueError(f"Archive entry escaped staging root: {info.filename!r}")
-                out_file.parent.mkdir(parents=True, exist_ok=True)
-                with zf.open(info, mode="r") as src_fp, out_file.open("wb") as dst_fp:
-                    while True:
-                        buf = src_fp.read(65536)
-                        if not buf:
-                            break
-                        extracted_bytes += len(buf)
-                        if extracted_bytes > max_uncompressed_bytes:
-                            raise ValueError("Uncompressed LDraw archive exceeded 1.5 GiB safety ceiling.")
-                        dst_fp.write(buf)
-                extracted_files += 1
-
-        if not (stage_extract / "parts").is_dir():
-            raise ValueError("Extracted archive did not contain a top-level 'parts/' directory.")
-
-        target_dir.parent.mkdir(parents=True, exist_ok=True)
-        if target_dir.exists():
-            shutil.rmtree(target_dir)
-        shutil.move(str(stage_extract), str(target_dir))
-
-    typer.echo(
-        json.dumps(
-            {
-                "status": "INSTALLED",
-                "dest": str(target_dir),
-                "extracted_files": extracted_files,
-                "extracted_bytes": extracted_bytes,
-                "ldconfig_present": (target_dir / "LDConfig.ldr").is_file(),
-                "license": "CC-BY-4.0",
-                "license_uri": "https://creativecommons.org/licenses/by/4.0/",
-                "attribution": attribution,
-            },
-            indent=2,
-        )
+    result = _perform_ldraw_bootstrap(
+        dest=target_dir,
+        archive=archive,
+        url=url,
+        force=force,
+        show_progress=False,
     )
+    typer.echo(json.dumps(result, indent=2))
 
 
 @app.command("serve")
@@ -866,6 +1107,21 @@ def cli_serve(
         "--workers",
         help="Single-authority server worker count (must equal 1).",
     ),
+    ldraw: Optional[Path] = typer.Option(
+        None,
+        "--ldraw",
+        help="Optional custom LDraw parts library directory (containing parts/).",
+    ),
+    open_browser: bool = typer.Option(
+        False,
+        "--open/--no-open",
+        help="Open the 3D Studio in your default browser once healthy (disabled by default for headless scripts).",
+    ),
+    bootstrap_ldraw: bool = typer.Option(
+        False,
+        "--bootstrap-ldraw/--no-bootstrap-ldraw",
+        help="Download official LDraw complete.zip if missing before serving.",
+    ),
     allow_lan: bool = typer.Option(
         False, "--allow-lan", help="Allow binding outside loopback (requires --auth-token)."
     ),
@@ -873,24 +1129,17 @@ def cli_serve(
         None, "--auth-token", envvar="MIXER_STUDIO_TOKEN", help="Bearer/session token required on /api/* and WebSocket."
     ),
 ) -> None:
-    """Launch the Unified Studio FastAPI + SSE + WebSocket + LDraw `.dat` server."""
-    from mixer_studio_server.app import create_studio_server_app, enforce_single_worker_authority
-
-    try:
-        enforce_single_worker_authority(explicit_workers=workers)
-    except RuntimeError as exc:
-        typer.echo(str(exc), err=True)
-        raise typer.Exit(code=1) from exc
-
-    is_loopback = host in ("127.0.0.1", "localhost", "::1")
-    if not is_loopback and not (allow_lan and auth_token):
-        raise typer.BadParameter(
-            f"Refusing to bind non-loopback host {host!r} without both --allow-lan and --auth-token (or MIXER_STUDIO_TOKEN)."
-        )
-    import uvicorn
-
-    api_app = create_studio_server_app(allow_lan=allow_lan, auth_token=auth_token)
-    uvicorn.run(api_app, host=host, port=port, workers=1)
+    """Launch the Unified Studio FastAPI + SSE + WebSocket + LDraw `.dat` server (headless-safe default)."""
+    _launch_studio_server(
+        host=host,
+        port=port,
+        workers=workers,
+        ldraw=ldraw,
+        open_browser=open_browser,
+        bootstrap_ldraw=bootstrap_ldraw,
+        allow_lan=allow_lan,
+        auth_token=auth_token,
+    )
 
 
 if __name__ == "__main__":

@@ -14,6 +14,7 @@ All notable changes to `AI-LDRAW-MIXER` are documented in this file.
   - Everyday 3-tab WebGL Studio (`Build · Settings · Inspect`) with `< 25 ms` warm WebSocket port snapping, progressive 4-clock framing, single-flight `/sync` compare-and-swap conflict recovery, and same-store restart resilience.
 - **Open-Source Packaging, Security & Cross-Platform Hardening:**
   - Decoupled `"torch>=2.4"` from core `pyproject.toml` `dependencies` into the optional `vision-permissive` extra for fast, lightweight CPU/HiGHS installs.
-  - Added `ai-ldraw-mixer bootstrap-ldraw` CLI command to download and safely extract official LDraw `complete.zip` (`CC-BY-4.0`) into `MIXER_DATA_DIR/ldraw/official`.
+  - Added 1-command Studio launch parity with `LDRAW-CORE-VIEWER` (`uvx ai-ldraw-mixer` / `ai-ldraw-mixer` with no subcommand): automatically downloads & extracts official LDraw `complete.zip` (`CC-BY-4.0`) on first run into `MIXER_DATA_DIR/ldraw/official`, starts the Studio server, and opens the default browser (`--port`, `--no-open`, `--ldraw`, `--version`, plus standalone `ai-ldraw-mixer bootstrap-ldraw`).
+  - Added automated GitHub Release + PyPI OIDC Trusted Publishing workflow (`.github/workflows/release.yml`) building standard wheels, source tarballs, attribution-only (`0 CC-BY-SA-4.0`) wheels, and `SHA256SUMS.txt`.
   - Hardened `.mixer.zip` stream decompression byte/member/symlink limits, `POST /api/auth/session` per-IP failed-login throttling, `/ldraw/*` post-symlink containment, and Windows `import resource` compatibility.
   - Documented dual `MIT` software + `CC-BY-4.0` / `CC-BY-SA-4.0` catalog provenance ([`DATA_LICENSE.md`](DATA_LICENSE.md)) and attribution-only (`0 CC-BY-SA-4.0`) wheel builds (`scripts/build_attribution_only_wheel.py`).

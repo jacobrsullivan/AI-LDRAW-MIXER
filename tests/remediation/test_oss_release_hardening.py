@@ -189,6 +189,95 @@ def test_oss_cli_bootstrap_ldraw_offline_archive_and_windows_resource_fallback(
     mixer_architect._ensure_posix_resource_shim_if_missing()
 
 
+def test_oss_one_command_studio_launcher_ldraw_core_viewer_parity(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """
+    Verify `ai-ldraw-mixer` (zero-subcommand launcher) matches `ldraw-core-viewer` ergonomics:
+      - `--version` prints `0.8.1` and exits `0`.
+      - Invoking `ai-ldraw-mixer` with no subcommand auto-bootstraps LDraw on first run, schedules
+        readiness-gated browser open, and starts `uvicorn.run` on default port `8765`.
+      - `--no-open --port 8080 --ldraw <dir>` uses `<dir>` without downloading or opening a browser.
+      - `ai-ldraw-mixer serve` remains headless (`open_browser=False`, `bootstrap_ldraw=False` by default).
+    """
+    import os
+    from typer.testing import CliRunner
+    import uvicorn
+    import mixer_architect
+    import mixer_architect.cli as cli_mod
+    import mixer_architect.verification.ldraw_datum_guard as ldg
+
+    runner = CliRunner()
+
+    # 1. `--version`
+    r_ver = runner.invoke(cli_mod.app, ["--version"])
+    assert r_ver.exit_code == 0
+    assert r_ver.stdout.strip() == mixer_architect.__version__
+
+    # Prepare synthetic mini `complete.zip` and clean data dir with zero pre-installed LDraw
+    archive_p = tmp_path / "first_run_complete.zip"
+    with zipfile.ZipFile(archive_p, mode="w", compression=zipfile.ZIP_DEFLATED) as zf:
+        zf.writestr("ldraw/LDConfig.ldr", "0 !COLOUR Red CODE 4 VALUE #B40000 EDGE #333333\n")
+        zf.writestr("ldraw/parts/3001.dat", "0 Brick 2 x 4\n")
+
+    fresh_data = tmp_path / "fresh_user_data"
+    monkeypatch.delenv("AI_LDRAW_MIXER_DATA_DIR", raising=False)
+    monkeypatch.setenv("MIXER_DATA_DIR", str(fresh_data))
+    monkeypatch.setenv("LDRAW_DIR", "")
+    monkeypatch.setattr(ldg, "resolve_ldraw_library_dir", lambda: (
+        Path(os.environ["LDRAW_DIR"])
+        if os.environ.get("LDRAW_DIR") and (Path(os.environ["LDRAW_DIR"]) / "parts").is_dir()
+        else (
+            (fresh_data / "ldraw" / "official")
+            if (fresh_data / "ldraw" / "official" / "parts").is_dir()
+            else None
+        )
+    ))
+
+    uvicorn_calls: list[dict[str, object]] = []
+    browser_calls: list[tuple[str, int]] = []
+    monkeypatch.setattr(
+        uvicorn,
+        "run",
+        lambda app, host="127.0.0.1", port=8765, workers=1, **kw: uvicorn_calls.append(
+            {"host": host, "port": port, "workers": workers, "ldraw_env": os.environ.get("LDRAW_DIR")}
+        ),
+    )
+    monkeypatch.setattr(
+        cli_mod,
+        "_schedule_browser_open_when_healthy",
+        lambda host, port, timeout_s=15.0: browser_calls.append((host, port)),
+    )
+
+    # 2. Zero-subcommand `ai-ldraw-mixer` auto-bootstraps LDraw + opens browser + serves on 8765
+    r_default = runner.invoke(cli_mod.app, ["--ldraw-archive", str(archive_p)])
+    assert r_default.exit_code == 0, r_default.output
+    assert (fresh_data / "ldraw" / "official" / "parts" / "3001.dat").is_file()
+    assert browser_calls == [("127.0.0.1", 8765)]
+    assert len(uvicorn_calls) == 1
+    assert uvicorn_calls[-1]["port"] == 8765
+
+    # 3. `--no-open --port 8080 --ldraw <custom>` skips browser open and binds custom port & ldraw dir
+    custom_ldraw = tmp_path / "custom_ldraw"
+    (custom_ldraw / "parts").mkdir(parents=True)
+    (custom_ldraw / "parts" / "3005.dat").write_text("0 Brick 1 x 1\n", encoding="utf-8")
+    browser_calls.clear()
+    r_custom = runner.invoke(
+        cli_mod.app,
+        ["--no-open", "--port", "8080", "--ldraw", str(custom_ldraw)],
+    )
+    assert r_custom.exit_code == 0, r_custom.output
+    assert browser_calls == []
+    assert uvicorn_calls[-1]["port"] == 8080
+    assert uvicorn_calls[-1]["ldraw_env"] == str(custom_ldraw.resolve())
+
+    # 4. `ai-ldraw-mixer serve` stays headless (`browser_calls == []`) by default
+    r_serve = runner.invoke(cli_mod.app, ["serve", "--port", "8790"])
+    assert r_serve.exit_code == 0, r_serve.output
+    assert browser_calls == []
+    assert uvicorn_calls[-1]["port"] == 8790
+
+
 def test_oss_pyproject_torch_free_core_governance_files_and_legal_links() -> None:
     pyproject = tomllib.loads((REPO_ROOT / "pyproject.toml").read_text(encoding="utf-8"))
     core_deps = [d.lower() for d in pyproject["project"]["dependencies"]]
@@ -198,8 +287,21 @@ def test_oss_pyproject_torch_free_core_governance_files_and_legal_links() -> Non
     assert "Repository" in pyproject["project"]["urls"]
     assert pyproject["project"].get("classifiers")
 
-    for req_file in ("LICENSE", "DATA_LICENSE.md", "THIRD_PARTY_NOTICES.md", "CONTRIBUTING.md", "SECURITY.md", "CODE_OF_CONDUCT.md", "CHANGELOG.md"):
+    for req_file in (
+        "LICENSE",
+        "DATA_LICENSE.md",
+        "THIRD_PARTY_NOTICES.md",
+        "CONTRIBUTING.md",
+        "SECURITY.md",
+        "CODE_OF_CONDUCT.md",
+        "CHANGELOG.md",
+        ".github/workflows/release.yml",
+    ):
         assert (REPO_ROOT / req_file).is_file(), f"Missing required OSS file {req_file}"
+
+    rel_wf = (REPO_ROOT / ".github/workflows/release.yml").read_text(encoding="utf-8")
+    assert "pypa/gh-action-pypi-publish@release/v1" in rel_wf
+    assert "softprops/action-gh-release@v2" in rel_wf
 
     data_lic = (REPO_ROOT / "DATA_LICENSE.md").read_text(encoding="utf-8")
     notices = (REPO_ROOT / "THIRD_PARTY_NOTICES.md").read_text(encoding="utf-8")

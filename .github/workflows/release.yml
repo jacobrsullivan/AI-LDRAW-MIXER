@@ -1,0 +1,134 @@
+name: Release & Publish (GitHub Release + PyPI)
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      publish_to_pypi:
+        description: "Publish built wheel & sdist to PyPI via OIDC Trusted Publishing"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-verify:
+    name: Build, Verify Torch-Free Wheelhouse Closure & Hash Artifacts
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OMP_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      MIXER_DISABLE_MLX: "1"
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Node.js 22 & verify packaged Studio UI parity
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Run Frontend Vitest & Vite Build
+        working-directory: frontend
+        run: |
+          npm ci
+          npm test
+          npm run build
+
+      - name: Install uv & Python 3.12
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+
+      - name: Sync dev dependencies & verify tag matches pyproject.toml
+        run: |
+          uv sync --extra dev
+          python3 - <<'PY'
+          import os, pathlib, tomllib
+          ver = tomllib.loads(pathlib.Path("pyproject.toml").read_text())["project"]["version"]
+          ref = os.environ.get("GITHUB_REF", "")
+          if ref.startswith("refs/tags/v"):
+              tag_ver = ref.removeprefix("refs/tags/v")
+              assert tag_ver == ver, f"Git tag version {tag_ver!r} != pyproject.toml version {ver!r}"
+          print(f"Verified package version: {ver}")
+          PY
+
+      - name: Build Standard PyPI Wheel, Source Tarball & Attribution-Only (0 CC-BY-SA) Wheel
+        run: |
+          mkdir -p dist-pypi dist-github tmp-attr
+          uv build --wheel --sdist --out-dir dist-pypi
+          uv run python scripts/build_attribution_only_wheel.py --out-dir tmp-attr
+          cp dist-pypi/* dist-github/
+          for f in tmp-attr/ai_ldraw_mixer-*.whl; do
+            base="$(basename "$f")"
+            ver_part="${base#ai_ldraw_mixer-}"
+            ver="${ver_part%%-*}"
+            cp "$f" "dist-github/ai_ldraw_mixer-${ver}-0attribution_only-py3-none-any.whl"
+          done
+          (cd dist-github && sha256sum ai_ldraw_mixer-* > SHA256SUMS.txt && cat SHA256SUMS.txt)
+
+      - name: Verify Isolated Torch-Free Wheelhouse Dependency Closure
+        run: |
+          uv run python scripts/verify_wheel_closure.py --wheelhouse /tmp/release-wheelhouse --build-wheelhouse
+
+      - name: Upload PyPI Distribution Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: pypi-dists
+          path: dist-pypi/*
+          if-no-files-found: error
+
+      - name: Upload GitHub Release Distribution Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: github-release-dists
+          path: dist-github/*
+          if-no-files-found: error
+
+  github-release:
+    name: Publish GitHub Release Assets
+    needs: build-and-verify
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download GitHub Release Artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: github-release-dists
+          path: dist-github
+
+      - name: Create or Update GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist-github/*
+          generate_release_notes: true
+
+  pypi-publish:
+    name: Publish to PyPI (OIDC Trusted Publishing)
+    needs: build-and-verify
+    if: startsWith(github.ref, 'refs/tags/v') || inputs.publish_to_pypi == true
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/p/ai-ldraw-mixer
+    permissions:
+      id-token: write
+    steps:
+      - name: Download PyPI Distribution Artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: pypi-dists
+          path: dist
+
+      - name: Publish distribution to PyPI
+        uses: pypa/gh-action-pypi-publish@release/v1

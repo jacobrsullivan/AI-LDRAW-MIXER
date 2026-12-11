@@ -39,35 +39,40 @@ Every major folder includes an `INDEX.md` explaining its contents, architecture,
 
 ## Quick Start
 
-### 1. Install
+### Prerequisites
 
-Requires **Python 3.11+** (and **Node.js 20+** only if rebuilding `frontend/`—the prebuilt Studio UI is already bundled in `src/mixer_studio_server/static_ui/`).
+- **Python 3.11+** (or **[`uv`](https://docs.astral.sh/uv/)**, which manages Python automatically)
+- **Modern web browser** (Chrome, Firefox, Safari, Edge with WebGL 2.0)
+- *(No Node.js or Git required to run — the compiled 3D Studio UI is bundled directly inside the package, and the ~478 MB official LDraw parts library is downloaded automatically on first launch.)*
 
-```bash
-# Core studio + CLI + test tools
-uv sync --extra dev --extra e2e
+### Option 1: One-Command Launch (Recommended)
 
-# Optional: Apple Silicon MLX local VLM + permissive vision weights (BiRefNet + Depth-Anything-V2)
-uv sync --extra dev --extra e2e --extra mlx --extra vision-permissive
-```
-
-*(Or with standard `pip`: `python3 -m venv .venv && .venv/bin/pip install -e ".[dev]"`.)*
-
-### 2. Bootstrap Official LDraw Parts & Launch the Interactive 3D Studio
+The easiest way to run the 3D Studio — analogous to `npx ldraw-core-viewer`:
 
 ```bash
-# One-time opt-in download of official LDraw complete.zip (CC-BY-4.0) into MIXER_DATA_DIR/ldraw/official
-# (or export LDRAW_DIR=/path/to/existing/ldraw if you already have LDraw installed)
-.venv/bin/ai-ldraw-mixer bootstrap-ldraw
+# Run directly with uvx (downloads Studio, installs LDraw parts on first run, and opens your browser)
+uvx ai-ldraw-mixer
 
-.venv/bin/ai-ldraw-mixer serve --host 127.0.0.1 --port 8765
+# Or install globally / into a Python environment
+pip install ai-ldraw-mixer
+ai-ldraw-mixer
 ```
 
-Open **`http://127.0.0.1:8765`** in your browser to build from prompts or photos, upload brick inventories, scrub `0 STEP` instructions, drag pieces with live port-snapping, and export `.mpd` or BrickLink Wanted XML files.
+*(Running directly from a pinned GitHub Release tag before/without PyPI also works in one command: `uvx --from git+https://github.com/jacobrsullivan/AI-LDRAW-MIXER@v0.8.1 ai-ldraw-mixer`.)*
 
-*(Air-gapped note: core `build`, `edit`, `verify`, and the `"Raw .mpd"` drawer's built-in `.mpd` text editor operate completely offline; the optional secondary Monaco syntax-highlighting pane inside `"Raw .mpd"` loads Monaco assets from jsDelivr when internet connectivity is available. To expose the Studio on a trusted local network, pass `--allow-lan --auth-token <secret>` or set `MIXER_STUDIO_TOKEN`.)*
+#### Studio Launcher Options
 
-### 3. Command-Line Workflow (`build` -> `edit` -> `verify`)
+```bash
+ai-ldraw-mixer --help                      # Show Studio options & CLI subcommands
+ai-ldraw-mixer --version                   # Print package version
+ai-ldraw-mixer --port 8080                 # Run Studio on a custom port
+ai-ldraw-mixer --no-open                   # Don't auto-open browser
+ai-ldraw-mixer --ldraw /path/to/ldraw      # Use an existing local LDraw parts folder
+```
+
+*(Air-gapped & LAN notes: pass `--no-bootstrap-ldraw` in offline environments without a pre-installed LDraw library; core `build`, `edit`, `verify`, and the `"Raw .mpd"` drawer's built-in `.mpd` text editor operate completely offline, while the secondary Monaco syntax pane loads Monaco assets from jsDelivr when online. To expose Studio on a trusted local network, pass `--allow-lan --auth-token <secret>` or set `MIXER_STUDIO_TOKEN`.)*
+
+### Option 2: Command-Line Synthesis & Verification (`build` -> `edit` -> `verify`)
 
 ```bash
 # Build a certified model strictly within the 790-piece LEGO Classic 10698-1 inventory
@@ -89,14 +94,19 @@ Open **`http://127.0.0.1:8765`** in your browser to build from prompts or photos
 .venv/bin/ai-ldraw-mixer verify /tmp/castle_edited.mpd
 ```
 
-### 4. Optional Local Model Cache Setup
+### Option 3: Optional Local AI Model Cache & Contributor Setup
 
 ```bash
 # Inspect pinned snapshot revision & config.json SHA-256 status
-.venv/bin/ai-ldraw-mixer models status
+ai-ldraw-mixer models status
 
 # Preview eligible permissive downloads (--dry-run default), or pass --download to fetch into <data_dir>/models/hub
-.venv/bin/ai-ldraw-mixer models setup --policy STRICT_PERMISSIVE_DEFAULT --download
+ai-ldraw-mixer models setup --policy STRICT_PERMISSIVE_DEFAULT --download
+
+# Local source checkout for development & full test suite (Node.js 22+ only needed when modifying frontend/)
+git clone https://github.com/jacobrsullivan/AI-LDRAW-MIXER.git
+cd AI-LDRAW-MIXER
+uv sync --extra dev --extra e2e
 ```
 
 ---
