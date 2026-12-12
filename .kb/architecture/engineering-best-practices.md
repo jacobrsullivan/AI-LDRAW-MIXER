@@ -3,8 +3,8 @@ title: Engineering best practices
 type: architecture
 status: current
 created: 2026-11-21
-last-verified: 2026-12-11
-verified-against: v0.8.1 (a4c1442)
+last-verified: 2026-12-12
+verified-against: v0.8.1 (87e021a)
 ---
 
 # Engineering best practices
@@ -22,11 +22,11 @@ Repo-specific engineering rules enforced by CI (`.github/workflows/ci.yml`), aut
 
 Full test map and commands live in [tests/INDEX.md](../../tests/INDEX.md):
 
-- **Full backend, server, remediation & Playwright WebGL Chromium E2E suite:** `OMP_NUM_THREADS=1 .venv/bin/pytest tests/ -q` (`173` tests passing across `tests/architect` [`64`], `tests/server` [`8`], `tests/e2e` [`10`], `tests/e2e_studio` [`2`], and `tests/remediation` [`89`]).
-- **Sandboxed / Metal-disabled verification:** `MIXER_DISABLE_MLX=1 OMP_NUM_THREADS=1 .venv/bin/pytest tests/ -q` (`172 passed, 1 skipped`; `is_mlx_metal_usable()` probes MLX in an isolated child process and respects `MIXER_DISABLE_MLX=1` so Metal-restricted sandboxes and Linux CI never hit native `SIGABRT`).
+- **Full backend, server, remediation & Playwright WebGL Chromium E2E suite:** `OMP_NUM_THREADS=1 .venv/bin/pytest tests/ -q` (`176` tests passing across `tests/architect` [`64`], `tests/server` [`8`], `tests/e2e` [`10`], `tests/e2e_studio` [`2`], and `tests/remediation` [`92`]).
+- **Sandboxed / Metal-disabled verification:** `MIXER_DISABLE_MLX=1 OMP_NUM_THREADS=1 .venv/bin/pytest tests/ -q` (`175 passed, 1 skipped`; `is_mlx_metal_usable()` probes MLX in an isolated child process and respects `MIXER_DISABLE_MLX=1` so Metal-restricted sandboxes and Linux CI never hit native `SIGABRT`).
 - **UAT v2 Traceability, `10×` Commissioning & Offline Verifier (`UAT/`):** All UAT journeys in `UAT/uat_harness/` use `AssertionRecorder` (`0` Python `ast.Assert` statements so `python -O` never strips checks), preallocate `planned_ledger.json` from `UAT/catalogue/scenarios.v1.json`, set both `AI_LDRAW_MIXER_DATA_DIR` and `MIXER_DATA_DIR`, pass `10×` critical race commissioning across all `5` race scenarios × `2` browser engines (`100 / 100` in `UAT/scripts/run_race_commissioning.py` + `6 / 6` seeded bad-oracle faults), and pass `.venv/bin/python -O UAT/scripts/verify_evidence.py --run-dir <pack> --import-legacy-corpus`. Keep retained historical archives under `UAT/evidence/` and prior `UAT/reports/` read-only.
 - **Frontend unit, 4-clock viewport load tracker, framing, post-open `/sync`, document epoch, strict MPD & WebGL disposal lifecycle:** `npm --prefix frontend test` (`50` Vitest tests across `16` files, required to pass with `0` `act(...)` or `ECONNREFUSED` warnings).
-- **Module LOC Ceilings & AST Import-Direction Gate (`Gate Y5` & `Phase R4`):** `test_y5_kernel_contract_and_restart_recovery.py` enforces `portfolio_search.py <= 950`, `final_artifact_gate.py <= 950` (`769`), `useStudioStore.ts <= 800` (`748`, `<= 750` sub-target), and `GenerativeArchitectPanel.tsx <= 650` (`506`, `<= 535` sub-target) LOC, plus `ast.parse` boundaries ensuring independent verifiers (`final_artifact_gate.py`, `imported_edit_verifier.py`, `ldraw_datum_guard.py`) never import `planner.*`, `dsl.llm_synthesizer`, `workflows.*`, or `kernel_adapter`, and first-party modules outside `kernel_adapter.py`, `scene_reconstructor.py`, `final_artifact_gate.py`, and `imported_edit_verifier.py` never import `topo_brick.kernel.*` or `topo_brick.evaluation.*` directly.
+- **Module LOC Ceilings & AST Import-Direction Gate (`Gate Y5` & `Phase R4`):** `test_y5_kernel_contract_and_restart_recovery.py` enforces `portfolio_search.py <= 950`, `final_artifact_gate.py <= 950` (`800`), `useStudioStore.ts <= 800` (`748`, `<= 750` sub-target), and `GenerativeArchitectPanel.tsx <= 650` (`506`, `<= 535` sub-target) LOC, plus `ast.parse` boundaries ensuring independent verifiers (`final_artifact_gate.py`, `imported_edit_verifier.py`, `ldraw_datum_guard.py`) never import `planner.*`, `dsl.llm_synthesizer`, `workflows.*`, or `kernel_adapter`, and first-party modules outside `kernel_adapter.py`, `scene_reconstructor.py`, `final_artifact_gate.py`, and `imported_edit_verifier.py` never import `topo_brick.kernel.*` or `topo_brick.evaluation.*` directly.
 - **Isolated Wheelhouse Closure & Automated Release Publishing (`Gate W5` & `release.yml`):** `.venv/bin/python scripts/verify_wheel_closure.py` verifies both the standard `torch`-free wheel (`38`-wheel closure) and the `0 CC-BY-SA` PEP 427 attribution-only wheel (`scripts/build_attribution_only_wheel.py`, build tag `0attribution_only`) inside clean `system_site_packages=False` virtualenvs (`COMPLETE_V3_1_BUNDLE`). Pushing a `v*` tag triggers `.github/workflows/release.yml` to build and verify all distributions, attach all 4 artifacts + `SHA256SUMS.txt` to GitHub Releases, and publish to PyPI via OIDC Trusted Publishing (`environment: pypi`).
 - **Critical Test Path Depth Rule:** Test files under `tests/e2e/`, `tests/e2e_studio/`, and `tests/remediation/` resolve `repo_root` via `Path(__file__).resolve().parents[2]`. Keep test modules at depth `tests/<category>/test_*.py`.
 - **Single-Threaded BLAS in Workers & Benchmarks:** Always run benchmarks and multiprocessing tests with `OMP_NUM_THREADS=1` (`MKL_NUM_THREADS=1`, `OPENBLAS_NUM_THREADS=1`).
@@ -48,5 +48,5 @@ Full test map and commands live in [tests/INDEX.md](../../tests/INDEX.md):
 
 1. Run `.venv/bin/python scripts/sync_upstream_topo_brick.py --check` and `.venv/bin/ruff check src tests benchmarks scripts UAT` (`0` errors).
 2. If `frontend/` changed: run `npm --prefix frontend run build && npm --prefix frontend test` (auto-syncs `src/mixer_studio_server/static_ui/`), plus `.venv/bin/python scripts/verify_wheel_closure.py`.
-3. Run both `OMP_NUM_THREADS=1 .venv/bin/pytest tests/ -q` (`173 passed`) and `MIXER_DISABLE_MLX=1 OMP_NUM_THREADS=1 .venv/bin/pytest tests/ -q` (`172 passed, 1 skipped`), and clean any temporary `build/` or `dist*/` artifacts.
+3. Run both `OMP_NUM_THREADS=1 .venv/bin/pytest tests/ -q` (`176 passed`) and `MIXER_DISABLE_MLX=1 OMP_NUM_THREADS=1 .venv/bin/pytest tests/ -q` (`175 passed, 1 skipped`), and clean any temporary `build/` or `dist*/` artifacts.
 4. Update matching `.kb/` docs (`last-verified` + `verified-against`), `README.md`, and folder `INDEX.md` files (`test_v4` verifies CLI commands, relative Markdown links, and `.kb/INDEX.md` registration automatically).

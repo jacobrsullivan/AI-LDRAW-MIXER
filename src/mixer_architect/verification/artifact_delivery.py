@@ -1125,6 +1125,7 @@ def verify_persisted_artifact_bundle(
         inventory_input_snapshot=b_obj.inventory_input_snapshot,
         constraint_context=eff_ctx,
         allow_legacy_v2=(ver_level == VerificationLevel.LEGACY_V2_BUNDLE),
+        allow_legacy_multi_component=not isinstance(b_obj, PersistedArtifactBundleV3_1),
     )
 
     if isinstance(b_obj, PersistedArtifactBundleV3_1):

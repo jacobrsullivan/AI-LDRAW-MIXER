@@ -1074,7 +1074,7 @@ def macro_biplane_aircraft(
                         span_x_studs=14,
                         span_y_studs=14,
                         children=(
-                            SolidBoxOp(id="wheel_strut", x0_studs=4, y0_studs=1, nx_studs=1, ny_studs=2, z0_plates=0, height_plates=3, target_srgb=DARK_STONE),
+                            SolidBoxOp(id="wheel_strut", x0_studs=3, y0_studs=2, nx_studs=2, ny_studs=3, z0_plates=0, height_plates=3, target_srgb=DARK_STONE),
                         ),
                     ),
                     # Red fuselage, tapered nose cowling, propeller hub & recessed cockpit coaming
@@ -1184,13 +1184,13 @@ def macro_sailplane_glider(
                         span_x_studs=24,
                         span_y_studs=16,
                         children=(
-                            SolidBoxOp(id="wing_support_pad", x0_studs=4, y0_studs=5, nx_studs=2, ny_studs=3, z0_plates=0, height_plates=5, target_srgb=DARK_STONE),
-                            SolidBoxOp(id="glider_wing", x0_studs=0, y0_studs=5, nx_studs=11, ny_studs=3, z0_plates=5, height_plates=2, target_srgb=body_rgb),
+                            SolidBoxOp(id="wing_support_pad", x0_studs=3, y0_studs=5, nx_studs=4, ny_studs=3, z0_plates=0, height_plates=4, target_srgb=DARK_STONE),
+                            SolidBoxOp(id="glider_wing", x0_studs=0, y0_studs=5, nx_studs=11, ny_studs=3, z0_plates=4, height_plates=3, target_srgb=body_rgb),
                             SolidBoxOp(id="glider_winglet", x0_studs=0, y0_studs=5, nx_studs=1, ny_studs=3, z0_plates=7, height_plates=3, target_srgb=accent_rgb),
                         ),
                     ),
-                    SolidBoxOp(id="t_tail_fin", x0_studs=11, y0_studs=13, nx_studs=2, ny_studs=3, z0_plates=7, height_plates=5, target_srgb=accent_rgb),
-                    SolidBoxOp(id="t_tail_plane", x0_studs=9, y0_studs=13, nx_studs=6, ny_studs=3, z0_plates=12, height_plates=2, target_srgb=body_rgb),
+                    SolidBoxOp(id="t_tail_fin", x0_studs=11, y0_studs=13, nx_studs=2, ny_studs=3, z0_plates=7, height_plates=4, target_srgb=accent_rgb),
+                    SolidBoxOp(id="t_tail_plane", x0_studs=8, y0_studs=13, nx_studs=8, ny_studs=3, z0_plates=11, height_plates=3, target_srgb=body_rgb),
                 ),
                 target_srgb=body_rgb,
                 semantic_role="VEHICLE_AIRCRAFT",
@@ -1227,7 +1227,7 @@ def macro_delta_jet_aircraft(
                         span_x_studs=18,
                         span_y_studs=18,
                         children=(
-                            SolidBoxOp(id="intake_pylon", x0_studs=4, y0_studs=7, nx_studs=2, ny_studs=5, z0_plates=0, height_plates=4, target_srgb=DARK_STONE),
+                            SolidBoxOp(id="intake_pylon", x0_studs=4, y0_studs=7, nx_studs=2, ny_studs=4, z0_plates=0, height_plates=4, target_srgb=DARK_STONE),
                             SolidBoxOp(id="delta_inboard", x0_studs=3, y0_studs=6, nx_studs=5, ny_studs=7, z0_plates=4, height_plates=2, target_srgb=body_rgb),
                             SolidBoxOp(id="delta_outboard", x0_studs=0, y0_studs=9, nx_studs=4, ny_studs=4, z0_plates=4, height_plates=2, target_srgb=accent_rgb),
                         ),
@@ -1257,8 +1257,9 @@ def macro_medieval_cog_ship(
                 origin_ldu=(0, 0, 0),
                 is_pre_hollowed=False,
                 primitives=(
-                    SolidBoxOp(id="keel", x0_studs=0, y0_studs=2, nx_studs=8, ny_studs=12, z0_plates=0, height_plates=6, target_srgb=hull_rgb),
-                    WedgeSlopeOp(id="bow_prow", x0_studs=0, y0_studs=0, nx_studs=8, ny_studs=3, z0_plates=0, height_plates=6, slope_dir="+Y", target_srgb=hull_rgb),
+                    SolidBoxOp(id="keel_foot", x0_studs=0, y0_studs=1, nx_studs=8, ny_studs=13, z0_plates=0, height_plates=3, target_srgb=hull_rgb),
+                    SolidBoxOp(id="keel", x0_studs=0, y0_studs=2, nx_studs=8, ny_studs=12, z0_plates=3, height_plates=3, target_srgb=hull_rgb),
+                    WedgeSlopeOp(id="bow_prow", x0_studs=0, y0_studs=0, nx_studs=8, ny_studs=3, z0_plates=3, height_plates=3, slope_dir="+Y", target_srgb=hull_rgb),
                     HollowRectWallOp(id="sterncastle", x0_studs=0, y0_studs=9, nx_studs=8, ny_studs=5, z0_plates=6, height_plates=9, wall_studs=1, target_srgb=hull_rgb),
                 ),
                 landmarks=(
@@ -1310,11 +1311,12 @@ def macro_mars_explorer_rover(
                         span_x_studs=10,
                         span_y_studs=12,
                         children=(
-                            SolidBoxOp(id="bogie", x0_studs=0, y0_studs=0, nx_studs=3, ny_studs=4, z0_plates=0, height_plates=6, target_srgb=wheel_rgb),
+                            SolidBoxOp(id="bogie", x0_studs=0, y0_studs=0, nx_studs=3, ny_studs=4, z0_plates=0, height_plates=3, target_srgb=wheel_rgb),
                         ),
                     ),
-                    SolidBoxOp(id="deck", x0_studs=1, y0_studs=1, nx_studs=8, ny_studs=10, z0_plates=3, height_plates=6, target_srgb=body_rgb),
-                    WedgeSlopeOp(id="front_glacis", x0_studs=2, y0_studs=0, nx_studs=6, ny_studs=2, z0_plates=3, height_plates=6, slope_dir="+Y", target_srgb=body_rgb),
+                    SolidBoxOp(id="bogie_bridge", x0_studs=0, y0_studs=0, nx_studs=10, ny_studs=12, z0_plates=3, height_plates=3, target_srgb=body_rgb),
+                    SolidBoxOp(id="deck", x0_studs=1, y0_studs=1, nx_studs=8, ny_studs=10, z0_plates=6, height_plates=3, target_srgb=body_rgb),
+                    WedgeSlopeOp(id="front_glacis", x0_studs=2, y0_studs=0, nx_studs=6, ny_studs=2, z0_plates=6, height_plates=3, slope_dir="+Y", target_srgb=body_rgb),
                     SolidBoxOp(id="sensor_mast", x0_studs=4, y0_studs=2, nx_studs=2, ny_studs=2, z0_plates=9, height_plates=9, target_srgb=STONE_GREY),
                 ),
                 landmarks=(
@@ -1344,12 +1346,25 @@ def macro_locomotive_train_engine(
                 origin_ldu=(0, 0, 0),
                 is_pre_hollowed=False,
                 primitives=(
-                    SolidBoxOp(id="frame_bed", x0_studs=0, y0_studs=2, nx_studs=6, ny_studs=12, z0_plates=0, height_plates=6, target_srgb=DARK_STONE),
-                    WedgeSlopeOp(id="cowcatcher", x0_studs=0, y0_studs=0, nx_studs=6, ny_studs=3, z0_plates=0, height_plates=6, slope_dir="+Y", target_srgb=ROOF_RED),
+                    SolidBoxOp(id="frame_foot", x0_studs=0, y0_studs=0, nx_studs=6, ny_studs=14, z0_plates=0, height_plates=3, target_srgb=DARK_STONE),
+                    SolidBoxOp(id="frame_bed", x0_studs=0, y0_studs=2, nx_studs=6, ny_studs=12, z0_plates=3, height_plates=3, target_srgb=DARK_STONE),
+                    WedgeSlopeOp(id="cowcatcher", x0_studs=0, y0_studs=0, nx_studs=6, ny_studs=3, z0_plates=3, height_plates=3, slope_dir="+Y", target_srgb=ROOF_RED),
                     CylindricalShellOp(id="boiler", x0_studs=1, y0_studs=2, z0_plates=6, diameter_studs=4, length_studs=7, axis="Y", wall_studs=0, target_srgb=boiler_rgb),
                     HollowRectWallOp(id="engineer_cab", x0_studs=0, y0_studs=9, nx_studs=6, ny_studs=5, z0_plates=6, height_plates=12, wall_studs=1, target_srgb=cab_rgb),
                     SolidBoxOp(id="cab_roof", x0_studs=0, y0_studs=9, nx_studs=6, ny_studs=5, z0_plates=18, height_plates=3, target_srgb=DARK_STONE),
                     SolidBoxOp(id="smokestack_base", x0_studs=2, y0_studs=3, nx_studs=2, ny_studs=2, z0_plates=14, height_plates=6, target_srgb=boiler_rgb),
+                ),
+                cutouts=(
+                    RectOpeningCutout(
+                        id="cab_rear_entry",
+                        x0_studs=2,
+                        y0_studs=13,
+                        nx_studs=2,
+                        ny_studs=1,
+                        z0_plates=6,
+                        height_plates=9,
+                        passage_axis="Y",
+                    ),
                 ),
                 landmarks=(
                     LandmarkAST(id="funnel_cone", role="FINIAL_SPIRE_CONE", anchor_to="smokestack_base.apex_top"),
