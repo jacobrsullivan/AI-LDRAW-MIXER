@@ -382,8 +382,13 @@ def preflight_browser_engines(
         try:
             launch_kwargs: Dict[str, Any] = {"headless": headless}
             if key == "firefox":
-                # Disable Firefox's rapid-chooser popup suppression during back-to-back file-open journeys
-                launch_kwargs["firefox_user_prefs"] = {"dom.disable_open_during_load": False}
+                # Disable rapid-chooser popup suppression and enable software WebGL for GPU-less Linux CI runners
+                launch_kwargs["firefox_user_prefs"] = {
+                    "dom.disable_open_during_load": False,
+                    "webgl.force-enabled": True,
+                    "webgl.disabled": False,
+                    "gfx.webrender.software": True,
+                }
             launched[key] = launcher.launch(**launch_kwargs)
         except Exception as exc:
             blocked[key] = f"Failed to launch browser engine {b_name!r}: {exc}"

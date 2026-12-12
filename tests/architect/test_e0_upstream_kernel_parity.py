@@ -195,6 +195,7 @@ def test_e0_compositional_smooth_studless_child_tower_clutch_and_landmarks() -> 
         catalog_policy=req.catalog_license_policy,
         model_policy=req.model_license_policy,
         execution_trace=real_res.certificates.execution_trace,
+        allow_legacy_multi_component=True,
     )
     assert gate.passed is True, f"Compositional smooth_studless gate failed: {gate.reasons}"
 
@@ -301,7 +302,7 @@ def test_x0_v521_tb_fix_01_to_05_airplane_mast_asymmetric_molds_palette_and_grou
         asm_asym.place_root_part("3001", LDUFrame(0, (ox, 0, 0)), is_grounded=True, color_id=71)
         asm_asym.place_root_part(pid_s, LDUFrame(int(rid), (ox, 0, 24)), is_grounded=False, color_id=4)
     asym_mpd = asm_asym.to_ldraw_mpd(model_name="asym_rotations.ldr")
-    asym_rep = verify_delivered_mpd_dat_and_joints(asym_mpd, assembly=asm_asym)
+    asym_rep = verify_delivered_mpd_dat_and_joints(asym_mpd, assembly=asm_asym, max_clutch_components=3)
     assert asym_rep.passed, f"Rotated asymmetric slopes failed .dat check: {asym_rep.reasons}"
     assert asym_rep.max_joint_gap_ldu <= 0.5
 

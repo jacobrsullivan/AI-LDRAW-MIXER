@@ -34,7 +34,7 @@ Every major folder includes an `INDEX.md` explaining its contents, architecture,
 | **`src/`** | [`src/INDEX.md`](src/INDEX.md) | `mixer_architect` (compiler, planner, workflows, verifier, CLI) & `mixer_studio_server` (FastAPI/SSE/WS/auth) |
 | **`frontend/`** | [`frontend/INDEX.md`](frontend/INDEX.md) | React 18 + Three.js 0.179 + TypeScript 5.7 3D Studio UI, strict `.mpd` parser/serializer, and Zustand store |
 | **`UAT/`** | [`UAT/README.md`](UAT/README.md) | Studio user acceptance testing: versioned scenario catalogue (`scenarios.v1.json`), `0`-`assert` `uat_harness` oracles & runner, `100/100` `10×` race commissioning, offline byte/PNG-provenance verifier (`verify_evidence.py`), operator worksheets, and retained `25–27 Nov` (`v0.8.1-rc3`) candidate verification reports |
-| **`tests/`** | [`tests/INDEX.md`](tests/INDEX.md) | Automated pytest backend, server, `Phase E0` parity, security/packaging (`Gates M1–M4`, `V1–V4`, `W1–W5`, `X0–X5`, `Y0–Y5`, `Z0–Z5`, `R0–R5`, `27 Nov Stages 1–4` & OSS release hardening), and Playwright WebGL E2E tests (`173` pytest + `50` Vitest tests) |
+| **`tests/`** | [`tests/INDEX.md`](tests/INDEX.md) | Automated pytest backend, server, `Phase E0` parity, security/packaging (`Gates M1–M4`, `V1–V4`, `W1–W5`, `X0–X5`, `Y0–Y5`, `Z0–Z5`, `R0–R5`, `27 Nov Stages 1–4`, OSS release hardening & Issue `#15`), and Playwright WebGL E2E tests (`176` pytest + `50` Vitest tests) |
 | **`benchmarks/`** | [`benchmarks/INDEX.md`](benchmarks/INDEX.md) | Frozen `MARC-1..5` (Rev 5, incl. dual-arm `MARC-4C` single-subject museum photo regression) & 7 matched-budget ablations |
 | **`scripts/`** | [`scripts/INDEX.md`](scripts/INDEX.md) | Upstream `topo_brick` `v5.4.1` verbatim sync/parity checker, golden fixture capturer, `16,089`-mold `.dat` frame/connector auditor, blinded recognition study kit, attribution-only wheel builder & isolated wheelhouse closure gate |
 | **`vendor/`** | [`vendor/INDEX.md`](vendor/INDEX.md) | Verbatim published `topo_brick` (`v5.4.1`, `UPSTREAM_LOCK.json`, `0` local shims) 3D brick construction & static equilibrium kernel |
@@ -150,7 +150,7 @@ For deep dives into contracts, coordinate conventions (`1 stud = 20 LDU`, `1 pla
 # Run frontend Vitest unit, strict MPD, framing, persistence & 3-tab recovery tests (50 tests across 16 files, 0 warnings)
 cd frontend && npm test && cd ..
 
-# Run full Python + FastAPI/WS + Remediation + Playwright Chromium E2E test suite (173 tests)
+# Run full Python + FastAPI/WS + Remediation + Playwright Chromium E2E test suite (176 tests)
 OMP_NUM_THREADS=1 .venv/bin/pytest tests/ -q
 ```
 

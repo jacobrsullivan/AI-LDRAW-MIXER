@@ -47,7 +47,10 @@ from mixer_architect.verification.imported_edit_verifier import (
     verify_imported_edit_delta_and_replay,
     verify_static_certificate_independently,
 )
-from mixer_architect.verification.ldraw_datum_guard import verify_delivered_mpd_dat_and_joints
+from mixer_architect.verification.ldraw_datum_guard import (
+    compute_mechanical_clutch_components,
+    verify_delivered_mpd_dat_and_joints,
+)
 
 __all__ = [
     "CANONICAL_JOINT_ASSUMPTIONS_OPTIONAL",
@@ -144,6 +147,7 @@ def verify_and_seal_final_artifact(
     inventory_input_snapshot: Optional[InventoryInputSnapshot] = None,
     constraint_context: Optional[VerifiedConstraintContext] = None,
     allow_legacy_v2: bool = False,
+    allow_legacy_multi_component: bool = False,
 ) -> FinalArtifactGateOutcome:
     """Run the complete post-export Final Artifact Gate (`N01`–`N03`)."""
     import topo_brick as tb
@@ -240,6 +244,29 @@ def verify_and_seal_final_artifact(
                 )
         except Exception as exc:
             reasons.append(f"IMPORTED_BASE_INVALID_GEOMETRY: {exc}")
+
+    eff_legacy_multi = bool(allow_legacy_v2 or allow_legacy_multi_component)
+    if required_profile == CertificationProfile.CERT_IMPORTED_EDIT_STATIC and before_rec is not None:
+        before_clutch_cnt, _ = compute_mechanical_clutch_components(before_rec.assembly)
+        max_allowed_clutch = max(1, before_clutch_cnt)
+    else:
+        max_allowed_clutch = 1
+
+    if not eff_legacy_multi and len(mpd_leaves) > 0:
+        strict_clutch_cnt, strict_clutch_comps = compute_mechanical_clutch_components(strict_rec.assembly)
+        if strict_clutch_cnt > max_allowed_clutch:
+            clutch_sizes = [len(c) for c in strict_clutch_comps]
+            detached_pids = [
+                str(strict_rec.assembly.placed_parts[iid].part_id)
+                for comp_extra in strict_clutch_comps[max_allowed_clutch:]
+                for iid in comp_extra
+                if iid in strict_rec.assembly.placed_parts
+            ]
+            reasons.append(
+                f"DISCONNECTED_CLUTCH_COMPONENTS: exported .mpd splits into {strict_clutch_cnt} "
+                f"table-excluded mechanical clutch components (sizes={clutch_sizes}, "
+                f"detached_parts={detached_pids[:6]}); max allowed is {max_allowed_clutch}"
+            )
 
     eff_cert_usable: Dict[str, int] = dict(inventory_ledger_report.usable_under_policy)
     if not inventory_ledger_report.is_total_stock and before_mpd_usage:
@@ -661,6 +688,8 @@ def verify_and_seal_final_artifact(
         retained_instance_ids=(
             imported_edit_evidence.retained_instance_ids if imported_edit_evidence is not None else ()
         ),
+        enforce_single_clutch_component=False if eff_legacy_multi else None,
+        max_clutch_components=None if eff_legacy_multi else max_allowed_clutch,
     )
     if not dat_rep.passed:
         reasons.extend(dat_rep.reasons)
@@ -765,5 +794,7 @@ def verify_and_seal_final_artifact(
             "max_joint_gap_ldu": dat_rep.max_joint_gap_ldu,
             "floating_part_ids": list(dat_rep.floating_part_ids),
             "mismatched_part_ids": list(dat_rep.mismatched_part_ids),
+            "clutch_component_count": dat_rep.clutch_component_count,
+            "disconnected_clutch_part_ids": list(dat_rep.disconnected_clutch_part_ids),
         },
     )
