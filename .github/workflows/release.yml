@@ -27,10 +27,10 @@ jobs:
       MIXER_DISABLE_MLX: "1"
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Install Node.js 22 & verify packaged Studio UI parity
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: "22"
           cache: "npm"
@@ -44,7 +44,7 @@ jobs:
           npm run build
 
       - name: Install uv & Python 3.12
-        uses: astral-sh/setup-uv@v5
+        uses: astral-sh/setup-uv@v7
         with:
           python-version: "3.12"
 
@@ -80,14 +80,14 @@ jobs:
           uv run python scripts/verify_wheel_closure.py --wheelhouse /tmp/release-wheelhouse --build-wheelhouse
 
       - name: Upload PyPI Distribution Artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: pypi-dists
           path: dist-pypi/*
           if-no-files-found: error
 
       - name: Upload GitHub Release Distribution Artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: github-release-dists
           path: dist-github/*
@@ -102,13 +102,13 @@ jobs:
       contents: write
     steps:
       - name: Download GitHub Release Artifacts
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: github-release-dists
           path: dist-github
 
       - name: Create or Update GitHub Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           files: dist-github/*
           generate_release_notes: true
@@ -125,7 +125,7 @@ jobs:
       id-token: write
     steps:
       - name: Download PyPI Distribution Artifacts
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: pypi-dists
           path: dist

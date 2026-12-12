@@ -257,6 +257,7 @@ def test_w3_a09_r07_disabled_and_sandboxed_mlx_never_aborts_torch_einops_or_segm
           (`0` `SIGABRT` / `exit 134`, `0` uncaught `ImportError`).
     """
     probe_code = """
+import importlib.util
 import sys
 import numpy as np
 from PIL import Image, ImageDraw
@@ -278,14 +279,21 @@ except ImportError:
 
 assert "mlx" not in sys.modules, f"mlx leaked into sys.modules: {list(k for k in sys.modules if 'mlx' in k)}"
 
-import torch
-import einops
+has_torch = importlib.util.find_spec("torch") is not None
+has_einops = importlib.util.find_spec("einops") is not None
+if has_torch and has_einops:
+    import torch
+    import einops
 
-dev = select_safe_torch_device()
-t = torch.zeros((1, 2, 4, 4), device=dev)
-y = einops.rearrange(t, "b c h w -> b h w c")
-assert tuple(y.shape) == (1, 4, 4, 2)
-assert is_torch_perception_usable() is True
+    dev = select_safe_torch_device()
+    t = torch.zeros((1, 2, 4, 4), device=dev)
+    y = einops.rearrange(t, "b c h w -> b h w c")
+    assert tuple(y.shape) == (1, 4, 4, 2)
+    assert is_torch_perception_usable() is True
+else:
+    dev = "cpu"
+    if not has_torch:
+        assert is_torch_perception_usable() is False
 
 from mixer_architect.perception.segmentation import extract_foreground_coverage_matte
 

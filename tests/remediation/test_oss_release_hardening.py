@@ -301,7 +301,7 @@ def test_oss_pyproject_torch_free_core_governance_files_and_legal_links() -> Non
 
     rel_wf = (REPO_ROOT / ".github/workflows/release.yml").read_text(encoding="utf-8")
     assert "pypa/gh-action-pypi-publish@release/v1" in rel_wf
-    assert "softprops/action-gh-release@v2" in rel_wf
+    assert "softprops/action-gh-release@v" in rel_wf
 
     data_lic = (REPO_ROOT / "DATA_LICENSE.md").read_text(encoding="utf-8")
     notices = (REPO_ROOT / "THIRD_PARTY_NOTICES.md").read_text(encoding="utf-8")

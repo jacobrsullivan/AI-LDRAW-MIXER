@@ -9,7 +9,7 @@ on:
 jobs:
   lint-frontend-and-backend:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     env:
       OMP_NUM_THREADS: "1"
       MKL_NUM_THREADS: "1"
@@ -17,10 +17,10 @@ jobs:
       MIXER_DISABLE_MLX: "1"
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Install Node.js 22
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: "22"
           cache: "npm"
@@ -34,21 +34,21 @@ jobs:
           npm run build
 
       - name: Install uv & Python 3.12
-        uses: astral-sh/setup-uv@v5
+        uses: astral-sh/setup-uv@v7
         with:
           python-version: "3.12"
 
-      - name: Sync Python dependencies & Playwright Chromium
+      - name: Sync Python dependencies & Playwright Browsers
         run: |
           uv sync --extra dev --extra e2e
-          uv run playwright install --with-deps chromium
+          uv run playwright install --with-deps chromium firefox
 
       - name: Ruff Lint Check
-        run: uv run ruff check src tests benchmarks scripts
+        run: uv run ruff check src tests benchmarks scripts UAT
 
       - name: Cache Official LDraw Parts Library (CC-BY-4.0)
         id: cache-ldraw
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: /tmp/ldraw
           key: ldraw-official-library-2610-v1
