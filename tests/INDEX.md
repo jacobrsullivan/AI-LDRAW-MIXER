@@ -9,13 +9,13 @@ This directory contains the Python backend, FastAPI/WebSocket server, security/p
 Run from the repository root:
 
 ```bash
-# Run the complete 173-test Python + Server + Remediation + Playwright E2E suite
+# Run the complete 176-test Python + Server + Remediation + Playwright E2E suite
 OMP_NUM_THREADS=1 .venv/bin/pytest tests/ -q
 
-# Run in sandboxed / CPU-only mode (explicitly disabling Apple Metal MLX initialization; 172 passed, 1 skipped)
+# Run in sandboxed / CPU-only mode (explicitly disabling Apple Metal MLX initialization; 175 passed, 1 skipped)
 MIXER_DISABLE_MLX=1 OMP_NUM_THREADS=1 .venv/bin/pytest tests/ -q
 
-# Fast backend & remediation tests only (161 tests)
+# Fast backend & remediation tests only (164 tests)
 OMP_NUM_THREADS=1 .venv/bin/pytest tests/architect tests/server tests/remediation -q
 
 # Run frontend TypeScript / React / strict MPD / Viewport lifecycle tests (50 Vitest tests across 16 files, 0 warnings)
@@ -37,7 +37,7 @@ tests/
 ├── e2e/                               # Full-stack Playwright Studio framing, bundle, restart & UAT sign-off gates (10 tests)
 ├── e2e_studio/                        # Headless Chromium Extended-1..3 & interactive gizmo/CoW journeys (2 tests)
 ├── fixtures/                          # Frozen v0.6.0, v3.0 bundle, v5.2.1 & v5.4.1 kernel contract golden fixtures
-└── remediation/                       # v0.4.0 (M), v0.5.0 (V), v0.6.0 (W), v0.8.0 (Y), v0.8.1 (Z/R/UAT27) & OSS release gates (89 tests)
+└── remediation/                       # v0.4.0 (M), v0.5.0 (V), v0.6.0 (W), v0.8.0 (Y), v0.8.1 (Z/R/UAT27), OSS & Issue #15 gates (92 tests)
 ```
 
 ---
@@ -89,7 +89,7 @@ tests/
 
 ---
 
-## 4. `v0.4.0`–`v0.8.1` Audit, UAT & OSS Release Remediation Gates (`tests/remediation/` — 89 tests)
+## 4. `v0.4.0`–`v0.8.1` Audit, UAT & OSS Release Remediation Gates (`tests/remediation/` — 92 tests)
 
 | File | Milestone / Gate | What It Verifies |
 | :--- | :---: | :--- |
@@ -115,6 +115,7 @@ tests/
 | [`remediation/test_uat27_stage2_isolation_and_oracles.py`](remediation/test_uat27_stage2_isolation_and_oracles.py) | `27 Nov Stage 2` | `/api/health` candidate/UI/kernel digests, `IsolatedStudioService` dual `AI_LDRAW_MIXER_DATA_DIR` + `MIXER_DATA_DIR` isolation, mixed-origin guard, mid-write `INCOMPLETE` + missing-engine `BLOCKED` + independent `PASS` fault survival & linked reruns, and all `6` paired known-good / known-bad oracles under normal and `python -O` execution. |
 | [`remediation/test_uat27_stage3_and_stage4_gates.py`](remediation/test_uat27_stage3_and_stage4_gates.py) | `27 Nov Stages 3–4` | Zero `ast.Assert` nodes across `UAT/uat_harness/`, operator worksheets, `10×` Chromium+Firefox critical race commissioning (`6/6` seeded faults), `80`-cell candidate dual-report evidence packs (`60 PASS`, `16 PENDING_REVIEW`, `4 NOT_RUN`), blinded study rehearsal (`UNMEASURED`), and clean-directory second-reviewer re-verification. |
 | [`remediation/test_oss_release_hardening.py`](remediation/test_oss_release_hardening.py) | `OSS v0.8.1` | Streamed `.mixer.zip` decompression byte/member/symlink bomb guards, `POST /api/auth/session` per-IP failed-login throttling (`HTTP 429`) & `X-Forwarded-Proto: https` `Secure` cookies, `/ldraw/*` post-symlink containment, `torch`-free `scene_reconstructor` + Windows `resource` fallback, 1-command Studio launcher `LDRAW-CORE-VIEWER` parity (`--version`, auto-LDraw bootstrap, `--port`, `--no-open`, `--ldraw`, headless `serve`), and `.github/workflows/release.yml` GitHub Release + PyPI OIDC checks. |
+| [`remediation/test_issue15_single_component_clutch.py`](remediation/test_issue15_single_component_clutch.py) | `Issue #15` | Table-excluded single-component mechanical brick clutch connectivity (`compute_mechanical_clutch_components`, `N + 1` flush lateral `z = 0` detached brick fail-closed rejection with and without `LDRAW_DIR`, `Route A` + `Route B` + finite-kit castle seam stitching & orphan pillar pruning, and `CERT_IMPORTED_EDIT_STATIC` component monotonicity). |
 
 ---
 

@@ -845,6 +845,17 @@ def realize_conditioned_material_field(
             stage_timings_ms=timings,
         )
 
+    from mixer_architect.planner.clutch_stitcher import reconcile_single_clutch_component
+
+    real_res, _ = reconcile_single_clutch_component(
+        real_res=real_res,
+        kernel=kernel,
+        adapter=adapter,
+        eff_foundation=req.foundation_policy,
+        cand_ledger=ledger,
+        forbidden_tb=forbidden_tb,
+    )
+
     if col_spec is not None:
         from mixer_architect.perception.chromatic_refiner import (
             refine_finite_colored_allocation_with_crosswalk,
@@ -982,8 +993,21 @@ def realize_conditioned_material_field(
         if rep_res is not None:
             from dataclasses import replace as _dc_replace
 
-            rep_asm = rep_res.repaired_assembly
-            rep_certs = rep_res.repaired_certificates
+            fresh_rep_ledger = SceneInventoryLedger(req.inventory_snapshot, req.catalog_license_policy)
+            rep_real_res, _ = reconcile_single_clutch_component(
+                real_res=_dc_replace(
+                    real_res,
+                    assembly=rep_res.repaired_assembly,
+                    certificates=rep_res.repaired_certificates,
+                ),
+                kernel=kernel,
+                adapter=adapter,
+                eff_foundation=req.foundation_policy,
+                cand_ledger=fresh_rep_ledger,
+                forbidden_tb=forbidden_tb,
+            )
+            rep_asm = rep_real_res.assembly
+            rep_certs = rep_real_res.certificates
             if col_spec is not None:
                 from mixer_architect.perception.chromatic_refiner import (
                     refine_finite_colored_allocation_with_crosswalk,
@@ -1030,6 +1054,7 @@ def realize_conditioned_material_field(
         "mechanics=FAIL" in r
         or "insertion=FAIL" in r
         or "INDEPENDENT_VERIFIER_TRACE_FAILURE" in r
+        or "DISCONNECTED_CLUTCH_COMPONENTS" in r
         for r in gate.reasons
     ):
         from dataclasses import replace as _dc_replace
@@ -1037,7 +1062,7 @@ def realize_conditioned_material_field(
             canonicalize_monotone_assembly_and_trace,
         )
 
-        # Construct a guaranteed monotone-insertable, prefix-stable assembly & trace
+        # Construct a guaranteed monotone-insertable, prefix-stable, single-component assembly & trace
         canon_pair = canonicalize_monotone_assembly_and_trace(
             real_res.assembly, kernel, req.foundation_policy.to_kernel_value()
         )
@@ -1050,6 +1075,19 @@ def realize_conditioned_material_field(
                 execution_trace=canon_tr,
                 foundation_policy=req.foundation_policy.to_kernel_value(),
             )
+            fresh_canon_led = SceneInventoryLedger(req.inventory_snapshot, req.catalog_license_policy)
+            canon_real_res, was_stitched = reconcile_single_clutch_component(
+                real_res=_dc_replace(real_res, assembly=canon_asm, certificates=canon_certs),
+                kernel=kernel,
+                adapter=adapter,
+                eff_foundation=req.foundation_policy,
+                cand_ledger=fresh_canon_led,
+                forbidden_tb=forbidden_tb,
+            )
+            if was_stitched:
+                canon_asm = canon_real_res.assembly
+                canon_certs = canon_real_res.certificates
+                canon_tr = canon_certs.execution_trace
             canon_led = SceneInventoryLedger(req.inventory_snapshot, req.catalog_license_policy)
             canon_led.record_used_parts(
                 [(p.part_id, int(getattr(p, "color_id", 15))) for p in canon_asm.placed_parts.values()]

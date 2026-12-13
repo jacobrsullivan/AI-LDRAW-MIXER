@@ -440,7 +440,9 @@ def realize_single_route_a_candidate(
         eff_foundation=eff_foundation,
         inv_v51=inv_v51,
         col_spec=col_spec_body or col_spec_full,
+        cand_ledger=cand_ledger,
     )
+    comp_mpd_from_kernel = real_res.compositional_mpd_text if real_res is not None else None
 
     landmark_notes: List[str] = []
     exported_mpd = ""

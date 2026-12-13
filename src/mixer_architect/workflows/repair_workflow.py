@@ -24,7 +24,11 @@ from mixer_architect.kernel_adapter import KernelCapabilityAdapter
 from mixer_architect.runtime.scheduler import get_process_phys_footprint_mb
 from mixer_architect.scene_reconstructor import StrictSceneReconstruction
 from mixer_architect.verification.artifact_delivery import build_verified_architect_result
-from mixer_architect.verification.ldraw_datum_guard import get_quarantined_mold_ids
+from mixer_architect.planner.clutch_stitcher import prune_redundant_repair_pillar_islands
+from mixer_architect.verification.ldraw_datum_guard import (
+    compute_mechanical_clutch_components,
+    get_quarantined_mold_ids,
+)
 from mixer_architect.verification.target_fidelity import build_not_applicable_target_fidelity_record
 from mixer_architect.workflows.common import (
     build_imported_edit_evidence,
@@ -117,6 +121,15 @@ def execute_hero_locked_repair(
             candidates_evaluated=1,
             stage_timings_ms=timings,
         )
+
+    before_clutch_cnt, _ = compute_mechanical_clutch_components(state)
+    rep_state = prune_redundant_repair_pillar_islands(
+        repaired_assembly=rep_state,
+        orig_pose_keys=set(orig_pose_map.keys()),
+        kernel=kernel,
+        foundation_str=req.foundation_policy.to_kernel_value(),
+        target_max_components=max(1, before_clutch_cnt),
+    )
 
     existing_rep_tags = {
         m_ex.group(1).strip()

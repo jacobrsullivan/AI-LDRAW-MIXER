@@ -582,38 +582,52 @@ def maybe_repair_unstable_route_a_realization(
     eff_foundation: FoundationPolicySpec,
     inv_v51: Optional[Dict[str, int]],
     col_spec: Optional[Any],
+    cand_ledger: Optional[SceneInventoryLedger] = None,
 ) -> Any:
     """
     When a Route A realization (`e.g. castle` with tall corner watchtower on `TABLE_FRICTION_ONLY`)
     leaves static equilibrium unstable, run a 1-step constructive `minimal_permanent_pillars` repair
-    strictly respecting `forbidden_support_boxes` (`main_gate` / openings) (`Phase Z4.1`).
+    strictly respecting `forbidden_support_boxes` (`main_gate` / openings) (`Phase Z4.1`), and then
+    reconcile table-excluded single-component brick clutch connectivity (`Issue #15`).
     """
-    if real_res is None or real_res.assembly.num_parts == 0 or real_res.certificates.static_mechanics.is_stable:
-        return real_res
-    try:
-        cand_rep = adapter.repair_assembly(
-            real_res.assembly,
-            kernel=kernel,
-            inventory_counts=inv_v51,
-            colored_inventory=col_spec,
-            forbidden_support_boxes=forbidden_tb,
-            foundation_policy=eff_foundation.to_kernel_value(),
-            support_policy="minimal_permanent_pillars",
-            max_constructive_steps=1,
-        )
-        if (
-            cand_rep.repaired_assembly.num_parts >= max(1, int(0.6 * real_res.assembly.num_parts))
-            and cand_rep.repaired_certificates.geometry.status.value == "PASS"
-            and cand_rep.repaired_certificates.static_mechanics.is_stable
-            and cand_rep.repaired_certificates.prefix_mechanics.status.value == "PASS"
-        ):
-            from dataclasses import replace as _dc_replace
+    from dataclasses import replace as _dc_replace
+    from mixer_architect.planner.clutch_stitcher import reconcile_single_clutch_component
 
-            return _dc_replace(
-                real_res,
-                assembly=cand_rep.repaired_assembly,
-                certificates=cand_rep.repaired_certificates,
+    if real_res is None or real_res.assembly.num_parts == 0:
+        return real_res
+    if not real_res.certificates.static_mechanics.is_stable:
+        try:
+            cand_rep = adapter.repair_assembly(
+                real_res.assembly,
+                kernel=kernel,
+                inventory_counts=inv_v51,
+                colored_inventory=col_spec,
+                forbidden_support_boxes=forbidden_tb,
+                foundation_policy=eff_foundation.to_kernel_value(),
+                support_policy="minimal_permanent_pillars",
+                max_constructive_steps=1,
             )
-    except (RuntimeError, ValueError):
-        pass
+            if (
+                cand_rep.repaired_assembly.num_parts >= max(1, int(0.6 * real_res.assembly.num_parts))
+                and cand_rep.repaired_certificates.geometry.status.value == "PASS"
+                and cand_rep.repaired_certificates.static_mechanics.is_stable
+                and cand_rep.repaired_certificates.prefix_mechanics.status.value == "PASS"
+            ):
+                real_res = _dc_replace(
+                    real_res,
+                    assembly=cand_rep.repaired_assembly,
+                    certificates=cand_rep.repaired_certificates,
+                    compositional_mpd_text=None,
+                )
+        except (RuntimeError, ValueError):
+            pass
+
+    real_res, _ = reconcile_single_clutch_component(
+        real_res=real_res,
+        kernel=kernel,
+        adapter=adapter,
+        eff_foundation=eff_foundation,
+        cand_ledger=cand_ledger,
+        forbidden_tb=forbidden_tb,
+    )
     return real_res

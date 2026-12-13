@@ -365,6 +365,52 @@ def canonicalize_monotone_assembly_and_trace(
             int(kv[0]),
         ),
     )
+
+    # Fast-path: 1-shot bottom-up assembly + kernel.certify() (`O(1)` solver pass when zero undercuts exist)
+    fast_sim = AssemblyState()
+    fast_steps: List[Any] = []
+    fast_ok = True
+    try:
+        for _old_iid, pl_f in remaining:
+            is_gr_f = bool(pl_f.is_grounded and min(b.zmin for b in pl_f.world_boxes) <= 0)
+            nid_f = fast_sim.place_root_part(
+                pl_f.part_id,
+                pl_f.pose,
+                is_grounded=is_gr_f,
+                color_id=int(getattr(pl_f, "color_id", 15)),
+            )
+            fast_steps.append(
+                adapter.build_place_part_step(
+                    instance_id=int(nid_f),
+                    part_id=pl_f.part_id,
+                    pose=pl_f.pose,
+                    is_grounded=is_gr_f,
+                )
+            )
+        fast_trace = adapter.build_execution_trace(
+            fast_steps,
+            allow_subassemblies=False,
+            trace_source="canonical_monotone_prefix_route_b",
+        )
+        fast_certs = kernel.certify(
+            fast_sim,
+            verify_prefix=True,
+            verify_insertion=True,
+            execution_trace=fast_trace,
+            foundation_policy=foundation_policy_str,
+        )
+        if (
+            fast_certs.geometry.status.value == "PASS"
+            and fast_certs.static_mechanics.is_stable
+            and fast_certs.prefix_mechanics.status.value == "PASS"
+            and fast_certs.insertion.status.value == "PASS"
+        ):
+            fast_sim._execution_trace = fast_trace  # type: ignore[attr-defined]
+            return fast_sim, fast_trace
+    except (RuntimeError, ValueError):
+        fast_ok = False
+    _ = fast_ok
+
     sim = AssemblyState()
     steps: List[Any] = []
 

@@ -96,7 +96,69 @@ class DatVerificationReport:
     max_joint_gap_ldu: float = 0.0
     floating_part_ids: Tuple[str, ...] = ()
     mismatched_part_ids: Tuple[str, ...] = ()
+    clutch_component_count: int = 1
+    disconnected_clutch_part_ids: Tuple[str, ...] = ()
     diagnostics: Dict[str, Any] = field(default_factory=dict)
+
+
+def compute_mechanical_clutch_components(
+    assembly: Any,
+) -> Tuple[int, Tuple[Tuple[int, ...], ...]]:
+    """
+    Compute connected components of `assembly` strictly over brick-to-brick mechanical
+    connector engagements (`assembly.matched_port_pairs`: stud/tube/pin/axle/clip/bar),
+    explicitly excluding `z = 0` table/ground contact (`is_grounded`) and unmated wall touches.
+
+    Returns `(component_count, components_sorted_desc_by_size)`.
+    """
+    placed = getattr(assembly, "placed_parts", None)
+    if not placed:
+        return 0, ()
+    iids = sorted(int(k) for k in placed.keys())
+    if len(iids) == 1:
+        return 1, ((iids[0],),)
+
+    adj: Dict[int, Set[int]] = {i: set() for i in iids}
+    matched_pairs = getattr(assembly, "matched_port_pairs", None)
+    if isinstance(matched_pairs, dict):
+        for ga, gb in matched_pairs.items():
+            if isinstance(ga, tuple) and isinstance(gb, tuple) and len(ga) >= 1 and len(gb) >= 1:
+                ia, ib = int(ga[0]), int(gb[0])
+                if ia != ib and ia in adj and ib in adj:
+                    adj[ia].add(ib)
+                    adj[ib].add(ia)
+    else:
+        raw_matched = getattr(assembly, "_matched_ports", None)
+        if isinstance(raw_matched, dict):
+            for (ia_r, _pa), peers in raw_matched.items():
+                ia = int(ia_r)
+                if ia not in adj:
+                    continue
+                peers_it = peers if isinstance(peers, (list, tuple, set, frozenset)) else (peers,)
+                for peer in peers_it:
+                    if isinstance(peer, tuple) and len(peer) >= 1:
+                        ib = int(peer[0])
+                        if ia != ib and ib in adj:
+                            adj[ia].add(ib)
+                            adj[ib].add(ia)
+
+    seen: Set[int] = set()
+    comps: List[Tuple[int, ...]] = []
+    for i in iids:
+        if i not in seen:
+            comp: List[int] = []
+            q: deque[int] = deque([i])
+            seen.add(i)
+            while q:
+                u = q.popleft()
+                comp.append(u)
+                for v in sorted(adj[u]):
+                    if v not in seen:
+                        seen.add(v)
+                        q.append(v)
+            comps.append(tuple(comp))
+    comps.sort(key=lambda c: (-len(c), c[0]))
+    return len(comps), tuple(comps)
 
 
 def resolve_ldraw_library_dir(override: Optional[Path] = None) -> Optional[Path]:
@@ -464,6 +526,8 @@ def verify_delivered_mpd_dat_and_joints(
     retained_instance_ids: Sequence[str] = (),
     ldraw_dir_override: Optional[Path] = None,
     require_full_dat_coverage: bool = False,
+    enforce_single_clutch_component: Optional[bool] = None,
+    max_clutch_components: Optional[int] = None,
 ) -> DatVerificationReport:
     """
     Independently verify delivered `mpd_text` geometry and joint seating against official `.dat` files:
@@ -472,7 +536,9 @@ def verify_delivered_mpd_dat_and_joints(
       3. Verifies `.dat` physical ground seating + single connected contact component (`<= 1.5 LDU` contact
          tolerance — catches `3957b.dat` `+85.4 LDU` daylight gap and `-80..-137 LDU` buried parts even
          without `AssemblyState`!).
-      4. When `assembly` is provided, verifies per-part `.dat` envelope parity against `world_boxes` AND
+      4. Verifies table-excluded mechanical brick clutch connectivity (`compute_mechanical_clutch_components`,
+         rejecting loose `z = 0` table-resting bricks that lack stud/tube/pin/axle engagement).
+      5. When `assembly` is provided, verifies per-part `.dat` envelope parity against `world_boxes` AND
          mated joint contact (`<= 1.5 LDU`) + `.dat` stud connector axis alignment (`dot >= 0.90`).
     """
     leaves = compose_delivered_mpd_leaf_transforms(mpd_text)
@@ -482,16 +548,72 @@ def verify_delivered_mpd_dat_and_joints(
             status=DatAlignmentStatus.DAT_FRAME_OR_JOINT_MISMATCH,
             reasons=("EMPTY_MPD_LEAVES: delivered MPD contains zero Type-1 part placements.",),
             total_leaves=0,
+            clutch_component_count=0,
         )
+
+    eff_max_clutch: Optional[int] = None
+    if max_clutch_components is not None:
+        eff_max_clutch = int(max_clutch_components)
+    elif enforce_single_clutch_component is True:
+        eff_max_clutch = 1
+    elif enforce_single_clutch_component is None and assembly is not None and not retained_instance_ids:
+        eff_max_clutch = 1
+
+    clutch_asm = assembly
+    if clutch_asm is None and eff_max_clutch is not None:
+        from mixer_architect.scene_reconstructor import reconstruct_assembly_from_mpd_strict
+
+        try:
+            clutch_asm = reconstruct_assembly_from_mpd_strict(mpd_text, allow_empty_scene=True).assembly
+        except Exception:
+            clutch_asm = None
+
+    clutch_cnt = 1
+    clutch_sizes: List[int] = [len(leaves)]
+    detached_clutch_pids: List[str] = []
+    clutch_reasons: List[str] = []
+    if clutch_asm is not None and getattr(clutch_asm, "placed_parts", None):
+        clutch_cnt, clutch_comps = compute_mechanical_clutch_components(clutch_asm)
+        clutch_sizes = [len(c) for c in clutch_comps]
+        if eff_max_clutch is not None and clutch_cnt > eff_max_clutch:
+            for c_extra in clutch_comps[eff_max_clutch:]:
+                for iid_d in c_extra:
+                    pl_d = clutch_asm.placed_parts.get(iid_d)
+                    if pl_d is not None:
+                        detached_clutch_pids.append(str(pl_d.part_id))
+            clutch_reasons.append(
+                f"DAT_DISCONNECTED_CLUTCH_COMPONENTS: assembly splits into {clutch_cnt} table-excluded "
+                f"mechanical clutch components (sizes={clutch_sizes}, detached_parts={detached_clutch_pids[:6]}); "
+                f"max allowed is {eff_max_clutch}"
+            )
 
     ld_root = resolve_ldraw_library_dir(ldraw_dir_override)
     if ld_root is None:
+        if clutch_reasons:
+            return DatVerificationReport(
+                passed=False,
+                status=DatAlignmentStatus.DAT_FRAME_OR_JOINT_MISMATCH,
+                reasons=tuple(clutch_reasons),
+                total_leaves=len(leaves),
+                clutch_component_count=clutch_cnt,
+                disconnected_clutch_part_ids=tuple(sorted(set(detached_clutch_pids))),
+                diagnostics={
+                    "ldraw_library_available": False,
+                    "clutch_component_count": clutch_cnt,
+                    "clutch_component_sizes": clutch_sizes,
+                },
+            )
         return DatVerificationReport(
             passed=not require_full_dat_coverage,
             status=DatAlignmentStatus.MISSING_DAT_LIBRARY,
             reasons=(("MISSING_DAT_LIBRARY: official LDraw library not configured",) if require_full_dat_coverage else ()),
             total_leaves=len(leaves),
-            diagnostics={"ldraw_library_available": False},
+            clutch_component_count=clutch_cnt,
+            diagnostics={
+                "ldraw_library_available": False,
+                "clutch_component_count": clutch_cnt,
+                "clutch_component_sizes": clutch_sizes,
+            },
         )
 
     ld_str = str(ld_root)
@@ -553,8 +675,8 @@ def verify_delivered_mpd_dat_and_joints(
             missing_dat_part_ids=uniq_miss,
         )
 
-    reasons: List[str] = []
-    floating_ids: List[str] = []
+    reasons: List[str] = list(clutch_reasons)
+    floating_ids: List[str] = list(detached_clutch_pids)
     mismatched_ids: List[str] = []
     max_joint_gap = 0.0
     max_env_err = 0.0
@@ -772,6 +894,16 @@ def verify_delivered_mpd_dat_and_joints(
             max_joint_gap_ldu=max_joint_gap,
             floating_part_ids=tuple(sorted(set(floating_ids))),
             mismatched_part_ids=tuple(sorted(set(mismatched_ids))),
+            clutch_component_count=clutch_cnt,
+            disconnected_clutch_part_ids=tuple(sorted(set(detached_clutch_pids))),
+            diagnostics={
+                "ldraw_library_available": True,
+                "verified_leaves": len(leaf_aabbs),
+                "max_envelope_err_ldu": max_env_err,
+                "max_joint_gap_ldu": max_joint_gap,
+                "clutch_component_count": clutch_cnt,
+                "clutch_component_sizes": clutch_sizes,
+            },
         )
 
     if uniq_miss:
@@ -788,6 +920,13 @@ def verify_delivered_mpd_dat_and_joints(
             missing_dat_part_ids=uniq_miss,
             max_envelope_err_ldu=max_env_err,
             max_joint_gap_ldu=max_joint_gap,
+            clutch_component_count=clutch_cnt,
+            diagnostics={
+                "ldraw_library_available": True,
+                "verified_leaves": len(leaf_aabbs),
+                "clutch_component_count": clutch_cnt,
+                "clutch_component_sizes": clutch_sizes,
+            },
         )
 
     return DatVerificationReport(
@@ -799,10 +938,13 @@ def verify_delivered_mpd_dat_and_joints(
         missing_dat_part_ids=(),
         max_envelope_err_ldu=max_env_err,
         max_joint_gap_ldu=max_joint_gap,
+        clutch_component_count=clutch_cnt,
         diagnostics={
             "ldraw_library_available": True,
             "verified_leaves": len(leaf_aabbs),
             "max_envelope_err_ldu": max_env_err,
             "max_joint_gap_ldu": max_joint_gap,
+            "clutch_component_count": clutch_cnt,
+            "clutch_component_sizes": clutch_sizes,
         },
     )
