@@ -19,6 +19,7 @@ from playwright.sync_api import expect
 
 from mixer_architect.identity_and_locks import stamp_persistent_instance_tags
 
+from ..expressiveness_checks import record_mpd_expressiveness_telemetry
 from ..oracles import (
     extract_mpd_signature,
     verify_mpd_document_identity_oracle,
@@ -28,9 +29,13 @@ from ..runner import AttemptExecutionContext, IsolatedStudioService, safe_displa
 from ..schema import canonical_mpd_sha256_from_bytes, sha256_bytes
 from .helpers import (
     AIRPLANE_87_FIXTURE,
+    AIRPLANE_CALIBRATED_FIXTURE,
+    AIRPLANE_PRE_ISSUE16_BOXY_FIXTURE,
     REPO_ROOT,
+    assert_mpd_mechanical_clutch_and_dat_integrity,
     build_recolored_87_mpd,
     build_restart_94_mpd,
+    extract_mpd_from_bundle_zip,
     new_download_context,
     new_opfs_or_handle_picker_context,
     open_file_via_chooser,
@@ -69,6 +74,11 @@ def run_open_pinned_87_and_fit(
         # Capture untouched viewport canvas BEFORE Inspect or Fit!
         vp_loc = page.get_by_test_id("studio-3d-viewport")
         p_unattended = ctx_exec.take_screenshot(vp_loc, "screenshot_unattended", "01_opened_87_unattended_viewport.png")
+        ctx_exec.capture_six_view_contact_sheet(
+            page,
+            label="opened_pinned_87",
+            enforce_single_island=False,
+        )
         frame_check = verify_studio_screenshot_asymmetric_landmarks_oracle(
             p_unattended, min_border_margin_px=4, strip_studio_hud=True
         )
@@ -110,6 +120,116 @@ def run_open_pinned_87_and_fit(
             "PASS",
             expected_summary="airplane_tabletop_87.mpd renders 87/87 unclipped before camera touch, 4 clocks healthy, Fit recovers bounds",
             observed_summary=f"drawable={cnt}/87, margins={frame_check['margins_px']}, fit_recovered={fit_check['passed']}",
+        )
+
+
+def run_open_calibrated_aircraft_and_fit(
+    ctx_exec: AttemptExecutionContext,
+    *,
+    browser: Any,
+    width: int,
+    base_url: str,
+) -> Dict[str, Any]:
+    """
+    `open.calibrated-aircraft-and-fit` (`scenarios.v2.json`, Issue #16 `Phase A3`):
+    Opens `airplane_calibrated_tabletop.mpd` (`clutch_component_count == 1`, `0` floating antenna/slope parts),
+    verifies exact settled piece count, unattended framing, single-island 6-view contact sheet, 4 clocks,
+    orbit, and Fit recovery.
+    """
+    raw_bytes = AIRPLANE_CALIBRATED_FIXTURE.read_bytes()
+    raw_txt = raw_bytes.decode("utf-8")
+    expected_cnt = int(extract_mpd_signature(raw_txt)["leaf_count"])
+    input_copy = ctx_exec.att_dir / "airplane_calibrated_tabletop.mpd"
+    input_copy.write_bytes(raw_bytes)
+    ctx_exec.register_artifact("input_mpd", input_copy, producing_step="prepare_calibrated_fixture")
+    assert_mpd_mechanical_clutch_and_dat_integrity(
+        ctx_exec,
+        raw_txt,
+        label="calibrated_aircraft_fixture",
+        expected_max_components=1,
+    )
+    record_mpd_expressiveness_telemetry(
+        ctx_exec,
+        raw_txt,
+        label="calibrated_aircraft_fixture",
+        inventory_mode="OPEN_CATALOG",
+        subject_domain="VEHICLE_AIRCRAFT",
+        prompt="biplane",
+    )
+
+    with ctx_exec.browser_context(new_download_context(browser, width)) as bctx:
+        page = bctx.new_page()
+        ctx_exec.bind_active_page(page)
+        page.goto(base_url, wait_until="domcontentloaded")
+        wait_loaded_bricks(page, 5)
+        ctx_exec.transition_proof.starting_document = page.get_by_test_id("doc-filename-badge").inner_text().strip()
+        ctx_exec.transition_proof.starting_revision = page.get_by_test_id("header-scene-revision").inner_text().strip()
+
+        open_file_via_chooser(page, input_copy)
+        cnt = wait_loaded_bricks(page, expected_cnt)
+        ctx_exec.transition_proof.settled_piece_count = cnt
+        ctx_exec.transition_proof.new_revision = page.get_by_test_id("header-scene-revision").inner_text().strip()
+
+        badge = page.get_by_test_id("doc-filename-badge").inner_text().strip()
+        ctx_exec.recorder.check_true(
+            "filename_matches_opened_mpd", "airplane_calibrated_tabletop.mpd" in badge, observed=badge
+        )
+        ctx_exec.recorder.check_eq("settled_drawable_calibrated_aircraft", cnt, expected_cnt)
+
+        vp_loc = page.get_by_test_id("studio-3d-viewport")
+        p_unattended = ctx_exec.take_screenshot(
+            vp_loc, "screenshot_unattended", "01_opened_calibrated_unattended_viewport.png"
+        )
+        ctx_exec.capture_six_view_contact_sheet(
+            page,
+            label="opened_calibrated_aircraft",
+            enforce_single_island=True,
+        )
+        frame_check = verify_studio_screenshot_asymmetric_landmarks_oracle(
+            p_unattended, min_border_margin_px=4, strip_studio_hud=True
+        )
+        ctx_exec.recorder.check_true(
+            "unattended_frame_unclipped",
+            frame_check["passed"],
+            expected=f"unclipped {expected_cnt}-pc calibrated airplane",
+            observed=frame_check,
+        )
+
+        clocks = ctx_exec.capture_inspect_four_clocks(page, return_to_build=False)
+        ctx_exec.take_screenshot(page, "screenshot_inspect", "02_opened_calibrated_inspect.png")
+        page.get_by_test_id("workspace-tab-build").click()
+        clocks_ok = (
+            clocks.get("clock-state-viewport-asset") == "LOADED_COMPLETE"
+            and clocks.get("diag-clock-failed-instances") == "0"
+            and str(clocks.get("diag-clock-drawable-counts", "")).startswith(f"{expected_cnt} / {expected_cnt}")
+        )
+        ctx_exec.recorder.check_true("four_clocks_healthy", clocks_ok, observed=clocks)
+
+        box = page.locator("canvas").first.bounding_box()
+        if box:
+            cx, cy = box["x"] + box["width"] * 0.5, box["y"] + box["height"] * 0.5
+            page.mouse.move(cx, cy)
+            page.mouse.down()
+            page.mouse.move(cx + 120, cy + 45, steps=8)
+            page.mouse.up()
+        fit_before = int(vp_loc.get_attribute("data-fit-nonce") or "0")
+        page.get_by_test_id("btn-fit-model").click()
+        expect(vp_loc).not_to_have_attribute("data-fit-nonce", str(fit_before), timeout=5000)
+        p_after_fit = ctx_exec.take_screenshot(vp_loc, "screenshot_after_fit", "03_after_orbit_and_fit.png")
+        fit_check = verify_studio_screenshot_asymmetric_landmarks_oracle(
+            p_after_fit, min_border_margin_px=4, strip_studio_hud=True
+        )
+        ctx_exec.recorder.check_true("fit_after_orbit_recovers_bounds", fit_check["passed"], observed=fit_check)
+
+        return ctx_exec.finalize(
+            "PASS",
+            expected_summary=(
+                f"airplane_calibrated_tabletop.mpd renders {expected_cnt}/{expected_cnt} unclipped, "
+                "single-island 6-view sheet verified, 4 clocks healthy, Fit recovers bounds"
+            ),
+            observed_summary=(
+                f"drawable={cnt}/{expected_cnt}, margins={frame_check['margins_px']}, fit_recovered={fit_check['passed']}"
+            ),
         )
 
 
@@ -160,6 +280,16 @@ def run_airplane_generate_bundle_reopen(
 
         air_badge_txt = p_fresh.get_by_test_id("doc-filename-badge").inner_text().strip()
         p_gen = ctx_exec.take_screenshot(p_fresh, "screenshot_generated", "01_generated_airplane_named.png")
+        ctx_exec.capture_six_view_contact_sheet(
+            p_fresh,
+            label="generated_airplane",
+            enforce_single_island=True,
+        )
+        ctx_exec.capture_construction_filmstrip(
+            p_fresh,
+            label="generated_airplane",
+            enforce_checks=True,
+        )
         built_clocks = ctx_exec.capture_inspect_four_clocks(p_fresh, return_to_build=False)
         ctx_exec.transition_proof.admitted_job_id = built_clocks.get("diag-clock-job-id")
         built_air_sig = extract_mpd_signature(p_fresh.get_by_test_id("mpd-raw-textarea").input_value())
@@ -171,6 +301,49 @@ def run_airplane_generate_bundle_reopen(
         bun_path = ctx_exec.att_dir / sug_name
         dl_bun.value.save_as(bun_path)
         ctx_exec.register_artifact("saved_bundle_zip", bun_path, producing_step="download_verified_bundle")
+        air_mpd_txt = extract_mpd_from_bundle_zip(bun_path)
+        assert_mpd_mechanical_clutch_and_dat_integrity(
+            ctx_exec,
+            air_mpd_txt,
+            label="generated_airplane",
+            expected_max_components=1,
+        )
+        record_mpd_expressiveness_telemetry(
+            ctx_exec,
+            air_mpd_txt,
+            label="generated_airplane",
+            inventory_mode="OPEN_CATALOG",
+            subject_domain="VEHICLE_AIRCRAFT",
+            prompt="airplane",
+        )
+        if AIRPLANE_PRE_ISSUE16_BOXY_FIXTURE.is_file():
+            import importlib.util
+            from ..verifier import stamp_png_provenance
+
+            comp_spec = importlib.util.spec_from_file_location(
+                "render_aircraft_side_by_side_comparison",
+                REPO_ROOT / "scripts" / "render_aircraft_side_by_side_comparison.py",
+            )
+            if comp_spec is not None and comp_spec.loader is not None:
+                comp_mod = importlib.util.module_from_spec(comp_spec)
+                comp_spec.loader.exec_module(comp_mod)
+                comp_png = ctx_exec.att_dir / "03_side_by_side_pre_vs_rev2_airplane.png"
+                comp_mod.render_side_by_side_aircraft_comparison_png(
+                    old_mpd_text=AIRPLANE_PRE_ISSUE16_BOXY_FIXTURE.read_text(encoding="utf-8"),
+                    new_mpd_text=air_mpd_txt,
+                    out_path=comp_png,
+                )
+                stamp_png_provenance(
+                    comp_png,
+                    attempt_id=ctx_exec.attempt_id,
+                    candidate_digest=ctx_exec.environment_proof.candidate_digest,
+                    step="side_by_side_aircraft_comparison",
+                )
+                ctx_exec.register_artifact(
+                    "screenshot_side_by_side_comparison",
+                    comp_png,
+                    producing_step="side_by_side_aircraft_comparison",
+                )
 
         v_run = subprocess.run(
             [sys.executable, "-m", "mixer_architect.cli", "verify", "--mpd", str(bun_path)],
@@ -252,6 +425,12 @@ def run_airplane_generate_bundle_reopen(
         dl_cot.value.save_as(cottage_bun)
         ctx_exec.register_artifact(
             "saved_bundle_after_open_zip", cottage_bun, producing_step="download_after_open_bundle"
+        )
+        assert_mpd_mechanical_clutch_and_dat_integrity(
+            ctx_exec,
+            extract_mpd_from_bundle_zip(cottage_bun),
+            label="generated_gable_cottage_after_open",
+            expected_max_components=1,
         )
 
         titles_ok = (

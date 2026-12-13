@@ -15,6 +15,77 @@ from typing import Any, Dict, List, Optional
 from .verifier import verify_run_directory
 from .legacy_importer import import_all_retained_archives_readonly
 
+HELD_UNTIL_HUMAN_REVIEW_PLACEHOLDER = "[HELD UNTIL HUMAN REVIEW RECORDED]"
+
+
+def summarize_attempt_vlm_for_report(attempt: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    """
+    Enforce post-verdict human-reviewer unblinding (`Issue #19b`, `App. A A.4.2`):
+      - While `review_verdict == "PENDING_REVIEW"`, redacts all Pass 1 guesses, Pass 2 rubric scores,
+        and defect descriptions behind `HELD_UNTIL_HUMAN_REVIEW_PLACEHOLDER`.
+      - Reveals VLM outputs ONLY after an independent human `PASS` / `FAIL` / `BLOCKED` verdict is recorded
+        in `observation.json` (or on cells that do not await human review).
+    """
+    vlm_obj = attempt.get("vlm_critique_advisory")
+    if not isinstance(vlm_obj, dict):
+        return None
+
+    rev_verdict = str(attempt.get("review_verdict") or "PENDING_REVIEW")
+    obs = attempt.get("observation")
+    has_locked_human_verdict = rev_verdict in ("PASS", "FAIL", "BLOCKED") and (
+        not isinstance(obs, dict) or bool(str(obs.get("reviewer") or "").strip())
+    )
+    is_pending_human = (rev_verdict == "PENDING_REVIEW") or (
+        rev_verdict in ("PASS", "FAIL", "BLOCKED")
+        and isinstance(obs, dict)
+        and not str(obs.get("reviewer") or "").strip()
+    )
+
+    if is_pending_human or not (has_locked_human_verdict or rev_verdict == "NOT_APPLICABLE"):
+        return {
+            "unblinded": False,
+            "review_verdict": rev_verdict,
+            "vlm_status": HELD_UNTIL_HUMAN_REVIEW_PLACEHOLDER,
+            "pass1_display": HELD_UNTIL_HUMAN_REVIEW_PLACEHOLDER,
+            "pass2_display": HELD_UNTIL_HUMAN_REVIEW_PLACEHOLDER,
+            "cited_tiles_display": HELD_UNTIL_HUMAN_REVIEW_PLACEHOLDER,
+        }
+
+    st = str(vlm_obj.get("vlm_status") or "NOT_RUN")
+    if st != "MEASURED" or not vlm_obj.get("vlm_evaluated"):
+        return {
+            "unblinded": True,
+            "review_verdict": rev_verdict,
+            "vlm_status": st,
+            "pass1_display": f"`{st}`",
+            "pass2_display": f"`{st}`",
+            "cited_tiles_display": "—",
+        }
+
+    p1 = vlm_obj.get("pass1_blinded_probe") or {}
+    p2 = vlm_obj.get("pass2_defect_rubric") or {}
+    top1 = str(p1.get("top1_guess") or "—")
+    top3_match = p1.get("top3_semantic_match")
+    match_tag = "match" if top3_match is True else ("mismatch" if top3_match is False else "unscored")
+
+    sc = p2.get("scores") or {}
+    mean_sc = p2.get("mean_rubric_score")
+    axes_short = (
+        f"conn={sc.get('connectivity_and_precarious_parts_1_to_5')}, "
+        f"prop={sc.get('proportions_and_silhouette_1_to_5')}, "
+        f"spec={sc.get('specialty_part_selection_1_to_5')}, "
+        f"lmk={sc.get('landmark_placement_coherence_1_to_5')}"
+    )
+    tiles = ", ".join(p2.get("cited_view_tiles") or []) or "—"
+    return {
+        "unblinded": True,
+        "review_verdict": rev_verdict,
+        "vlm_status": st,
+        "pass1_display": f"`{top1}` ({match_tag})",
+        "pass2_display": f"`{mean_sc}` ({axes_short})",
+        "cited_tiles_display": f"`{tiles}`" if tiles != "—" else "—",
+    }
+
 
 def render_candidate_release_report_markdown(
     *,
@@ -176,6 +247,39 @@ def render_candidate_release_report_markdown(
                     "| Archive | Build / Digest | Recorded Scope | Outcome Summary |",
                     "| --- | --- | --- | --- |",
                     f"| Current v2 Candidate Pack | `{cand}` | `{v2_summary.get('planned_cell_count', 0)}` planned cells | Byte-verified manifest (`0` unindexed files), explicit `PENDING_REVIEW` & `NOT_RUN` cells retained (historical `2026-11` binary archives externalized) |",
+                ]
+            )
+
+    advisory_cells = list(planned_ledger.get("advisory_vlm_cells") or [])
+    vlm_rows: List[str] = []
+    for att in attempts:
+        vlm_sum = summarize_attempt_vlm_for_report(att)
+        if vlm_sum is None:
+            continue
+        vlm_rows.append(
+            f"| `{att.get('scenario_id', 'UNKNOWN')}` | `{att.get('attempt_id', '—')}` | "
+            f"`{vlm_sum['review_verdict']}` | `{'UNBLINDED_POST_REVIEW' if vlm_sum['unblinded'] else 'HELD_BLINDED'}` | "
+            f"{vlm_sum['pass1_display']} | {vlm_sum['pass2_display']} | {vlm_sum['cited_tiles_display']} |"
+        )
+
+    if advisory_cells or vlm_rows:
+        lines.extend(
+            [
+                "",
+                "## 7. Advisory Two-Pass VLM Critique & Post-Review Unblinding Ledger (`Issue #19b`)",
+                "",
+                f"- **Advisory `LOCAL_MLX_VLM_CRITIQUE` cells tracked separately**: `{len(advisory_cells)}` (`0` change to `{v2_summary.get('planned_cell_count', 0)}` `OFFLINE_DETERMINISTIC` planned cells)",
+                "- **Human recognition denominator isolation**: `critic_origin = AUTOMATED_VLM_PROBE`; `human_recognition_status` remains `UNMEASURED` unless moderated human study cells pass.",
+                f"- **Reviewer blinding guardrail**: Cells in `PENDING_REVIEW` hold VLM outputs as `{HELD_UNTIL_HUMAN_REVIEW_PLACEHOLDER}` until `observation.json` locks an identified human verdict.",
+                "",
+            ]
+        )
+        if vlm_rows:
+            lines.extend(
+                [
+                    "| Scenario ID | Attempt ID | Human Review Verdict | Reveal State | Pass 1 Blinded Probe | Pass 2 Rubric (Mean & Axes) | Cited Defect Tiles |",
+                    "| --- | --- | --- | --- | --- | --- | --- |",
+                    *vlm_rows,
                 ]
             )
 

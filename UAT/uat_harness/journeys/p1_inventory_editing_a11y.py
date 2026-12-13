@@ -43,6 +43,7 @@ from mixer_architect.verification.dual_renderer import (
     render_unbadged_studio_starting_view,
 )
 
+from ..expressiveness_checks import record_mpd_expressiveness_telemetry
 from ..oracles import (
     verify_bricklink_xml_and_5bucket_oracle,
     verify_colocated_handle_void_oracle,
@@ -52,13 +53,16 @@ from ..runner import AttemptExecutionContext
 from ..schema import sha256_bytes
 from .helpers import (
     AIRPLANE_87_FIXTURE,
+    AIRPLANE_CALIBRATED_FIXTURE,
     HIPPO_PHOTO_FIXTURE,
     REPO_ROOT,
     TEAPOT_PHOTO_FIXTURE,
     V30_BIPLANE_BUNDLE_JSON,
     V30_BIPLANE_ZIP_FIXTURE,
+    assert_mpd_mechanical_clutch_and_dat_integrity,
     build_multisubmodel_stepped_mpd,
     count_red_pixels_in_png,
+    extract_mpd_from_bundle_zip,
     new_download_context,
     open_file_via_chooser,
     wait_loaded_bricks,
@@ -123,6 +127,12 @@ def run_kit_preset_400_custom_csv_and_xml_lots(
             "remaining": int(page.get_by_test_id("bucket-remaining").inner_text()),
         }
         watchtower_mpd = page.get_by_test_id("mpd-raw-textarea").input_value()
+        assert_mpd_mechanical_clutch_and_dat_integrity(
+            ctx_exec,
+            watchtower_mpd,
+            label="watchtower_400pc",
+            expected_max_components=1,
+        )
         with page.expect_download(timeout=15000) as dl_xml:
             page.get_by_test_id("btn-export-bricklink-xml").click()
         xml_path = ctx_exec.att_dir / "watchtower_400pc_wanted.xml"
@@ -207,6 +217,12 @@ def run_kit_preset_400_custom_csv_and_xml_lots(
         csv_bun_path = ctx_exec.att_dir / "custom_csv_plinth.mixer.zip"
         dl_csv_bun.value.save_as(csv_bun_path)
         ctx_exec.register_artifact("saved_custom_csv_bundle_zip", csv_bun_path, producing_step="download_csv_bundle")
+        assert_mpd_mechanical_clutch_and_dat_integrity(
+            ctx_exec,
+            extract_mpd_from_bundle_zip(csv_bun_path),
+            label="custom_csv_plinth",
+            expected_max_components=1,
+        )
 
     with ctx_exec.browser_context(new_download_context(browser, width)) as bctx_re:
         page_re = bctx_re.new_page()
@@ -272,6 +288,11 @@ def run_reference_teapot_paired_and_second_silhouette(
         tp_cnt = wait_loaded_bricks(page)
         expect(page.get_by_test_id("kit-palette-shortfall-notice")).to_have_count(0)
         p05_ui = ctx_exec.take_screenshot(page, "screenshot_teapot_open_studio", "01_teapot_open_catalog_studio.png")
+        ctx_exec.capture_six_view_contact_sheet(
+            page,
+            label="teapot_open_catalog",
+            enforce_single_island=True,
+        )
 
         with page.expect_download(timeout=15000) as dl_tp:
             page.get_by_test_id("btn-save-model").click()
@@ -329,6 +350,11 @@ def run_reference_teapot_paired_and_second_silhouette(
         p05_hippo = ctx_exec.take_screenshot(
             page, "screenshot_second_subject_studio", "06_second_subject_hippo_studio.png"
         )
+        ctx_exec.capture_six_view_contact_sheet(
+            page,
+            label="hippo_open_catalog",
+            enforce_single_island=True,
+        )
         with page.expect_download(timeout=15000) as dl_hippo:
             page.get_by_test_id("btn-save-model").click()
         hippo_mpd_path = ctx_exec.att_dir / "hippo_open_catalog.mpd"
@@ -337,6 +363,38 @@ def run_reference_teapot_paired_and_second_silhouette(
 
     # Render paired 4-view sheets and register every output file in `artifact_manifest`!
     tp_mpd = tp_mpd_path.read_text(encoding="utf-8")
+    assert_mpd_mechanical_clutch_and_dat_integrity(
+        ctx_exec, tp_mpd, label="teapot_open_catalog", expected_max_components=1
+    )
+    record_mpd_expressiveness_telemetry(
+        ctx_exec, tp_mpd, label="teapot_open_catalog", inventory_mode="OPEN_CATALOG", prompt="teapot"
+    )
+    tp_kit_txt = tp_kit_mpd_path.read_text(encoding="utf-8")
+    assert_mpd_mechanical_clutch_and_dat_integrity(
+        ctx_exec,
+        tp_kit_txt,
+        label="teapot_kit_400pc",
+        expected_max_components=1,
+    )
+    record_mpd_expressiveness_telemetry(
+        ctx_exec, tp_kit_txt, label="teapot_kit_400pc", inventory_mode="FINITE_COLORED", prompt="teapot"
+    )
+    assert_mpd_mechanical_clutch_and_dat_integrity(
+        ctx_exec,
+        txt_ctrl_mpd.read_text(encoding="utf-8"),
+        label="text_only_control_cottage",
+        expected_max_components=1,
+    )
+    hippo_txt = hippo_mpd_path.read_text(encoding="utf-8")
+    assert_mpd_mechanical_clutch_and_dat_integrity(
+        ctx_exec,
+        hippo_txt,
+        label="hippo_open_catalog",
+        expected_max_components=1,
+    )
+    record_mpd_expressiveness_telemetry(
+        ctx_exec, hippo_txt, label="hippo_open_catalog", inventory_mode="OPEN_CATALOG", prompt="hippo"
+    )
     sheet = render_presentation_4view(tp_mpd)
     sh_img = sheet if isinstance(sheet, Image.Image) else Image.fromarray(sheet)
     ws, hs = sh_img.size
@@ -604,6 +662,12 @@ def run_editing_submodel_cow_lock_undo_collision_step(
             "step_scrubber_filters_visible_bricks_monotonically",
             0 < vis_step0 < vis_final == 6,
             observed={"step0_visible": vis_step0, "final_visible": vis_final},
+        )
+        ctx_exec.capture_construction_filmstrip(
+            page,
+            label="multisubmodel_stepped",
+            mpd_text=redone_txt,
+            enforce_checks=True,
         )
 
         # Orbit & Fit model
@@ -1037,7 +1101,11 @@ def run_recognition_stimulus_chirality_and_pack_hygiene(
     )
     ctx_exec.register_artifact("trial_html_chiral", chiral_html, producing_step="build_trial_html")
 
-    clean_air = mod_b.scrub_mpd_semantic_identifiers(AIRPLANE_87_FIXTURE.read_text(encoding="utf-8"), "r_air07")
+    recog_air_fixture = AIRPLANE_CALIBRATED_FIXTURE if AIRPLANE_CALIBRATED_FIXTURE.is_file() else AIRPLANE_87_FIXTURE
+    recog_air_txt = recog_air_fixture.read_text(encoding="utf-8")
+    recog_air_leaves, _ = parse_mpd_world_instances(recog_air_txt)
+    recog_air_cnt = len(recog_air_leaves)
+    clean_air = mod_b.scrub_mpd_semantic_identifiers(recog_air_txt, "r_air07")
     air_html = ctx_exec.att_dir / "R-01-air07.html"
     air_html.write_text(
         mod_b._build_interactive_trial_html(
@@ -1118,13 +1186,13 @@ def run_recognition_stimulus_chirality_and_pack_hygiene(
             observed={"vs_static": lm_vs_static, "vs_trial": lm_vs_trial},
         )
 
-        # B. Open 87-piece airplane in Studio & capture untouched canvas!
-        open_file_via_chooser(p_studio, AIRPLANE_87_FIXTURE)
-        wait_loaded_bricks(p_studio, 87)
+        # B. Open calibrated sculpted airplane in Studio & capture untouched canvas!
+        open_file_via_chooser(p_studio, recog_air_fixture)
+        wait_loaded_bricks(p_studio, recog_air_cnt)
         p07_studio_air = ctx_exec.take_screenshot(
             p_studio.get_by_test_id("studio-3d-viewport"),
             "screenshot_studio_untouched_airplane",
-            "01_studio_airplane_87.png",
+            "01_studio_airplane_calibrated.png",
         )
 
         p_trial = bctx.new_page()
@@ -1152,11 +1220,18 @@ def run_recognition_stimulus_chirality_and_pack_hygiene(
         )
 
         # Exact Three.js NDC parity check
-        tris_tb07, _, _ = extract_mpd_world_triangles(AIRPLANE_87_FIXTURE.read_text(encoding="utf-8"))
+        tris_tb07, _, _ = extract_mpd_world_triangles(recog_air_txt)
         pts_3js07 = tris_tb07[:, [0, 2, 1], :][:, :, [0, 2, 1]].reshape(-1, 3)
+        b_min07 = np.min(pts_3js07, axis=0)
+        b_max07 = np.max(pts_3js07, axis=0)
         trial_aspect = float(p_trial.evaluate("() => { const c = document.getElementById('gl'); return c.width / c.height; }"))
-        cam07 = compute_studio_threejs_camera_fit(np.min(pts_3js07, axis=0), np.max(pts_3js07, axis=0), aspect=trial_aspect)
-        probe_pts_3js = [[30.0, 104.0, 100.0], [250.0, 104.0, 100.0], [140.0, 112.0, 250.0], [110.0, 216.0, 70.0]]
+        cam07 = compute_studio_threejs_camera_fit(b_min07, b_max07, aspect=trial_aspect)
+        probe_pts_3js = [
+            (0.8 * b_min07 + 0.2 * b_max07).tolist(),
+            [float(0.2 * b_min07[0] + 0.8 * b_max07[0]), float(0.7 * b_min07[1] + 0.3 * b_max07[1]), float(0.5 * (b_min07[2] + b_max07[2]))],
+            [float(0.5 * (b_min07[0] + b_max07[0])), float(0.2 * b_min07[1] + 0.8 * b_max07[1]), float(0.2 * b_min07[2] + 0.8 * b_max07[2])],
+            (0.4 * b_min07 + 0.6 * b_max07).tolist(),
+        ]
         trial_ndc = p_trial.evaluate(
             """({ pts, asp }) => {
               const m = buildMvpMatrix(asp);

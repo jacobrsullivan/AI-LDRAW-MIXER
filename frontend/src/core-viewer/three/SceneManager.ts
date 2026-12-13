@@ -5,6 +5,11 @@ import { LDrawModel, LDrawPiece } from '../ldraw/LDrawDataModels';
 import { PieceManager, PieceEvents } from './PieceManager';
 import { SelectionManager, SelectionEvents } from './SelectionManager';
 import { centerCameraOnGroup, setupLights, addGrid, addAxes } from './utils';
+import {
+  DiagnosticSixViewCaptureResult,
+  DiagnosticSixViewOptions,
+  captureDiagnosticSixViewContactSheet,
+} from './diagnosticContactSheet';
 
 // Scene state events enum
 export enum SceneEvents {
@@ -104,6 +109,10 @@ export class SceneManager {
    */
   public getPieceManager(): PieceManager | null {
     return this.pieceManager;
+  }
+
+  public captureSixViewContactSheet(opts?: DiagnosticSixViewOptions): DiagnosticSixViewCaptureResult {
+    return captureDiagnosticSixViewContactSheet(this, opts);
   }
   
   constructor(private container: HTMLElement, options: SceneManagerOptions) {

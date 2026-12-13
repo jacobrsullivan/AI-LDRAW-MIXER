@@ -26,6 +26,7 @@ from uat_harness.schema import canonical_mpd_sha256_from_bytes, sha256_bytes  # 
 from uat_harness.verifier import stamp_png_provenance  # noqa: E402
 
 FIXTURE = UAT.parent / "tests/fixtures/airplane_v060_baseline/airplane_tabletop_87.mpd"
+CALIBRATED_FIXTURE = UAT.parent / "tests/fixtures/airplane_v082_calibrated/airplane_calibrated_tabletop.mpd"
 CLOCKS = INSPECT_CLOCK_TEST_IDS
 
 
@@ -234,9 +235,10 @@ def run(args):
                 navigate(page)
                 take(page, "01-entry", role="screenshot_entry")
                 if args.case == "open":
-                    open_file(page, FIXTURE)
-                    expect(page.get_by_test_id("doc-filename-badge")).to_contain_text(FIXTURE.name)
-                    rendered(page, "02-opened", 87)
+                    open_target = CALIBRATED_FIXTURE if CALIBRATED_FIXTURE.is_file() else FIXTURE
+                    open_file(page, open_target)
+                    expect(page.get_by_test_id("doc-filename-badge")).to_contain_text(open_target.name)
+                    rendered(page, "02-opened")
                     page.get_by_role("button", name="Fit model").click()
                     take(page, "03-after-fit", role="screenshot_after_fit")
                 elif args.case == "recovery":

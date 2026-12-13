@@ -583,14 +583,18 @@ def maybe_repair_unstable_route_a_realization(
     inv_v51: Optional[Dict[str, int]],
     col_spec: Optional[Any],
     cand_ledger: Optional[SceneInventoryLedger] = None,
+    semantic_roles: Tuple[str, ...] = (),
+    lic_arg: str = "all",
 ) -> Any:
     """
     When a Route A realization (`e.g. castle` with tall corner watchtower on `TABLE_FRICTION_ONLY`)
     leaves static equilibrium unstable, run a 1-step constructive `minimal_permanent_pillars` repair
-    strictly respecting `forbidden_support_boxes` (`main_gate` / openings) (`Phase Z4.1`), and then
-    reconcile table-excluded single-component brick clutch connectivity (`Issue #15`).
+    strictly respecting `forbidden_support_boxes` (`main_gate` / openings) (`Phase Z4.1`), reconcile
+    table-excluded single-component brick clutch connectivity (`Issue #15`), and apply open-catalog
+    aerospace resurfacing (`Issue #16`) when `semantic_role == "VEHICLE_AIRCRAFT"`.
     """
     from dataclasses import replace as _dc_replace
+    from mixer_architect.planner.aircraft_sculpting import refine_open_catalog_aircraft_realization
     from mixer_architect.planner.clutch_stitcher import reconcile_single_clutch_component
 
     if real_res is None or real_res.assembly.num_parts == 0:
@@ -630,4 +634,12 @@ def maybe_repair_unstable_route_a_realization(
         cand_ledger=cand_ledger,
         forbidden_tb=forbidden_tb,
     )
+    if cand_ledger is not None and cand_ledger.mode == "OPEN_CATALOG" and "VEHICLE_AIRCRAFT" in semantic_roles:
+        real_res = refine_open_catalog_aircraft_realization(
+            real_res=real_res,
+            kernel=kernel,
+            eff_foundation=eff_foundation,
+            cand_ledger=cand_ledger,
+            lic_arg=lic_arg,
+        )
     return real_res

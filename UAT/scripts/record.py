@@ -13,6 +13,7 @@ if str(UAT) not in sys.path:
     sys.path.insert(0, str(UAT))
 
 from uat_harness.catalogue import load_scenario_catalogue, validate_guided_evidence_roles  # noqa: E402
+from uat_harness.reporting import HELD_UNTIL_HUMAN_REVIEW_PLACEHOLDER, summarize_attempt_vlm_for_report  # noqa: E402
 from uat_harness.schema import canonical_mpd_sha256_from_bytes  # noqa: E402
 
 RUNS = UAT / "runs"
@@ -34,18 +35,32 @@ def _collect_runs_records() -> list[dict]:
         review = load(obs) if obs.exists() else {}
         man_obj = load(manifest) if manifest.exists() else {}
         auto = result.get("automation") or result.get("automation_outcome") or "UNKNOWN"
-        rows.append(
-            {
-                "attempt_id": path.parent.name,
-                "scenario": result.get("scenario") or result.get("scenario_id") or "UNKNOWN",
-                "target_build": result.get("target_build", "UNKNOWN"),
-                "automation": auto,
-                "verdict": review.get("verdict", "PENDING"),
-                "reviewer": review.get("reviewer", ""),
-                "note": review.get("note", ""),
-                "artifact_count": len(man_obj.get("artifacts", [])),
-            }
-        )
+        verdict = review.get("verdict", "PENDING")
+        merged_for_vlm = {
+            **result,
+            "review_verdict": verdict if verdict in ("PASS", "FAIL", "BLOCKED") else "PENDING_REVIEW",
+            "observation": review if review else None,
+        }
+        vlm_rep = summarize_attempt_vlm_for_report(merged_for_vlm)
+        vlm_summary_str = None
+        if vlm_rep is not None:
+            if not vlm_rep["unblinded"]:
+                vlm_summary_str = HELD_UNTIL_HUMAN_REVIEW_PLACEHOLDER
+            else:
+                vlm_summary_str = f"P1={vlm_rep['pass1_display']}; P2={vlm_rep['pass2_display']}"
+        row_entry = {
+            "attempt_id": path.parent.name,
+            "scenario": result.get("scenario") or result.get("scenario_id") or "UNKNOWN",
+            "target_build": result.get("target_build", "UNKNOWN"),
+            "automation": auto,
+            "verdict": verdict,
+            "reviewer": review.get("reviewer", ""),
+            "note": review.get("note", ""),
+            "artifact_count": len(man_obj.get("artifacts", [])),
+        }
+        if vlm_summary_str is not None:
+            row_entry["vlm_advisory"] = vlm_summary_str
+        rows.append(row_entry)
     return rows
 
 

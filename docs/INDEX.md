@@ -8,7 +8,7 @@ Welcome to the **AI-LDRAW-MIXER** (`v0.8.1`, `topo_brick` `v5.4.1`) documentatio
 
 - **Current `v0.8.1-rc3` Release & UAT Qualification:**
   1. [`../UAT/reports/2026-11-27-v0.8.1-rc3-candidate-matrix.md`](../UAT/reports/2026-11-27-v0.8.1-rc3-candidate-matrix.md) & [`../UAT/backlog.md`](../UAT/backlog.md) — `80`-cell Chromium + Firefox (`1440×900` & `768×900`) qualification (`60 PASS`, `16 PENDING_REVIEW`, `4 NOT_RUN`, `0 FAIL`), `100 / 100` (`10×` per engine) critical race commissioning, and `UAT-001`–`UAT-013` retest records.
-  2. [`plans/archive/enhancement-UAT-capabilities-27Nov.md`](plans/archive/enhancement-UAT-capabilities-27Nov.md), [`plans/archive/remediation-plan-uat-26nov-rc2.md`](plans/archive/remediation-plan-uat-26nov-rc2.md), & [`plans/archive/remediation-plan-uat-26nov.md`](plans/archive/remediation-plan-uat-26nov.md) — Executed `v0.8.1` UAT v2 harness (`Stages 1–4`) and `Phases Z0–Z5` / `R0–R5` remediation specifications.
+  2. [`plans/INDEX.md`](plans/INDEX.md) & [`plans/archive/INDEX.md`](plans/archive/INDEX.md) — Active plan workspace (`0` open backlog plans) and `15` archived `v0.1.0`–`v0.8.1+` roadmaps, UAT specifications, and resolved GitHub Backlog Plans (`Issues #16`–`#19`: `OPEN_CATALOG` aircraft synthesis & calibrated fixture, 6-view grid-off contact sheet & 2D pixel-island detector, clutch-isolation overlay & dual-mode construction filmstrip, and 3D expressiveness telemetry + calibrated two-pass VLM critique).
 - **New Users & Product Overview:**
   1. [`overview/project-vision.md`](overview/project-vision.md) — Core mission and design tenets.
   2. [`overview/five-use-cases.md`](overview/five-use-cases.md) — Interactive 3D studio & geometry-conditioned workflows (`UC1`–`UC5`).
@@ -30,7 +30,7 @@ docs/
 ├── INDEX.md                           # This navigation guide
 ├── overview/                          # Vision & user workflows (INDEX.md)
 ├── architecture/                      # Active Rev 2 specs + archive/ of early explorations (INDEX.md)
-├── plans/                             # Executed v0.1.0-v0.8.1 roadmaps & UAT plans in archive/ (INDEX.md)
+├── plans/                             # Plan workspace + archive/ of 15 executed v0.1.0-v0.8.1+ & Issue #16-#19 plans (INDEX.md)
 ├── research/                          # Literature survey, M4 Pro profiling & deferred gates (INDEX.md)
 └── assessments/                       # Active usability protocol, 22 Nov UX baselines & archive/ of closed audits (INDEX.md)
 ```
@@ -61,10 +61,8 @@ docs/
 
 | Document | Status | Summary |
 | :--- | :---: | :--- |
-| [`plans/archive/enhancement-UAT-capabilities-27Nov.md`](plans/archive/enhancement-UAT-capabilities-27Nov.md) | Archived (`Stages 1–4`, `v0.8.1-rc3` Evidence Pack) | Versioned scenario catalogue (`UAT/catalogue/scenarios.v1.json`), `0`-`assert` `AssertionRecorder`, byte-exact `artifact_manifest.json` + PNG `UATAttemptId` offline verifier (`UAT/scripts/verify_evidence.py`), read-only legacy archive importer, `100/100` `10×` Chromium+Firefox critical race commissioning, `pack_sha256` study hygiene, and unified `80`-cell candidate matrix reporting ([`../UAT/reports/2026-11-27-v0.8.1-rc3-candidate-matrix.md`](../UAT/reports/2026-11-27-v0.8.1-rc3-candidate-matrix.md)). |
-| [`plans/archive/remediation-plan-uat-26nov-rc2.md`](plans/archive/remediation-plan-uat-26nov-rc2.md) | Archived (`Phases R0–R5`, `v0.8.1`) | Delta UAT sign-off closure plan: `documentEpoch`-bound `SaveOperationToken` & Chromium OPFS handle-race matrix (`UAT-013`), Three.js `(X_tb, Z_tb, Y_tb)` handedness parity (`UAT-007`), acyclic budget-retry termination (`UAT-002`), 12-tooth spur-gear `.stl` static control (`UAT-009`), domed teapot belly taper & co-located handle through-hole gate (`UAT-005`), and `<= 750` / `<= 535` frontend LOC sub-targets. |
-| [`plans/archive/remediation-plan-uat-26nov.md`](plans/archive/remediation-plan-uat-26nov.md) | Archived (`Rev 2`, `Phases Z0–Z5`, `v0.8.1`) | Initial `v0.8.1` UAT remediation plan (`UAT-001`–`UAT-012` + Appendices A & B): atomic Open, writer-verified `409` sync, SHA-gated F5 refresh, zero-pre-auth epoch-isolated `.dat` loader, orthogonal stock/media controls, `"castle"` `execution_operations` reconstruction, and 3D `.dat` WebGL blinded study pack. |
-| [`plans/archive/INDEX.md`](plans/archive/INDEX.md) | Archived (`11` plans) | Completed `v0.1.0`–`v0.8.1` implementation and UAT remediation roadmaps (`Stages A–G`, `Phases E1–E5`, `Milestones M1–M4`, `V1–V4`, `W1–W5`, `Phases X0–X5`, `TB-FIX-01..05`, `Phases Y0–Y5`, `Phases Z0–Z5`, `Phases R0–R5`, and `UAT v2 Stages 1–4`). |
+| [`plans/INDEX.md`](plans/INDEX.md) | Active Index | Plan directory entry point (`0` unexecuted plans; all `Rev 2` backlog plans for Issues `#16`–`#19` completed and archived). |
+| [`plans/archive/INDEX.md`](plans/archive/INDEX.md) | Archived (`15` plans) | Completed `v0.1.0`–`v0.8.1+` implementation roadmaps, UAT specifications, and resolved GitHub Backlog Plans ([`issue-16`](plans/archive/issue-16-open-catalog-aircraft-synthesis-and-fixture-upgrade.md), [`issue-17`](plans/archive/issue-17-uat-6view-contact-sheet-and-pixel-island-detector.md), [`issue-18`](plans/archive/issue-18-uat-clutch-isolation-overlay-and-step-filmstrip.md), [`issue-19`](plans/archive/issue-19-uat-expressiveness-telemetry-and-vlm-critique.md), `UAT v2 Stages 1–4`, `Phases R0–R5`, `Phases Z0–Z5`, `Phases Y0–Y5`, `TB-FIX-01..05`, `Phases X0–X5`, `Milestones W1–W5`, `V1–V4`, `M1–M4`, `Phases E1–E5`, and `Stages A–G`). |
 
 ---
 
@@ -94,7 +92,7 @@ docs/
 - [`../UAT/README.md`](../UAT/README.md) — Studio user acceptance testing harness, scenario catalogue, and retained `v0.8.1-rc3` candidate reports
 - [`../src/INDEX.md`](../src/INDEX.md) — Python backend packages (`mixer_architect` & `mixer_studio_server`)
 - [`../frontend/INDEX.md`](../frontend/INDEX.md) — Browser 3D Studio application
-- [`../tests/INDEX.md`](../tests/INDEX.md) — Automated unit, server, remediation, and Playwright E2E suites (`176` pytest + `50` Vitest tests)
+- [`../tests/INDEX.md`](../tests/INDEX.md) — Automated unit, server, remediation, and Playwright E2E suites (`194` pytest + `54` Vitest tests)
 - [`../benchmarks/INDEX.md`](../benchmarks/INDEX.md) — `MARC-1..5` (`v0.8.1`) benchmarks and 7 controlled ablations
 - [`../scripts/INDEX.md`](../scripts/INDEX.md) — Packaging, dataset pinning, UAT matrix, and wheelhouse closure utilities
 - [`../vendor/INDEX.md`](../vendor/INDEX.md) — Vendored `topo_brick` (`v5.4.1`, `80` files) kernel boundary

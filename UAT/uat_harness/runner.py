@@ -449,6 +449,12 @@ class AttemptExecutionContext:
         self._last_context: Any = None
         self._failure_captured = False
         self._service_log_reader: Optional[Callable[[], str]] = None
+        self._latest_mpd_text: Optional[str] = None
+        self._latest_mpd_label: str = "active_scene"
+        self.expressiveness_telemetry_by_label: Dict[str, Dict[str, Any]] = {}
+        self.contact_sheet_diagnostics: Dict[str, Any] = {}
+        self.step_filmstrip_diagnostics: Dict[str, Any] = {}
+        self.vlm_critique_advisory: Optional[Dict[str, Any]] = None
 
     @contextmanager
     def browser_context(self, context: Any):
@@ -471,6 +477,11 @@ class AttemptExecutionContext:
 
     def set_service_log_reader(self, reader: Optional[Callable[[], str]]) -> None:
         self._service_log_reader = reader
+
+    def record_active_mpd(self, mpd_text: str, source_label: str = "active_scene") -> None:
+        if isinstance(mpd_text, str) and mpd_text.strip():
+            self._latest_mpd_text = mpd_text
+            self._latest_mpd_label = source_label
 
     def bind_active_page(self, page: Any, service_log_reader: Optional[Callable[[], str]] = None) -> None:
         self._active_page = page
@@ -585,6 +596,251 @@ class AttemptExecutionContext:
         self.checkpoint(f"screenshot:{filename}", role=role)
         return self.register_artifact(role, out_path, producing_step=f"screenshot:{filename}", media_type="image/png")
 
+    def capture_six_view_contact_sheet(
+        self,
+        page: Any,
+        *,
+        label: str = "active_scene",
+        shaded_filename: Optional[str] = None,
+        masks_filename: Optional[str] = None,
+        enforce_single_island: bool = True,
+        checked_views: Sequence[str] = ("FRONT", "RIGHT_SIDE", "TOP_PLANFORM"),
+    ) -> Dict[str, Any]:
+        import base64
+        import re as _re
+        from .pixel_island_detector import analyze_ortho_mask_pixel_islands
+
+        safe_label = _re.sub(r"[^a-zA-Z0-9_-]+", "_", label).strip("_") or "active_scene"
+        eff_shaded_name = shaded_filename or (
+            "contact_sheet_6view.png" if safe_label == "active_scene" else f"contact_sheet_6view_{safe_label}.png"
+        )
+        eff_masks_name = masks_filename or (
+            "contact_sheet_ortho_masks.png"
+            if safe_label == "active_scene"
+            else f"contact_sheet_ortho_masks_{safe_label}.png"
+        )
+
+        payload = page.evaluate(
+            "() => typeof window.__MIXER_CAPTURE_DIAGNOSTIC_6VIEW__ === 'function' "
+            "? window.__MIXER_CAPTURE_DIAGNOSTIC_6VIEW__() : null"
+        )
+        if not isinstance(payload, dict) or not payload.get("shadedDataUrl") or not payload.get("orthoMasksDataUrl"):
+            raise RuntimeError("window.__MIXER_CAPTURE_DIAGNOSTIC_6VIEW__ returned empty contact-sheet payload")
+
+        shaded_b64 = str(payload["shadedDataUrl"]).split(",", 1)[1]
+        masks_b64 = str(payload["orthoMasksDataUrl"]).split(",", 1)[1]
+
+        shaded_path = self.att_dir / eff_shaded_name
+        masks_path = self.att_dir / eff_masks_name
+        shaded_path.write_bytes(base64.b64decode(shaded_b64))
+        masks_path.write_bytes(base64.b64decode(masks_b64))
+
+        stamp_png_provenance(
+            shaded_path,
+            attempt_id=self.attempt_id,
+            candidate_digest=self.environment_proof.candidate_digest,
+            step=f"contact_sheet_6view:{safe_label}",
+        )
+        stamp_png_provenance(
+            masks_path,
+            attempt_id=self.attempt_id,
+            candidate_digest=self.environment_proof.candidate_digest,
+            step=f"contact_sheet_ortho_masks:{safe_label}",
+        )
+        self.register_artifact(
+            "contact_sheet_6view",
+            shaded_path,
+            producing_step=f"contact_sheet:{safe_label}",
+            media_type="image/png",
+        )
+        self.register_artifact(
+            "contact_sheet_ortho_masks",
+            masks_path,
+            producing_step=f"contact_sheet:{safe_label}",
+            media_type="image/png",
+        )
+
+        tiles_meta = list(payload.get("tiles") or [])
+        island_report = analyze_ortho_mask_pixel_islands(masks_path, tiles_meta)
+        diag_record: Dict[str, Any] = {
+            "label": safe_label,
+            "shaded_rel_path": shaded_path.relative_to(self.run_dir.resolve()).as_posix(),
+            "ortho_masks_rel_path": masks_path.relative_to(self.run_dir.resolve()).as_posix(),
+            "tile_size_px": int(payload.get("tileSizePx", 640)),
+            "shaded_width_px": int(payload.get("shadedWidthPx", 1920)),
+            "shaded_height_px": int(payload.get("shadedHeightPx", 1280)),
+            "mask_width_px": int(payload.get("maskWidthPx", 1280)),
+            "mask_height_px": int(payload.get("maskHeightPx", 1280)),
+            "loaded_brick_count": int(payload.get("loadedBrickCount", 0)),
+            "model_bounds_min_3js": list(payload.get("modelBoundsMin3js") or []),
+            "model_bounds_max_3js": list(payload.get("modelBoundsMax3js") or []),
+            "tiles": tiles_meta,
+            "island_analysis": island_report,
+        }
+        self.contact_sheet_diagnostics[safe_label] = diag_record
+        self.checkpoint(
+            f"contact_sheet_6view:{safe_label}",
+            multi_island_views=island_report["multi_island_views"],
+        )
+
+        if enforce_single_island:
+            for v_id in checked_views:
+                v_rep = island_report["views"].get(v_id) or {}
+                cnt = int(v_rep.get("pixel_island_count", 0))
+                self.recorder.check_eq(
+                    f"contact_sheet_{safe_label}_{v_id.lower()}_single_pixel_island",
+                    cnt,
+                    1,
+                    detail=(
+                        f"min_resolvable_gap_ldu={v_rep.get('min_resolvable_gap_ldu')}, "
+                        f"secondary_islands={v_rep.get('secondary_islands')}"
+                    ),
+                )
+        return diag_record
+
+    def capture_construction_filmstrip(
+        self,
+        page: Any,
+        *,
+        label: str = "active_scene",
+        mpd_text: Optional[str] = None,
+        certificate_json: Optional[Dict[str, Any]] = None,
+        tile_size_px: int = 320,
+        enforce_checks: bool = True,
+    ) -> Dict[str, Any]:
+        import base64
+        import re as _re
+        from .step_filmstrip import (
+            analyze_filmstrip_front_masks,
+            scan_mpd_step_prefix_ungrounded,
+            verify_browser_leaf_order_matches_certified_trace,
+        )
+
+        safe_label = _re.sub(r"[^a-zA-Z0-9_-]+", "_", label).strip("_") or "active_scene"
+        eff_mpd = mpd_text or self._latest_mpd_text or ""
+        if not eff_mpd:
+            snap = page.evaluate(
+                "() => typeof window.__MIXER_GET_ACTIVE_DOCUMENT_SNAPSHOT__ === 'function' "
+                "? window.__MIXER_GET_ACTIVE_DOCUMENT_SNAPSHOT__() : null"
+            )
+            if isinstance(snap, dict) and isinstance(snap.get("mpdText"), str):
+                eff_mpd = str(snap["mpdText"])
+
+        prefix_3d_scan = (
+            scan_mpd_step_prefix_ungrounded(eff_mpd)
+            if eff_mpd.strip()
+            else {
+                "total_leaves": 0,
+                "total_build_steps": 1,
+                "midair_ungrounded_steps": [],
+                "flagged_step_indices": [],
+                "passed": True,
+            }
+        )
+
+        opts: Dict[str, Any] = {"tileSizePx": int(tile_size_px), "shadedSupersample": 2}
+        if int(prefix_3d_scan.get("total_build_steps", 1)) > 1 and prefix_3d_scan.get("flagged_step_indices"):
+            s_tot = int(prefix_3d_scan["total_build_steps"])
+            base_steps = (
+                list(range(s_tot))
+                if s_tot <= 12
+                else [0, int(0.25 * (s_tot - 1)), int(0.50 * (s_tot - 1)), int(0.75 * (s_tot - 1)), s_tot - 1]
+            )
+            opts["explicitStepIndices"] = sorted(set(base_steps + list(prefix_3d_scan["flagged_step_indices"])))
+
+        payload = page.evaluate(
+            "async (opts) => typeof window.__MIXER_CAPTURE_CONSTRUCTION_FILMSTRIP__ === 'function' "
+            "? await window.__MIXER_CAPTURE_CONSTRUCTION_FILMSTRIP__(opts) : null",
+            opts,
+        )
+        if not isinstance(payload, dict) or not payload.get("shadedDataUrl") or not payload.get("frontMasksDataUrl"):
+            raise RuntimeError("window.__MIXER_CAPTURE_CONSTRUCTION_FILMSTRIP__ returned empty filmstrip payload")
+
+        shaded_name = f"step_filmstrip_{safe_label}.png"
+        masks_name = f"step_filmstrip_masks_{safe_label}.png"
+        shaded_path = self.att_dir / shaded_name
+        masks_path = self.att_dir / masks_name
+        shaded_path.write_bytes(base64.b64decode(str(payload["shadedDataUrl"]).split(",", 1)[1]))
+        masks_path.write_bytes(base64.b64decode(str(payload["frontMasksDataUrl"]).split(",", 1)[1]))
+
+        stamp_png_provenance(
+            shaded_path,
+            attempt_id=self.attempt_id,
+            candidate_digest=self.environment_proof.candidate_digest,
+            step=f"step_construction_filmstrip:{safe_label}",
+        )
+        stamp_png_provenance(
+            masks_path,
+            attempt_id=self.attempt_id,
+            candidate_digest=self.environment_proof.candidate_digest,
+            step=f"step_construction_filmstrip_masks:{safe_label}",
+        )
+        self.register_artifact(
+            "step_construction_filmstrip",
+            shaded_path,
+            producing_step=f"step_filmstrip:{safe_label}",
+            media_type="image/png",
+        )
+        self.register_artifact(
+            "step_construction_filmstrip_masks",
+            masks_path,
+            producing_step=f"step_filmstrip:{safe_label}",
+            media_type="image/png",
+        )
+
+        keyframes_meta = list(payload.get("keyframes") or [])
+        rendered_order = list(payload.get("renderedLeafOrder") or [])
+        slicing_mode = str(payload.get("slicingMode") or "LEAF_PLACEMENT_PREFIX")
+        mask_report = analyze_filmstrip_front_masks(masks_path, keyframes_meta)
+        order_report = (
+            verify_browser_leaf_order_matches_certified_trace(rendered_order, eff_mpd, certificate_json)
+            if eff_mpd.strip()
+            else {"passed": True, "mismatches": [], "certified_trace_checked": False}
+        )
+
+        film_diag: Dict[str, Any] = {
+            "label": safe_label,
+            "slicing_mode": slicing_mode,
+            "total_build_steps": int(payload.get("totalBuildSteps", 1)),
+            "total_leaves": int(payload.get("totalLeaves", 0)),
+            "shaded_rel_path": shaded_path.relative_to(self.run_dir.resolve()).as_posix(),
+            "front_masks_rel_path": masks_path.relative_to(self.run_dir.resolve()).as_posix(),
+            "keyframes": keyframes_meta,
+            "keyframes_checked": len(keyframes_meta),
+            "trace_display_order_matched": bool(order_report["passed"]),
+            "trace_display_order_report": order_report,
+            "prefix_3d_support_scan": prefix_3d_scan,
+            "front_mask_island_analysis": mask_report,
+            "midair_floating_keyframes": list(mask_report["midair_floating_columns"]),
+        }
+        self.step_filmstrip_diagnostics[safe_label] = film_diag
+        self.checkpoint(
+            f"step_filmstrip:{safe_label}",
+            slicing_mode=slicing_mode,
+            keyframes_checked=len(keyframes_meta),
+        )
+
+        if enforce_checks:
+            if slicing_mode == "LEAF_PLACEMENT_PREFIX":
+                self.recorder.check_true(
+                    f"filmstrip_{safe_label}_browser_leaf_order_matches_trace",
+                    bool(order_report["passed"]),
+                    observed=order_report,
+                )
+            else:
+                self.recorder.check_true(
+                    f"filmstrip_{safe_label}_zero_ungrounded_3d_step_prefixes",
+                    bool(prefix_3d_scan["passed"]),
+                    observed=prefix_3d_scan["midair_ungrounded_steps"],
+                )
+            self.recorder.check_eq(
+                f"filmstrip_{safe_label}_zero_midair_floating_mask_keyframes",
+                list(mask_report["midair_floating_columns"]),
+                [],
+                detail=f"keyframes={mask_report['keyframes']}",
+            )
+        return film_diag
+
     def capture_inspect_four_clocks(self, page: Any, *, return_to_build: bool = True) -> Dict[str, str]:
         page.get_by_test_id("workspace-tab-inspect").click(timeout=5000)
         clocks: Dict[str, str] = {}
@@ -638,6 +894,54 @@ class AttemptExecutionContext:
             except Exception as clk_exc:
                 self.events.append({"step": "failure_inspect_unavailable", "reason": str(clk_exc)})
 
+        active_mpd_txt: Optional[str] = None
+        if self._active_page is not None:
+            try:
+                snap = self._active_page.evaluate(
+                    "() => typeof window.__MIXER_GET_ACTIVE_DOCUMENT_SNAPSHOT__ === 'function' "
+                    "? window.__MIXER_GET_ACTIVE_DOCUMENT_SNAPSHOT__() : null"
+                )
+                if isinstance(snap, dict) and isinstance(snap.get("mpdText"), str) and snap["mpdText"].strip():
+                    active_mpd_txt = str(snap["mpdText"])
+            except Exception:
+                pass
+        if not active_mpd_txt and self._latest_mpd_text:
+            active_mpd_txt = self._latest_mpd_text
+
+        if active_mpd_txt:
+            try:
+                from mixer_architect.verification.clutch_overlay_renderer import (
+                    render_clutch_isolation_overlay_png,
+                    should_emit_clutch_isolation_overlay,
+                )
+                from mixer_architect.verification.ldraw_datum_guard import verify_delivered_mpd_dat_and_joints
+
+                dat_rep = verify_delivered_mpd_dat_and_joints(
+                    active_mpd_txt,
+                    enforce_single_clutch_component=True,
+                )
+                if should_emit_clutch_isolation_overlay(dat_rep):
+                    overlay_png = self.att_dir / "98_failure_clutch_isolation_overlay.png"
+                    render_clutch_isolation_overlay_png(
+                        active_mpd_txt,
+                        out_path=overlay_png,
+                        dat_report=dat_rep,
+                    )
+                    stamp_png_provenance(
+                        overlay_png,
+                        attempt_id=self.attempt_id,
+                        candidate_digest=self.environment_proof.candidate_digest,
+                        step="failure_clutch_isolation_overlay",
+                    )
+                    self.register_artifact(
+                        "clutch_isolation_overlay",
+                        overlay_png,
+                        producing_step="failure_capture",
+                        media_type="image/png",
+                    )
+            except Exception as ov_exc:
+                self.events.append({"step": "failure_clutch_overlay_unavailable", "reason": str(ov_exc)})
+
         if self._service_log_reader is not None:
             try:
                 tail_txt = self._service_log_reader()
@@ -647,6 +951,28 @@ class AttemptExecutionContext:
                     self.register_artifact("service_log_tail", log_out, producing_step="failure_capture")
             except Exception:
                 pass
+
+    def record_advisory_vlm_critique(
+        self,
+        critique_payload: Dict[str, Any],
+        *,
+        persist_artifact: bool = True,
+    ) -> Dict[str, Any]:
+        """
+        Store non-gating `two_pass_vlm_critic` advisory output on this attempt (`Issue #19b`).
+        Held blinded in `candidate_release_report.md` and `record.py` while `review_verdict == PENDING_REVIEW`.
+        """
+        self.vlm_critique_advisory = dict(critique_payload)
+        if persist_artifact:
+            adv_path = self.att_dir / "vlm_critique.advisory.json"
+            atomic_write_json(adv_path, self.vlm_critique_advisory)
+            self.register_artifact(
+                "vlm_critique_advisory",
+                adv_path,
+                producing_step="advisory_two_pass_vlm_critique",
+                media_type="application/json",
+            )
+        return self.vlm_critique_advisory
 
     def finalize(
         self,
@@ -684,6 +1010,18 @@ class AttemptExecutionContext:
             },
         )
 
+        if not self.expressiveness_telemetry_by_label and self._latest_mpd_text:
+            try:
+                from mixer_architect.verification.expressiveness_telemetry import (
+                    extract_silhouette_and_catalog_telemetry,
+                )
+
+                self.expressiveness_telemetry_by_label[self._latest_mpd_label] = (
+                    extract_silhouette_and_catalog_telemetry(self._latest_mpd_text)
+                )
+            except Exception:
+                pass
+
         result_payload: Dict[str, Any] = {
             "schema_version": SCHEMA_VERSION_V2,
             "attempt_id": self.attempt_id,
@@ -703,6 +1041,10 @@ class AttemptExecutionContext:
             "assertions": assertions_list,
             "artifact_manifest": manifest_dicts,
             "byte_check_sha256": byte_check_sha256 or {},
+            "expressiveness_telemetry": dict(self.expressiveness_telemetry_by_label),
+            "contact_sheet_diagnostics": dict(self.contact_sheet_diagnostics),
+            "step_filmstrip_diagnostics": dict(self.step_filmstrip_diagnostics),
+            "vlm_critique_advisory": self.vlm_critique_advisory,
             "environment_proof": self.environment_proof.to_dict(),
             "transition_proof": self.transition_proof.to_dict(),
             "lineage": self.lineage.to_dict(),
@@ -787,6 +1129,7 @@ def finalize_planned_ledger_and_v2_summary(
     matrix_scope: Optional[Dict[str, Any]] = None,
     prior_run_dir: Optional[Path] = None,
     catalogue: Optional[ScenarioCatalogue] = None,
+    advisory_vlm_cells: Optional[Sequence[PlannedCell]] = None,
 ) -> Dict[str, Any]:
     cat = catalogue or load_scenario_catalogue()
     attempts_by_ck: Dict[str, Dict[str, Any]] = {}
@@ -818,23 +1161,26 @@ def finalize_planned_ledger_and_v2_summary(
             pc.status = str(attempts_by_ck[ck].get("cell_disposition") or "INCOMPLETE")
             pc.attempt_id = str(attempts_by_ck[ck].get("attempt_id") or pc.attempt_id or "")
 
-    atomic_write_json(
-        run_dir / "planned_ledger.json",
-        {
-            "schema_version": SCHEMA_VERSION_V2,
-            "candidate_digest": candidate_digest,
-            "profile": profile,
-            "prior_run_dir": safe_display_path(prior_run_dir) if prior_run_dir else None,
-            "matrix_scope": matrix_scope,
-            "requested_selectors": list(requested_selectors) if requested_selectors else None,
-            "planned_cells": [pc.to_dict() for pc in planned_cells],
-        },
-    )
+    ledger_payload: Dict[str, Any] = {
+        "schema_version": SCHEMA_VERSION_V2,
+        "candidate_digest": candidate_digest,
+        "profile": profile,
+        "prior_run_dir": safe_display_path(prior_run_dir) if prior_run_dir else None,
+        "matrix_scope": matrix_scope,
+        "requested_selectors": list(requested_selectors) if requested_selectors else None,
+        "planned_cells": [pc.to_dict() for pc in planned_cells],
+    }
+    if advisory_vlm_cells is not None:
+        ledger_payload["advisory_vlm_cells"] = [ac.to_dict() for ac in advisory_vlm_cells]
+
+    atomic_write_json(run_dir / "planned_ledger.json", ledger_payload)
 
     v2_summary = derive_capability_and_coverage_summary(planned_cells, attempts_by_ck, cat)
     v2_summary["candidate_digest"] = candidate_digest
     v2_summary["profile"] = profile
     v2_summary["run_dir"] = safe_display_path(run_dir)
     v2_summary["prior_run_dir"] = safe_display_path(prior_run_dir) if prior_run_dir else None
+    if advisory_vlm_cells is not None:
+        v2_summary["advisory_vlm_cell_count"] = len(advisory_vlm_cells)
     atomic_write_json(run_dir / "run_summary.v2.json", v2_summary)
     return v2_summary

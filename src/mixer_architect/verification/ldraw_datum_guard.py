@@ -559,12 +559,93 @@ def verify_delivered_mpd_dat_and_joints(
     elif enforce_single_clutch_component is None and assembly is not None and not retained_instance_ids:
         eff_max_clutch = 1
 
+    retained_set: Set[str] = {str(x).strip() for x in retained_instance_ids if str(x).strip()}
+
     clutch_asm = assembly
+    unretained_off_grid_gaps: List[Tuple[str, str, float]] = []
     if clutch_asm is None and eff_max_clutch is not None:
         from mixer_architect.scene_reconstructor import reconstruct_assembly_from_mpd_strict
 
         try:
-            clutch_asm = reconstruct_assembly_from_mpd_strict(mpd_text, allow_empty_scene=True).assembly
+            rec_strict = reconstruct_assembly_from_mpd_strict(mpd_text, allow_empty_scene=True)
+            clutch_asm = rec_strict.assembly
+            if rec_strict.off_grid_leaf_ids:
+                from topo_brick.interface.brick_catalog import get_brick_primitive, is_known_part_id
+                from topo_brick.interface.ldraw_shadow_catalog_compiler import COMBINED_BRICK_CATALOG
+                from topo_brick.interface.se3_kinematics import (
+                    _ldraw_pose_to_topo_brick_se3,
+                    normalize_ldraw_part_id,
+                )
+
+                off_set = {lid for lid in rec_strict.off_grid_leaf_ids if lid not in retained_set}
+                placed_aabbs: List[Tuple[np.ndarray, np.ndarray]] = []
+                for pl_ok in clutch_asm.placed_parts.values():
+                    if getattr(pl_ok, "world_boxes", None):
+                        b0 = np.array(
+                            [
+                                min(float(b.xmin) for b in pl_ok.world_boxes),
+                                min(float(b.ymin) for b in pl_ok.world_boxes),
+                                min(float(b.zmin) for b in pl_ok.world_boxes),
+                            ],
+                            dtype=np.float64,
+                        )
+                        b1 = np.array(
+                            [
+                                max(float(b.xmax) for b in pl_ok.world_boxes),
+                                max(float(b.ymax) for b in pl_ok.world_boxes),
+                                max(float(b.zmax) for b in pl_ok.world_boxes),
+                            ],
+                            dtype=np.float64,
+                        )
+                        placed_aabbs.append((b0, b1))
+
+                for lf_rec in rec_strict.leaves:
+                    if lf_rec.brick_instance_id not in off_set:
+                        continue
+                    cid_og = normalize_ldraw_part_id(lf_rec.part_id.lower(), COMBINED_BRICK_CATALOG)
+                    gap_og = 0.0
+                    if cid_og in COMBINED_BRICK_CATALOG and is_known_part_id(cid_og):
+                        rw_og = np.asarray(
+                            lf_rec.world_R_exact if lf_rec.world_R_exact else lf_rec.world_R_rounded,
+                            dtype=np.float64,
+                        )
+                        tw_og = np.asarray(
+                            lf_rec.world_t_exact
+                            if (lf_rec.world_t_exact != (0.0, 0.0, 0.0) or lf_rec.world_t_rounded == (0.0, 0.0, 0.0))
+                            else lf_rec.world_t_rounded,
+                            dtype=np.float64,
+                        )
+                        cp_og = _ldraw_pose_to_topo_brick_se3(cid_og, rw_og, tw_og)
+                        if cp_og is not None:
+                            prim_og = get_brick_primitive(cid_og)
+                            verts_og: List[np.ndarray] = []
+                            for hb in prim_og.hull_boxes:
+                                corners = np.array(
+                                    [
+                                        [hb.xmin, hb.ymin, hb.zmin],
+                                        [hb.xmax, hb.ymin, hb.zmin],
+                                        [hb.xmax, hb.ymax, hb.zmin],
+                                        [hb.xmin, hb.ymax, hb.zmin],
+                                        [hb.xmin, hb.ymin, hb.zmax],
+                                        [hb.xmax, hb.ymin, hb.zmax],
+                                        [hb.xmax, hb.ymax, hb.zmax],
+                                        [hb.xmin, hb.ymax, hb.zmax],
+                                    ],
+                                    dtype=np.float64,
+                                )
+                                w_c = (corners @ np.asarray(cp_og.R, dtype=np.float64).T) + np.asarray(
+                                    cp_og.pos, dtype=np.float64
+                                )[None, :]
+                                w_c[:, 2] += float(rec_strict.z_datum_shift_ldu)
+                                verts_og.append(w_c)
+                            if verts_og and placed_aabbs:
+                                pts_og = np.vstack(verts_og)
+                                mn_og = np.min(pts_og, axis=0)
+                                mx_og = np.max(pts_og, axis=0)
+                                gap_og = min(
+                                    _aabb_min_distance_ldu(mn_og, mx_og, pm0, pm1) for pm0, pm1 in placed_aabbs
+                                )
+                    unretained_off_grid_gaps.append((lf_rec.brick_instance_id, str(lf_rec.part_id), round(gap_og, 2)))
         except Exception:
             clutch_asm = None
 
@@ -572,9 +653,23 @@ def verify_delivered_mpd_dat_and_joints(
     clutch_sizes: List[int] = [len(leaves)]
     detached_clutch_pids: List[str] = []
     clutch_reasons: List[str] = []
-    if clutch_asm is not None and getattr(clutch_asm, "placed_parts", None):
-        clutch_cnt, clutch_comps = compute_mechanical_clutch_components(clutch_asm)
-        clutch_sizes = [len(c) for c in clutch_comps]
+    off_grid_max_gap = 0.0
+    if clutch_asm is not None and (getattr(clutch_asm, "placed_parts", None) or unretained_off_grid_gaps):
+        if getattr(clutch_asm, "placed_parts", None):
+            clutch_cnt, clutch_comps = compute_mechanical_clutch_components(clutch_asm)
+            clutch_sizes = [len(c) for c in clutch_comps]
+        else:
+            clutch_cnt, clutch_comps = 0, []
+            clutch_sizes = []
+        for lid_og, pid_og, gap_og in unretained_off_grid_gaps:
+            clutch_cnt += 1
+            clutch_sizes.append(1)
+            detached_clutch_pids.append(pid_og)
+            if gap_og > 0.5:
+                off_grid_max_gap = max(off_grid_max_gap, gap_og)
+                clutch_reasons.append(
+                    f"DAT_EXCESSIVE_JOINT_GAP: part={pid_og} ({lid_og}) has {gap_og:.2f} LDU off-grid seating gap (> 0.50 LDU)"
+                )
         if eff_max_clutch is not None and clutch_cnt > eff_max_clutch:
             for c_extra in clutch_comps[eff_max_clutch:]:
                 for iid_d in c_extra:
@@ -595,6 +690,7 @@ def verify_delivered_mpd_dat_and_joints(
                 status=DatAlignmentStatus.DAT_FRAME_OR_JOINT_MISMATCH,
                 reasons=tuple(clutch_reasons),
                 total_leaves=len(leaves),
+                max_joint_gap_ldu=float(off_grid_max_gap),
                 clutch_component_count=clutch_cnt,
                 disconnected_clutch_part_ids=tuple(sorted(set(detached_clutch_pids))),
                 diagnostics={
@@ -678,10 +774,8 @@ def verify_delivered_mpd_dat_and_joints(
     reasons: List[str] = list(clutch_reasons)
     floating_ids: List[str] = list(detached_clutch_pids)
     mismatched_ids: List[str] = []
-    max_joint_gap = 0.0
+    max_joint_gap = float(off_grid_max_gap)
     max_env_err = 0.0
-
-    retained_set: Set[str] = {str(x).strip() for x in retained_instance_ids if str(x).strip()}
 
     # 1. Check underground burial (`zmin < -4.5 LDU` relative to lowest grounded datum when assembly has z>=0)
     all_zmins = [float(b[0][2]) for b in leaf_aabbs.values()]

@@ -23,6 +23,7 @@ SCHEMA_VERSION_V2 = "2.0"
 VALID_AUTOMATION_OUTCOMES = ("NOT_RUN", "INCOMPLETE", "BLOCKED", "FAIL", "PASS", "MANUAL")
 VALID_REVIEW_VERDICTS = ("NOT_APPLICABLE", "PENDING_REVIEW", "PASS", "FAIL", "BLOCKED")
 VALID_CELL_DISPOSITIONS = ("NOT_RUN", "INCOMPLETE", "BLOCKED", "PENDING_REVIEW", "FAIL", "PASS")
+ADVISORY_VLM_PROVIDER_PROFILE = "LOCAL_MLX_VLM_CRITIQUE"
 
 
 def sha256_bytes(data: bytes) -> str:
@@ -295,6 +296,57 @@ def build_planned_cells(
                     )
 
     return planned
+
+
+def build_advisory_vlm_cells(
+    *,
+    planned_cells: Sequence[PlannedCell],
+) -> List[PlannedCell]:
+    """
+    Build separate opt-in `LOCAL_MLX_VLM_CRITIQUE` advisory `PlannedCell` entries for visual-review
+    browser cells WITHOUT altering the `76 / 76` `OFFLINE_DETERMINISTIC` release matrix denominator
+    (`Issue #19b`, `Phase V3b`, `App. A A.4.7`).
+    """
+    advisory: List[PlannedCell] = []
+    seen_adv: set[str] = set()
+    for pc in planned_cells:
+        if pc.cell_key.provider_profile != "OFFLINE_DETERMINISTIC":
+            continue
+        if not pc.requires_human_review:
+            continue
+        if pc.cell_key.target_profile in ("installed", "deployed", "moderated"):
+            continue
+        adv_ck = CellKey(
+            candidate_digest=pc.cell_key.candidate_digest,
+            scenario_id=pc.cell_key.scenario_id,
+            browser_os=pc.cell_key.browser_os,
+            viewport=pc.cell_key.viewport,
+            target_profile=pc.cell_key.target_profile,
+            evidence_method=pc.cell_key.evidence_method,
+            context_temperature=pc.cell_key.context_temperature,
+            provider_profile=ADVISORY_VLM_PROVIDER_PROFILE,
+        )
+        ks = adv_ck.key_string()
+        if ks in seen_adv:
+            continue
+        seen_adv.add(ks)
+        advisory.append(
+            PlannedCell(
+                cell_key=adv_ck,
+                priority=pc.priority,
+                related_findings=pc.related_findings,
+                requires_human_review=False,
+                responsible_reviewer_role="ADVISORY_AUTOMATED_VLM_PROBE",
+                applicability_reason=(
+                    "Opt-in advisory local MLX two-pass VLM critique cell "
+                    "(non-gating; excluded from OFFLINE_DETERMINISTIC release denominator and human study counts)."
+                ),
+                mandatory_artifact_roles=("contact_sheet_6view",),
+                required_assertions=(),
+                status="NOT_RUN",
+            )
+        )
+    return advisory
 
 
 def compute_cell_disposition(

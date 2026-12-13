@@ -1,6 +1,10 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { SceneManager } from '../core-viewer/three/SceneManager';
+import {
+  ConstructionFilmstripOptions,
+  captureConstructionFilmstrip,
+} from '../core-viewer/three/stepFilmstripCapture';
 import { TransformControlsManager, TransformControlsEvents } from '../core-viewer/three/TransformControlsManager';
 import {
   applyLDrawTransformToObject,
@@ -75,6 +79,8 @@ export const StudioViewport: React.FC<StudioViewportProps> = ({ queryLiveSnap })
   const lastAutoFittedNonceRef = useRef<number>(0);
   const lastManualFitNonceRef = useRef<number>(0);
   const lastRetryNonceRef = useRef<number>(0);
+  const diagnosticCaptureInProgressRef = useRef<boolean>(false);
+  const diagnosticHighlightRef = useRef<Record<string, string>>({});
   const [webglReady, setWebglReady] = useState<boolean>(true);
 
   const sceneId = useStudioStore((s) => s.sceneId);
@@ -517,6 +523,7 @@ export const StudioViewport: React.FC<StudioViewportProps> = ({ queryLiveSnap })
         utilizationByInstanceId: sNow.utilizationByInstanceId,
         lockedInstanceIds: sNow.lockedInstanceIds,
         addedDiffIds: sNow.pendingDiff?.addedIds ?? [],
+        diagnosticHighlightByInstanceId: diagnosticHighlightRef.current,
       });
       const selId = sNow.selectedBrickIds[0] ?? null;
       if (selId && !sNow.lockedInstanceIds.includes(selId)) {
@@ -541,7 +548,7 @@ export const StudioViewport: React.FC<StudioViewportProps> = ({ queryLiveSnap })
         return;
       }
 
-      if (autoFitRequestedForEpoch && !tracker.cameraTouchedByUser) {
+      if (autoFitRequestedForEpoch && !tracker.cameraTouchedByUser && !diagnosticCaptureInProgressRef.current) {
         provisionalFitReady = true;
         const fitted = runProgrammaticFit(sm);
         if (fitted) {
@@ -648,6 +655,7 @@ export const StudioViewport: React.FC<StudioViewportProps> = ({ queryLiveSnap })
       utilizationByInstanceId,
       lockedInstanceIds,
       addedDiffIds: pendingDiff?.addedIds ?? [],
+      diagnosticHighlightByInstanceId: diagnosticHighlightRef.current,
     });
     if (activeBrickId && !lockedInstanceIds.includes(activeBrickId)) {
       const pData = sm.getPieceById(activeBrickId);
@@ -680,6 +688,121 @@ export const StudioViewport: React.FC<StudioViewportProps> = ({ queryLiveSnap })
       controls.enableRotate = true;
     }
   }, [cameraLockEnabled, cameraRegistration, webglReady]);
+
+  // Read-only active-document snapshot & live diagnostic clutch-highlight hooks for UAT (`Issue #18a`)
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const win = window as unknown as Record<string, unknown>;
+    const getActiveSnapshot = () => {
+      const s = useStudioStore.getState();
+      return {
+        mpdText: s.mpdText,
+        documentFilename: s.documentFilename,
+        sceneRevision: s.sceneRevision,
+        documentEpoch: s.documentEpoch,
+        totalBuildSteps: s.parsedDoc.totalBuildSteps,
+        currentBuildStep: s.currentBuildStep,
+        leafCount: s.parsedDoc.leaves.length,
+      };
+    };
+    const setDiagnosticHighlights = (highlightMap: Record<string, string> | null) => {
+      diagnosticHighlightRef.current = highlightMap ? { ...highlightMap } : {};
+      const sm = sceneMgrRef.current;
+      const sNow = useStudioStore.getState();
+      overlayMgrRef.current?.applyOverlays({
+        xrayCoreCutawayEnabled: sNow.xrayCoreCutawayEnabled,
+        stressHeatmapEnabled: sNow.stressHeatmapEnabled,
+        coreSkinExposureMap: sNow.coreSkinExposureMap,
+        utilizationByInstanceId: sNow.utilizationByInstanceId,
+        lockedInstanceIds: sNow.lockedInstanceIds,
+        addedDiffIds: sNow.pendingDiff?.addedIds ?? [],
+        diagnosticHighlightByInstanceId: diagnosticHighlightRef.current,
+      });
+      sm?.renderFrame();
+    };
+    const captureDiagnostic6View = (opts?: { tileSizePx?: number; shadedSupersample?: 1 | 2 }) => {
+      const sm = sceneMgrRef.current;
+      if (!sm) return null;
+      diagnosticCaptureInProgressRef.current = true;
+      try {
+        return sm.captureSixViewContactSheet(opts);
+      } finally {
+        diagnosticCaptureInProgressRef.current = false;
+      }
+    };
+    const waitNextAnimationFrame = () =>
+      new Promise<void>((resolve) => {
+        if (typeof window !== 'undefined' && typeof window.requestAnimationFrame === 'function') {
+          window.requestAnimationFrame(() => resolve());
+        } else {
+          setTimeout(resolve, 16);
+        }
+      });
+    const stepAndAwaitSettled = async (targetStep: number) => {
+      const s0 = useStudioStore.getState();
+      const clampedStep = Math.max(0, Math.min(Math.max(0, s0.parsedDoc.totalBuildSteps - 1), Math.floor(targetStep)));
+      const expectedLeaves = s0.parsedDoc.leaves.filter((lf) => lf.globalStepIndex <= clampedStep).length;
+      if (s0.currentBuildStep !== clampedStep) {
+        s0.setCurrentBuildStep(clampedStep);
+      }
+      const deadline = performance.now() + 15000;
+      while (performance.now() < deadline) {
+        await waitNextAnimationFrame();
+        const st = useStudioStore.getState();
+        if (
+          st.currentBuildStep === clampedStep &&
+          st.expectedBrickCount === expectedLeaves &&
+          st.loadedBrickCount === expectedLeaves &&
+          (expectedLeaves === 0 || st.viewportDiagnostics.statusPhase === 'LOADED_COMPLETE')
+        ) {
+          await waitNextAnimationFrame();
+          return;
+        }
+      }
+    };
+    const captureConstructionFilmstripHook = async (opts?: ConstructionFilmstripOptions) => {
+      const sm = sceneMgrRef.current;
+      if (!sm) return null;
+      diagnosticCaptureInProgressRef.current = true;
+      try {
+        return await captureConstructionFilmstrip(
+          {
+            sm,
+            getLeavesAndSteps: () => {
+              const st = useStudioStore.getState();
+              return {
+                leaves: st.parsedDoc.leaves,
+                totalBuildSteps: st.parsedDoc.totalBuildSteps,
+                currentBuildStep: st.currentBuildStep,
+              };
+            },
+            stepAndAwaitSettled,
+          },
+          opts
+        );
+      } finally {
+        diagnosticCaptureInProgressRef.current = false;
+      }
+    };
+    win.__MIXER_GET_ACTIVE_DOCUMENT_SNAPSHOT__ = getActiveSnapshot;
+    win.__MIXER_SET_DIAGNOSTIC_CLUTCH_HIGHLIGHTS__ = setDiagnosticHighlights;
+    win.__MIXER_CAPTURE_DIAGNOSTIC_6VIEW__ = captureDiagnostic6View;
+    win.__MIXER_CAPTURE_CONSTRUCTION_FILMSTRIP__ = captureConstructionFilmstripHook;
+    return () => {
+      if (win.__MIXER_GET_ACTIVE_DOCUMENT_SNAPSHOT__ === getActiveSnapshot) {
+        delete win.__MIXER_GET_ACTIVE_DOCUMENT_SNAPSHOT__;
+      }
+      if (win.__MIXER_SET_DIAGNOSTIC_CLUTCH_HIGHLIGHTS__ === setDiagnosticHighlights) {
+        delete win.__MIXER_SET_DIAGNOSTIC_CLUTCH_HIGHLIGHTS__;
+      }
+      if (win.__MIXER_CAPTURE_DIAGNOSTIC_6VIEW__ === captureDiagnostic6View) {
+        delete win.__MIXER_CAPTURE_DIAGNOSTIC_6VIEW__;
+      }
+      if (win.__MIXER_CAPTURE_CONSTRUCTION_FILMSTRIP__ === captureConstructionFilmstripHook) {
+        delete win.__MIXER_CAPTURE_CONSTRUCTION_FILMSTRIP__;
+      }
+    };
+  }, []);
 
   // Global keyboard shortcuts: Cmd/Ctrl+Z (Undo) & Cmd/Ctrl+Shift+Z (Redo)
   useEffect(() => {

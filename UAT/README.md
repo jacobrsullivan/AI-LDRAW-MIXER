@@ -81,8 +81,8 @@ The commands above illustrate the format. Enter actual observations. The browser
 | --- | --- |
 | [PLAN.md](PLAN.md) | Build sequence, acceptance rules, owners and remaining work |
 | [SCENARIOS.md](SCENARIOS.md) | Preconditions, user actions, observable outcomes and evidence per journey |
-| [catalogue/scenarios.v1.json](catalogue/scenarios.v1.json) | Versioned v2 scenario catalogue (`23` variants across `pr`, `candidate`, `installed`, `deployed` and `moderated` profiles) |
-| [uat_harness/](uat_harness/__init__.py) | Optimization-safe `AssertionRecorder` (`0` Python `assert`s), paired good/bad oracles, exclusive preallocated runner, read-only legacy importer and offline verifier |
+| [catalogue/scenarios.v1.json](catalogue/scenarios.v1.json) & [catalogue/scenarios.v2.json](catalogue/scenarios.v2.json) | Versioned scenario catalogues (`scenarios.v1.json` preserves historical `open.pinned-87-and-fit` non-visual regressions; `scenarios.v2.json` adds `open.calibrated-aircraft-and-fit` on the `111`-part `0.0 LDU`-seated aircraft fixture) |
+| [uat_harness/](uat_harness/__init__.py) | Optimization-safe `AssertionRecorder` (`0` Python `assert`s), mechanical-clutch/`.dat` gate & ghosted clutch-isolation overlay (`#18a`), grid-off 6-view WebGL contact sheet & 2D ortho-mask pixel-island detector (`#17`), dual-mode construction filmstrip (`#18b`), 3D expressiveness telemetry (`#19a`), post-verdict advisory VLM unblinding (`#19b`), paired good/bad oracles, read-only legacy importer and offline verifier |
 | [scripts/run_browser.py](scripts/run_browser.py) | Six starter browser journeys with screenshots, visible diagnostics, exact BrickLink lot verification and real file operations |
 | [../scripts/run_uat_26nov_matrix.py](../scripts/run_uat_26nov_matrix.py) | Full `candidate` / `pr` / `--subset` Chromium + Firefox (`1440×900` & `768×900`) matrix runner emitting `planned_ledger.json`, `run_summary.v2.json` and `uat_26nov_matrix_summary.json` |
 | [scripts/verify_evidence.py](scripts/verify_evidence.py) | Offline byte/manifest/PNG-provenance verifier and read-only `25–26 Nov` archive auditor (`--run-dir`, `--import-legacy-corpus`) |

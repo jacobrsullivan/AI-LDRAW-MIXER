@@ -996,6 +996,8 @@ def resolve_request_interpretation(request: ArchitectRequest) -> IntentSpec:
             interpretation=interp,
         )
 
+    if macro_id in ("biplane_aircraft", "swept_wing_airliner", "sailplane_glider", "delta_jet_aircraft"):
+        prefs["thin_wings"] = bool(request.inventory_snapshot.mode == "OPEN_CATALOG")
     preds = _ensure_archetype_baseline_predicates(macro_id, rec_span or macro_id, preds)
     unchecked_all = tuple([*extra_unchecked, *_extract_unchecked_modifiers(prompt)])
     checked_spans = tuple(dict.fromkeys(p.prompt_span for p in preds if p.prompt_span))
@@ -1054,11 +1056,15 @@ def rebind_intent_for_llm_selected_macro(
         if intent.interpretation is not None
         else None
     )
+    upd_prefs = dict(intent.editable_preferences)
+    if selected_macro_id in ("biplane_aircraft", "swept_wing_airliner", "sailplane_glider", "delta_jet_aircraft"):
+        upd_prefs["thin_wings"] = bool(request.inventory_snapshot.mode == "OPEN_CATALOG")
     return intent.model_copy(
         update={
             "subject_category": selected_macro_id,
             "macro_template_id": selected_macro_id,
             "hard_predicates": tuple(preds),
+            "editable_preferences": upd_prefs,
             "interpretation": upd_interp,
         }
     )

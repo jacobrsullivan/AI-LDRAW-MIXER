@@ -44,6 +44,9 @@ CONTROL_METADATA_FILENAMES: Set[str] = {
 
 UNIQUE_PER_ATTEMPT_ROLES_PREFIXES: Tuple[str, ...] = (
     "screenshot",
+    "contact_sheet_",
+    "clutch_isolation_overlay",
+    "step_construction_filmstrip",
     "saved_bundle",
     "reexported_",
     "blinded_trial_response",
@@ -440,6 +443,75 @@ def verify_run_directory(
                     rel_path=disk_file.relative_to(run_dir).as_posix(),
                 )
 
+        # Offline re-verification of archived `contact_sheet_ortho_masks.png` pixel-island counts (`Issue #17`, `Phase C3`)
+        cs_diags = att.get("contact_sheet_diagnostics")
+        if isinstance(cs_diags, dict) and cs_diags:
+            from .pixel_island_detector import analyze_ortho_mask_pixel_islands
+
+            for cs_label, cs_entry in cs_diags.items():
+                if not isinstance(cs_entry, dict):
+                    continue
+                mask_rel = str(cs_entry.get("ortho_masks_rel_path") or "")
+                if not mask_rel:
+                    continue
+                mask_abs = (run_dir / mask_rel).resolve()
+                if not mask_abs.is_file():
+                    att_artifact_ok = False
+                    add_violation(
+                        "MISSING_ARTIFACT_FILE",
+                        f"Contact-sheet ortho mask {mask_rel!r} referenced in contact_sheet_diagnostics is missing",
+                        attempt_id=aid,
+                        label=cs_label,
+                    )
+                    continue
+                recomputed_islands = analyze_ortho_mask_pixel_islands(mask_abs, list(cs_entry.get("tiles") or []))
+                recorded_views = ((cs_entry.get("island_analysis") or {}).get("views")) or {}
+                for v_id, rec_v in recorded_views.items():
+                    recomp_v = recomputed_islands["views"].get(v_id) or {}
+                    if int(rec_v.get("pixel_island_count", -1)) != int(recomp_v.get("pixel_island_count", -2)):
+                        att_artifact_ok = False
+                        add_violation(
+                            "CONTACT_SHEET_MASK_MISMATCH",
+                            f"Attempt {aid} ({cs_label}:{v_id}) recorded pixel_island_count={rec_v.get('pixel_island_count')} "
+                            f"!= offline mask recomputation {recomp_v.get('pixel_island_count')}",
+                            attempt_id=aid,
+                            label=cs_label,
+                            view_id=v_id,
+                        )
+
+        # Offline re-verification of archived `step_filmstrip_masks_*.png` mid-air island counts (`Issue #18b`, `Phase F3b`)
+        sf_diags = att.get("step_filmstrip_diagnostics")
+        if isinstance(sf_diags, dict) and sf_diags:
+            from .step_filmstrip import analyze_filmstrip_front_masks
+
+            for sf_label, sf_entry in sf_diags.items():
+                if not isinstance(sf_entry, dict):
+                    continue
+                fmask_rel = str(sf_entry.get("front_masks_rel_path") or "")
+                if not fmask_rel:
+                    continue
+                fmask_abs = (run_dir / fmask_rel).resolve()
+                if not fmask_abs.is_file():
+                    att_artifact_ok = False
+                    add_violation(
+                        "MISSING_ARTIFACT_FILE",
+                        f"Step-filmstrip front mask {fmask_rel!r} referenced in step_filmstrip_diagnostics is missing",
+                        attempt_id=aid,
+                        label=sf_label,
+                    )
+                    continue
+                recomp_sf = analyze_filmstrip_front_masks(fmask_abs, list(sf_entry.get("keyframes") or []))
+                rec_floating = list(sf_entry.get("midair_floating_keyframes") or [])
+                if rec_floating != list(recomp_sf["midair_floating_columns"]):
+                    att_artifact_ok = False
+                    add_violation(
+                        "STEP_FILMSTRIP_MASK_MISMATCH",
+                        f"Attempt {aid} ({sf_label}) recorded midair_floating_keyframes={rec_floating} "
+                        f"!= offline mask recomputation {recomp_sf['midair_floating_columns']}",
+                        attempt_id=aid,
+                        label=sf_label,
+                    )
+
         # Check mandatory artifact roles when automation_outcome == "PASS" (or MANUAL PASS)
         pcell = planned_by_key.get(ck_str)
         auto_out = str(att.get("automation_outcome") or "INCOMPLETE")
@@ -554,8 +626,20 @@ def verify_run_directory(
 
     if include_cell_results:
         verification["cell_results"] = [
-            {k: att.get(k) for k in ("attempt_id", "cell_key", "automation_outcome", "review_verdict",
-                                     "cell_disposition", "environment_proof", "observation")}
+            {
+                k: att.get(k)
+                for k in (
+                    "attempt_id",
+                    "cell_key",
+                    "scenario_id",
+                    "automation_outcome",
+                    "review_verdict",
+                    "cell_disposition",
+                    "environment_proof",
+                    "observation",
+                    "vlm_critique_advisory",
+                )
+            }
             | {"observed_picker_backend": observed_picker_backend(att)}
             for att in attempts_by_cell_key.values()
         ]

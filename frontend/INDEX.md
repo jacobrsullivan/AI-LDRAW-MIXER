@@ -1,6 +1,6 @@
 # Browser 3D Studio Index (`frontend/`)
 
-This directory contains the **AI-LDRAW-MIXER** (`v0.8.1`) interactive 3D virtual brick studio built with **React 18**, **Three.js 0.179**, **Zustand**, **TypeScript 5.7**, and **Vite 6**, incorporating and extending the [`LDRAW-CORE-VIEWER`](https://github.com/jacobrsullivan/LDRAW-CORE-VIEWER) (`v1.0.4`) 3D viewport engine.
+This directory contains the **AI-LDRAW-MIXER** (`v0.8.1`) interactive 3D virtual brick studio built with **React 18**, **Three.js 0.187**, **Zustand**, **TypeScript 5.9**, and **Vite 6**, incorporating and extending the [`LDRAW-CORE-VIEWER`](https://github.com/jacobrsullivan/LDRAW-CORE-VIEWER) (`v1.0.4`) 3D viewport engine.
 
 When built (`npm run build`), Vite outputs `frontend/dist/`, which is mirrored byte-for-byte into [`../src/mixer_studio_server/static_ui/`](../src/mixer_studio_server/static_ui) so `ai-ldraw-mixer serve` works out-of-the-box from a single Python wheel.
 
@@ -14,7 +14,7 @@ cd frontend
 # Install dependencies
 npm install
 
-# Run Vitest unit, strict MPD parser, constraint-badge & viewport lifecycle tests (50 tests across 16 files, 0 warnings)
+# Run Vitest unit, strict MPD parser, diagnostic contact-sheet/filmstrip & viewport lifecycle tests (54 tests across 18 files, 0 warnings)
 npm test
 
 # Type-check and build production bundle into frontend/dist/
@@ -32,7 +32,7 @@ npm run dev
 frontend/
 ├── INDEX.md                           # This navigation guide
 ├── index.html                         # Studio HTML entrypoint
-├── package.json                       # Scripts & dependencies (React 18.3, Three 0.179, TypeScript 5.7, Vitest 3)
+├── package.json                       # Scripts & dependencies (React 18.3, Three 0.187, TypeScript 5.9, Vitest 3)
 ├── tsconfig.json                      # Strict TypeScript configuration
 ├── vite.config.ts                     # Dev proxy (/api, /ldraw) & production bundling config
 ├── vitest.config.ts                   # Vitest test runner configuration
@@ -63,13 +63,13 @@ frontend/
     │   ├── ldconfigColors.ts          # Full LDConfig.ldr sRGB, alpha & CIEDE2000 color table
     │   └── ldconfigSeed.json          # Bundled official LDraw color definitions
     ├── overlays/
-    │   └── StudioOverlays.ts          # 3D port-snap markers, load-utilization tint & diff highlights
+    │   └── StudioOverlays.ts          # 3D port-snap markers, load-utilization tint, diff & diagnostic clutch highlights
     ├── state/
     │   ├── documentEnvelope.ts        # SHA-256 tab envelope hydration, SaveOperationToken & filename slugging
     │   ├── useStudioStore.ts          # Zustand store (748 LOC <= 800) coordinating documentEpoch, clocks & history
     │   └── verifiedDocumentSlice.ts   # Custom kit + lock restoration, in-place rev-local promotion & state builders
-    ├── core-viewer/                   # Integrated LDRAW-CORE-VIEWER (MIT) Three.js engine + reconcileScene.ts + viewportLoadTracker.ts
-    └── __tests__/                     # 50 Vitest unit & component lifecycle tests across 16 files
+    ├── core-viewer/                   # Integrated LDRAW-CORE-VIEWER (MIT) Three.js engine + reconcileScene.ts + viewportLoadTracker.ts + diagnosticContactSheet.ts + stepFilmstripCapture.ts
+    └── __tests__/                     # 54 Vitest unit & component lifecycle tests across 18 files
 ```
 
 ---

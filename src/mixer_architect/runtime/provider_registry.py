@@ -387,3 +387,42 @@ class ProviderRegistry:
         if policy == CatalogLicensePolicy.ATTRIBUTION_ONLY_CATALOG:
             return "cc_by_4_0_only"
         return "all"
+
+
+_MLX_MODEL_CACHE: Dict[str, Tuple[Any, Any]] = {}
+
+
+def get_cached_mlx_vlm(
+    repo_id: str = "mlx-community/Qwen3-VL-8B-Instruct-4bit",
+    required_revision: Optional[str] = None,
+    expected_config_sha256: Optional[str] = None,
+) -> Tuple[Any, Any, bool]:
+    """Load `repo_id` from local HF cache via `mlx_vlm`, returning `(model, processor, was_cold_load)`."""
+    from mixer_architect.contracts import default_mixer_data_dir, resolve_local_hf_snapshot
+
+    if not is_mlx_metal_usable():
+        raise RuntimeError("MLX Metal accelerator is disabled or unavailable in this environment.")
+    cache_key = f"{repo_id}@{required_revision or 'default'}@{expected_config_sha256 or 'any'}"
+    if cache_key in _MLX_MODEL_CACHE:
+        m, p = _MLX_MODEL_CACHE[cache_key]
+        return m, p, False
+
+    os.environ.setdefault("HF_HOME", str(default_mixer_data_dir() / "models"))
+    from mlx_vlm import load
+
+    snap = resolve_local_hf_snapshot(
+        repo_id,
+        required_revision=required_revision,
+        expected_config_sha256=expected_config_sha256,
+    )
+    target_path = str(snap) if snap is not None else repo_id
+    model, processor = load(target_path)
+    _MLX_MODEL_CACHE[cache_key] = (model, processor)
+    return model, processor, True
+
+
+def unload_mlx_vlm_cache() -> None:
+    _MLX_MODEL_CACHE.clear()
+    from mixer_architect.runtime.scheduler import release_accelerator_caches
+
+    release_accelerator_caches()

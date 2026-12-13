@@ -47,6 +47,7 @@ def run_matrix(
     subset_ids: Optional[Sequence[str]] = None,
     profile: str = "candidate",
     include_out_of_band_release_cells: bool = False,
+    include_advisory_vlm_cells: bool = False,
     allow_mixed_origins: bool = False,
     enforce_no_optimize_flag: bool = False,
 ) -> Dict[str, Any]:
@@ -61,6 +62,7 @@ def run_matrix(
         profile=profile,
         subset_ids=subset_ids,
         include_out_of_band_release_cells=include_out_of_band_release_cells,
+        include_advisory_vlm_cells=include_advisory_vlm_cells,
         allow_mixed_origins=allow_mixed_origins,
         enforce_no_optimize_flag=enforce_no_optimize_flag,
     )
@@ -93,6 +95,11 @@ def main() -> int:
         help="Include installed/deployed/moderated cells explicitly as NOT_RUN in the planned ledger.",
     )
     parser.add_argument(
+        "--include-advisory-vlm-cells",
+        action="store_true",
+        help="Emit separate LOCAL_MLX_VLM_CRITIQUE advisory cells without changing 76/76 OFFLINE_DETERMINISTIC counts.",
+    )
+    parser.add_argument(
         "--report-markdown",
         type=Path,
         default=None,
@@ -111,6 +118,7 @@ def main() -> int:
         subset_ids=args.subset,
         profile=args.profile,
         include_out_of_band_release_cells=args.include_out_of_band_cells,
+        include_advisory_vlm_cells=args.include_advisory_vlm_cells,
         enforce_no_optimize_flag=True,
     )
     eff_dir = Path(summary["effective_run_dir"])

@@ -1,15 +1,15 @@
 {
   "achieved_dims_studs_plates": [
-    14,
-    14,
+    22,
+    18,
     15
   ],
   "case_id": "route_a_biplane_open",
   "cert_profile": "CERT_CORE_STATIC_BUILD",
   "certificate_schema_version": "1.1.1",
   "dat_alignment_status": "VERIFIED_OFFICIAL_DAT_AND_JOINTS",
-  "execution_operations_count": 101,
-  "execution_operations_sha256": "59ea68715046393a0b8ed2799296a7bc6c2837d1ae524a79ac534229ec69cbbd",
+  "execution_operations_count": 145,
+  "execution_operations_sha256": "b03a4386c5bf721a9da88b8096a76b851ce9b3d7543b57249c5a6451f1c86617",
   "ground_plane_z_ldu": 0.0,
   "inventory_ledger": {
     "is_total_stock": true,
@@ -22,44 +22,117 @@
     "unknown_or_sticker_items": {},
     "usable_under_policy": {},
     "used": {
-      "2456:12": 2,
+      "11477:4": 3,
+      "11477:6": 1,
+      "11477:72": 4,
+      "2431:15": 2,
       "2456:4": 2,
       "2456:72": 2,
-      "3001:72": 2,
-      "3004:15": 4,
+      "3001:4": 5,
+      "3001:72": 3,
+      "3004:15": 15,
       "3004:4": 4,
-      "3004:6": 2,
-      "3004:72": 7,
-      "3005:15": 4,
-      "3005:4": 2,
-      "3010:72": 2,
-      "3020:15": 5,
-      "3020:4": 2,
-      "3023:15": 13,
-      "3023:4": 10,
+      "3004:71": 4,
+      "3004:72": 10,
+      "3020:15": 1,
+      "3020:4": 6,
+      "3020:77": 1,
+      "3022:6": 1,
+      "3023:15": 17,
+      "3023:4": 7,
+      "3023:71": 3,
       "3023:72": 3,
-      "3024:15": 1,
       "3024:4": 2,
-      "3070b:4": 2,
-      "3666:4": 3,
-      "3710:12": 1,
-      "3710:15": 4,
-      "3710:4": 7,
-      "3795:15": 7,
-      "3795:4": 5,
-      "3957b:15": 1,
-      "85984:4": 2
+      "3040b:4": 1,
+      "3069b:15": 14,
+      "3069b:4": 2,
+      "3070b:15": 2,
+      "3666:15": 2,
+      "3666:4": 1,
+      "3710:15": 1,
+      "3710:4": 4,
+      "3710:77": 1,
+      "3795:12": 2,
+      "3795:15": 3,
+      "3795:4": 3,
+      "3795:77": 1,
+      "6636:15": 3,
+      "6636:4": 1,
+      "7835:4": 1,
+      "7835:77": 1,
+      "85984:4": 5,
+      "93273:77": 1
     }
   },
   "joint_gap_tolerance_ldu": 0.05,
   "max_envelope_err_ldu": 0.0,
   "max_joint_gap_ldu": 0.0,
-  "mpd_sha256": "0a6bbe0367a55f37bdb93c595d1414828f499f6f1b9bafdce44ed6a9c497098e",
-  "mpd_text": "0 FILE y0-route-a-biplane-open.ldr\n0 Name: Topo-Brick Assembly\n0 !LDRAW_ORG Model\n0 !MIXER_INST inst_00000\n1 72 200 -24 70 -1 0 0 0 1 0 0 0 -1 3004.dat\n0 !MIXER_INST inst_00001\n1 15 10 -24 90 0 0 -1 0 1 0 1 0 0 3005.dat\n0 !MIXER_INST inst_00002\n1 72 100 -24 90 -1 0 0 0 1 0 0 0 -1 3010.dat\n0 !MIXER_INST inst_00003\n1 72 160 -24 140 0 0 -1 0 1 0 1 0 0 2456.dat\n0 !MIXER_INST inst_00004\n1 72 200 -24 90 -1 0 0 0 1 0 0 0 -1 3004.dat\n0 !MIXER_INST inst_00005\n1 15 250 -24 90 0 0 -1 0 1 0 1 0 0 3005.dat\n0 !MIXER_INST inst_00006\n1 72 120 -24 160 0 0 -1 0 1 0 1 0 0 2456.dat\n0 !MIXER_INST inst_00007\n1 72 160 -24 210 -1 0 0 0 1 0 0 0 -1 3004.dat\n0 !MIXER_INST inst_00008\n1 72 140 -24 240 -1 0 0 0 1 0 0 0 -1 3001.dat\n0 !MIXER_INST inst_00009\n1 72 100 -24 60 -1 0 0 0 1 0 0 0 -1 3001.dat\n0 !MIXER_INST inst_00010\n1 72 180 -24 50 -1 0 0 0 1 0 0 0 -1 3010.dat\n0 !MIXER_INST inst_00011\n1 72 160 -24 70 -1 0 0 0 1 0 0 0 -1 3004.dat\n0 !MIXER_INST inst_00012\n1 15 190 -32 80 0 0 -1 0 1 0 1 0 0 3023.dat\n0 !MIXER_INST inst_00013\n1 15 170 -32 90 0 0 -1 0 1 0 1 0 0 3024.dat\n0 !MIXER_INST inst_00014\n1 4 140 -32 180 0 0 -1 0 1 0 1 0 0 3795.dat\n0 !MIXER_INST inst_00015\n1 4 110 -32 180 0 0 -1 0 1 0 1 0 0 3710.dat\n0 !MIXER_INST inst_00016\n1 4 170 -32 180 0 0 -1 0 1 0 1 0 0 3710.dat\n0 !MIXER_INST inst_00017\n1 4 110 -32 230 0 0 -1 0 1 0 1 0 0 3024.dat\n0 !MIXER_INST inst_00018\n1 4 170 -32 230 0 0 -1 0 1 0 1 0 0 3024.dat\n0 !MIXER_INST inst_00019\n1 15 60 -32 120 -1 0 0 0 1 0 0 0 -1 3795.dat\n0 !MIXER_INST inst_00020\n1 15 220 -32 120 -1 0 0 0 1 0 0 0 -1 3795.dat\n0 !MIXER_INST inst_00021\n1 15 60 -32 80 -1 0 0 0 1 0 0 0 -1 3795.dat\n0 !MIXER_INST inst_00022\n1 4 140 -32 60 0 0 -1 0 1 0 1 0 0 3795.dat\n0 !MIXER_INST inst_00023\n1 12 170 -32 40 0 0 -1 0 1 0 1 0 0 3710.dat\n0 !MIXER_INST inst_00024\n1 15 240 -32 80 -1 0 0 0 1 0 0 0 -1 3020.dat\n0 !MIXER_INST inst_00025\n1 4 110 -32 40 0 0 -1 0 1 0 1 0 0 3023.dat\n0 !MIXER_INST inst_00026\n1 4 140 -32 260 -1 0 0 0 1 0 0 0 -1 3020.dat\n0 !MIXER_INST inst_00027\n1 15 20 -40 100 0 0 -1 0 1 0 1 0 0 3020.dat\n0 !MIXER_INST inst_00028\n1 15 60 -40 70 -1 0 0 0 1 0 0 0 -1 3023.dat\n0 !MIXER_INST inst_00029\n1 15 60 -40 130 -1 0 0 0 1 0 0 0 -1 3023.dat\n0 !MIXER_INST inst_00030\n1 15 70 -40 100 0 0 -1 0 1 0 1 0 0 3023.dat\n0 !MIXER_INST inst_00031\n1 15 90 -40 100 0 0 -1 0 1 0 1 0 0 3710.dat\n0 !MIXER_INST inst_00032\n1 4 140 -40 30 -1 0 0 0 1 0 0 0 -1 3710.dat\n0 !MIXER_INST inst_00033\n1 15 200 -40 100 0 0 -1 0 1 0 1 0 0 3020.dat\n0 !MIXER_INST inst_00034\n1 15 240 -40 70 -1 0 0 0 1 0 0 0 -1 3023.dat\n0 !MIXER_INST inst_00035\n1 15 240 -40 130 -1 0 0 0 1 0 0 0 -1 3023.dat\n0 !MIXER_INST inst_00036\n1 15 250 -40 100 0 0 -1 0 1 0 1 0 0 3023.dat\n0 !MIXER_INST inst_00037\n1 15 270 -40 100 0 0 -1 0 1 0 1 0 0 3710.dat\n0 !MIXER_INST inst_00038\n1 15 50 -56 100 0 0 -1 0 1 0 1 0 0 3004.dat\n0 !MIXER_INST inst_00039\n1 12 120 -56 100 0 0 -1 0 1 0 1 0 0 2456.dat\n0 !MIXER_INST inst_00040\n1 4 120 -56 220 0 0 -1 0 1 0 1 0 0 2456.dat\n0 !MIXER_INST inst_00041\n1 72 140 -56 10 -1 0 0 0 1 0 0 0 -1 3004.dat\n0 !MIXER_INST inst_00042\n1 12 160 -56 100 0 0 -1 0 1 0 1 0 0 2456.dat\n0 !MIXER_INST inst_00043\n1 4 160 -56 220 0 0 -1 0 1 0 1 0 0 2456.dat\n0 !MIXER_INST inst_00044\n1 15 230 -56 100 0 0 -1 0 1 0 1 0 0 3004.dat\n0 !MIXER_INST inst_00045\n1 4 140 -48 30 -1 0 0 0 1 0 0 0 -1 3710.dat\n0 !MIXER_INST inst_00046\n1 15 20 -48 100 0 0 -1 0 1 0 1 0 0 3020.dat\n0 !MIXER_INST inst_00047\n1 15 60 -48 70 -1 0 0 0 1 0 0 0 -1 3023.dat\n0 !MIXER_INST inst_00048\n1 15 90 -48 100 0 0 -1 0 1 0 1 0 0 3710.dat\n0 !MIXER_INST inst_00049\n1 15 200 -48 100 0 0 -1 0 1 0 1 0 0 3020.dat\n0 !MIXER_INST inst_00050\n1 15 240 -48 70 -1 0 0 0 1 0 0 0 -1 3023.dat\n0 !MIXER_INST inst_00051\n1 15 270 -48 100 0 0 -1 0 1 0 1 0 0 3710.dat\n0 !MIXER_INST inst_00052\n1 15 70 -48 100 0 0 -1 0 1 0 1 0 0 3023.dat\n0 !MIXER_INST inst_00053\n1 15 250 -48 100 0 0 -1 0 1 0 1 0 0 3023.dat\n0 !MIXER_INST inst_00054\n1 15 60 -48 130 -1 0 0 0 1 0 0 0 -1 3023.dat\n0 !MIXER_INST inst_00055\n1 15 240 -48 130 -1 0 0 0 1 0 0 0 -1 3023.dat\n0 !MIXER_INST inst_00056\n1 72 140 -64 10 -1 0 0 0 1 0 0 0 -1 3023.dat\n0 !MIXER_INST inst_00057\n1 4 120 -64 100 0 0 -1 0 1 0 1 0 0 3795.dat\n0 !MIXER_INST inst_00058\n1 4 160 -64 100 0 0 -1 0 1 0 1 0 0 3795.dat\n0 !MIXER_INST inst_00059\n1 72 50 -64 100 0 0 -1 0 1 0 1 0 0 3023.dat\n0 !MIXER_INST inst_00060\n1 72 230 -64 100 0 0 -1 0 1 0 1 0 0 3023.dat\n0 !MIXER_INST inst_00061\n1 4 140 -64 180 -1 0 0 0 1 0 0 0 -1 3020.dat\n0 !MIXER_INST inst_00062\n1 4 140 -64 210 -1 0 0 0 1 0 0 0 -1 3710.dat\n0 !MIXER_INST inst_00063\n1 4 140 -64 240 -1 0 0 0 1 0 0 0 -1 3795.dat\n0 !MIXER_INST inst_00064\n1 4 140 -64 270 -1 0 0 0 1 0 0 0 -1 3666.dat\n0 !MIXER_INST inst_00065\n1 4 90 -72 240 0 0 -1 0 1 0 1 0 0 3023.dat\n0 !MIXER_INST inst_00066\n1 4 100 -72 270 -1 0 0 0 1 0 0 0 -1 3023.dat\n0 !MIXER_INST inst_00067\n1 4 110 -72 100 0 0 -1 0 1 0 1 0 0 3666.dat\n0 !MIXER_INST inst_00068\n1 4 110 -72 200 0 0 -1 0 1 0 1 0 0 3710.dat\n0 !MIXER_INST inst_00069\n1 4 110 -72 250 0 0 -1 0 1 0 1 0 0 3070b.dat\n0 !MIXER_INST inst_00070\n1 4 130 -72 60 0 0 -1 0 1 0 1 0 0 3023.dat\n0 !MIXER_INST inst_00071\n1 4 130 -72 120 0 0 -1 0 1 0 1 0 0 3023.dat\n0 !MIXER_INST inst_00072\n1 4 140 -72 150 -1 0 0 0 1 0 0 0 -1 3023.dat\n0 !MIXER_INST inst_00073\n1 4 150 -72 80 0 0 -1 0 1 0 1 0 0 3710.dat\n0 !MIXER_INST inst_00074\n1 4 160 -72 130 -1 0 0 0 1 0 0 0 -1 3023.dat\n0 !MIXER_INST inst_00075\n1 4 170 -72 50 0 0 -1 0 1 0 1 0 0 3070b.dat\n0 !MIXER_INST inst_00076\n1 4 170 -72 100 0 0 -1 0 1 0 1 0 0 3023.dat\n0 !MIXER_INST inst_00077\n1 4 170 -72 200 0 0 -1 0 1 0 1 0 0 3666.dat\n0 !MIXER_INST inst_00078\n1 4 180 -72 270 -1 0 0 0 1 0 0 0 -1 3023.dat\n0 !MIXER_INST inst_00079\n1 4 190 -72 240 0 0 -1 0 1 0 1 0 0 3023.dat\n0 !MIXER_INST inst_00080\n1 4 140 -64 210 1 0 0 0 1 0 0 0 1 85984.dat\n0 !MIXER_INST inst_00081\n1 4 170 -88 70 0 0 -1 0 1 0 1 0 0 3005.dat\n0 !MIXER_INST inst_00082\n1 72 50 -88 100 0 0 -1 0 1 0 1 0 0 3004.dat\n0 !MIXER_INST inst_00083\n1 4 130 -88 90 0 0 -1 0 1 0 1 0 0 3005.dat\n0 !MIXER_INST inst_00084\n1 72 230 -88 100 0 0 -1 0 1 0 1 0 0 3004.dat\n0 !MIXER_INST inst_00085\n1 6 140 -88 170 -1 0 0 0 1 0 0 0 -1 3004.dat\n0 !MIXER_INST inst_00086\n1 6 140 -88 190 -1 0 0 0 1 0 0 0 -1 3004.dat\n0 !MIXER_INST inst_00087\n1 4 140 -88 230 -1 0 0 0 1 0 0 0 -1 3004.dat\n0 !MIXER_INST inst_00088\n1 4 140 -88 250 -1 0 0 0 1 0 0 0 -1 3004.dat\n0 !MIXER_INST inst_00089\n1 4 140 -88 270 -1 0 0 0 1 0 0 0 -1 3004.dat\n0 !MIXER_INST inst_00090\n1 4 140 -88 250 1 0 0 0 1 0 0 0 1 85984.dat\n0 !MIXER_INST inst_00091\n1 15 50 -112 100 0 0 -1 0 1 0 1 0 0 3004.dat\n0 !MIXER_INST inst_00092\n1 15 130 -112 90 0 0 -1 0 1 0 1 0 0 3005.dat\n0 !MIXER_INST inst_00093\n1 4 140 -112 270 -1 0 0 0 1 0 0 0 -1 3004.dat\n0 !MIXER_INST inst_00094\n1 15 170 -112 70 0 0 -1 0 1 0 1 0 0 3005.dat\n0 !MIXER_INST inst_00095\n1 15 230 -112 100 0 0 -1 0 1 0 1 0 0 3004.dat\n0 !MIXER_INST inst_00096\n1 15 60 -120 80 -1 0 0 0 1 0 0 0 -1 3795.dat\n0 !MIXER_INST inst_00097\n1 15 60 -120 120 -1 0 0 0 1 0 0 0 -1 3795.dat\n0 !MIXER_INST inst_00098\n1 15 180 -120 80 -1 0 0 0 1 0 0 0 -1 3795.dat\n0 !MIXER_INST inst_00099\n1 15 180 -120 120 -1 0 0 0 1 0 0 0 -1 3795.dat\n0 !MIXER_INST inst_00100\n1 15 130 -128 90 0 0 -1 0 1 0 1 0 0 3957b.dat\n0 NOFILE\n",
-  "num_parts": 101,
+  "mpd_sha256": "51b9cdaa1afbce6a08465478cdf94138bd6fc2dc66584083331297e7822203b4",
+  "mpd_text": "0 FILE y0-route-a-biplane-open.ldr\n0 Name: Topo-Brick Assembly\n0 !LDRAW_ORG Model\n0 !MIXER_INST inst_00000\n1 72 200 -24 120 0 0 -1 0 1 0 1 0 0 2456.dat\n0 !MIXER_INST inst_00001\n1 72 240 -24 120 0 0 -1 0 1 0 1 0 0 2456.dat\n0 !MIXER_INST inst_00002\n1 72 120 -24 90 -1 0 0 0 1 0 0 0 -1 3004.dat\n0 !MIXER_INST inst_00003\n1 72 320 -24 90 -1 0 0 0 1 0 0 0 -1 3004.dat\n0 !MIXER_INST inst_00004\n1 15 50 -24 120 0 0 -1 0 1 0 1 0 0 3004.dat\n0 !MIXER_INST inst_00005\n1 72 120 -24 110 -1 0 0 0 1 0 0 0 -1 3004.dat\n0 !MIXER_INST inst_00006\n1 72 320 -24 110 -1 0 0 0 1 0 0 0 -1 3004.dat\n0 !MIXER_INST inst_00007\n1 15 390 -24 120 0 0 -1 0 1 0 1 0 0 3004.dat\n0 !MIXER_INST inst_00008\n1 72 120 -24 130 -1 0 0 0 1 0 0 0 -1 3004.dat\n0 !MIXER_INST inst_00009\n1 72 320 -24 130 -1 0 0 0 1 0 0 0 -1 3004.dat\n0 !MIXER_INST inst_00010\n1 72 220 -24 200 -1 0 0 0 1 0 0 0 -1 3001.dat\n0 !MIXER_INST inst_00011\n1 72 220 -24 240 -1 0 0 0 1 0 0 0 -1 3001.dat\n0 !MIXER_INST inst_00012\n1 72 220 -24 300 0 0 -1 0 1 0 1 0 0 3001.dat\n0 !MIXER_INST inst_00013\n1 72 220 -24 350 -1 0 0 0 1 0 0 0 -1 3004.dat\n0 !MIXER_INST inst_00014\n1 4 220 -32 180 -1 0 0 0 1 0 0 0 -1 3020.dat\n0 !MIXER_INST inst_00015\n1 4 220 -32 220 -1 0 0 0 1 0 0 0 -1 3020.dat\n0 !MIXER_INST inst_00016\n1 12 200 -32 60 0 0 -1 0 1 0 1 0 0 3795.dat\n0 !MIXER_INST inst_00017\n1 12 240 -32 60 0 0 -1 0 1 0 1 0 0 3795.dat\n0 !MIXER_INST inst_00018\n1 15 80 -32 100 -1 0 0 0 1 0 0 0 -1 3795.dat\n0 !MIXER_INST inst_00019\n1 15 80 -32 140 -1 0 0 0 1 0 0 0 -1 3795.dat\n0 !MIXER_INST inst_00020\n1 77 200 -32 140 -1 0 0 0 1 0 0 0 -1 3795.dat\n0 !MIXER_INST inst_00021\n1 15 320 -32 140 -1 0 0 0 1 0 0 0 -1 3795.dat\n0 !MIXER_INST inst_00022\n1 15 360 -32 100 -1 0 0 0 1 0 0 0 -1 3020.dat\n0 !MIXER_INST inst_00023\n1 15 300 -32 90 -1 0 0 0 1 0 0 0 -1 3023.dat\n0 !MIXER_INST inst_00024\n1 15 300 -32 110 -1 0 0 0 1 0 0 0 -1 3023.dat\n0 !MIXER_INST inst_00025\n1 15 390 -32 140 0 0 -1 0 1 0 1 0 0 3023.dat\n0 !MIXER_INST inst_00026\n1 4 190 -32 250 0 0 -1 0 1 0 1 0 0 3024.dat\n0 !MIXER_INST inst_00027\n1 4 220 -32 280 0 0 -1 0 1 0 1 0 0 3020.dat\n0 !MIXER_INST inst_00028\n1 4 250 -32 250 0 0 -1 0 1 0 1 0 0 3024.dat\n0 !MIXER_INST inst_00029\n1 6 220 -32 340 0 0 -1 0 1 0 1 0 0 3022.dat\n0 !MIXER_INST inst_00030\n1 15 170 -40 150 0 0 -1 0 1 0 1 0 0 3070b.dat\n0 !MIXER_INST inst_00031\n1 4 220 -40 40 -1 0 0 0 1 0 0 0 -1 3020.dat\n0 !MIXER_INST inst_00032\n1 15 390 -40 150 0 0 -1 0 1 0 1 0 0 3070b.dat\n0 !MIXER_INST inst_00033\n1 15 70 -40 120 0 0 -1 0 1 0 1 0 0 3069b.dat\n0 !MIXER_INST inst_00034\n1 15 150 -40 120 0 0 -1 0 1 0 1 0 0 3069b.dat\n0 !MIXER_INST inst_00035\n1 15 170 -40 120 0 0 -1 0 1 0 1 0 0 3069b.dat\n0 !MIXER_INST inst_00036\n1 15 270 -40 120 0 0 -1 0 1 0 1 0 0 3069b.dat\n0 !MIXER_INST inst_00037\n1 15 290 -40 120 0 0 -1 0 1 0 1 0 0 3069b.dat\n0 !MIXER_INST inst_00038\n1 15 370 -40 120 0 0 -1 0 1 0 1 0 0 3069b.dat\n0 !MIXER_INST inst_00039\n1 15 100 -40 150 -1 0 0 0 1 0 0 0 -1 6636.dat\n0 !MIXER_INST inst_00040\n1 15 320 -40 150 -1 0 0 0 1 0 0 0 -1 6636.dat\n0 !MIXER_INST inst_00041\n1 15 50 -56 120 0 0 -1 0 1 0 1 0 0 3004.dat\n0 !MIXER_INST inst_00042\n1 71 90 -56 120 0 0 -1 0 1 0 1 0 0 3004.dat\n0 !MIXER_INST inst_00043\n1 15 110 -56 100 0 0 -1 0 1 0 1 0 0 3004.dat\n0 !MIXER_INST inst_00044\n1 15 120 -56 130 -1 0 0 0 1 0 0 0 -1 3004.dat\n0 !MIXER_INST inst_00045\n1 15 130 -56 100 0 0 -1 0 1 0 1 0 0 3004.dat\n0 !MIXER_INST inst_00046\n1 4 200 -56 120 0 0 -1 0 1 0 1 0 0 2456.dat\n0 !MIXER_INST inst_00047\n1 4 200 -56 220 0 0 -1 0 1 0 1 0 0 3001.dat\n0 !MIXER_INST inst_00048\n1 4 220 -56 300 0 0 -1 0 1 0 1 0 0 3001.dat\n0 !MIXER_INST inst_00049\n1 4 220 -56 350 -1 0 0 0 1 0 0 0 -1 3004.dat\n0 !MIXER_INST inst_00050\n1 4 240 -56 120 0 0 -1 0 1 0 1 0 0 2456.dat\n0 !MIXER_INST inst_00051\n1 4 240 -56 220 0 0 -1 0 1 0 1 0 0 3001.dat\n0 !MIXER_INST inst_00052\n1 15 310 -56 100 0 0 -1 0 1 0 1 0 0 3004.dat\n0 !MIXER_INST inst_00053\n1 15 320 -56 130 -1 0 0 0 1 0 0 0 -1 3004.dat\n0 !MIXER_INST inst_00054\n1 15 330 -56 100 0 0 -1 0 1 0 1 0 0 3004.dat\n0 !MIXER_INST inst_00055\n1 71 350 -56 120 0 0 -1 0 1 0 1 0 0 3004.dat\n0 !MIXER_INST inst_00056\n1 15 390 -56 120 0 0 -1 0 1 0 1 0 0 3004.dat\n0 !MIXER_INST inst_00057\n1 4 220 -48 40 -1 0 0 0 1 0 0 0 -1 3020.dat\n0 !MIXER_INST inst_00058\n1 4 200 -48 50 1 0 0 0 1 0 0 0 1 85984.dat\n0 !MIXER_INST inst_00059\n1 4 240 -48 50 1 0 0 0 1 0 0 0 1 85984.dat\n0 !MIXER_INST inst_00060\n1 4 200 -64 120 0 0 -1 0 1 0 1 0 0 3795.dat\n0 !MIXER_INST inst_00061\n1 4 240 -64 120 0 0 -1 0 1 0 1 0 0 3795.dat\n0 !MIXER_INST inst_00062\n1 15 120 -64 90 -1 0 0 0 1 0 0 0 -1 3023.dat\n0 !MIXER_INST inst_00063\n1 71 320 -64 90 -1 0 0 0 1 0 0 0 -1 3023.dat\n0 !MIXER_INST inst_00064\n1 15 50 -64 120 0 0 -1 0 1 0 1 0 0 3023.dat\n0 !MIXER_INST inst_00065\n1 72 100 -64 110 -1 0 0 0 1 0 0 0 -1 3023.dat\n0 !MIXER_INST inst_00066\n1 15 130 -64 120 0 0 -1 0 1 0 1 0 0 3023.dat\n0 !MIXER_INST inst_00067\n1 71 320 -64 110 -1 0 0 0 1 0 0 0 -1 3023.dat\n0 !MIXER_INST inst_00068\n1 72 350 -64 120 0 0 -1 0 1 0 1 0 0 3023.dat\n0 !MIXER_INST inst_00069\n1 15 390 -64 120 0 0 -1 0 1 0 1 0 0 3023.dat\n0 !MIXER_INST inst_00070\n1 72 100 -64 130 -1 0 0 0 1 0 0 0 -1 3023.dat\n0 !MIXER_INST inst_00071\n1 71 320 -64 130 -1 0 0 0 1 0 0 0 -1 3023.dat\n0 !MIXER_INST inst_00072\n1 4 220 -64 200 -1 0 0 0 1 0 0 0 -1 3020.dat\n0 !MIXER_INST inst_00073\n1 4 220 -64 230 -1 0 0 0 1 0 0 0 -1 3710.dat\n0 !MIXER_INST inst_00074\n1 4 220 -64 310 -1 0 0 0 1 0 0 0 -1 3023.dat\n0 !MIXER_INST inst_00075\n1 4 220 -64 330 -1 0 0 0 1 0 0 0 -1 3023.dat\n0 !MIXER_INST inst_00076\n1 4 220 -64 350 -1 0 0 0 1 0 0 0 -1 3023.dat\n0 !MIXER_INST inst_00077\n1 4 220 -64 280 -1 0 0 0 1 0 0 0 -1 3795.dat\n0 !MIXER_INST inst_00078\n1 4 220 -64 250 -1 0 0 0 1 0 0 0 -1 3666.dat\n0 !MIXER_INST inst_00079\n1 4 190 -72 200 0 0 -1 0 1 0 1 0 0 3710.dat\n0 !MIXER_INST inst_00080\n1 4 210 -72 200 0 0 -1 0 1 0 1 0 0 3023.dat\n0 !MIXER_INST inst_00081\n1 4 220 -72 230 -1 0 0 0 1 0 0 0 -1 3023.dat\n0 !MIXER_INST inst_00082\n1 4 240 -72 290 -1 0 0 0 1 0 0 0 -1 3710.dat\n0 !MIXER_INST inst_00083\n1 4 230 -72 200 0 0 -1 0 1 0 1 0 0 3023.dat\n0 !MIXER_INST inst_00084\n1 4 250 -72 200 0 0 -1 0 1 0 1 0 0 3710.dat\n0 !MIXER_INST inst_00085\n1 4 220 -72 250 -1 0 0 0 1 0 0 0 -1 6636.dat\n0 !MIXER_INST inst_00086\n1 4 170 -72 280 0 0 -1 0 1 0 1 0 0 3069b.dat\n0 !MIXER_INST inst_00087\n1 4 260 -72 270 -1 0 0 0 1 0 0 0 -1 3069b.dat\n0 !MIXER_INST inst_00088\n1 4 220 -64 170 1 0 0 0 1 0 0 0 1 85984.dat\n0 !MIXER_INST inst_00089\n1 4 220 -64 270 1 0 0 0 1 0 0 0 1 85984.dat\n0 !MIXER_INST inst_00090\n1 4 220 -64 70 1 0 0 0 1 0 0 0 1 7835.dat\n0 !MIXER_INST inst_00091\n1 4 190 -64 280 -1 0 0 0 1 0 0 0 -1 11477.dat\n0 !MIXER_INST inst_00092\n1 15 120 -88 90 -1 0 0 0 1 0 0 0 -1 3004.dat\n0 !MIXER_INST inst_00093\n1 4 220 -88 100 -1 0 0 0 1 0 0 0 -1 3001.dat\n0 !MIXER_INST inst_00094\n1 15 320 -88 90 -1 0 0 0 1 0 0 0 -1 3004.dat\n0 !MIXER_INST inst_00095\n1 15 50 -88 120 0 0 -1 0 1 0 1 0 0 3004.dat\n0 !MIXER_INST inst_00096\n1 72 100 -88 110 -1 0 0 0 1 0 0 0 -1 3004.dat\n0 !MIXER_INST inst_00097\n1 15 130 -88 120 0 0 -1 0 1 0 1 0 0 3004.dat\n0 !MIXER_INST inst_00098\n1 71 320 -88 110 -1 0 0 0 1 0 0 0 -1 3004.dat\n0 !MIXER_INST inst_00099\n1 72 350 -88 120 0 0 -1 0 1 0 1 0 0 3004.dat\n0 !MIXER_INST inst_00100\n1 15 390 -88 120 0 0 -1 0 1 0 1 0 0 3004.dat\n0 !MIXER_INST inst_00101\n1 72 100 -88 130 -1 0 0 0 1 0 0 0 -1 3004.dat\n0 !MIXER_INST inst_00102\n1 4 220 -88 140 -1 0 0 0 1 0 0 0 -1 3001.dat\n0 !MIXER_INST inst_00103\n1 71 320 -88 130 -1 0 0 0 1 0 0 0 -1 3004.dat\n0 !MIXER_INST inst_00104\n1 4 220 -88 310 -1 0 0 0 1 0 0 0 -1 3004.dat\n0 !MIXER_INST inst_00105\n1 4 220 -88 330 -1 0 0 0 1 0 0 0 -1 3004.dat\n0 !MIXER_INST inst_00106\n1 4 220 -88 350 -1 0 0 0 1 0 0 0 -1 3004.dat\n0 !MIXER_INST inst_00107\n1 4 220 -72 290 1 0 0 0 1 0 0 0 1 85984.dat\n0 !MIXER_INST inst_00108\n1 72 190 -72 180 1 0 0 0 1 0 0 0 1 11477.dat\n0 !MIXER_INST inst_00109\n1 72 250 -72 180 1 0 0 0 1 0 0 0 1 11477.dat\n0 !MIXER_INST inst_00110\n1 72 220 -72 190 0 0 -1 0 1 0 1 0 0 11477.dat\n0 !MIXER_INST inst_00111\n1 72 220 -72 210 0 0 -1 0 1 0 1 0 0 11477.dat\n0 !MIXER_INST inst_00112\n1 6 220 -72 230 0 0 -1 0 1 0 1 0 0 11477.dat\n0 !MIXER_INST inst_00113\n1 15 120 -96 90 -1 0 0 0 1 0 0 0 -1 3023.dat\n0 !MIXER_INST inst_00114\n1 77 220 -96 90 -1 0 0 0 1 0 0 0 -1 3710.dat\n0 !MIXER_INST inst_00115\n1 15 320 -96 90 -1 0 0 0 1 0 0 0 -1 3023.dat\n0 !MIXER_INST inst_00116\n1 4 220 -96 330 -1 0 0 0 1 0 0 0 -1 3023.dat\n0 !MIXER_INST inst_00117\n1 77 220 -96 120 -1 0 0 0 1 0 0 0 -1 3020.dat\n0 !MIXER_INST inst_00118\n1 15 50 -96 120 0 0 -1 0 1 0 1 0 0 3023.dat\n0 !MIXER_INST inst_00119\n1 15 90 -96 120 0 0 -1 0 1 0 1 0 0 3023.dat\n0 !MIXER_INST inst_00120\n1 15 110 -96 120 0 0 -1 0 1 0 1 0 0 3023.dat\n0 !MIXER_INST inst_00121\n1 15 130 -96 120 0 0 -1 0 1 0 1 0 0 3023.dat\n0 !MIXER_INST inst_00122\n1 15 310 -96 120 0 0 -1 0 1 0 1 0 0 3023.dat\n0 !MIXER_INST inst_00123\n1 15 330 -96 120 0 0 -1 0 1 0 1 0 0 3023.dat\n0 !MIXER_INST inst_00124\n1 15 350 -96 120 0 0 -1 0 1 0 1 0 0 3023.dat\n0 !MIXER_INST inst_00125\n1 15 390 -96 120 0 0 -1 0 1 0 1 0 0 3023.dat\n0 !MIXER_INST inst_00126\n1 15 220 -96 150 -1 0 0 0 1 0 0 0 -1 3710.dat\n0 !MIXER_INST inst_00127\n1 4 220 -88 310 0 0 -1 0 1 0 1 0 0 11477.dat\n0 !MIXER_INST inst_00128\n1 4 210 -112 350 0 0 -1 0 1 0 1 0 0 3040b.dat\n0 !MIXER_INST inst_00129\n1 15 60 -104 90 -1 0 0 0 1 0 0 0 -1 3666.dat\n0 !MIXER_INST inst_00130\n1 15 380 -104 90 -1 0 0 0 1 0 0 0 -1 3666.dat\n0 !MIXER_INST inst_00131\n1 15 50 -104 120 0 0 -1 0 1 0 1 0 0 3069b.dat\n0 !MIXER_INST inst_00132\n1 15 90 -104 120 0 0 -1 0 1 0 1 0 0 3069b.dat\n0 !MIXER_INST inst_00133\n1 15 110 -104 120 0 0 -1 0 1 0 1 0 0 3069b.dat\n0 !MIXER_INST inst_00134\n1 15 130 -104 120 0 0 -1 0 1 0 1 0 0 3069b.dat\n0 !MIXER_INST inst_00135\n1 15 310 -104 120 0 0 -1 0 1 0 1 0 0 3069b.dat\n0 !MIXER_INST inst_00136\n1 15 330 -104 120 0 0 -1 0 1 0 1 0 0 3069b.dat\n0 !MIXER_INST inst_00137\n1 15 350 -104 120 0 0 -1 0 1 0 1 0 0 3069b.dat\n0 !MIXER_INST inst_00138\n1 15 390 -104 120 0 0 -1 0 1 0 1 0 0 3069b.dat\n0 !MIXER_INST inst_00139\n1 15 220 -104 150 -1 0 0 0 1 0 0 0 -1 2431.dat\n0 !MIXER_INST inst_00140\n1 15 180 -104 90 -1 0 0 0 1 0 0 0 -1 6636.dat\n0 !MIXER_INST inst_00141\n1 15 280 -104 90 -1 0 0 0 1 0 0 0 -1 2431.dat\n0 !MIXER_INST inst_00142\n1 77 220 -96 110 0 0 1 0 1 0 -1 0 0 93273.dat\n0 !MIXER_INST inst_00143\n1 77 220 -96 130 1 0 0 0 1 0 0 0 1 7835.dat\n0 !MIXER_INST inst_00144\n1 4 220 -96 330 0 0 -1 0 1 0 1 0 0 11477.dat\n0 NOFILE\n",
+  "num_parts": 145,
   "paired_instances": [
     {
       "brick_instance_id": "inst_00000",
+      "part_id": "2456",
+      "resolved_color_id": 72,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "world_t_rounded": [
+        200.0,
+        -24.0,
+        120.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00001",
+      "part_id": "2456",
+      "resolved_color_id": 72,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "world_t_rounded": [
+        240.0,
+        -24.0,
+        120.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00002",
       "part_id": "3004",
       "resolved_color_id": 72,
       "submodel_instance_path": [
@@ -83,134 +156,44 @@
         ]
       ],
       "world_t_rounded": [
-        200.0,
-        -24.0,
-        70.0
-      ]
-    },
-    {
-      "brick_instance_id": "inst_00001",
-      "part_id": "3005",
-      "resolved_color_id": 15,
-      "submodel_instance_path": [
-        "root"
-      ],
-      "world_R_rounded": [
-        [
-          0.0,
-          0.0,
-          -1.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          1.0,
-          0.0,
-          0.0
-        ]
-      ],
-      "world_t_rounded": [
-        10.0,
-        -24.0,
-        90.0
-      ]
-    },
-    {
-      "brick_instance_id": "inst_00002",
-      "part_id": "3010",
-      "resolved_color_id": 72,
-      "submodel_instance_path": [
-        "root"
-      ],
-      "world_R_rounded": [
-        [
-          -1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          -1.0
-        ]
-      ],
-      "world_t_rounded": [
-        100.0,
+        120.0,
         -24.0,
         90.0
       ]
     },
     {
       "brick_instance_id": "inst_00003",
-      "part_id": "2456",
+      "part_id": "3004",
       "resolved_color_id": 72,
       "submodel_instance_path": [
         "root"
       ],
       "world_R_rounded": [
         [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
           0.0,
           0.0,
           -1.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          1.0,
-          0.0,
-          0.0
         ]
       ],
       "world_t_rounded": [
-        160.0,
+        320.0,
         -24.0,
-        140.0
+        90.0
       ]
     },
     {
       "brick_instance_id": "inst_00004",
       "part_id": "3004",
-      "resolved_color_id": 72,
-      "submodel_instance_path": [
-        "root"
-      ],
-      "world_R_rounded": [
-        [
-          -1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          -1.0
-        ]
-      ],
-      "world_t_rounded": [
-        200.0,
-        -24.0,
-        90.0
-      ]
-    },
-    {
-      "brick_instance_id": "inst_00005",
-      "part_id": "3005",
       "resolved_color_id": 15,
       "submodel_instance_path": [
         "root"
@@ -233,53 +216,83 @@
         ]
       ],
       "world_t_rounded": [
-        250.0,
+        50.0,
         -24.0,
-        90.0
+        120.0
       ]
     },
     {
-      "brick_instance_id": "inst_00006",
-      "part_id": "2456",
+      "brick_instance_id": "inst_00005",
+      "part_id": "3004",
       "resolved_color_id": 72,
       "submodel_instance_path": [
         "root"
       ],
       "world_R_rounded": [
         [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
           0.0,
           0.0,
           -1.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          1.0,
-          0.0,
-          0.0
         ]
       ],
       "world_t_rounded": [
         120.0,
         -24.0,
-        160.0
+        110.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00006",
+      "part_id": "3004",
+      "resolved_color_id": 72,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      ],
+      "world_t_rounded": [
+        320.0,
+        -24.0,
+        110.0
       ]
     },
     {
       "brick_instance_id": "inst_00007",
       "part_id": "3004",
-      "resolved_color_id": 72,
+      "resolved_color_id": 15,
       "submodel_instance_path": [
         "root"
       ],
       "world_R_rounded": [
         [
-          -1.0,
           0.0,
-          0.0
+          0.0,
+          -1.0
         ],
         [
           0.0,
@@ -287,109 +300,19 @@
           0.0
         ],
         [
+          1.0,
           0.0,
-          0.0,
-          -1.0
+          0.0
         ]
       ],
       "world_t_rounded": [
-        160.0,
+        390.0,
         -24.0,
-        210.0
+        120.0
       ]
     },
     {
       "brick_instance_id": "inst_00008",
-      "part_id": "3001",
-      "resolved_color_id": 72,
-      "submodel_instance_path": [
-        "root"
-      ],
-      "world_R_rounded": [
-        [
-          -1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          -1.0
-        ]
-      ],
-      "world_t_rounded": [
-        140.0,
-        -24.0,
-        240.0
-      ]
-    },
-    {
-      "brick_instance_id": "inst_00009",
-      "part_id": "3001",
-      "resolved_color_id": 72,
-      "submodel_instance_path": [
-        "root"
-      ],
-      "world_R_rounded": [
-        [
-          -1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          -1.0
-        ]
-      ],
-      "world_t_rounded": [
-        100.0,
-        -24.0,
-        60.0
-      ]
-    },
-    {
-      "brick_instance_id": "inst_00010",
-      "part_id": "3010",
-      "resolved_color_id": 72,
-      "submodel_instance_path": [
-        "root"
-      ],
-      "world_R_rounded": [
-        [
-          -1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          -1.0
-        ]
-      ],
-      "world_t_rounded": [
-        180.0,
-        -24.0,
-        50.0
-      ]
-    },
-    {
-      "brick_instance_id": "inst_00011",
       "part_id": "3004",
       "resolved_color_id": 72,
       "submodel_instance_path": [
@@ -413,15 +336,105 @@
         ]
       ],
       "world_t_rounded": [
-        160.0,
+        120.0,
         -24.0,
-        70.0
+        130.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00009",
+      "part_id": "3004",
+      "resolved_color_id": 72,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      ],
+      "world_t_rounded": [
+        320.0,
+        -24.0,
+        130.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00010",
+      "part_id": "3001",
+      "resolved_color_id": 72,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      ],
+      "world_t_rounded": [
+        220.0,
+        -24.0,
+        200.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00011",
+      "part_id": "3001",
+      "resolved_color_id": 72,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      ],
+      "world_t_rounded": [
+        220.0,
+        -24.0,
+        240.0
       ]
     },
     {
       "brick_instance_id": "inst_00012",
-      "part_id": "3023",
-      "resolved_color_id": 15,
+      "part_id": "3001",
+      "resolved_color_id": 72,
       "submodel_instance_path": [
         "root"
       ],
@@ -443,105 +456,105 @@
         ]
       ],
       "world_t_rounded": [
-        190.0,
-        -32.0,
-        80.0
+        220.0,
+        -24.0,
+        300.0
       ]
     },
     {
       "brick_instance_id": "inst_00013",
-      "part_id": "3024",
-      "resolved_color_id": 15,
+      "part_id": "3004",
+      "resolved_color_id": 72,
       "submodel_instance_path": [
         "root"
       ],
       "world_R_rounded": [
         [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
           0.0,
           0.0,
           -1.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          1.0,
-          0.0,
-          0.0
         ]
       ],
       "world_t_rounded": [
-        170.0,
-        -32.0,
-        90.0
+        220.0,
+        -24.0,
+        350.0
       ]
     },
     {
       "brick_instance_id": "inst_00014",
-      "part_id": "3795",
+      "part_id": "3020",
       "resolved_color_id": 4,
       "submodel_instance_path": [
         "root"
       ],
       "world_R_rounded": [
         [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
           0.0,
           0.0,
           -1.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          1.0,
-          0.0,
-          0.0
         ]
       ],
       "world_t_rounded": [
-        140.0,
+        220.0,
         -32.0,
         180.0
       ]
     },
     {
       "brick_instance_id": "inst_00015",
-      "part_id": "3710",
+      "part_id": "3020",
       "resolved_color_id": 4,
       "submodel_instance_path": [
         "root"
       ],
       "world_R_rounded": [
         [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
           0.0,
           0.0,
           -1.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          1.0,
-          0.0,
-          0.0
         ]
       ],
       "world_t_rounded": [
-        110.0,
+        220.0,
         -32.0,
-        180.0
+        220.0
       ]
     },
     {
       "brick_instance_id": "inst_00016",
-      "part_id": "3710",
-      "resolved_color_id": 4,
+      "part_id": "3795",
+      "resolved_color_id": 12,
       "submodel_instance_path": [
         "root"
       ],
@@ -563,15 +576,15 @@
         ]
       ],
       "world_t_rounded": [
-        170.0,
+        200.0,
         -32.0,
-        180.0
+        60.0
       ]
     },
     {
       "brick_instance_id": "inst_00017",
-      "part_id": "3024",
-      "resolved_color_id": 4,
+      "part_id": "3795",
+      "resolved_color_id": 12,
       "submodel_instance_path": [
         "root"
       ],
@@ -593,39 +606,39 @@
         ]
       ],
       "world_t_rounded": [
-        110.0,
+        240.0,
         -32.0,
-        230.0
+        60.0
       ]
     },
     {
       "brick_instance_id": "inst_00018",
-      "part_id": "3024",
-      "resolved_color_id": 4,
+      "part_id": "3795",
+      "resolved_color_id": 15,
       "submodel_instance_path": [
         "root"
       ],
       "world_R_rounded": [
         [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
           0.0,
           0.0,
           -1.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          1.0,
-          0.0,
-          0.0
         ]
       ],
       "world_t_rounded": [
-        170.0,
+        80.0,
         -32.0,
-        230.0
+        100.0
       ]
     },
     {
@@ -653,15 +666,15 @@
         ]
       ],
       "world_t_rounded": [
-        60.0,
+        80.0,
         -32.0,
-        120.0
+        140.0
       ]
     },
     {
       "brick_instance_id": "inst_00020",
       "part_id": "3795",
-      "resolved_color_id": 15,
+      "resolved_color_id": 77,
       "submodel_instance_path": [
         "root"
       ],
@@ -683,9 +696,9 @@
         ]
       ],
       "world_t_rounded": [
-        220.0,
+        200.0,
         -32.0,
-        120.0
+        140.0
       ]
     },
     {
@@ -713,14 +726,134 @@
         ]
       ],
       "world_t_rounded": [
-        60.0,
+        320.0,
         -32.0,
-        80.0
+        140.0
       ]
     },
     {
       "brick_instance_id": "inst_00022",
-      "part_id": "3795",
+      "part_id": "3020",
+      "resolved_color_id": 15,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      ],
+      "world_t_rounded": [
+        360.0,
+        -32.0,
+        100.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00023",
+      "part_id": "3023",
+      "resolved_color_id": 15,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      ],
+      "world_t_rounded": [
+        300.0,
+        -32.0,
+        90.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00024",
+      "part_id": "3023",
+      "resolved_color_id": 15,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      ],
+      "world_t_rounded": [
+        300.0,
+        -32.0,
+        110.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00025",
+      "part_id": "3023",
+      "resolved_color_id": 15,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "world_t_rounded": [
+        390.0,
+        -32.0,
+        140.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00026",
+      "part_id": "3024",
       "resolved_color_id": 4,
       "submodel_instance_path": [
         "root"
@@ -743,15 +876,105 @@
         ]
       ],
       "world_t_rounded": [
-        140.0,
+        190.0,
         -32.0,
-        60.0
+        250.0
       ]
     },
     {
-      "brick_instance_id": "inst_00023",
-      "part_id": "3710",
-      "resolved_color_id": 12,
+      "brick_instance_id": "inst_00027",
+      "part_id": "3020",
+      "resolved_color_id": 4,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "world_t_rounded": [
+        220.0,
+        -32.0,
+        280.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00028",
+      "part_id": "3024",
+      "resolved_color_id": 4,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "world_t_rounded": [
+        250.0,
+        -32.0,
+        250.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00029",
+      "part_id": "3022",
+      "resolved_color_id": 6,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "world_t_rounded": [
+        220.0,
+        -32.0,
+        340.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00030",
+      "part_id": "3070b",
+      "resolved_color_id": 15,
       "submodel_instance_path": [
         "root"
       ],
@@ -774,1484 +997,104 @@
       ],
       "world_t_rounded": [
         170.0,
-        -32.0,
-        40.0
-      ]
-    },
-    {
-      "brick_instance_id": "inst_00024",
-      "part_id": "3020",
-      "resolved_color_id": 15,
-      "submodel_instance_path": [
-        "root"
-      ],
-      "world_R_rounded": [
-        [
-          -1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          -1.0
-        ]
-      ],
-      "world_t_rounded": [
-        240.0,
-        -32.0,
-        80.0
-      ]
-    },
-    {
-      "brick_instance_id": "inst_00025",
-      "part_id": "3023",
-      "resolved_color_id": 4,
-      "submodel_instance_path": [
-        "root"
-      ],
-      "world_R_rounded": [
-        [
-          0.0,
-          0.0,
-          -1.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          1.0,
-          0.0,
-          0.0
-        ]
-      ],
-      "world_t_rounded": [
-        110.0,
-        -32.0,
-        40.0
-      ]
-    },
-    {
-      "brick_instance_id": "inst_00026",
-      "part_id": "3020",
-      "resolved_color_id": 4,
-      "submodel_instance_path": [
-        "root"
-      ],
-      "world_R_rounded": [
-        [
-          -1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          -1.0
-        ]
-      ],
-      "world_t_rounded": [
-        140.0,
-        -32.0,
-        260.0
-      ]
-    },
-    {
-      "brick_instance_id": "inst_00027",
-      "part_id": "3020",
-      "resolved_color_id": 15,
-      "submodel_instance_path": [
-        "root"
-      ],
-      "world_R_rounded": [
-        [
-          0.0,
-          0.0,
-          -1.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          1.0,
-          0.0,
-          0.0
-        ]
-      ],
-      "world_t_rounded": [
-        20.0,
         -40.0,
-        100.0
-      ]
-    },
-    {
-      "brick_instance_id": "inst_00028",
-      "part_id": "3023",
-      "resolved_color_id": 15,
-      "submodel_instance_path": [
-        "root"
-      ],
-      "world_R_rounded": [
-        [
-          -1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          -1.0
-        ]
-      ],
-      "world_t_rounded": [
-        60.0,
-        -40.0,
-        70.0
-      ]
-    },
-    {
-      "brick_instance_id": "inst_00029",
-      "part_id": "3023",
-      "resolved_color_id": 15,
-      "submodel_instance_path": [
-        "root"
-      ],
-      "world_R_rounded": [
-        [
-          -1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          -1.0
-        ]
-      ],
-      "world_t_rounded": [
-        60.0,
-        -40.0,
-        130.0
-      ]
-    },
-    {
-      "brick_instance_id": "inst_00030",
-      "part_id": "3023",
-      "resolved_color_id": 15,
-      "submodel_instance_path": [
-        "root"
-      ],
-      "world_R_rounded": [
-        [
-          0.0,
-          0.0,
-          -1.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          1.0,
-          0.0,
-          0.0
-        ]
-      ],
-      "world_t_rounded": [
-        70.0,
-        -40.0,
-        100.0
-      ]
-    },
-    {
-      "brick_instance_id": "inst_00031",
-      "part_id": "3710",
-      "resolved_color_id": 15,
-      "submodel_instance_path": [
-        "root"
-      ],
-      "world_R_rounded": [
-        [
-          0.0,
-          0.0,
-          -1.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          1.0,
-          0.0,
-          0.0
-        ]
-      ],
-      "world_t_rounded": [
-        90.0,
-        -40.0,
-        100.0
-      ]
-    },
-    {
-      "brick_instance_id": "inst_00032",
-      "part_id": "3710",
-      "resolved_color_id": 4,
-      "submodel_instance_path": [
-        "root"
-      ],
-      "world_R_rounded": [
-        [
-          -1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          -1.0
-        ]
-      ],
-      "world_t_rounded": [
-        140.0,
-        -40.0,
-        30.0
-      ]
-    },
-    {
-      "brick_instance_id": "inst_00033",
-      "part_id": "3020",
-      "resolved_color_id": 15,
-      "submodel_instance_path": [
-        "root"
-      ],
-      "world_R_rounded": [
-        [
-          0.0,
-          0.0,
-          -1.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          1.0,
-          0.0,
-          0.0
-        ]
-      ],
-      "world_t_rounded": [
-        200.0,
-        -40.0,
-        100.0
-      ]
-    },
-    {
-      "brick_instance_id": "inst_00034",
-      "part_id": "3023",
-      "resolved_color_id": 15,
-      "submodel_instance_path": [
-        "root"
-      ],
-      "world_R_rounded": [
-        [
-          -1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          -1.0
-        ]
-      ],
-      "world_t_rounded": [
-        240.0,
-        -40.0,
-        70.0
-      ]
-    },
-    {
-      "brick_instance_id": "inst_00035",
-      "part_id": "3023",
-      "resolved_color_id": 15,
-      "submodel_instance_path": [
-        "root"
-      ],
-      "world_R_rounded": [
-        [
-          -1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          -1.0
-        ]
-      ],
-      "world_t_rounded": [
-        240.0,
-        -40.0,
-        130.0
-      ]
-    },
-    {
-      "brick_instance_id": "inst_00036",
-      "part_id": "3023",
-      "resolved_color_id": 15,
-      "submodel_instance_path": [
-        "root"
-      ],
-      "world_R_rounded": [
-        [
-          0.0,
-          0.0,
-          -1.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          1.0,
-          0.0,
-          0.0
-        ]
-      ],
-      "world_t_rounded": [
-        250.0,
-        -40.0,
-        100.0
-      ]
-    },
-    {
-      "brick_instance_id": "inst_00037",
-      "part_id": "3710",
-      "resolved_color_id": 15,
-      "submodel_instance_path": [
-        "root"
-      ],
-      "world_R_rounded": [
-        [
-          0.0,
-          0.0,
-          -1.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          1.0,
-          0.0,
-          0.0
-        ]
-      ],
-      "world_t_rounded": [
-        270.0,
-        -40.0,
-        100.0
-      ]
-    },
-    {
-      "brick_instance_id": "inst_00038",
-      "part_id": "3004",
-      "resolved_color_id": 15,
-      "submodel_instance_path": [
-        "root"
-      ],
-      "world_R_rounded": [
-        [
-          0.0,
-          0.0,
-          -1.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          1.0,
-          0.0,
-          0.0
-        ]
-      ],
-      "world_t_rounded": [
-        50.0,
-        -56.0,
-        100.0
-      ]
-    },
-    {
-      "brick_instance_id": "inst_00039",
-      "part_id": "2456",
-      "resolved_color_id": 12,
-      "submodel_instance_path": [
-        "root"
-      ],
-      "world_R_rounded": [
-        [
-          0.0,
-          0.0,
-          -1.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          1.0,
-          0.0,
-          0.0
-        ]
-      ],
-      "world_t_rounded": [
-        120.0,
-        -56.0,
-        100.0
-      ]
-    },
-    {
-      "brick_instance_id": "inst_00040",
-      "part_id": "2456",
-      "resolved_color_id": 4,
-      "submodel_instance_path": [
-        "root"
-      ],
-      "world_R_rounded": [
-        [
-          0.0,
-          0.0,
-          -1.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          1.0,
-          0.0,
-          0.0
-        ]
-      ],
-      "world_t_rounded": [
-        120.0,
-        -56.0,
-        220.0
-      ]
-    },
-    {
-      "brick_instance_id": "inst_00041",
-      "part_id": "3004",
-      "resolved_color_id": 72,
-      "submodel_instance_path": [
-        "root"
-      ],
-      "world_R_rounded": [
-        [
-          -1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          -1.0
-        ]
-      ],
-      "world_t_rounded": [
-        140.0,
-        -56.0,
-        10.0
-      ]
-    },
-    {
-      "brick_instance_id": "inst_00042",
-      "part_id": "2456",
-      "resolved_color_id": 12,
-      "submodel_instance_path": [
-        "root"
-      ],
-      "world_R_rounded": [
-        [
-          0.0,
-          0.0,
-          -1.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          1.0,
-          0.0,
-          0.0
-        ]
-      ],
-      "world_t_rounded": [
-        160.0,
-        -56.0,
-        100.0
-      ]
-    },
-    {
-      "brick_instance_id": "inst_00043",
-      "part_id": "2456",
-      "resolved_color_id": 4,
-      "submodel_instance_path": [
-        "root"
-      ],
-      "world_R_rounded": [
-        [
-          0.0,
-          0.0,
-          -1.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          1.0,
-          0.0,
-          0.0
-        ]
-      ],
-      "world_t_rounded": [
-        160.0,
-        -56.0,
-        220.0
-      ]
-    },
-    {
-      "brick_instance_id": "inst_00044",
-      "part_id": "3004",
-      "resolved_color_id": 15,
-      "submodel_instance_path": [
-        "root"
-      ],
-      "world_R_rounded": [
-        [
-          0.0,
-          0.0,
-          -1.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          1.0,
-          0.0,
-          0.0
-        ]
-      ],
-      "world_t_rounded": [
-        230.0,
-        -56.0,
-        100.0
-      ]
-    },
-    {
-      "brick_instance_id": "inst_00045",
-      "part_id": "3710",
-      "resolved_color_id": 4,
-      "submodel_instance_path": [
-        "root"
-      ],
-      "world_R_rounded": [
-        [
-          -1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          -1.0
-        ]
-      ],
-      "world_t_rounded": [
-        140.0,
-        -48.0,
-        30.0
-      ]
-    },
-    {
-      "brick_instance_id": "inst_00046",
-      "part_id": "3020",
-      "resolved_color_id": 15,
-      "submodel_instance_path": [
-        "root"
-      ],
-      "world_R_rounded": [
-        [
-          0.0,
-          0.0,
-          -1.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          1.0,
-          0.0,
-          0.0
-        ]
-      ],
-      "world_t_rounded": [
-        20.0,
-        -48.0,
-        100.0
-      ]
-    },
-    {
-      "brick_instance_id": "inst_00047",
-      "part_id": "3023",
-      "resolved_color_id": 15,
-      "submodel_instance_path": [
-        "root"
-      ],
-      "world_R_rounded": [
-        [
-          -1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          -1.0
-        ]
-      ],
-      "world_t_rounded": [
-        60.0,
-        -48.0,
-        70.0
-      ]
-    },
-    {
-      "brick_instance_id": "inst_00048",
-      "part_id": "3710",
-      "resolved_color_id": 15,
-      "submodel_instance_path": [
-        "root"
-      ],
-      "world_R_rounded": [
-        [
-          0.0,
-          0.0,
-          -1.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          1.0,
-          0.0,
-          0.0
-        ]
-      ],
-      "world_t_rounded": [
-        90.0,
-        -48.0,
-        100.0
-      ]
-    },
-    {
-      "brick_instance_id": "inst_00049",
-      "part_id": "3020",
-      "resolved_color_id": 15,
-      "submodel_instance_path": [
-        "root"
-      ],
-      "world_R_rounded": [
-        [
-          0.0,
-          0.0,
-          -1.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          1.0,
-          0.0,
-          0.0
-        ]
-      ],
-      "world_t_rounded": [
-        200.0,
-        -48.0,
-        100.0
-      ]
-    },
-    {
-      "brick_instance_id": "inst_00050",
-      "part_id": "3023",
-      "resolved_color_id": 15,
-      "submodel_instance_path": [
-        "root"
-      ],
-      "world_R_rounded": [
-        [
-          -1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          -1.0
-        ]
-      ],
-      "world_t_rounded": [
-        240.0,
-        -48.0,
-        70.0
-      ]
-    },
-    {
-      "brick_instance_id": "inst_00051",
-      "part_id": "3710",
-      "resolved_color_id": 15,
-      "submodel_instance_path": [
-        "root"
-      ],
-      "world_R_rounded": [
-        [
-          0.0,
-          0.0,
-          -1.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          1.0,
-          0.0,
-          0.0
-        ]
-      ],
-      "world_t_rounded": [
-        270.0,
-        -48.0,
-        100.0
-      ]
-    },
-    {
-      "brick_instance_id": "inst_00052",
-      "part_id": "3023",
-      "resolved_color_id": 15,
-      "submodel_instance_path": [
-        "root"
-      ],
-      "world_R_rounded": [
-        [
-          0.0,
-          0.0,
-          -1.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          1.0,
-          0.0,
-          0.0
-        ]
-      ],
-      "world_t_rounded": [
-        70.0,
-        -48.0,
-        100.0
-      ]
-    },
-    {
-      "brick_instance_id": "inst_00053",
-      "part_id": "3023",
-      "resolved_color_id": 15,
-      "submodel_instance_path": [
-        "root"
-      ],
-      "world_R_rounded": [
-        [
-          0.0,
-          0.0,
-          -1.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          1.0,
-          0.0,
-          0.0
-        ]
-      ],
-      "world_t_rounded": [
-        250.0,
-        -48.0,
-        100.0
-      ]
-    },
-    {
-      "brick_instance_id": "inst_00054",
-      "part_id": "3023",
-      "resolved_color_id": 15,
-      "submodel_instance_path": [
-        "root"
-      ],
-      "world_R_rounded": [
-        [
-          -1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          -1.0
-        ]
-      ],
-      "world_t_rounded": [
-        60.0,
-        -48.0,
-        130.0
-      ]
-    },
-    {
-      "brick_instance_id": "inst_00055",
-      "part_id": "3023",
-      "resolved_color_id": 15,
-      "submodel_instance_path": [
-        "root"
-      ],
-      "world_R_rounded": [
-        [
-          -1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          -1.0
-        ]
-      ],
-      "world_t_rounded": [
-        240.0,
-        -48.0,
-        130.0
-      ]
-    },
-    {
-      "brick_instance_id": "inst_00056",
-      "part_id": "3023",
-      "resolved_color_id": 72,
-      "submodel_instance_path": [
-        "root"
-      ],
-      "world_R_rounded": [
-        [
-          -1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          -1.0
-        ]
-      ],
-      "world_t_rounded": [
-        140.0,
-        -64.0,
-        10.0
-      ]
-    },
-    {
-      "brick_instance_id": "inst_00057",
-      "part_id": "3795",
-      "resolved_color_id": 4,
-      "submodel_instance_path": [
-        "root"
-      ],
-      "world_R_rounded": [
-        [
-          0.0,
-          0.0,
-          -1.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          1.0,
-          0.0,
-          0.0
-        ]
-      ],
-      "world_t_rounded": [
-        120.0,
-        -64.0,
-        100.0
-      ]
-    },
-    {
-      "brick_instance_id": "inst_00058",
-      "part_id": "3795",
-      "resolved_color_id": 4,
-      "submodel_instance_path": [
-        "root"
-      ],
-      "world_R_rounded": [
-        [
-          0.0,
-          0.0,
-          -1.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          1.0,
-          0.0,
-          0.0
-        ]
-      ],
-      "world_t_rounded": [
-        160.0,
-        -64.0,
-        100.0
-      ]
-    },
-    {
-      "brick_instance_id": "inst_00059",
-      "part_id": "3023",
-      "resolved_color_id": 72,
-      "submodel_instance_path": [
-        "root"
-      ],
-      "world_R_rounded": [
-        [
-          0.0,
-          0.0,
-          -1.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          1.0,
-          0.0,
-          0.0
-        ]
-      ],
-      "world_t_rounded": [
-        50.0,
-        -64.0,
-        100.0
-      ]
-    },
-    {
-      "brick_instance_id": "inst_00060",
-      "part_id": "3023",
-      "resolved_color_id": 72,
-      "submodel_instance_path": [
-        "root"
-      ],
-      "world_R_rounded": [
-        [
-          0.0,
-          0.0,
-          -1.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          1.0,
-          0.0,
-          0.0
-        ]
-      ],
-      "world_t_rounded": [
-        230.0,
-        -64.0,
-        100.0
-      ]
-    },
-    {
-      "brick_instance_id": "inst_00061",
-      "part_id": "3020",
-      "resolved_color_id": 4,
-      "submodel_instance_path": [
-        "root"
-      ],
-      "world_R_rounded": [
-        [
-          -1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          -1.0
-        ]
-      ],
-      "world_t_rounded": [
-        140.0,
-        -64.0,
-        180.0
-      ]
-    },
-    {
-      "brick_instance_id": "inst_00062",
-      "part_id": "3710",
-      "resolved_color_id": 4,
-      "submodel_instance_path": [
-        "root"
-      ],
-      "world_R_rounded": [
-        [
-          -1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          -1.0
-        ]
-      ],
-      "world_t_rounded": [
-        140.0,
-        -64.0,
-        210.0
-      ]
-    },
-    {
-      "brick_instance_id": "inst_00063",
-      "part_id": "3795",
-      "resolved_color_id": 4,
-      "submodel_instance_path": [
-        "root"
-      ],
-      "world_R_rounded": [
-        [
-          -1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          -1.0
-        ]
-      ],
-      "world_t_rounded": [
-        140.0,
-        -64.0,
-        240.0
-      ]
-    },
-    {
-      "brick_instance_id": "inst_00064",
-      "part_id": "3666",
-      "resolved_color_id": 4,
-      "submodel_instance_path": [
-        "root"
-      ],
-      "world_R_rounded": [
-        [
-          -1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          -1.0
-        ]
-      ],
-      "world_t_rounded": [
-        140.0,
-        -64.0,
-        270.0
-      ]
-    },
-    {
-      "brick_instance_id": "inst_00065",
-      "part_id": "3023",
-      "resolved_color_id": 4,
-      "submodel_instance_path": [
-        "root"
-      ],
-      "world_R_rounded": [
-        [
-          0.0,
-          0.0,
-          -1.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          1.0,
-          0.0,
-          0.0
-        ]
-      ],
-      "world_t_rounded": [
-        90.0,
-        -72.0,
-        240.0
-      ]
-    },
-    {
-      "brick_instance_id": "inst_00066",
-      "part_id": "3023",
-      "resolved_color_id": 4,
-      "submodel_instance_path": [
-        "root"
-      ],
-      "world_R_rounded": [
-        [
-          -1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          -1.0
-        ]
-      ],
-      "world_t_rounded": [
-        100.0,
-        -72.0,
-        270.0
-      ]
-    },
-    {
-      "brick_instance_id": "inst_00067",
-      "part_id": "3666",
-      "resolved_color_id": 4,
-      "submodel_instance_path": [
-        "root"
-      ],
-      "world_R_rounded": [
-        [
-          0.0,
-          0.0,
-          -1.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          1.0,
-          0.0,
-          0.0
-        ]
-      ],
-      "world_t_rounded": [
-        110.0,
-        -72.0,
-        100.0
-      ]
-    },
-    {
-      "brick_instance_id": "inst_00068",
-      "part_id": "3710",
-      "resolved_color_id": 4,
-      "submodel_instance_path": [
-        "root"
-      ],
-      "world_R_rounded": [
-        [
-          0.0,
-          0.0,
-          -1.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          1.0,
-          0.0,
-          0.0
-        ]
-      ],
-      "world_t_rounded": [
-        110.0,
-        -72.0,
-        200.0
-      ]
-    },
-    {
-      "brick_instance_id": "inst_00069",
-      "part_id": "3070b",
-      "resolved_color_id": 4,
-      "submodel_instance_path": [
-        "root"
-      ],
-      "world_R_rounded": [
-        [
-          0.0,
-          0.0,
-          -1.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          1.0,
-          0.0,
-          0.0
-        ]
-      ],
-      "world_t_rounded": [
-        110.0,
-        -72.0,
-        250.0
-      ]
-    },
-    {
-      "brick_instance_id": "inst_00070",
-      "part_id": "3023",
-      "resolved_color_id": 4,
-      "submodel_instance_path": [
-        "root"
-      ],
-      "world_R_rounded": [
-        [
-          0.0,
-          0.0,
-          -1.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          1.0,
-          0.0,
-          0.0
-        ]
-      ],
-      "world_t_rounded": [
-        130.0,
-        -72.0,
-        60.0
-      ]
-    },
-    {
-      "brick_instance_id": "inst_00071",
-      "part_id": "3023",
-      "resolved_color_id": 4,
-      "submodel_instance_path": [
-        "root"
-      ],
-      "world_R_rounded": [
-        [
-          0.0,
-          0.0,
-          -1.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          1.0,
-          0.0,
-          0.0
-        ]
-      ],
-      "world_t_rounded": [
-        130.0,
-        -72.0,
-        120.0
-      ]
-    },
-    {
-      "brick_instance_id": "inst_00072",
-      "part_id": "3023",
-      "resolved_color_id": 4,
-      "submodel_instance_path": [
-        "root"
-      ],
-      "world_R_rounded": [
-        [
-          -1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          -1.0
-        ]
-      ],
-      "world_t_rounded": [
-        140.0,
-        -72.0,
         150.0
       ]
     },
     {
-      "brick_instance_id": "inst_00073",
-      "part_id": "3710",
+      "brick_instance_id": "inst_00031",
+      "part_id": "3020",
       "resolved_color_id": 4,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      ],
+      "world_t_rounded": [
+        220.0,
+        -40.0,
+        40.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00032",
+      "part_id": "3070b",
+      "resolved_color_id": 15,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "world_t_rounded": [
+        390.0,
+        -40.0,
+        150.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00033",
+      "part_id": "3069b",
+      "resolved_color_id": 15,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "world_t_rounded": [
+        70.0,
+        -40.0,
+        120.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00034",
+      "part_id": "3069b",
+      "resolved_color_id": 15,
       "submodel_instance_path": [
         "root"
       ],
@@ -2274,8 +1117,1178 @@
       ],
       "world_t_rounded": [
         150.0,
-        -72.0,
-        80.0
+        -40.0,
+        120.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00035",
+      "part_id": "3069b",
+      "resolved_color_id": 15,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "world_t_rounded": [
+        170.0,
+        -40.0,
+        120.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00036",
+      "part_id": "3069b",
+      "resolved_color_id": 15,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "world_t_rounded": [
+        270.0,
+        -40.0,
+        120.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00037",
+      "part_id": "3069b",
+      "resolved_color_id": 15,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "world_t_rounded": [
+        290.0,
+        -40.0,
+        120.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00038",
+      "part_id": "3069b",
+      "resolved_color_id": 15,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "world_t_rounded": [
+        370.0,
+        -40.0,
+        120.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00039",
+      "part_id": "6636",
+      "resolved_color_id": 15,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      ],
+      "world_t_rounded": [
+        100.0,
+        -40.0,
+        150.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00040",
+      "part_id": "6636",
+      "resolved_color_id": 15,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      ],
+      "world_t_rounded": [
+        320.0,
+        -40.0,
+        150.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00041",
+      "part_id": "3004",
+      "resolved_color_id": 15,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "world_t_rounded": [
+        50.0,
+        -56.0,
+        120.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00042",
+      "part_id": "3004",
+      "resolved_color_id": 71,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "world_t_rounded": [
+        90.0,
+        -56.0,
+        120.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00043",
+      "part_id": "3004",
+      "resolved_color_id": 15,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "world_t_rounded": [
+        110.0,
+        -56.0,
+        100.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00044",
+      "part_id": "3004",
+      "resolved_color_id": 15,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      ],
+      "world_t_rounded": [
+        120.0,
+        -56.0,
+        130.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00045",
+      "part_id": "3004",
+      "resolved_color_id": 15,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "world_t_rounded": [
+        130.0,
+        -56.0,
+        100.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00046",
+      "part_id": "2456",
+      "resolved_color_id": 4,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "world_t_rounded": [
+        200.0,
+        -56.0,
+        120.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00047",
+      "part_id": "3001",
+      "resolved_color_id": 4,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "world_t_rounded": [
+        200.0,
+        -56.0,
+        220.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00048",
+      "part_id": "3001",
+      "resolved_color_id": 4,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "world_t_rounded": [
+        220.0,
+        -56.0,
+        300.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00049",
+      "part_id": "3004",
+      "resolved_color_id": 4,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      ],
+      "world_t_rounded": [
+        220.0,
+        -56.0,
+        350.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00050",
+      "part_id": "2456",
+      "resolved_color_id": 4,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "world_t_rounded": [
+        240.0,
+        -56.0,
+        120.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00051",
+      "part_id": "3001",
+      "resolved_color_id": 4,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "world_t_rounded": [
+        240.0,
+        -56.0,
+        220.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00052",
+      "part_id": "3004",
+      "resolved_color_id": 15,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "world_t_rounded": [
+        310.0,
+        -56.0,
+        100.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00053",
+      "part_id": "3004",
+      "resolved_color_id": 15,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      ],
+      "world_t_rounded": [
+        320.0,
+        -56.0,
+        130.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00054",
+      "part_id": "3004",
+      "resolved_color_id": 15,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "world_t_rounded": [
+        330.0,
+        -56.0,
+        100.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00055",
+      "part_id": "3004",
+      "resolved_color_id": 71,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "world_t_rounded": [
+        350.0,
+        -56.0,
+        120.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00056",
+      "part_id": "3004",
+      "resolved_color_id": 15,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "world_t_rounded": [
+        390.0,
+        -56.0,
+        120.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00057",
+      "part_id": "3020",
+      "resolved_color_id": 4,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      ],
+      "world_t_rounded": [
+        220.0,
+        -48.0,
+        40.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00058",
+      "part_id": "85984",
+      "resolved_color_id": 4,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_t_rounded": [
+        200.0,
+        -48.0,
+        50.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00059",
+      "part_id": "85984",
+      "resolved_color_id": 4,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_t_rounded": [
+        240.0,
+        -48.0,
+        50.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00060",
+      "part_id": "3795",
+      "resolved_color_id": 4,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "world_t_rounded": [
+        200.0,
+        -64.0,
+        120.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00061",
+      "part_id": "3795",
+      "resolved_color_id": 4,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "world_t_rounded": [
+        240.0,
+        -64.0,
+        120.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00062",
+      "part_id": "3023",
+      "resolved_color_id": 15,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      ],
+      "world_t_rounded": [
+        120.0,
+        -64.0,
+        90.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00063",
+      "part_id": "3023",
+      "resolved_color_id": 71,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      ],
+      "world_t_rounded": [
+        320.0,
+        -64.0,
+        90.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00064",
+      "part_id": "3023",
+      "resolved_color_id": 15,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "world_t_rounded": [
+        50.0,
+        -64.0,
+        120.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00065",
+      "part_id": "3023",
+      "resolved_color_id": 72,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      ],
+      "world_t_rounded": [
+        100.0,
+        -64.0,
+        110.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00066",
+      "part_id": "3023",
+      "resolved_color_id": 15,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "world_t_rounded": [
+        130.0,
+        -64.0,
+        120.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00067",
+      "part_id": "3023",
+      "resolved_color_id": 71,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      ],
+      "world_t_rounded": [
+        320.0,
+        -64.0,
+        110.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00068",
+      "part_id": "3023",
+      "resolved_color_id": 72,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "world_t_rounded": [
+        350.0,
+        -64.0,
+        120.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00069",
+      "part_id": "3023",
+      "resolved_color_id": 15,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "world_t_rounded": [
+        390.0,
+        -64.0,
+        120.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00070",
+      "part_id": "3023",
+      "resolved_color_id": 72,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      ],
+      "world_t_rounded": [
+        100.0,
+        -64.0,
+        130.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00071",
+      "part_id": "3023",
+      "resolved_color_id": 71,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      ],
+      "world_t_rounded": [
+        320.0,
+        -64.0,
+        130.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00072",
+      "part_id": "3020",
+      "resolved_color_id": 4,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      ],
+      "world_t_rounded": [
+        220.0,
+        -64.0,
+        200.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00073",
+      "part_id": "3710",
+      "resolved_color_id": 4,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      ],
+      "world_t_rounded": [
+        220.0,
+        -64.0,
+        230.0
       ]
     },
     {
@@ -2303,103 +2316,13 @@
         ]
       ],
       "world_t_rounded": [
-        160.0,
-        -72.0,
-        130.0
+        220.0,
+        -64.0,
+        310.0
       ]
     },
     {
       "brick_instance_id": "inst_00075",
-      "part_id": "3070b",
-      "resolved_color_id": 4,
-      "submodel_instance_path": [
-        "root"
-      ],
-      "world_R_rounded": [
-        [
-          0.0,
-          0.0,
-          -1.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          1.0,
-          0.0,
-          0.0
-        ]
-      ],
-      "world_t_rounded": [
-        170.0,
-        -72.0,
-        50.0
-      ]
-    },
-    {
-      "brick_instance_id": "inst_00076",
-      "part_id": "3023",
-      "resolved_color_id": 4,
-      "submodel_instance_path": [
-        "root"
-      ],
-      "world_R_rounded": [
-        [
-          0.0,
-          0.0,
-          -1.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          1.0,
-          0.0,
-          0.0
-        ]
-      ],
-      "world_t_rounded": [
-        170.0,
-        -72.0,
-        100.0
-      ]
-    },
-    {
-      "brick_instance_id": "inst_00077",
-      "part_id": "3666",
-      "resolved_color_id": 4,
-      "submodel_instance_path": [
-        "root"
-      ],
-      "world_R_rounded": [
-        [
-          0.0,
-          0.0,
-          -1.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          1.0,
-          0.0,
-          0.0
-        ]
-      ],
-      "world_t_rounded": [
-        170.0,
-        -72.0,
-        200.0
-      ]
-    },
-    {
-      "brick_instance_id": "inst_00078",
       "part_id": "3023",
       "resolved_color_id": 4,
       "submodel_instance_path": [
@@ -2423,14 +2346,104 @@
         ]
       ],
       "world_t_rounded": [
-        180.0,
-        -72.0,
-        270.0
+        220.0,
+        -64.0,
+        330.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00076",
+      "part_id": "3023",
+      "resolved_color_id": 4,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      ],
+      "world_t_rounded": [
+        220.0,
+        -64.0,
+        350.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00077",
+      "part_id": "3795",
+      "resolved_color_id": 4,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      ],
+      "world_t_rounded": [
+        220.0,
+        -64.0,
+        280.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00078",
+      "part_id": "3666",
+      "resolved_color_id": 4,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      ],
+      "world_t_rounded": [
+        220.0,
+        -64.0,
+        250.0
       ]
     },
     {
       "brick_instance_id": "inst_00079",
-      "part_id": "3023",
+      "part_id": "3710",
       "resolved_color_id": 4,
       "submodel_instance_path": [
         "root"
@@ -2455,21 +2468,21 @@
       "world_t_rounded": [
         190.0,
         -72.0,
-        240.0
+        200.0
       ]
     },
     {
       "brick_instance_id": "inst_00080",
-      "part_id": "85984",
+      "part_id": "3023",
       "resolved_color_id": 4,
       "submodel_instance_path": [
         "root"
       ],
       "world_R_rounded": [
         [
-          1.0,
           0.0,
-          0.0
+          0.0,
+          -1.0
         ],
         [
           0.0,
@@ -2477,111 +2490,81 @@
           0.0
         ],
         [
+          1.0,
           0.0,
-          0.0,
-          1.0
+          0.0
         ]
       ],
       "world_t_rounded": [
-        140.0,
-        -64.0,
-        210.0
+        210.0,
+        -72.0,
+        200.0
       ]
     },
     {
       "brick_instance_id": "inst_00081",
-      "part_id": "3005",
+      "part_id": "3023",
       "resolved_color_id": 4,
       "submodel_instance_path": [
         "root"
       ],
       "world_R_rounded": [
         [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
           0.0,
           0.0,
           -1.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          1.0,
-          0.0,
-          0.0
         ]
       ],
       "world_t_rounded": [
-        170.0,
-        -88.0,
-        70.0
+        220.0,
+        -72.0,
+        230.0
       ]
     },
     {
       "brick_instance_id": "inst_00082",
-      "part_id": "3004",
-      "resolved_color_id": 72,
-      "submodel_instance_path": [
-        "root"
-      ],
-      "world_R_rounded": [
-        [
-          0.0,
-          0.0,
-          -1.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          1.0,
-          0.0,
-          0.0
-        ]
-      ],
-      "world_t_rounded": [
-        50.0,
-        -88.0,
-        100.0
-      ]
-    },
-    {
-      "brick_instance_id": "inst_00083",
-      "part_id": "3005",
+      "part_id": "3710",
       "resolved_color_id": 4,
       "submodel_instance_path": [
         "root"
       ],
       "world_R_rounded": [
         [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
           0.0,
           0.0,
           -1.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          1.0,
-          0.0,
-          0.0
         ]
       ],
       "world_t_rounded": [
-        130.0,
-        -88.0,
-        90.0
+        240.0,
+        -72.0,
+        290.0
       ]
     },
     {
-      "brick_instance_id": "inst_00084",
-      "part_id": "3004",
-      "resolved_color_id": 72,
+      "brick_instance_id": "inst_00083",
+      "part_id": "3023",
+      "resolved_color_id": 4,
       "submodel_instance_path": [
         "root"
       ],
@@ -2604,73 +2587,43 @@
       ],
       "world_t_rounded": [
         230.0,
-        -88.0,
-        100.0
+        -72.0,
+        200.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00084",
+      "part_id": "3710",
+      "resolved_color_id": 4,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "world_t_rounded": [
+        250.0,
+        -72.0,
+        200.0
       ]
     },
     {
       "brick_instance_id": "inst_00085",
-      "part_id": "3004",
-      "resolved_color_id": 6,
-      "submodel_instance_path": [
-        "root"
-      ],
-      "world_R_rounded": [
-        [
-          -1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          -1.0
-        ]
-      ],
-      "world_t_rounded": [
-        140.0,
-        -88.0,
-        170.0
-      ]
-    },
-    {
-      "brick_instance_id": "inst_00086",
-      "part_id": "3004",
-      "resolved_color_id": 6,
-      "submodel_instance_path": [
-        "root"
-      ],
-      "world_R_rounded": [
-        [
-          -1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          -1.0
-        ]
-      ],
-      "world_t_rounded": [
-        140.0,
-        -88.0,
-        190.0
-      ]
-    },
-    {
-      "brick_instance_id": "inst_00087",
-      "part_id": "3004",
+      "part_id": "6636",
       "resolved_color_id": 4,
       "submodel_instance_path": [
         "root"
@@ -2693,44 +2646,44 @@
         ]
       ],
       "world_t_rounded": [
-        140.0,
-        -88.0,
-        230.0
-      ]
-    },
-    {
-      "brick_instance_id": "inst_00088",
-      "part_id": "3004",
-      "resolved_color_id": 4,
-      "submodel_instance_path": [
-        "root"
-      ],
-      "world_R_rounded": [
-        [
-          -1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          -1.0
-        ]
-      ],
-      "world_t_rounded": [
-        140.0,
-        -88.0,
+        220.0,
+        -72.0,
         250.0
       ]
     },
     {
-      "brick_instance_id": "inst_00089",
-      "part_id": "3004",
+      "brick_instance_id": "inst_00086",
+      "part_id": "3069b",
+      "resolved_color_id": 4,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "world_t_rounded": [
+        170.0,
+        -72.0,
+        280.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00087",
+      "part_id": "3069b",
       "resolved_color_id": 4,
       "submodel_instance_path": [
         "root"
@@ -2753,13 +2706,13 @@
         ]
       ],
       "world_t_rounded": [
-        140.0,
-        -88.0,
+        260.0,
+        -72.0,
         270.0
       ]
     },
     {
-      "brick_instance_id": "inst_00090",
+      "brick_instance_id": "inst_00088",
       "part_id": "85984",
       "resolved_color_id": 4,
       "submodel_instance_path": [
@@ -2783,74 +2736,74 @@
         ]
       ],
       "world_t_rounded": [
-        140.0,
-        -88.0,
-        250.0
+        220.0,
+        -64.0,
+        170.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00089",
+      "part_id": "85984",
+      "resolved_color_id": 4,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_t_rounded": [
+        220.0,
+        -64.0,
+        270.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00090",
+      "part_id": "7835",
+      "resolved_color_id": 4,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_t_rounded": [
+        220.0,
+        -64.0,
+        70.0
       ]
     },
     {
       "brick_instance_id": "inst_00091",
-      "part_id": "3004",
-      "resolved_color_id": 15,
-      "submodel_instance_path": [
-        "root"
-      ],
-      "world_R_rounded": [
-        [
-          0.0,
-          0.0,
-          -1.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          1.0,
-          0.0,
-          0.0
-        ]
-      ],
-      "world_t_rounded": [
-        50.0,
-        -112.0,
-        100.0
-      ]
-    },
-    {
-      "brick_instance_id": "inst_00092",
-      "part_id": "3005",
-      "resolved_color_id": 15,
-      "submodel_instance_path": [
-        "root"
-      ],
-      "world_R_rounded": [
-        [
-          0.0,
-          0.0,
-          -1.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          1.0,
-          0.0,
-          0.0
-        ]
-      ],
-      "world_t_rounded": [
-        130.0,
-        -112.0,
-        90.0
-      ]
-    },
-    {
-      "brick_instance_id": "inst_00093",
-      "part_id": "3004",
+      "part_id": "11477",
       "resolved_color_id": 4,
       "submodel_instance_path": [
         "root"
@@ -2873,39 +2826,99 @@
         ]
       ],
       "world_t_rounded": [
-        140.0,
-        -112.0,
-        270.0
+        190.0,
+        -64.0,
+        280.0
       ]
     },
     {
-      "brick_instance_id": "inst_00094",
-      "part_id": "3005",
+      "brick_instance_id": "inst_00092",
+      "part_id": "3004",
       "resolved_color_id": 15,
       "submodel_instance_path": [
         "root"
       ],
       "world_R_rounded": [
         [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
           0.0,
           0.0,
           -1.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          1.0,
-          0.0,
-          0.0
         ]
       ],
       "world_t_rounded": [
-        170.0,
-        -112.0,
-        70.0
+        120.0,
+        -88.0,
+        90.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00093",
+      "part_id": "3001",
+      "resolved_color_id": 4,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      ],
+      "world_t_rounded": [
+        220.0,
+        -88.0,
+        100.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00094",
+      "part_id": "3004",
+      "resolved_color_id": 15,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      ],
+      "world_t_rounded": [
+        320.0,
+        -88.0,
+        90.0
       ]
     },
     {
@@ -2933,15 +2946,15 @@
         ]
       ],
       "world_t_rounded": [
-        230.0,
-        -112.0,
-        100.0
+        50.0,
+        -88.0,
+        120.0
       ]
     },
     {
       "brick_instance_id": "inst_00096",
-      "part_id": "3795",
-      "resolved_color_id": 15,
+      "part_id": "3004",
+      "resolved_color_id": 72,
       "submodel_instance_path": [
         "root"
       ],
@@ -2963,104 +2976,14 @@
         ]
       ],
       "world_t_rounded": [
-        60.0,
-        -120.0,
-        80.0
+        100.0,
+        -88.0,
+        110.0
       ]
     },
     {
       "brick_instance_id": "inst_00097",
-      "part_id": "3795",
-      "resolved_color_id": 15,
-      "submodel_instance_path": [
-        "root"
-      ],
-      "world_R_rounded": [
-        [
-          -1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          -1.0
-        ]
-      ],
-      "world_t_rounded": [
-        60.0,
-        -120.0,
-        120.0
-      ]
-    },
-    {
-      "brick_instance_id": "inst_00098",
-      "part_id": "3795",
-      "resolved_color_id": 15,
-      "submodel_instance_path": [
-        "root"
-      ],
-      "world_R_rounded": [
-        [
-          -1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          -1.0
-        ]
-      ],
-      "world_t_rounded": [
-        180.0,
-        -120.0,
-        80.0
-      ]
-    },
-    {
-      "brick_instance_id": "inst_00099",
-      "part_id": "3795",
-      "resolved_color_id": 15,
-      "submodel_instance_path": [
-        "root"
-      ],
-      "world_R_rounded": [
-        [
-          -1.0,
-          0.0,
-          0.0
-        ],
-        [
-          0.0,
-          1.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          -1.0
-        ]
-      ],
-      "world_t_rounded": [
-        180.0,
-        -120.0,
-        120.0
-      ]
-    },
-    {
-      "brick_instance_id": "inst_00100",
-      "part_id": "3957b",
+      "part_id": "3004",
       "resolved_color_id": 15,
       "submodel_instance_path": [
         "root"
@@ -3084,18 +3007,1428 @@
       ],
       "world_t_rounded": [
         130.0,
-        -128.0,
+        -88.0,
+        120.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00098",
+      "part_id": "3004",
+      "resolved_color_id": 71,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      ],
+      "world_t_rounded": [
+        320.0,
+        -88.0,
+        110.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00099",
+      "part_id": "3004",
+      "resolved_color_id": 72,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "world_t_rounded": [
+        350.0,
+        -88.0,
+        120.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00100",
+      "part_id": "3004",
+      "resolved_color_id": 15,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "world_t_rounded": [
+        390.0,
+        -88.0,
+        120.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00101",
+      "part_id": "3004",
+      "resolved_color_id": 72,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      ],
+      "world_t_rounded": [
+        100.0,
+        -88.0,
+        130.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00102",
+      "part_id": "3001",
+      "resolved_color_id": 4,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      ],
+      "world_t_rounded": [
+        220.0,
+        -88.0,
+        140.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00103",
+      "part_id": "3004",
+      "resolved_color_id": 71,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      ],
+      "world_t_rounded": [
+        320.0,
+        -88.0,
+        130.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00104",
+      "part_id": "3004",
+      "resolved_color_id": 4,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      ],
+      "world_t_rounded": [
+        220.0,
+        -88.0,
+        310.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00105",
+      "part_id": "3004",
+      "resolved_color_id": 4,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      ],
+      "world_t_rounded": [
+        220.0,
+        -88.0,
+        330.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00106",
+      "part_id": "3004",
+      "resolved_color_id": 4,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      ],
+      "world_t_rounded": [
+        220.0,
+        -88.0,
+        350.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00107",
+      "part_id": "85984",
+      "resolved_color_id": 4,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_t_rounded": [
+        220.0,
+        -72.0,
+        290.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00108",
+      "part_id": "11477",
+      "resolved_color_id": 72,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_t_rounded": [
+        190.0,
+        -72.0,
+        180.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00109",
+      "part_id": "11477",
+      "resolved_color_id": 72,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_t_rounded": [
+        250.0,
+        -72.0,
+        180.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00110",
+      "part_id": "11477",
+      "resolved_color_id": 72,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "world_t_rounded": [
+        220.0,
+        -72.0,
+        190.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00111",
+      "part_id": "11477",
+      "resolved_color_id": 72,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "world_t_rounded": [
+        220.0,
+        -72.0,
+        210.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00112",
+      "part_id": "11477",
+      "resolved_color_id": 6,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "world_t_rounded": [
+        220.0,
+        -72.0,
+        230.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00113",
+      "part_id": "3023",
+      "resolved_color_id": 15,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      ],
+      "world_t_rounded": [
+        120.0,
+        -96.0,
         90.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00114",
+      "part_id": "3710",
+      "resolved_color_id": 77,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      ],
+      "world_t_rounded": [
+        220.0,
+        -96.0,
+        90.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00115",
+      "part_id": "3023",
+      "resolved_color_id": 15,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      ],
+      "world_t_rounded": [
+        320.0,
+        -96.0,
+        90.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00116",
+      "part_id": "3023",
+      "resolved_color_id": 4,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      ],
+      "world_t_rounded": [
+        220.0,
+        -96.0,
+        330.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00117",
+      "part_id": "3020",
+      "resolved_color_id": 77,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      ],
+      "world_t_rounded": [
+        220.0,
+        -96.0,
+        120.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00118",
+      "part_id": "3023",
+      "resolved_color_id": 15,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "world_t_rounded": [
+        50.0,
+        -96.0,
+        120.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00119",
+      "part_id": "3023",
+      "resolved_color_id": 15,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "world_t_rounded": [
+        90.0,
+        -96.0,
+        120.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00120",
+      "part_id": "3023",
+      "resolved_color_id": 15,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "world_t_rounded": [
+        110.0,
+        -96.0,
+        120.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00121",
+      "part_id": "3023",
+      "resolved_color_id": 15,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "world_t_rounded": [
+        130.0,
+        -96.0,
+        120.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00122",
+      "part_id": "3023",
+      "resolved_color_id": 15,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "world_t_rounded": [
+        310.0,
+        -96.0,
+        120.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00123",
+      "part_id": "3023",
+      "resolved_color_id": 15,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "world_t_rounded": [
+        330.0,
+        -96.0,
+        120.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00124",
+      "part_id": "3023",
+      "resolved_color_id": 15,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "world_t_rounded": [
+        350.0,
+        -96.0,
+        120.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00125",
+      "part_id": "3023",
+      "resolved_color_id": 15,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "world_t_rounded": [
+        390.0,
+        -96.0,
+        120.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00126",
+      "part_id": "3710",
+      "resolved_color_id": 15,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      ],
+      "world_t_rounded": [
+        220.0,
+        -96.0,
+        150.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00127",
+      "part_id": "11477",
+      "resolved_color_id": 4,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "world_t_rounded": [
+        220.0,
+        -88.0,
+        310.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00128",
+      "part_id": "3040b",
+      "resolved_color_id": 4,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "world_t_rounded": [
+        210.0,
+        -112.0,
+        350.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00129",
+      "part_id": "3666",
+      "resolved_color_id": 15,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      ],
+      "world_t_rounded": [
+        60.0,
+        -104.0,
+        90.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00130",
+      "part_id": "3666",
+      "resolved_color_id": 15,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      ],
+      "world_t_rounded": [
+        380.0,
+        -104.0,
+        90.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00131",
+      "part_id": "3069b",
+      "resolved_color_id": 15,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "world_t_rounded": [
+        50.0,
+        -104.0,
+        120.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00132",
+      "part_id": "3069b",
+      "resolved_color_id": 15,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "world_t_rounded": [
+        90.0,
+        -104.0,
+        120.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00133",
+      "part_id": "3069b",
+      "resolved_color_id": 15,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "world_t_rounded": [
+        110.0,
+        -104.0,
+        120.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00134",
+      "part_id": "3069b",
+      "resolved_color_id": 15,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "world_t_rounded": [
+        130.0,
+        -104.0,
+        120.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00135",
+      "part_id": "3069b",
+      "resolved_color_id": 15,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "world_t_rounded": [
+        310.0,
+        -104.0,
+        120.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00136",
+      "part_id": "3069b",
+      "resolved_color_id": 15,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "world_t_rounded": [
+        330.0,
+        -104.0,
+        120.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00137",
+      "part_id": "3069b",
+      "resolved_color_id": 15,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "world_t_rounded": [
+        350.0,
+        -104.0,
+        120.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00138",
+      "part_id": "3069b",
+      "resolved_color_id": 15,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "world_t_rounded": [
+        390.0,
+        -104.0,
+        120.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00139",
+      "part_id": "2431",
+      "resolved_color_id": 15,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      ],
+      "world_t_rounded": [
+        220.0,
+        -104.0,
+        150.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00140",
+      "part_id": "6636",
+      "resolved_color_id": 15,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      ],
+      "world_t_rounded": [
+        180.0,
+        -104.0,
+        90.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00141",
+      "part_id": "2431",
+      "resolved_color_id": 15,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      ],
+      "world_t_rounded": [
+        280.0,
+        -104.0,
+        90.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00142",
+      "part_id": "93273",
+      "resolved_color_id": 77,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          -1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "world_t_rounded": [
+        220.0,
+        -96.0,
+        110.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00143",
+      "part_id": "7835",
+      "resolved_color_id": 77,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "world_t_rounded": [
+        220.0,
+        -96.0,
+        130.0
+      ]
+    },
+    {
+      "brick_instance_id": "inst_00144",
+      "part_id": "11477",
+      "resolved_color_id": 4,
+      "submodel_instance_path": [
+        "root"
+      ],
+      "world_R_rounded": [
+        [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "world_t_rounded": [
+        220.0,
+        -96.0,
+        330.0
       ]
     }
   ],
-  "paired_instances_sha256": "e0f00fe923a5f5bae809c4833d0fd4c03213ce9517988818c91fc874547e3eda",
+  "paired_instances_sha256": "517a6fcebf7a97d25c639de552a8f52a47ac0e58017a3546657929b9dcacdab4",
   "requested_dims_studs_plates": [
-    14,
-    14,
+    22,
+    18,
     15
   ],
-  "resolved_dat_leaves": 101,
+  "resolved_dat_leaves": 145,
   "terminal_status": "SUCCEEDED",
-  "total_leaves": 101
+  "total_leaves": 145
 }
