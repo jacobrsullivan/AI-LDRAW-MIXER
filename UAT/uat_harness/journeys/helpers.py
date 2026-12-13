@@ -188,12 +188,20 @@ def wait_loaded_bricks(page: Any, expected_count: Optional[int] = None, timeout_
 
     pill = page.get_by_test_id("viewport-load-status-pill")
     pat = (
-        re.compile(rf"^Loaded {expected_count} of {expected_count}$")
+        re.compile(rf"^Loaded ({expected_count}) of {expected_count}$")
         if expected_count is not None
         else re.compile(r"^Loaded ([1-9]\d*) of \1$")
     )
+    for _ in range(3):
+        expect(pill).to_have_text(pat, timeout=timeout_ms)
+        m = pat.match(pill.inner_text().strip())
+        if m is not None:
+            return int(m.group(1))
     expect(pill).to_have_text(pat, timeout=timeout_ms)
-    return int(pill.inner_text().split()[1])
+    m_final = pat.match(pill.inner_text().strip())
+    if m_final is None:
+        raise RuntimeError(f"Viewport load pill did not settle on Loaded N of N: {pill.inner_text()!r}")
+    return int(m_final.group(1))
 
 
 def build_restart_94_mpd() -> str:

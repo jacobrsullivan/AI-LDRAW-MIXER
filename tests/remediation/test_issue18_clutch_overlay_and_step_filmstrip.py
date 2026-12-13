@@ -421,7 +421,7 @@ def test_issue18b_dual_mode_construction_filmstrip_prefix_and_midair_0_step_faul
 
                 # 1. `LEAF_PLACEMENT_PREFIX` on calibrated 111-pc airplane
                 open_file_via_chooser(page, AIRPLANE_CALIBRATED_FIXTURE)
-                cal_cnt = wait_loaded_bricks(page)
+                cal_cnt = wait_loaded_bricks(page, 111)
                 diag_leaf = ctx.capture_construction_filmstrip(
                     page,
                     label="calibrated_leaf_prefix",

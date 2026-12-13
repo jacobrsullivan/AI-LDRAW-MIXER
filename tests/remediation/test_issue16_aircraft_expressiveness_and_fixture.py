@@ -224,7 +224,9 @@ def test_a0_snot_propeller_and_underslung_kernel_spike() -> None:
     assert canon_prop is not None and canon_prop[0].num_parts == 5
 
     # 2. `4617a` (CC-BY-4.0) exposes male `BAR_3_18MM` (`connector_type == 4`) buried in its hub and cannot mate to `87087`
-    sp_4617a = tb.COMBINED_BRICK_CATALOG.get("4617a")
+    from topo_brick.interface.ldraw_shadow_catalog_compiler import COMBINED_BRICK_CATALOG
+
+    sp_4617a = COMBINED_BRICK_CATALOG.get("4617a")
     assert sp_4617a is not None and len(sp_4617a.ports) == 1
     assert int(sp_4617a.ports[0].connector_type) == 4 and int(sp_4617a.ports[0].polarity) == 1
     asm_87 = tb.AssemblyState()

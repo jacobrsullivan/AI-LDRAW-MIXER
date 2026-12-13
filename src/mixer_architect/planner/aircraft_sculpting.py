@@ -124,7 +124,7 @@ def _get_top_unmated_plain_parts(assembly: Any) -> Dict[int, Tuple[int, int, int
     Return `{iid: (xmin, ymin, zmin, xmax, ymax, zmax)}` for plain rectangular bricks/plates
     whose upper `+Z` face has zero mated studs and zero overhanging/resting geometry above it.
     """
-    import topo_brick as tb
+    from topo_brick.interface.ldraw_shadow_catalog_compiler import COMBINED_BRICK_CATALOG
 
     mated = _extract_mated_port_keys(assembly)
     all_part_boxes: List[Tuple[int, Tuple[Any, ...]]] = [
@@ -144,7 +144,7 @@ def _get_top_unmated_plain_parts(assembly: Any) -> Dict[int, Tuple[int, int, int
         if dz not in (8, 24):
             continue
 
-        spec = tb.COMBINED_BRICK_CATALOG.get(pl.part_id)
+        spec = COMBINED_BRICK_CATALOG.get(pl.part_id)
         if spec is None:
             continue
         has_upper_mate = False
@@ -192,10 +192,10 @@ def _find_mold_pose_on_footprint(
     Find the upright `LDUFrame(rot_id, pos)` placing `part_id`'s bottom `-Z` anti-stud tubes onto
     `(xmin, ymin, z_base, xmax, ymax)` and aligning its sloped/cut low edge toward `low_dir_xy`.
     """
-    import topo_brick as tb
+    from topo_brick.interface.ldraw_shadow_catalog_compiler import COMBINED_BRICK_CATALOG
     from topo_brick.interface.ldu_frames import C4_Z_ROT_IDS, LDUFrame
 
-    spec = tb.COMBINED_BRICK_CATALOG.get(part_id)
+    spec = COMBINED_BRICK_CATALOG.get(part_id)
     if spec is None or not spec.hull_boxes:
         return None
     bottom_tubes = [p for p in spec.ports if int(p.connector_type) == 0 and int(p.polarity) == -1]
@@ -840,7 +840,7 @@ def _try_attach_pre_spiked_nose_propeller(
     at the forward nose tip of twin-deck propeller aircraft (`biplane`) using the pre-spiked
     `O(1)` relative `LDUFrame` (`rot_id=10` -> `rot_id=7`, `z_min >= 4 LDU`, `<= 0.5 LDU` `.dat` gap).
     """
-    import topo_brick as tb
+    from topo_brick.interface.ldraw_shadow_catalog_compiler import COMBINED_BRICK_CATALOG
     from topo_brick.interface.ldu_frames import LDUFrame
 
     if lic_arg != "all" or assembly is None or assembly.num_parts == 0:
@@ -886,7 +886,7 @@ def _try_attach_pre_spiked_nose_propeller(
         mated = _extract_mated_port_keys(base_asm)
         stud_positions: List[Tuple[int, float, int, int, int]] = []
         for iid, pl in base_asm.placed_parts.items():
-            spec = tb.COMBINED_BRICK_CATALOG.get(pl.part_id)
+            spec = COMBINED_BRICK_CATALOG.get(pl.part_id)
             if spec is None:
                 continue
             for p in spec.ports:
