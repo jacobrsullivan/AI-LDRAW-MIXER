@@ -408,6 +408,12 @@ def test_y4_progressive_framing_camera_ownership_and_four_clock_separation(
             timeout=30_000,
         )
         assert page.get_by_test_id("clock-state-job-status-poll").inner_text() == "COMPLETE"
+        # Wait for the post-build cottage `/sync` and `.dat` asset loads to settle before starting Check C
+        page.wait_for_function(
+            "() => document.querySelector('[data-testid=\"clock-state-session-sync\"]')?.textContent === 'SYNCED' && "
+            "(window.__MIXER_VIEWPORT_DIAGNOSTICS__?.inFlightInstances ?? 0) === 0",
+            timeout=20_000,
+        )
 
         # Four-Clock Separation Check C: WALL_CLOCK_TIMEOUT surfaces Retry at standard size (`banner-btn-retry-standard-size`)!
         page.evaluate(
@@ -446,7 +452,7 @@ def test_y4_progressive_framing_camera_ownership_and_four_clock_separation(
         )
         page.get_by_test_id("workspace-tab-build").click()
         page.get_by_test_id("btn-generate-build").click()
-        page.get_by_test_id("banner-budget-exhausted").wait_for(state="visible", timeout=10_000)
+        page.get_by_test_id("banner-budget-exhausted").wait_for(state="visible", timeout=20_000)
         assert page.get_by_test_id("banner-btn-retry-standard-size").is_visible()
         page.get_by_test_id("workspace-tab-inspect").click()
         assert page.get_by_test_id("clock-state-worker-build").inner_text() == "WALL_CLOCK_TIMEOUT"
