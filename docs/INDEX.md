@@ -8,7 +8,7 @@ Welcome to the **AI-LDRAW-MIXER** (`v0.8.1`, `topo_brick` `v5.4.1`) documentatio
 
 - **Current `v0.8.1-rc3` Release & UAT Qualification:**
   1. [`../UAT/reports/2026-11-27-v0.8.1-rc3-candidate-matrix.md`](../UAT/reports/2026-11-27-v0.8.1-rc3-candidate-matrix.md) & [`../UAT/backlog.md`](../UAT/backlog.md) — `80`-cell Chromium + Firefox (`1440×900` & `768×900`) qualification (`60 PASS`, `16 PENDING_REVIEW`, `4 NOT_RUN`, `0 FAIL`), `100 / 100` (`10×` per engine) critical race commissioning, and `UAT-001`–`UAT-013` retest records.
-  2. [`plans/enhancement-UAT-capabilities-27Nov.md`](plans/enhancement-UAT-capabilities-27Nov.md), [`plans/remediation-plan-uat-26nov-rc2.md`](plans/remediation-plan-uat-26nov-rc2.md), & [`plans/remediation-plan-uat-26nov.md`](plans/remediation-plan-uat-26nov.md) — `v0.8.1` UAT v2 harness (`Stages 1–4`) and `Phases Z0–Z5` / `R0–R5` remediation specifications.
+  2. [`plans/archive/enhancement-UAT-capabilities-27Nov.md`](plans/archive/enhancement-UAT-capabilities-27Nov.md), [`plans/archive/remediation-plan-uat-26nov-rc2.md`](plans/archive/remediation-plan-uat-26nov-rc2.md), & [`plans/archive/remediation-plan-uat-26nov.md`](plans/archive/remediation-plan-uat-26nov.md) — Executed `v0.8.1` UAT v2 harness (`Stages 1–4`) and `Phases Z0–Z5` / `R0–R5` remediation specifications.
 - **New Users & Product Overview:**
   1. [`overview/project-vision.md`](overview/project-vision.md) — Core mission and design tenets.
   2. [`overview/five-use-cases.md`](overview/five-use-cases.md) — Interactive 3D studio & geometry-conditioned workflows (`UC1`–`UC5`).
@@ -19,7 +19,7 @@ Welcome to the **AI-LDRAW-MIXER** (`v0.8.1`, `topo_brick` `v5.4.1`) documentatio
 - **Auditors & Study Moderators:**
   1. [`assessments/usability-study-protocol.md`](assessments/usability-study-protocol.md) — Active 5-task usability & blinded 3D WebGL recognition protocol (`human_recognition_status: "UNMEASURED"`).
   2. [`research/deferred-capabilities-qualification.md`](research/deferred-capabilities-qualification.md) — Qualification gates for deferred `FUNCTIONAL_MOTION`, `HYBRID_COMPOSITE`, and 360° image-to-3D capabilities.
-  3. [`plans/archive/INDEX.md`](plans/archive/INDEX.md) & [`assessments/archive/INDEX.md`](assessments/archive/INDEX.md) — Historical `v0.2.0`–`v0.8.0` roadmaps and closed code audits.
+  3. [`plans/archive/INDEX.md`](plans/archive/INDEX.md) & [`assessments/archive/INDEX.md`](assessments/archive/INDEX.md) — Historical `v0.1.0`–`v0.8.1` roadmaps and closed code audits.
 
 ---
 
@@ -30,7 +30,7 @@ docs/
 ├── INDEX.md                           # This navigation guide
 ├── overview/                          # Vision & user workflows (INDEX.md)
 ├── architecture/                      # Active Rev 2 specs + archive/ of early explorations (INDEX.md)
-├── plans/                             # Active v0.8.1 UAT plans + archive/ of v0.2.0-v0.8.0 roadmaps (INDEX.md)
+├── plans/                             # Executed v0.1.0-v0.8.1 roadmaps & UAT plans in archive/ (INDEX.md)
 ├── research/                          # Literature survey, M4 Pro profiling & deferred gates (INDEX.md)
 └── assessments/                       # Active usability protocol, 22 Nov UX baselines & archive/ of closed audits (INDEX.md)
 ```
@@ -61,10 +61,10 @@ docs/
 
 | Document | Status | Summary |
 | :--- | :---: | :--- |
-| [`plans/enhancement-UAT-capabilities-27Nov.md`](plans/enhancement-UAT-capabilities-27Nov.md) | Implemented (`Stages 1–4`, `v0.8.1-rc3` Evidence Pack) | Versioned scenario catalogue (`UAT/catalogue/scenarios.v1.json`), `0`-`assert` `AssertionRecorder`, byte-exact `artifact_manifest.json` + PNG `UATAttemptId` offline verifier (`UAT/scripts/verify_evidence.py`), read-only legacy archive importer, `100/100` `10×` Chromium+Firefox critical race commissioning, `pack_sha256` study hygiene, and unified `80`-cell candidate matrix reporting ([`../UAT/reports/2026-11-27-v0.8.1-rc3-candidate-matrix.md`](../UAT/reports/2026-11-27-v0.8.1-rc3-candidate-matrix.md)). |
-| [`plans/remediation-plan-uat-26nov-rc2.md`](plans/remediation-plan-uat-26nov-rc2.md) | Implemented (`Phases R0–R5`, `v0.8.1`) | Delta UAT sign-off closure plan: `documentEpoch`-bound `SaveOperationToken` & Chromium OPFS handle-race matrix (`UAT-013`), Three.js `(X_tb, Z_tb, Y_tb)` handedness parity (`UAT-007`), acyclic budget-retry termination (`UAT-002`), 12-tooth spur-gear `.stl` static control (`UAT-009`), domed teapot belly taper & co-located handle through-hole gate (`UAT-005`), and `<= 750` / `<= 535` frontend LOC sub-targets. |
-| [`plans/remediation-plan-uat-26nov.md`](plans/remediation-plan-uat-26nov.md) | Implemented (`Rev 2`, `Phases Z0–Z5`, `v0.8.1`) | Initial `v0.8.1` UAT remediation plan (`UAT-001`–`UAT-012` + Appendices A & B): atomic Open, writer-verified `409` sync, SHA-gated F5 refresh, zero-pre-auth epoch-isolated `.dat` loader, orthogonal stock/media controls, `"castle"` `execution_operations` reconstruction, and 3D `.dat` WebGL blinded study pack. |
-| [`plans/archive/INDEX.md`](plans/archive/INDEX.md) | Archived (`8` plans) | Completed `v0.2.0`–`v0.8.0` implementation roadmaps (`Stages A–G`, `Phases E1–E5`, `Milestones M1–M4`, `V1–V4`, `W1–W5`, `Phases X0–X5`, `TB-FIX-01..05`, and `Phases Y0–Y5`). |
+| [`plans/archive/enhancement-UAT-capabilities-27Nov.md`](plans/archive/enhancement-UAT-capabilities-27Nov.md) | Archived (`Stages 1–4`, `v0.8.1-rc3` Evidence Pack) | Versioned scenario catalogue (`UAT/catalogue/scenarios.v1.json`), `0`-`assert` `AssertionRecorder`, byte-exact `artifact_manifest.json` + PNG `UATAttemptId` offline verifier (`UAT/scripts/verify_evidence.py`), read-only legacy archive importer, `100/100` `10×` Chromium+Firefox critical race commissioning, `pack_sha256` study hygiene, and unified `80`-cell candidate matrix reporting ([`../UAT/reports/2026-11-27-v0.8.1-rc3-candidate-matrix.md`](../UAT/reports/2026-11-27-v0.8.1-rc3-candidate-matrix.md)). |
+| [`plans/archive/remediation-plan-uat-26nov-rc2.md`](plans/archive/remediation-plan-uat-26nov-rc2.md) | Archived (`Phases R0–R5`, `v0.8.1`) | Delta UAT sign-off closure plan: `documentEpoch`-bound `SaveOperationToken` & Chromium OPFS handle-race matrix (`UAT-013`), Three.js `(X_tb, Z_tb, Y_tb)` handedness parity (`UAT-007`), acyclic budget-retry termination (`UAT-002`), 12-tooth spur-gear `.stl` static control (`UAT-009`), domed teapot belly taper & co-located handle through-hole gate (`UAT-005`), and `<= 750` / `<= 535` frontend LOC sub-targets. |
+| [`plans/archive/remediation-plan-uat-26nov.md`](plans/archive/remediation-plan-uat-26nov.md) | Archived (`Rev 2`, `Phases Z0–Z5`, `v0.8.1`) | Initial `v0.8.1` UAT remediation plan (`UAT-001`–`UAT-012` + Appendices A & B): atomic Open, writer-verified `409` sync, SHA-gated F5 refresh, zero-pre-auth epoch-isolated `.dat` loader, orthogonal stock/media controls, `"castle"` `execution_operations` reconstruction, and 3D `.dat` WebGL blinded study pack. |
+| [`plans/archive/INDEX.md`](plans/archive/INDEX.md) | Archived (`11` plans) | Completed `v0.1.0`–`v0.8.1` implementation and UAT remediation roadmaps (`Stages A–G`, `Phases E1–E5`, `Milestones M1–M4`, `V1–V4`, `W1–W5`, `Phases X0–X5`, `TB-FIX-01..05`, `Phases Y0–Y5`, `Phases Z0–Z5`, `Phases R0–R5`, and `UAT v2 Stages 1–4`). |
 
 ---
 

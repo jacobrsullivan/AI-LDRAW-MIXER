@@ -1,7 +1,7 @@
 """
 Paired Known-Good / Known-Bad UAT Oracles (`UAT/uat_harness/oracles.py`).
 
-Implements `docs/plans/enhancement-UAT-capabilities-27Nov.md` (`P1` findings #7 & `Prove the oracle`):
+Implements `docs/plans/archive/enhancement-UAT-capabilities-27Nov.md` (`P1` findings #7 & `Prove the oracle`):
   1. `verify_mpd_document_identity_oracle`: compares raw & canonical digests, strict LDraw parse, piece count,
      and distinguishing `(part_id, color_id, rounded_world_pos)` signatures (catches 5-pc starter wrong save,
      rejected LDraw text, AND same-piece-count wrong-color models!).

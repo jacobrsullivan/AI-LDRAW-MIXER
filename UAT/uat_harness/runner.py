@@ -2,7 +2,7 @@
 Exclusive Preallocated UAT Runner, Origin/Service Isolation Preflight, Event Checkpointing,
 and Failure Evidence Capture (`UAT/uat_harness/runner.py`).
 
-Addresses `docs/plans/enhancement-UAT-capabilities-27Nov.md` `P0` findings #1–#5 & Stage 2:
+Addresses `docs/plans/archive/enhancement-UAT-capabilities-27Nov.md` `P0` findings #1–#5 & Stage 2:
   - Allocates an exclusive run directory up front; if `--output-dir` already holds prior run outputs,
     creates a linked rerun directory (`<dir>__rerun_<UTC>_<id>`) preserving all prior files intact!
   - Writes `planned_ledger.json` BEFORE launching any browser or journey (`status: "NOT_RUN"`).

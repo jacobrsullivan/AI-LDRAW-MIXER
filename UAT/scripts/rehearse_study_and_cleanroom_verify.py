@@ -3,7 +3,7 @@
 Stage 4 Blinded Study Ingestion Rehearsal & Clean-Room Second-Reviewer Verifier
 (`UAT/scripts/rehearse_study_and_cleanroom_verify.py`).
 
-Implements `docs/plans/enhancement-UAT-capabilities-27Nov.md` Stage 4:
+Implements `docs/plans/archive/enhancement-UAT-capabilities-27Nov.md` Stage 4:
   1. Builds a candidate blinded recognition pack (`pack_sha256`-bound) and rehearses ingestion with
      labelled `SYNTHETIC_REHEARSAL` data (`total_human_responses == 0`, `UNMEASURED`), plus verifies
      rejection of repeated sessions, scripted responses, anonymous participants, cross-arm rows, and

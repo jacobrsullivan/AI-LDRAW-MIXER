@@ -9,7 +9,7 @@ verified-against: 2be2e16
 
 # How Studio UAT v2 made every release claim traceable across a versioned scenario catalogue, byte-verified manifests, optimization-safe oracles, and 10x race commissioning
 
-Review of the initial `25 November` and `26 November` (`rc1` / `rc2`) UAT harnesses documented in [enhancement-UAT-capabilities-27Nov.md](../../docs/plans/enhancement-UAT-capabilities-27Nov.md) identified eight reliability and evidence-traceability gaps across coverage accounting, interrupted-run persistence, `python -O` assertion stripping, unindexed or whitespace-trimmed artifact digests, `AI_LDRAW_MIXER_DATA_DIR` isolation precedence, sleep-based race waits, proxy XML/handle/image checks, and blinded study ingestion hygiene. Implementing `Stages 1–4` under `UAT/` resolved all eight findings while keeping `vendor/topo_brick/` (`80` files at `v5.4.1`) and all retained `25–26 November` archives read-only.
+Review of the initial `25 November` and `26 November` (`rc1` / `rc2`) UAT harnesses documented in [enhancement-UAT-capabilities-27Nov.md](../../docs/plans/archive/enhancement-UAT-capabilities-27Nov.md) identified eight reliability and evidence-traceability gaps across coverage accounting, interrupted-run persistence, `python -O` assertion stripping, unindexed or whitespace-trimmed artifact digests, `AI_LDRAW_MIXER_DATA_DIR` isolation precedence, sleep-based race waits, proxy XML/handle/image checks, and blinded study ingestion hygiene. Implementing `Stages 1–4` under `UAT/` resolved all eight findings while keeping `vendor/topo_brick/` (`80` files at `v5.4.1`) and all retained `25–26 November` archives read-only.
 
 ## Follow-up assessment and remediation
 

@@ -1,7 +1,7 @@
 """
 Stage 1 Exit Gate Suite (`tests/remediation/test_uat27_stage1_verifier_and_legacy.py`).
 
-Verifies all Stage 1 deliverables from `docs/plans/enhancement-UAT-capabilities-27Nov.md`:
+Verifies all Stage 1 deliverables from `docs/plans/archive/enhancement-UAT-capabilities-27Nov.md`:
   1. Read-only import of `UAT/evidence/2026-11-25/attempts.json` (`44` attempts, `30` auto passes,
      `23` review passes, `18` review fails, `3` blocked, and the exact `7` mechanical-pass / review-fail
      disagreements), `v0.8.1-rc1` (`48` finding cells), and `v0.8.1-rc2` (`52` finding cells, `164` cited

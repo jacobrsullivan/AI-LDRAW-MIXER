@@ -1,7 +1,7 @@
 """
 Stage 2 Exit Gate Suite (`tests/remediation/test_uat27_stage2_isolation_and_oracles.py`).
 
-Verifies all Stage 2 deliverables from `docs/plans/enhancement-UAT-capabilities-27Nov.md`:
+Verifies all Stage 2 deliverables from `docs/plans/archive/enhancement-UAT-capabilities-27Nov.md`:
   1. `/api/health` exposes candidate build/UI/kernel/library identity (`candidate_digest`,
      `static_ui_index_sha256`, `static_ui_bundle_sha256`, `kernel_version`, `ldraw_library_available`).
   2. `IsolatedStudioService` sets BOTH `AI_LDRAW_MIXER_DATA_DIR` and `MIXER_DATA_DIR` to the disposable

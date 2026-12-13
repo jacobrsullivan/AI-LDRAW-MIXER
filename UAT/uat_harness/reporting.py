@@ -3,7 +3,7 @@ Unified Release Matrix & Candidate Report Generator (`UAT/uat_harness/reporting.
 
 Joins v2 candidate runs, local `UAT/runs/*`, historical archives (`25 Nov`, `rc1`, `rc2`),
 race commissioning counts, and blinded study ingestion results into a single candidate-specific
-Markdown + JSON release report (`docs/plans/enhancement-UAT-capabilities-27Nov.md` Stage 3 & Stage 4).
+Markdown + JSON release report (`docs/plans/archive/enhancement-UAT-capabilities-27Nov.md` Stage 3 & Stage 4).
 """
 
 from __future__ import annotations

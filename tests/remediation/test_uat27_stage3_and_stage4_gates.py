@@ -1,7 +1,7 @@
 """
 Stage 3 & Stage 4 Exit Gate Suite (`tests/remediation/test_uat27_stage3_and_stage4_gates.py`).
 
-Verifies the live `27 Nov` Stage 3 & Stage 4 deliverables (`docs/plans/enhancement-UAT-capabilities-27Nov.md`):
+Verifies the live `27 Nov` Stage 3 & Stage 4 deliverables (`docs/plans/archive/enhancement-UAT-capabilities-27Nov.md`):
   1. Zero Python `assert` statements (`ast.Assert`) anywhere in `UAT/uat_harness/` (`100%` `AssertionRecorder`).
   2. Operator worksheets (`UAT/templates/native_picker_worksheet.md` and `UAT/templates/deployed_origin_checklist.md`)
      and versioned catalogue (`UAT/catalogue/scenarios.v1.json`) cover all 23 scenario variants across `pr`,
