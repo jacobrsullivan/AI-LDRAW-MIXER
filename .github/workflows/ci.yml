@@ -9,7 +9,7 @@ on:
 jobs:
   lint-frontend-and-backend:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 75
     env:
       OMP_NUM_THREADS: "1"
       MKL_NUM_THREADS: "1"
@@ -40,6 +40,8 @@ jobs:
 
       - name: Sync Python dependencies & Playwright Browsers
         run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb libegl1 libgl1-mesa-dri libgbm1
           uv sync --extra dev --extra e2e
           uv run playwright install --with-deps chromium firefox
 
@@ -65,4 +67,6 @@ jobs:
           MIXER_WHEELHOUSE_DIR: /tmp/mixer-wheelhouse
           LDRAW_DIR: /tmp/ldraw
           MIXER_REQUIRE_LDRAW: "1"
-        run: uv run pytest tests/ -q
+          LIBGL_ALWAYS_SOFTWARE: "1"
+          MIXER_FIREFOX_USE_XVFB: "1"
+        run: xvfb-run -a --server-args="-screen 0 1440x900x24 +extension GLX +render -noreset" uv run pytest tests/ -q
