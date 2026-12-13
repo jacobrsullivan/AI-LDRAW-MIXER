@@ -380,10 +380,26 @@ def preflight_browser_engines(
             blocked[key] = f"Playwright engine {b_name!r} is not installed or recognized."
             continue
         try:
-            launch_kwargs: Dict[str, Any] = {"headless": headless}
+            eff_headless = headless
+            if (
+                key == "firefox"
+                and os.environ.get("MIXER_FIREFOX_USE_XVFB") == "1"
+                and bool(os.environ.get("DISPLAY"))
+            ):
+                # On GPU-less Linux CI under `xvfb-run`, run Firefox against the Xvfb X11 display so Mesa `llvmpipe` GLX/EGL WebGL2 initializes
+                eff_headless = False
+            launch_kwargs: Dict[str, Any] = {"headless": eff_headless}
             if key == "firefox":
-                # Disable Firefox's rapid-chooser popup suppression during back-to-back file-open journeys
-                launch_kwargs["firefox_user_prefs"] = {"dom.disable_open_during_load": False}
+                # Disable rapid-chooser popup suppression and enable software WebGL for GPU-less Linux CI runners
+                launch_kwargs["firefox_user_prefs"] = {
+                    "dom.disable_open_during_load": False,
+                    "webgl.force-enabled": True,
+                    "webgl.disabled": False,
+                    "gfx.webrender.all": True,
+                    "gfx.webrender.software": True,
+                    "gfx.x11-egl.force-enabled": True,
+                    "widget.dmabuf.force-enabled": False,
+                }
             launched[key] = launcher.launch(**launch_kwargs)
         except Exception as exc:
             blocked[key] = f"Failed to launch browser engine {b_name!r}: {exc}"
