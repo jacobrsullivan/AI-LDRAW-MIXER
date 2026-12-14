@@ -234,8 +234,19 @@ def run_open_calibrated_aircraft_and_fit(
 
 
 def _derive_expected_prompt_stem(prompt_text: str) -> str:
+    from mixer_architect.contracts import ArchitectRequest
+    from mixer_architect.intent_interpretation import resolve_request_interpretation
+
+    spec = resolve_request_interpretation(ArchitectRequest(request_id="uat-stem", text_prompt=prompt_text.strip()))
+    interp = spec.interpretation
+    candidate_raw = (
+        (interp.recognized_subject_span.strip() if interp and interp.recognized_subject_span else "")
+        or prompt_text.strip()
+        or (interp.accepted_archetype_id.strip() if interp and interp.accepted_archetype_id else "")
+        or "generated_model"
+    )
     stop_words = {"a", "an", "the", "build", "make", "create", "generate", "model", "of", "with"}
-    tokens = [t for t in re.sub(r"[^a-z0-9]+", " ", prompt_text.strip().lower()).split() if t]
+    tokens = [t for t in re.sub(r"[^a-z0-9]+", " ", candidate_raw.lower()).split() if t]
     filtered = [t for t in tokens if t not in stop_words]
     chosen = "_".join((filtered if filtered else tokens)[:5])
     return chosen[:48].strip("_") or "generated_model"
