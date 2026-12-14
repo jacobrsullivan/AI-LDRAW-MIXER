@@ -26,6 +26,7 @@ from uat_harness.schema import canonical_mpd_sha256_from_bytes, sha256_bytes  # 
 from uat_harness.verifier import stamp_png_provenance  # noqa: E402
 
 FIXTURE = UAT.parent / "tests/fixtures/airplane_v060_baseline/airplane_tabletop_87.mpd"
+CALIBRATED_FIXTURE = UAT.parent / "tests/fixtures/airplane_v082_calibrated/airplane_calibrated_tabletop.mpd"
 CLOCKS = INSPECT_CLOCK_TEST_IDS
 
 
@@ -122,9 +123,18 @@ def run(args):
             pattern = re.compile(r"^Loaded ([1-9]\d*) of \1$")
         else:
             pattern = re.compile(rf"^Loaded {expected} of {expected}$")
-        expect(pill).to_have_text(pattern, timeout=args.render_seconds * 1000)
+        count = 0
+        for _ in range(3):
+            expect(pill).to_have_text(pattern, timeout=args.render_seconds * 1000)
+            m = pattern.match(pill.inner_text().strip())
+            if m is not None:
+                count = int(expected) if expected is not None else int(m.group(1))
+                break
+        else:
+            raise ValueError(
+                f"Viewport load status pill did not settle on {pattern.pattern!r}: {pill.inner_text()!r}"
+            )
         expect(page.locator("canvas").first).to_be_visible()
-        count = int(pill.inner_text().split()[1])
         take(page, f"{label}-unattended", role="screenshot_unattended")
         fields = inspect(page)
         if (
@@ -234,9 +244,11 @@ def run(args):
                 navigate(page)
                 take(page, "01-entry", role="screenshot_entry")
                 if args.case == "open":
-                    open_file(page, FIXTURE)
-                    expect(page.get_by_test_id("doc-filename-badge")).to_contain_text(FIXTURE.name)
-                    rendered(page, "02-opened", 87)
+                    open_target = CALIBRATED_FIXTURE if CALIBRATED_FIXTURE.is_file() else FIXTURE
+                    expected_bricks = 111 if open_target == CALIBRATED_FIXTURE else 87
+                    open_file(page, open_target)
+                    expect(page.get_by_test_id("doc-filename-badge")).to_contain_text(open_target.name)
+                    rendered(page, "02-opened", expected_bricks)
                     page.get_by_role("button", name="Fit model").click()
                     take(page, "03-after-fit", role="screenshot_after_fit")
                 elif args.case == "recovery":

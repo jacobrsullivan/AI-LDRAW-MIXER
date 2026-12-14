@@ -8,7 +8,8 @@ from __future__ import annotations
 from pathlib import Path
 import re
 import sys
-from typing import Any, Optional
+from typing import Any, Dict, Optional
+import zipfile
 import manifold3d as m3d
 import numpy as np
 from PIL import Image
@@ -21,6 +22,16 @@ if str(REPO_ROOT / "vendor") not in sys.path:
     sys.path.insert(0, str(REPO_ROOT / "vendor"))
 
 AIRPLANE_87_FIXTURE = REPO_ROOT / "tests" / "fixtures" / "airplane_v060_baseline" / "airplane_tabletop_87.mpd"
+AIRPLANE_CALIBRATED_FIXTURE = (
+    REPO_ROOT / "tests" / "fixtures" / "airplane_v082_calibrated" / "airplane_calibrated_tabletop.mpd"
+)
+AIRPLANE_PRE_ISSUE16_BOXY_FIXTURE = (
+    REPO_ROOT
+    / "tests"
+    / "fixtures"
+    / "airplane_v081_touching_unclutched_94"
+    / "airplane_touching_unclutched_94.mpd"
+)
 V30_BIPLANE_ZIP_FIXTURE = REPO_ROOT / "tests" / "fixtures" / "bundles_v30_baseline" / "v30_biplane.mixer.zip"
 V30_BIPLANE_BUNDLE_JSON = REPO_ROOT / "tests" / "fixtures" / "bundles_v30_baseline" / "v30_biplane.bundle.json"
 TEAPOT_PHOTO_FIXTURE = REPO_ROOT / "benchmarks" / "fixtures" / "marc4c_real_photos" / "marc4c_01_teapot.jpg"
@@ -177,12 +188,20 @@ def wait_loaded_bricks(page: Any, expected_count: Optional[int] = None, timeout_
 
     pill = page.get_by_test_id("viewport-load-status-pill")
     pat = (
-        re.compile(rf"^Loaded {expected_count} of {expected_count}$")
+        re.compile(rf"^Loaded ({expected_count}) of {expected_count}$")
         if expected_count is not None
         else re.compile(r"^Loaded ([1-9]\d*) of \1$")
     )
+    for _ in range(3):
+        expect(pill).to_have_text(pat, timeout=timeout_ms)
+        m = pat.match(pill.inner_text().strip())
+        if m is not None:
+            return int(m.group(1))
     expect(pill).to_have_text(pat, timeout=timeout_ms)
-    return int(pill.inner_text().split()[1])
+    m_final = pat.match(pill.inner_text().strip())
+    if m_final is None:
+        raise RuntimeError(f"Viewport load pill did not settle on Loaded N of N: {pill.inner_text()!r}")
+    return int(m_final.group(1))
 
 
 def build_restart_94_mpd() -> str:
@@ -303,3 +322,103 @@ def count_red_pixels_in_png(png_path: Path) -> int:
     arr = np.asarray(Image.open(png_path).convert("RGB"), dtype=np.int32)
     red_mask = (arr[:, :, 0] >= 145) & (arr[:, :, 0] - arr[:, :, 1] >= 75) & (arr[:, :, 0] - arr[:, :, 2] >= 75)
     return int(np.count_nonzero(red_mask))
+
+
+def extract_mpd_from_bundle_zip(bundle_zip_path: Path) -> str:
+    """Read the primary `.mpd` / `.ldr` member from a persisted `.mixer.zip` bundle."""
+    with zipfile.ZipFile(bundle_zip_path, "r") as zf:
+        for name in sorted(zf.namelist()):
+            low = name.lower()
+            if low.endswith((".mpd", ".ldr")) and not low.endswith(".sidecar.json"):
+                return zf.read(name).decode("utf-8")
+    raise ValueError(f"No .mpd/.ldr payload found inside {bundle_zip_path}")
+
+
+def assert_mpd_mechanical_clutch_and_dat_integrity(
+    ctx_exec: Any,
+    mpd_text: str,
+    *,
+    label: str,
+    expected_max_components: int = 1,
+    gap_threshold_ldu: float = 0.5,
+    require_full_dat_coverage: bool = False,
+) -> Dict[str, Any]:
+    """
+    Shared UAT Python clutch & `.dat` joint-gap gate (`Issue #18a`, `Phase F3a`, zero `ast.Assert`).
+    Automatically records `mpd_text` on `ctx_exec`, evaluates `verify_delivered_mpd_dat_and_joints`,
+    and emits + stamps + registers `clutch_isolation_overlay_<label>.png` whenever a fault occurs.
+    """
+    from mixer_architect.verification.clutch_overlay_renderer import (
+        render_clutch_isolation_overlay_png,
+        should_emit_clutch_isolation_overlay,
+    )
+    from mixer_architect.verification.ldraw_datum_guard import verify_delivered_mpd_dat_and_joints
+    from ..verifier import stamp_png_provenance
+
+    safe_label = re.sub(r"[^a-zA-Z0-9_-]+", "_", label).strip("_") or "mpd"
+    ctx_exec.record_active_mpd(mpd_text, safe_label)
+
+    dat_report = verify_delivered_mpd_dat_and_joints(
+        mpd_text,
+        max_clutch_components=expected_max_components,
+        require_full_dat_coverage=require_full_dat_coverage,
+    )
+    emit_overlay = should_emit_clutch_isolation_overlay(
+        dat_report,
+        gap_threshold_ldu=gap_threshold_ldu,
+        max_allowed_clutch_components=expected_max_components,
+    )
+    overlay_rel_name: Optional[str] = None
+    overlay_meta: Optional[Dict[str, Any]] = None
+    if emit_overlay:
+        overlay_path = ctx_exec.att_dir / f"clutch_isolation_overlay_{safe_label}.png"
+        _, overlay_meta = render_clutch_isolation_overlay_png(
+            mpd_text,
+            out_path=overlay_path,
+            dat_report=dat_report,
+            max_clutch_components=expected_max_components,
+            gap_threshold_ldu=gap_threshold_ldu,
+        )
+        stamp_png_provenance(
+            overlay_path,
+            attempt_id=ctx_exec.attempt_id,
+            candidate_digest=ctx_exec.environment_proof.candidate_digest,
+            step=f"clutch_isolation_overlay:{safe_label}",
+        )
+        ctx_exec.register_artifact(
+            "clutch_isolation_overlay",
+            overlay_path,
+            producing_step=f"clutch_dat_gate:{safe_label}",
+            media_type="image/png",
+        )
+        overlay_rel_name = overlay_path.name
+
+    gate_ok = (
+        bool(dat_report.passed)
+        and int(dat_report.clutch_component_count) <= int(expected_max_components)
+        and float(dat_report.max_joint_gap_ldu) <= float(gap_threshold_ldu)
+        and not emit_overlay
+    )
+    observed_payload: Dict[str, Any] = {
+        "passed": gate_ok,
+        "dat_status": dat_report.status.value,
+        "clutch_component_count": int(dat_report.clutch_component_count),
+        "max_joint_gap_ldu": float(dat_report.max_joint_gap_ldu),
+        "reasons": list(dat_report.reasons),
+        "overlay_artifact": overlay_rel_name,
+    }
+    if overlay_meta is not None:
+        observed_payload["highlighted_offenders_count"] = len(overlay_meta.get("highlighted_offenders", ()))
+    ctx_exec.recorder.check_true(
+        f"{safe_label}_single_clutch_and_dat_integrity",
+        gate_ok,
+        expected={
+            "max_clutch_components": int(expected_max_components),
+            "max_joint_gap_ldu": f"<= {gap_threshold_ldu}",
+        },
+        observed=observed_payload,
+        detail=(
+            f"Emitted diagnostic overlay {overlay_rel_name}" if overlay_rel_name else ""
+        ),
+    )
+    return observed_payload

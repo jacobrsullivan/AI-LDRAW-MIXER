@@ -1,6 +1,6 @@
 # Test Suite Index (`tests/`)
 
-This directory contains the Python backend, FastAPI/WebSocket server, security/packaging remediation, and full-stack Playwright Chromium end-to-end (E2E) verification suites for **AI-LDRAW-MIXER** (`v0.8.1`), complemented by `50` frontend Vitest unit/component tests across `16` files under [`../frontend/src/__tests__/`](../frontend/src/__tests__) and the `80`-cell cross-browser UAT v2 harness under [`../UAT/`](../UAT/README.md).
+This directory contains the Python backend, FastAPI/WebSocket server, security/packaging remediation, and full-stack Playwright Chromium end-to-end (E2E) verification suites for **AI-LDRAW-MIXER** (`v0.8.1`), complemented by `54` frontend Vitest unit/component tests across `18` files under [`../frontend/src/__tests__/`](../frontend/src/__tests__) and the `80`-cell cross-browser UAT v2 harness under [`../UAT/`](../UAT/README.md).
 
 ---
 
@@ -9,16 +9,16 @@ This directory contains the Python backend, FastAPI/WebSocket server, security/p
 Run from the repository root:
 
 ```bash
-# Run the complete 176-test Python + Server + Remediation + Playwright E2E suite
+# Run the complete 194-test Python + Server + Remediation + Playwright E2E suite
 OMP_NUM_THREADS=1 .venv/bin/pytest tests/ -q
 
-# Run in sandboxed / CPU-only mode (explicitly disabling Apple Metal MLX initialization; 175 passed, 1 skipped)
+# Run in sandboxed / CPU-only mode (explicitly disabling Apple Metal MLX initialization; 193 passed, 1 skipped)
 MIXER_DISABLE_MLX=1 OMP_NUM_THREADS=1 .venv/bin/pytest tests/ -q
 
-# Fast backend & remediation tests only (164 tests)
+# Fast backend & remediation tests only (182 tests)
 OMP_NUM_THREADS=1 .venv/bin/pytest tests/architect tests/server tests/remediation -q
 
-# Run frontend TypeScript / React / strict MPD / Viewport lifecycle tests (50 Vitest tests across 16 files, 0 warnings)
+# Run frontend TypeScript / React / strict MPD / Viewport lifecycle tests (54 Vitest tests across 18 files, 0 warnings)
 cd frontend && npm test
 ```
 
@@ -36,8 +36,8 @@ tests/
 ├── server/                            # FastAPI + WebSocket latency, BOM, framing & bundle I/O gates (8 tests)
 ├── e2e/                               # Full-stack Playwright Studio framing, bundle, restart & UAT sign-off gates (10 tests)
 ├── e2e_studio/                        # Headless Chromium Extended-1..3 & interactive gizmo/CoW journeys (2 tests)
-├── fixtures/                          # Frozen v0.6.0, v3.0 bundle, v5.2.1 & v5.4.1 kernel contract golden fixtures
-└── remediation/                       # v0.4.0 (M), v0.5.0 (V), v0.6.0 (W), v0.8.0 (Y), v0.8.1 (Z/R/UAT27), OSS & Issue #15 gates (92 tests)
+├── fixtures/                          # Frozen v0.6.0, v0.8.1 touching-unclutched 94-pc, v0.8.2 calibrated aircraft, v3.0 bundle, v5.2.1 & v5.4.1 golden fixtures
+└── remediation/                       # v0.4.0 (M), v0.5.0 (V), v0.6.0 (W), v0.8.0 (Y), v0.8.1 (Z/R/UAT27), OSS & Issues #15-#19 gates (110 tests)
 ```
 
 ---
@@ -89,7 +89,7 @@ tests/
 
 ---
 
-## 4. `v0.4.0`–`v0.8.1` Audit, UAT & OSS Release Remediation Gates (`tests/remediation/` — 92 tests)
+## 4. `v0.4.0`–`v0.8.1+` Audit, UAT, OSS Release & Backlog Remediation Gates (`tests/remediation/` — 110 tests)
 
 | File | Milestone / Gate | What It Verifies |
 | :--- | :---: | :--- |
@@ -116,10 +116,14 @@ tests/
 | [`remediation/test_uat27_stage3_and_stage4_gates.py`](remediation/test_uat27_stage3_and_stage4_gates.py) | `27 Nov Stages 3–4` | Zero `ast.Assert` nodes across `UAT/uat_harness/`, operator worksheets, `10×` Chromium+Firefox critical race commissioning (`6/6` seeded faults), `80`-cell candidate dual-report evidence packs (`60 PASS`, `16 PENDING_REVIEW`, `4 NOT_RUN`), blinded study rehearsal (`UNMEASURED`), and clean-directory second-reviewer re-verification. |
 | [`remediation/test_oss_release_hardening.py`](remediation/test_oss_release_hardening.py) | `OSS v0.8.1` | Streamed `.mixer.zip` decompression byte/member/symlink bomb guards, `POST /api/auth/session` per-IP failed-login throttling (`HTTP 429`) & `X-Forwarded-Proto: https` `Secure` cookies, `/ldraw/*` post-symlink containment, `torch`-free `scene_reconstructor` + Windows `resource` fallback, 1-command Studio launcher `LDRAW-CORE-VIEWER` parity (`--version`, auto-LDraw bootstrap, `--port`, `--no-open`, `--ldraw`, headless `serve`), and `.github/workflows/release.yml` GitHub Release + PyPI OIDC checks. |
 | [`remediation/test_issue15_single_component_clutch.py`](remediation/test_issue15_single_component_clutch.py) | `Issue #15` | Table-excluded single-component mechanical brick clutch connectivity (`compute_mechanical_clutch_components`, `N + 1` flush lateral `z = 0` detached brick fail-closed rejection with and without `LDRAW_DIR`, `Route A` + `Route B` + finite-kit castle seam stitching & orphan pillar pruning, and `CERT_IMPORTED_EDIT_STATIC` component monotonicity). |
+| [`remediation/test_issue16_aircraft_expressiveness_and_fixture.py`](remediation/test_issue16_aircraft_expressiveness_and_fixture.py) | `Issue #16` | `OPEN_CATALOG` aircraft synthesis (`>= 5.25:1` span across `biplane`, `delta_jet`, `swept_wing_airliner`, `sailplane_glider`, `<= 16 LDU` wing thickness, `rectangular_box_fraction <= 0.72`, `sculpted >= 0.22`, `nontile >= 8`, `studded_area <= 0.45`), `10698-nested-400` finite-kit `SUCCEEDED` compatibility, frozen `airplane_v082_calibrated` (`111` parts, `0.0 LDU` gap), `scenarios.v2.json` visual-only reopen journey, and 7-arm blinded recognition pack parity. |
+| [`remediation/test_issue17_contact_sheet_and_pixel_islands.py`](remediation/test_issue17_contact_sheet_and_pixel_islands.py) | `Issue #17` | Live Playwright Chromium WebGL2 `__MIXER_CAPTURE_DIAGNOSTIC_6VIEW__` `1920 × 1280` `2×`-SSAA sRGB shaded contact sheet + `1280 × 1280` unlit white-on-black orthographic mask sheet, 2D pixel-island detection on `airplane_tabletop_87.mpd` (`85.4 LDU` floating mast), LDraw Black/translucency invariance, `ldu_per_px` sub-pixel resolution honesty, and offline `CONTACT_SHEET_MASK_MISMATCH` verifier detection. |
+| [`remediation/test_issue18_clutch_overlay_and_step_filmstrip.py`](remediation/test_issue18_clutch_overlay_and_step_filmstrip.py) | `Issue #18` | Track `#18a` `0`-blind-band trigger (`0.5–1.8 LDU` seating gaps + `0 LDU` touching unclutched `94`-part fixture), `1920 × 680` ghosted-`C_0` + vivid unoccluded overlay PNG & failure-time `98_failure_clutch_isolation_overlay.png`; Track `#18b` live WebGL2 `LEAF_PLACEMENT_PREFIX` trace-order verification & `EXPLICIT_0_STEP` mid-air floating-step detection + offline `STEP_FILMSTRIP_MASK_MISMATCH` guard. |
+| [`remediation/test_issue19_expressiveness_and_two_pass_vlm.py`](remediation/test_issue19_expressiveness_and_two_pass_vlm.py) | `Issue #19` | Track `#19a` totality across all `15,684` calibrated molds (`0` unclassified), frozen `94`-part (`0.9468`) & `101`-part (`0.9505`) baselines, `1×1`-tile gaming resistance via `exposed_upward_studded_area_fraction`, and `ai-ldraw-mixer critique --offline`; Track `#19b` Pass 1 `contact_sheet_6view` role guard & fixed prompt, Pass 2 zero-telemetry leakage guard, `Phase V2-cal` calibration gate, separate `LOCAL_MLX_VLM_CRITIQUE` advisory `CellKey`s, and post-`observation.json` `PENDING_REVIEW` unblinding. |
 
 ---
 
-## 5. Frontend Unit & Lifecycle Suite (`../frontend/src/__tests__/` — 50 tests across 16 files)
+## 5. Frontend Unit & Lifecycle Suite (`../frontend/src/__tests__/` — 54 tests across 18 files)
 
 | File | Framework | What It Verifies |
 | :--- | :---: | :--- |
@@ -139,3 +143,5 @@ tests/
 | [`../frontend/src/__tests__/r0_uat_rc2_reproducers.test.tsx`](../frontend/src/__tests__/r0_uat_rc2_reproducers.test.tsx) | Vitest | Behavioral `v0.8.1-rc1 -> v0.8.1-rc2` frontend reproducers for cross-document `Save MPD As…` handle hijacking (`UAT-013`) and bottom-rung retry cycling (`UAT-002`). |
 | [`../frontend/src/__tests__/r1_save_as_document_epoch_isolation.test.tsx`](../frontend/src/__tests__/r1_save_as_document_epoch_isolation.test.tsx) | Vitest | `documentEpoch`-bound `SaveOperationToken` isolation across Open & fresh-Build replacements, `CERT_IMPORTED_EDIT_STATIC` handle continuity, and same-document edit-during-save `*` dirty retention (`Gate R1`). |
 | [`../frontend/src/__tests__/r2_post_open_sync_and_reconcile.test.ts`](../frontend/src/__tests__/r2_post_open_sync_and_reconcile.test.ts) | Vitest | Same-tab post-open `/sync` single-flight joining & SHA-256 writer-provenance `409` reconciliation vs. competing writers (`UAT-001`, `UAT-003`, `UAT-009`), cross-document `reconcileScene` `(partId, colorCode)` replacement (`UAT-007`), and in-place `"rev-local-*" -> "rev-*"` promotion during in-flight nudges/jobs. |
+| [`../frontend/src/__tests__/c1_diagnostic_contact_sheet.test.ts`](../frontend/src/__tests__/c1_diagnostic_contact_sheet.test.ts) | Vitest | Offscreen `WebGLRenderTarget` `captureDiagnosticSixViewContactSheet` camera/grid/material restoration (`0` `autoFit` or live camera side effects) and `1920 × 1280` + `1280 × 1280` tile layout (`Issue #17`). |
+| [`../frontend/src/__tests__/f2_step_filmstrip_capture.test.ts`](../frontend/src/__tests__/f2_step_filmstrip_capture.test.ts) | Vitest | Dual-mode `captureConstructionFilmstrip` (`LEAF_PLACEMENT_PREFIX` quartile `PieceManager` visibility slicing + `renderedLeafOrder` when `totalBuildSteps == 1`; `EXPLICIT_0_STEP` async step callback + full-visibility restoration when `totalBuildSteps > 1`, `Issue #18b`). |

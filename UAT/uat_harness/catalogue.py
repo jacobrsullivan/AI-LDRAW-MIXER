@@ -12,6 +12,7 @@ from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
 
 UAT_DIR = Path(__file__).resolve().parents[1]
 DEFAULT_CATALOGUE_PATH = UAT_DIR / "catalogue" / "scenarios.v1.json"
+V2_CATALOGUE_PATH = UAT_DIR / "catalogue" / "scenarios.v2.json"
 
 KNOWN_FINDING_IDS: Tuple[str, ...] = tuple(f"UAT-{i:03d}" for i in range(1, 14))
 

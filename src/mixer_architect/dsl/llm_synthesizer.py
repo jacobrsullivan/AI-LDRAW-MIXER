@@ -21,8 +21,6 @@ import httpx
 
 from mixer_architect.contracts import (
     CANONICAL_LANDMARK_ROLES,
-    default_mixer_data_dir,
-    resolve_local_hf_snapshot,
     ArchitectRequest,
     FailureRootCause,
     FoundationPolicySpec,
@@ -57,49 +55,18 @@ from mixer_architect.dsl.schema import (
     WedgeSlopeOp,
 )
 from mixer_architect.router import synthesize_dsl_from_intent
-from mixer_architect.runtime.provider_registry import ProviderRegistry, is_mlx_metal_usable
-
-_MLX_MODEL_CACHE: Dict[str, Tuple[Any, Any]] = {}
+from mixer_architect.runtime.provider_registry import (
+    _MLX_MODEL_CACHE as _MLX_MODEL_CACHE,
+    ProviderRegistry,
+    get_cached_mlx_vlm as get_cached_mlx_vlm,
+    is_mlx_metal_usable,
+    unload_mlx_vlm_cache as unload_mlx_vlm_cache,
+)
 
 
 def compute_dsl_ast_hash(dsl: BrickSceneDSL) -> str:
     raw = dsl.model_dump_json()
     return hashlib.sha256(raw.encode("utf-8")).hexdigest()[:16]
-
-
-def get_cached_mlx_vlm(
-    repo_id: str = "mlx-community/Qwen3-VL-8B-Instruct-4bit",
-    required_revision: Optional[str] = None,
-    expected_config_sha256: Optional[str] = None,
-) -> Tuple[Any, Any, bool]:
-    """Load `repo_id` from local HF cache via `mlx_vlm`, returning `(model, processor, was_cold_load)`."""
-    if not is_mlx_metal_usable():
-        raise RuntimeError("MLX Metal accelerator is disabled or unavailable in this environment.")
-    cache_key = f"{repo_id}@{required_revision or 'default'}@{expected_config_sha256 or 'any'}"
-    if cache_key in _MLX_MODEL_CACHE:
-        m, p = _MLX_MODEL_CACHE[cache_key]
-        return m, p, False
-    import os
-
-    os.environ.setdefault("HF_HOME", str(default_mixer_data_dir() / "models"))
-    from mlx_vlm import load
-
-    snap = resolve_local_hf_snapshot(
-        repo_id,
-        required_revision=required_revision,
-        expected_config_sha256=expected_config_sha256,
-    )
-    target_path = str(snap) if snap is not None else repo_id
-    model, processor = load(target_path)
-    _MLX_MODEL_CACHE[cache_key] = (model, processor)
-    return model, processor, True
-
-
-def unload_mlx_vlm_cache() -> None:
-    _MLX_MODEL_CACHE.clear()
-    from mixer_architect.runtime.scheduler import release_accelerator_caches
-
-    release_accelerator_caches()
 
 
 def synthesize_zero_macro_baseline_dsl(intent: IntentSpec, foundation: FoundationPolicySpec) -> BrickSceneDSL:

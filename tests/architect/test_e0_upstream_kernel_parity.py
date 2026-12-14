@@ -276,7 +276,9 @@ def test_x0_v521_tb_fix_01_to_05_airplane_mast_asymmetric_molds_palette_and_grou
     from topo_brick.interface.ldu_frames import LDUFrame
     from topo_brick.interface.port_manifold import AssemblyState
 
-    # 1. `TB-FIX-01` + `TB-FIX-04`: `3957b.dat` itself present and seated at `0.0 LDU` on biplane!
+    # 1. `TB-FIX-01` + `TB-FIX-04`: Sculpted `"biplane"` (`Issue #16`, upper-wing flagpole removed) and
+    # `"mars explorer rover"` (`BAR_POLE_ANTENNA` `3957b.dat` itself seated upright at `0.0 LDU`) both verify
+    # cleanly under `ATTRIBUTION_ONLY_CATALOG` and `FULL_COMPILED_CATALOG`!
     for cat_pol in (CatalogLicensePolicy.ATTRIBUTION_ONLY_CATALOG, CatalogLicensePolicy.FULL_COMPILED_CATALOG):
         req_air = ArchitectRequest(
             request_id=f"x0-biplane-{cat_pol.value}",
@@ -289,9 +291,26 @@ def test_x0_v521_tb_fix_01_to_05_airplane_mast_asymmetric_molds_palette_and_grou
         res_air = execute_architect_pipeline(JobExecutionContext(req_air, f"job-x0-{cat_pol.value}", threading.Event()))
         assert res_air.terminal_status == TerminalStatus.SUCCEEDED
         assert res_air.dat_alignment_status == DatAlignmentStatus.VERIFIED_OFFICIAL_DAT_AND_JOINTS
-        assert res_air.mpd_text is not None and "3957b.dat" in res_air.mpd_text.lower()
+        assert res_air.mpd_text is not None
         assert res_air.dat_alignment_diagnostics.get("max_joint_gap_ldu", 99.0) <= 0.5
         assert res_air.landmark_substitutions_or_omissions == ()
+
+        req_rov = ArchitectRequest(
+            request_id=f"x0-rover-mast-{cat_pol.value}",
+            text_prompt="mars explorer rover",
+            foundation_policy=FoundationPolicySpec.TABLE_FRICTION_ONLY,
+            catalog_license_policy=cat_pol,
+            locality_policy=LocalityPolicy.OFFLINE,
+            scale_preset="CALIBRATED",
+        )
+        res_rov = execute_architect_pipeline(
+            JobExecutionContext(req_rov, f"job-x0-rov-{cat_pol.value}", threading.Event())
+        )
+        assert res_rov.terminal_status == TerminalStatus.SUCCEEDED
+        assert res_rov.dat_alignment_status == DatAlignmentStatus.VERIFIED_OFFICIAL_DAT_AND_JOINTS
+        assert res_rov.mpd_text is not None and "3957b.dat" in res_rov.mpd_text.lower()
+        assert res_rov.dat_alignment_diagnostics.get("max_joint_gap_ldu", 99.0) <= 0.5
+        assert not any("BAR_POLE_ANTENNA" in s for s in res_rov.landmark_substitutions_or_omissions)
 
     # Rotated (`90°`, `180°`, `270°` about `+Z`) asymmetric molds (`3039`, `3040b`, `85984`) seated atop grounded `3001` bases
     c4_yaws = [rid for rid in tb.C4_Z_ROT_IDS if rid != 0]

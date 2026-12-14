@@ -1,0 +1,78 @@
+{
+  "fixture_id": "airplane_v081_touching_unclutched_94",
+  "description": "Frozen 11 Dec 2026 v0.8.1 UAT airplane (94 parts, clutch components [91, 1, 1, 1]) where 3 table-resting bricks touch the main body at 0 LDU separation without sharing any mated stud/tube port.",
+  "mpd_file": "airplane_touching_unclutched_94.mpd",
+  "num_parts": 94,
+  "clutch_component_count": 4,
+  "clutch_component_sizes": [
+    91,
+    1,
+    1,
+    1
+  ],
+  "detached_touching_parts": [
+    {
+      "component_index": 1,
+      "tb_iid": 0,
+      "brick_instance_id": "inst_00000",
+      "part_id": "3004",
+      "color_id": 72,
+      "rot_id": 0,
+      "pos_ldu": [
+        90,
+        30,
+        0
+      ],
+      "aabb_ldu": [
+        80,
+        20,
+        0,
+        100,
+        60,
+        24
+      ]
+    },
+    {
+      "component_index": 2,
+      "tb_iid": 1,
+      "brick_instance_id": "inst_00001",
+      "part_id": "3004",
+      "color_id": 72,
+      "rot_id": 0,
+      "pos_ldu": [
+        190,
+        30,
+        0
+      ],
+      "aabb_ldu": [
+        180,
+        20,
+        0,
+        200,
+        60,
+        24
+      ]
+    },
+    {
+      "component_index": 3,
+      "tb_iid": 5,
+      "brick_instance_id": "inst_00005",
+      "part_id": "3005",
+      "color_id": 15,
+      "rot_id": 0,
+      "pos_ldu": [
+        250,
+        90,
+        0
+      ],
+      "aabb_ldu": [
+        240,
+        80,
+        0,
+        260,
+        100,
+        24
+      ]
+    }
+  ]
+}

@@ -102,9 +102,12 @@ export function addGrid(
   divisions: number = 10, 
   colorCenterLine: number = 0x888888, 
   colorGrid: number = 0xcccccc
-): void {
+): THREE.GridHelper {
   const grid = new THREE.GridHelper(size, divisions, colorCenterLine, colorGrid);
+  grid.name = 'StudioFloorGrid';
+  grid.userData.isSceneHelper = true;
   scene.add(grid);
+  return grid;
 }
 
 /**
@@ -112,7 +115,10 @@ export function addGrid(
  * @param scene The Three.js scene
  * @param size Size of the axes (default: 100)
  */
-export function addAxes(scene: THREE.Scene, size: number = 100): void {
+export function addAxes(scene: THREE.Scene, size: number = 100): THREE.AxesHelper {
   const axes = new THREE.AxesHelper(size);
+  axes.name = 'StudioAxesHelper';
+  axes.userData.isSceneHelper = true;
   scene.add(axes);
-} 
+  return axes;
+}

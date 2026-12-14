@@ -1,0 +1,23 @@
+{
+  "catalog_license_policy": "ATTRIBUTION_ONLY_CATALOG",
+  "cert_file": "airplane_calibrated_tabletop.cert.json",
+  "cert_sha256": "e1cd17c8e1f65d09250aab03f9bf836ca0fe31eb8ef167a6f72198d67ab7be5e",
+  "clutch_component_count": 1,
+  "created_for_issue": 16,
+  "dat_alignment_status": "VERIFIED_OFFICIAL_DAT_AND_JOINTS",
+  "expressiveness_telemetry": {
+    "distinct_mold_count": 23,
+    "exposed_upward_studded_area_fraction": 0.2437,
+    "rectangular_box_fraction": 0.6847,
+    "sculpted_nontile_slope_wedge_count": 16,
+    "sculpted_slope_wedge_tile_fraction": 0.3153,
+    "wing_outbound_thickness_ldu": 16.0,
+    "wingspan_to_fuselage_width": 5.5
+  },
+  "fixture_id": "airplane_v082_calibrated",
+  "foundation_policy": "TABLE_FRICTION_ONLY",
+  "leaf_piece_count": 111,
+  "max_joint_gap_ldu": 0.0,
+  "mpd_file": "airplane_calibrated_tabletop.mpd",
+  "mpd_sha256": "e4065eb9dad00b7ccf5ec5b2ea8bc7a300e856ca4bdd3996fa28cc2f88c7c9be"
+}

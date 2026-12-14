@@ -30,21 +30,21 @@
     },
     "route_a_biplane_attribution": {
       "dat_alignment_status": "VERIFIED_OFFICIAL_DAT_AND_JOINTS",
-      "execution_operations_sha256": "8e5aa7d2826300ee0660a3f46c884c1c3ff536d6f162da2b01a0d3a60b28eed2",
+      "execution_operations_sha256": "ec64bb98747eafb4883ea3a1261cf74531b67e58a9ede5f7a733a96734157add",
       "file": "route_a_biplane_attribution.json",
       "max_joint_gap_ldu": 0.0,
-      "num_parts": 101,
-      "paired_instances_sha256": "a77ba7547de47ca5b338f05e004a59792174506ad7dc27d13ca3d0c4819f251b",
-      "resolved_dat_leaves": 101
+      "num_parts": 111,
+      "paired_instances_sha256": "4caafd775bd9898cea7f79d73e62ab068dae5fbd596a46c0095c467708262dd7",
+      "resolved_dat_leaves": 111
     },
     "route_a_biplane_open": {
       "dat_alignment_status": "VERIFIED_OFFICIAL_DAT_AND_JOINTS",
-      "execution_operations_sha256": "59ea68715046393a0b8ed2799296a7bc6c2837d1ae524a79ac534229ec69cbbd",
+      "execution_operations_sha256": "b03a4386c5bf721a9da88b8096a76b851ce9b3d7543b57249c5a6451f1c86617",
       "file": "route_a_biplane_open.json",
       "max_joint_gap_ldu": 0.0,
-      "num_parts": 101,
-      "paired_instances_sha256": "e0f00fe923a5f5bae809c4833d0fd4c03213ce9517988818c91fc874547e3eda",
-      "resolved_dat_leaves": 101
+      "num_parts": 145,
+      "paired_instances_sha256": "517a6fcebf7a97d25c639de552a8f52a47ac0e58017a3546657929b9dcacdab4",
+      "resolved_dat_leaves": 145
     },
     "route_a_castle_10698_400": {
       "dat_alignment_status": "VERIFIED_OFFICIAL_DAT_AND_JOINTS",

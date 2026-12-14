@@ -266,8 +266,10 @@ def test_x1_full_16085_catalog_audit_and_all_five_dat_alignment_statuses(
 
 
 def test_x1_quarantine_substitution_omission_finite_kit_and_mode1_mpd_render() -> None:
-    # 1. Post-`Phase X0` (`topo_brick` `v5.2.1`): `3957b.dat` itself is present & seated (`0.0 LDU` gap)
-    #    on `biplane` under BOTH `ATTRIBUTION_ONLY_CATALOG` and `FULL_COMPILED_CATALOG`!
+    # 1. Post-`Phase X0` (`topo_brick` `v5.2.1`) + `Issue #16`:
+    #    - `biplane` has `0` floating/upper-wing `3957b` antenna and verified `<= 0.5 LDU` `.dat` joints
+    #      under BOTH `ATTRIBUTION_ONLY_CATALOG` and `FULL_COMPILED_CATALOG`.
+    #    - `mars rover` exercises `BAR_POLE_ANTENNA` (`3957b.dat` seated with `0.0 LDU` gap).
     req_cc4 = ArchitectRequest(
         request_id="x1-cc4-airplane",
         text_prompt="biplane",
@@ -285,7 +287,7 @@ def test_x1_quarantine_substitution_omission_finite_kit_and_mode1_mpd_render() -
     if "physical_validation" in cert_sum:
         pv_val = cert_sum["physical_validation"]
         assert (pv_val.get("status") if isinstance(pv_val, dict) else pv_val) == "UNKNOWN"
-    assert res_cc4.mpd_text is not None and "3957b.dat" in res_cc4.mpd_text.lower()
+    assert res_cc4.mpd_text is not None and "3957b.dat" not in res_cc4.mpd_text.lower()
     assert res_cc4.dat_alignment_diagnostics.get("max_joint_gap_ldu", 99.0) <= 0.5
     assert res_cc4.landmark_substitutions_or_omissions == ()
 
@@ -301,8 +303,22 @@ def test_x1_quarantine_substitution_omission_finite_kit_and_mode1_mpd_render() -
     assert res_full.terminal_status == TerminalStatus.SUCCEEDED
     assert res_full.dat_alignment_status == DatAlignmentStatus.VERIFIED_OFFICIAL_DAT_AND_JOINTS
     assert res_full.physical_validation_status == "UNKNOWN"
-    assert res_full.mpd_text is not None and "3957b.dat" in res_full.mpd_text.lower()
+    assert res_full.mpd_text is not None and "3957b.dat" not in res_full.mpd_text.lower()
     assert res_full.dat_alignment_diagnostics.get("max_joint_gap_ldu", 99.0) <= 0.5
+
+    req_rover = ArchitectRequest(
+        request_id="x1-cc4-rover",
+        text_prompt="mars rover",
+        foundation_policy=FoundationPolicySpec.TABLE_FRICTION_ONLY,
+        catalog_license_policy=CatalogLicensePolicy.ATTRIBUTION_ONLY_CATALOG,
+        locality_policy=LocalityPolicy.OFFLINE,
+        scale_preset="CALIBRATED",
+    )
+    res_rover = execute_architect_pipeline(JobExecutionContext(req_rover, "job-x1-rover", threading.Event()))
+    assert res_rover.terminal_status == TerminalStatus.SUCCEEDED
+    assert res_rover.dat_alignment_status == DatAlignmentStatus.VERIFIED_OFFICIAL_DAT_AND_JOINTS
+    assert res_rover.mpd_text is not None and "3957b.dat" in res_rover.mpd_text.lower()
+    assert res_rover.dat_alignment_diagnostics.get("max_joint_gap_ldu", 99.0) <= 0.5
 
     # 2. Quarantine substitution & omission still operate cleanly on roles/kits with remaining port-offset molds:
     #    - `FINIAL_SPIRE_CONE` (`3942c` rank-0 quarantined -> substitutes `59900` on grounded `3003` plinth!)
@@ -342,7 +358,7 @@ def test_x1_quarantine_substitution_omission_finite_kit_and_mode1_mpd_render() -
     #    (and omits `BAR_POLE_ANTENNA` when only quarantined `60478` is in stock!)
     req_fin = ArchitectRequest(
         request_id="x1-fin-quarantine",
-        text_prompt="biplane",
+        text_prompt="mars rover",
         foundation_policy=FoundationPolicySpec.TABLE_FRICTION_ONLY,
         inventory_snapshot=InventoryInputSnapshot(
             mode="FINITE_COLORED",
@@ -392,10 +408,20 @@ def _measure_biplane_region_colors(cert_json: Dict[str, object]) -> Dict[str, fl
     """
     asm = reconstruct_assembly_from_certificate_strict(cert_json)
 
-    # Shift assembly X bounds to [0, span_x] so region coordinates are origin-invariant
+    # Shift assembly X bounds to [0, span_x] so region coordinates are origin- & span-invariant
     all_boxes = [b for p in asm.placed_parts.values() for b in p.world_boxes]
-    xmin_all = min(b.xmin for b in all_boxes)
-    ymin_all = min(b.ymin for b in all_boxes)
+    body_boxes = [
+        b
+        for b in all_boxes
+        if not (int(b.zmax) <= 8 and (b.xmax - b.xmin) >= 280 and (b.ymax - b.ymin) >= 280)
+    ]
+    eff_boxes = body_boxes or all_boxes
+    xmin_all = min(b.xmin for b in eff_boxes)
+    xmax_all = max(b.xmax for b in eff_boxes)
+    ymin_all = min(b.ymin for b in eff_boxes)
+    span_x = float(xmax_all - xmin_all)
+    fus_lo = 0.5 * span_x - 40.0
+    fus_hi = 0.5 * span_x + 40.0
 
     fus_total_area = 0.0
     fus_red_area = 0.0
@@ -425,21 +451,21 @@ def _measure_biplane_region_colors(cert_json: Dict[str, object]) -> Dict[str, fl
 
         # Left vs right wing slabs (z in [24, 48] lower wing or z in [96, 120] upper wing)
         is_wing_slab_z = (24.0 <= cz <= 48.0) or (96.0 <= cz <= 120.0)
-        if cx < 100.0 and is_wing_slab_z:
+        if cx < fus_lo and is_wing_slab_z:
             left_wing_total += surf_area
             if cid == 15:
                 left_wing_white += surf_area
             else:
                 left_wing_nonwhite_bricks += 1
-        elif cx > 180.0 and is_wing_slab_z:
+        elif cx > fus_hi and is_wing_slab_z:
             right_wing_total += surf_area
             if cid == 15:
                 right_wing_white += surf_area
             else:
                 right_wing_nonwhite_bricks += 1
-        elif 100.0 <= cx <= 180.0 and bz1 > 24.0:
-            # Exclude upper wing center bridge (`y in [60, 140]` & `z >= 96`) and mast (`z > 120`)
-            is_top_bridge = (55.0 <= cy <= 145.0) and (bz0 >= 96.0)
+        elif fus_lo <= cx <= fus_hi and bz1 > 24.0:
+            # Exclude upper wing center bridge (`y in [55, 165]` & `z >= 96`) and mast (`z > 120`)
+            is_top_bridge = (55.0 <= cy <= 165.0) and (bz0 >= 96.0)
             if not is_top_bridge and bz0 < 120.0:
                 fus_total_area += surf_area
                 if cid == 4:

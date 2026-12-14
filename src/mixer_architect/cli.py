@@ -44,6 +44,7 @@ from mixer_architect.contracts import (
     ModelLicensePolicy,
     TerminalStatus,
     VerifiedConstraintContext,
+    VlmCritiqueStatus,
     default_mixer_data_dir,
 )
 from mixer_architect.coordinator import JobExecutionContext
@@ -705,6 +706,129 @@ def cli_verify(
     typer.echo(json.dumps(summary, indent=2))
     if not passed:
         raise typer.Exit(code=1)
+
+
+@app.command("critique")
+def cli_critique(
+    target_arg: Optional[Path] = typer.Argument(None, help="Path to .mpd/.ldr or .mixer.zip artifact to critique."),
+    mpd: Optional[Path] = typer.Option(None, "--mpd", help="Path to .mpd/.ldr or .mixer.zip artifact to critique."),
+    prompt: Optional[str] = typer.Option(None, "--prompt", help="Optional subject prompt for domain inference / Pass 2 rubric."),
+    inventory_mode: Optional[str] = typer.Option(
+        None, "--inventory-mode", help="Inventory mode (OPEN_CATALOG, FINITE_COLORED, FINITE_SHAPE_ONLY)."
+    ),
+    domain: Optional[str] = typer.Option(
+        None, "--domain", help="Explicit subject domain (e.g. VEHICLE_AIRCRAFT)."
+    ),
+    contact_sheet: Optional[Path] = typer.Option(
+        None, "--contact-sheet", help="Optional 6-view unbadged contact sheet PNG for two-pass local VLM critique."
+    ),
+    offline: bool = typer.Option(
+        True, "--offline/--no-offline", help="Run deterministic 3D LDU & mold-taxonomy telemetry offline (pass --no-offline to enable advisory local MLX VLM critique)."
+    ),
+) -> None:
+    """
+    Compute 3D LDU silhouette & `15,684`-mold catalog expressiveness telemetry (`Issue #19a`)
+    and optional advisory two-pass VLM visual critique (`Issue #19b`).
+    """
+    import zipfile
+    from mixer_architect.verification.expressiveness_telemetry import (
+        extract_silhouette_and_catalog_telemetry,
+    )
+    from mixer_architect.verification.ldraw_datum_guard import verify_delivered_mpd_dat_and_joints
+
+    target_path = mpd or target_arg
+    if target_path is None:
+        raise typer.BadParameter("Provide <path> or --mpd <path>.")
+    if not target_path.is_file():
+        raise typer.BadParameter(f"Artifact does not exist: {target_path}")
+
+    bundle_dict: Optional[Dict[str, Any]] = None
+    if str(target_path).lower().endswith(".zip"):
+        mpd_text: Optional[str] = None
+        with zipfile.ZipFile(target_path, "r") as zf:
+            for name in sorted(zf.namelist()):
+                low = name.lower()
+                if low.endswith(".bundle.json"):
+                    bundle_dict = json.loads(zf.read(name).decode("utf-8"))
+                elif low.endswith((".mpd", ".ldr")) and not low.endswith(".sidecar.json") and mpd_text is None:
+                    mpd_text = zf.read(name).decode("utf-8")
+        if not mpd_text:
+            raise typer.BadParameter(f"No .mpd/.ldr payload found in {target_path}")
+    else:
+        mpd_text = target_path.read_text(encoding="utf-8")
+        comp_bundle = target_path.with_suffix(".bundle.json")
+        if comp_bundle.is_file():
+            try:
+                bundle_dict = json.loads(comp_bundle.read_text(encoding="utf-8"))
+            except Exception:
+                bundle_dict = None
+
+    eff_inv_mode = inventory_mode
+    if not eff_inv_mode and isinstance(bundle_dict, dict):
+        led = bundle_dict.get("inventory_ledger")
+        if isinstance(led, dict) and led.get("mode"):
+            eff_inv_mode = str(led["mode"])
+    if not eff_inv_mode:
+        eff_inv_mode = "OPEN_CATALOG"
+
+    telemetry = extract_silhouette_and_catalog_telemetry(
+        mpd_text,
+        inventory_mode=eff_inv_mode,
+        subject_domain=domain,
+        prompt=prompt,
+        bundle_dict=bundle_dict,
+    )
+    dat_rep = verify_delivered_mpd_dat_and_joints(mpd_text, enforce_single_clutch_component=True)
+
+    vlm_block: Dict[str, Any] = {
+        "vlm_status": VlmCritiqueStatus.NOT_RUN.value,
+        "vlm_evaluated": False,
+        "critic_origin": "AUTOMATED_VLM_PROBE",
+        "human_recognition_status": "UNMEASURED",
+        "reason": "Offline deterministic mode (--offline)" if offline else "Local MLX VLM not run",
+        "pass1_blinded_probe": None,
+        "pass2_defect_rubric": None,
+    }
+    if not offline:
+        import tempfile as _tempfile
+        from mixer_architect.verification.two_pass_vlm_critic import (
+            render_unbadged_6view_contact_sheet,
+            run_two_pass_vlm_critique,
+        )
+
+        if contact_sheet is not None:
+            vlm_block = run_two_pass_vlm_critique(
+                contact_sheet,
+                prompt=prompt or telemetry["subject_domain"],
+                inventory_mode=eff_inv_mode,
+                subject_domain=telemetry["subject_domain"],
+                artifact_role="contact_sheet_6view",
+            )
+        else:
+            with _tempfile.TemporaryDirectory(prefix="mixer_cli_critique_") as td_s:
+                auto_sheet = Path(td_s) / "contact_sheet_6view_cli.png"
+                render_unbadged_6view_contact_sheet(mpd_text, tile_size_px=640).save(auto_sheet, format="PNG")
+                vlm_block = run_two_pass_vlm_critique(
+                    auto_sheet,
+                    prompt=prompt or telemetry["subject_domain"],
+                    inventory_mode=eff_inv_mode,
+                    subject_domain=telemetry["subject_domain"],
+                    artifact_role="contact_sheet_6view",
+                )
+
+    out_payload = {
+        "artifact": str(target_path),
+        "expressiveness_telemetry": telemetry,
+        "mechanical_clutch_and_dat": {
+            "passed": bool(dat_rep.passed),
+            "status": dat_rep.status.value,
+            "clutch_component_count": int(dat_rep.clutch_component_count),
+            "max_joint_gap_ldu": float(dat_rep.max_joint_gap_ldu),
+            "reasons": list(dat_rep.reasons),
+        },
+        "vlm_critique": vlm_block,
+    }
+    typer.echo(json.dumps(out_payload, indent=2))
 
 
 LDRAW_CC_BY_4_ATTRIBUTION = (

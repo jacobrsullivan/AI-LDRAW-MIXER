@@ -1047,15 +1047,79 @@ def macro_walled_courtyard(
 def macro_biplane_aircraft(
     body_rgb: Tuple[int, int, int] = ROOF_RED,
     wing_rgb: Tuple[int, int, int] = COTTAGE_WHITE,
+    thin_wings: bool = True,
 ) -> BrickSceneDSL:
     """
-    Upgraded classic twin-wing biplane (`Phase X3.1`):
-      - Grounded twin main landing gear + rear tail skid (`z = 0..24 LDU`),
-      - Tapered red nose cowling + contrasting dark propeller spinner hub,
-      - Red fuselage spine + recessed dark cockpit coaming behind upper wing,
-      - Bilateral mirrored white lower & upper wings + interplane struts,
-      - Aft 6-stud horizontal tailplane/elevators + vertical tailfin + centered mast slot.
+    Upgraded classic twin-wing biplane (`Phase X3.1` + `Issue #16` `Phase A1`):
+      - `22 x 18` stud planform (`wingspan : fuselage_width = 5.5 : 1`),
+      - Grounded twin main landing gear + central keel & rear tailwheel skid (`z = 0`),
+      - Unburied `WedgeSlopeOp` nose cowling, cockpit windscreen & aft vertical tailfin,
+      - Mode-conditional wings: `2`-plate (`16 LDU`) stepped lap-jointed wings in `OPEN_CATALOG`
+        (`thin_wings=True`) vs. `3`-plate (`24 LDU`) brick-backed wings for finite kits (`thin_wings=False`),
+      - Zero upper-wing `3957b` mast landmark.
     """
+    if not thin_wings:
+        return BrickSceneDSL(
+            title="Twin-Wing Biplane Aircraft",
+            foundation_policy=FoundationPolicySpec.TABLE_FRICTION_ONLY,
+            submodels=(
+                SubmodelAST(
+                    instance_id="sub_fuselage",
+                    definition_name="biplane_fuselage_and_wings.ldr",
+                    origin_ldu=(0, 0, 0),
+                    is_pre_hollowed=False,
+                    primitives=(
+                        SolidBoxOp(id="landing_skid", x0_studs=5, y0_studs=2, nx_studs=4, ny_studs=11, z0_plates=0, height_plates=3, target_srgb=DARK_STONE),
+                        SolidBoxOp(id="tail_skid", x0_studs=4, y0_studs=10, nx_studs=6, ny_studs=2, z0_plates=0, height_plates=3, target_srgb=DARK_STONE),
+                        SymmetryGroupOp(
+                            id="main_wheels_sym",
+                            mode="MIRROR_X",
+                            span_x_studs=14,
+                            span_y_studs=14,
+                            children=(
+                                SolidBoxOp(id="wheel_strut", x0_studs=3, y0_studs=2, nx_studs=2, ny_studs=3, z0_plates=0, height_plates=3, target_srgb=DARK_STONE),
+                            ),
+                        ),
+                        WedgeSlopeOp(id="nose_cowl", x0_studs=5, y0_studs=0, nx_studs=4, ny_studs=2, z0_plates=3, height_plates=6, slope_dir="+Y", target_srgb=body_rgb),
+                        SolidBoxOp(id="fuselage", x0_studs=5, y0_studs=2, nx_studs=4, ny_studs=12, z0_plates=3, height_plates=6, target_srgb=body_rgb),
+                        SolidBoxOp(id="cockpit_coaming", x0_studs=6, y0_studs=8, nx_studs=2, ny_studs=2, z0_plates=9, height_plates=2, target_srgb=DARK_STONE),
+                        SymmetryGroupOp(
+                            id="wings_sym",
+                            mode="MIRROR_X",
+                            span_x_studs=14,
+                            span_y_studs=14,
+                            children=(
+                                SolidBoxOp(id="wing_strut", x0_studs=2, y0_studs=4, nx_studs=1, ny_studs=2, z0_plates=6, height_plates=6, target_srgb=DARK_STONE),
+                                SolidBoxOp(id="low_wing", x0_studs=1, y0_studs=4, nx_studs=5, ny_studs=3, z0_plates=3, height_plates=3, target_srgb=wing_rgb),
+                                SolidBoxOp(id="top_wing", x0_studs=1, y0_studs=4, nx_studs=5, ny_studs=3, z0_plates=12, height_plates=3, target_srgb=wing_rgb),
+                            ),
+                        ),
+                        SolidBoxOp(id="top_wing_center", x0_studs=5, y0_studs=4, nx_studs=4, ny_studs=3, z0_plates=12, height_plates=3, target_srgb=wing_rgb),
+                        SolidBoxOp(id="tailplane", x0_studs=4, y0_studs=10, nx_studs=6, ny_studs=2, z0_plates=3, height_plates=3, target_srgb=body_rgb),
+                        WedgeSlopeOp(id="tailfin", x0_studs=6, y0_studs=10, nx_studs=2, ny_studs=4, z0_plates=9, height_plates=6, slope_dir="+Y", target_srgb=body_rgb),
+                    ),
+                    landmarks=(),
+                    target_srgb=body_rgb,
+                    semantic_role="VEHICLE_AIRCRAFT",
+                ),
+            ),
+        )
+
+    wing_children = (
+        SolidBoxOp(id="wing_strut", x0_studs=4, y0_studs=5, nx_studs=1, ny_studs=2, z0_plates=5, height_plates=7, target_srgb=DARK_STONE),
+        SolidBoxOp(id="cabane_strut", x0_studs=9, y0_studs=5, nx_studs=1, ny_studs=2, z0_plates=9, height_plates=3, target_srgb=body_rgb),
+        SolidBoxOp(id="low_wing_base", x0_studs=1, y0_studs=4, nx_studs=9, ny_studs=4, z0_plates=3, height_plates=1, target_srgb=wing_rgb),
+        SolidBoxOp(id="low_wing_deck", x0_studs=2, y0_studs=5, nx_studs=8, ny_studs=3, z0_plates=4, height_plates=1, target_srgb=wing_rgb),
+        SolidBoxOp(id="top_wing_base", x0_studs=0, y0_studs=4, nx_studs=10, ny_studs=4, z0_plates=12, height_plates=1, target_srgb=wing_rgb),
+        SolidBoxOp(id="top_wing_deck", x0_studs=1, y0_studs=5, nx_studs=8, ny_studs=3, z0_plates=13, height_plates=1, target_srgb=wing_rgb),
+    )
+    center_and_tail_prims = (
+        SolidBoxOp(id="top_wing_center_base", x0_studs=9, y0_studs=4, nx_studs=4, ny_studs=4, z0_plates=12, height_plates=1, target_srgb=wing_rgb),
+        SolidBoxOp(id="top_wing_center_deck", x0_studs=8, y0_studs=5, nx_studs=6, ny_studs=3, z0_plates=13, height_plates=1, target_srgb=wing_rgb),
+        SolidBoxOp(id="tailplane", x0_studs=8, y0_studs=12, nx_studs=6, ny_studs=3, z0_plates=7, height_plates=2, target_srgb=body_rgb),
+        WedgeSlopeOp(id="tailfin", x0_studs=10, y0_studs=13, nx_studs=2, ny_studs=5, z0_plates=9, height_plates=6, slope_dir="+Y", target_srgb=body_rgb),
+    )
+
     return BrickSceneDSL(
         title="Twin-Wing Biplane Aircraft",
         foundation_policy=FoundationPolicySpec.TABLE_FRICTION_ONLY,
@@ -1066,42 +1130,32 @@ def macro_biplane_aircraft(
                 origin_ldu=(0, 0, 0),
                 is_pre_hollowed=False,
                 primitives=(
-                    # Grounded twin forward main wheels + central keel & rear tail skid
-                    SolidBoxOp(id="landing_skid", x0_studs=5, y0_studs=2, nx_studs=4, ny_studs=11, z0_plates=0, height_plates=3, target_srgb=DARK_STONE),
+                    SolidBoxOp(id="landing_skid", x0_studs=9, y0_studs=3, nx_studs=4, ny_studs=10, z0_plates=0, height_plates=3, target_srgb=DARK_STONE),
+                    SolidBoxOp(id="tailwheel_skid", x0_studs=10, y0_studs=13, nx_studs=2, ny_studs=5, z0_plates=0, height_plates=4, target_srgb=DARK_STONE),
                     SymmetryGroupOp(
                         id="main_wheels_sym",
                         mode="MIRROR_X",
-                        span_x_studs=14,
-                        span_y_studs=14,
+                        span_x_studs=22,
+                        span_y_studs=18,
                         children=(
-                            SolidBoxOp(id="wheel_strut", x0_studs=3, y0_studs=2, nx_studs=2, ny_studs=3, z0_plates=0, height_plates=3, target_srgb=DARK_STONE),
+                            SolidBoxOp(id="wheel_strut", x0_studs=5, y0_studs=4, nx_studs=2, ny_studs=3, z0_plates=0, height_plates=3, target_srgb=DARK_STONE),
                         ),
                     ),
-                    # Red fuselage, tapered nose cowling, propeller hub & recessed cockpit coaming
-                    SolidBoxOp(id="fuselage", x0_studs=5, y0_studs=2, nx_studs=4, ny_studs=12, z0_plates=3, height_plates=6, target_srgb=body_rgb),
-                    WedgeSlopeOp(id="nose_cowl", x0_studs=5, y0_studs=0, nx_studs=4, ny_studs=3, z0_plates=3, height_plates=6, slope_dir="+Y", target_srgb=body_rgb),
-                    SolidBoxOp(id="prop_hub", x0_studs=6, y0_studs=0, nx_studs=2, ny_studs=1, z0_plates=4, height_plates=4, target_srgb=DARK_STONE),
-                    SolidBoxOp(id="cockpit_coaming", x0_studs=6, y0_studs=8, nx_studs=2, ny_studs=2, z0_plates=9, height_plates=2, target_srgb=DARK_STONE),
-                    # Interplane struts declared before wing slabs so z=48/z=96 wing faces stay crisp white
+                    WedgeSlopeOp(id="nose_cowl", x0_studs=9, y0_studs=0, nx_studs=4, ny_studs=3, z0_plates=3, height_plates=6, slope_dir="+Y", target_srgb=body_rgb),
+                    SolidBoxOp(id="fuselage", x0_studs=9, y0_studs=3, nx_studs=4, ny_studs=10, z0_plates=3, height_plates=6, target_srgb=body_rgb),
+                    SolidBoxOp(id="aft_tailboom", x0_studs=10, y0_studs=13, nx_studs=2, ny_studs=5, z0_plates=4, height_plates=5, target_srgb=body_rgb),
+                    WedgeSlopeOp(id="cockpit_windshield", x0_studs=9, y0_studs=8, nx_studs=4, ny_studs=2, z0_plates=9, height_plates=2, slope_dir="+Y", target_srgb=DARK_STONE),
+                    SolidBoxOp(id="cockpit_coaming", x0_studs=10, y0_studs=10, nx_studs=2, ny_studs=2, z0_plates=9, height_plates=1, target_srgb=DARK_STONE),
                     SymmetryGroupOp(
                         id="wings_sym",
                         mode="MIRROR_X",
-                        span_x_studs=14,
-                        span_y_studs=14,
-                        children=(
-                            SolidBoxOp(id="wing_strut", x0_studs=2, y0_studs=4, nx_studs=1, ny_studs=2, z0_plates=6, height_plates=6, target_srgb=DARK_STONE),
-                            SolidBoxOp(id="low_wing", x0_studs=0, y0_studs=3, nx_studs=6, ny_studs=4, z0_plates=3, height_plates=3, target_srgb=wing_rgb),
-                            SolidBoxOp(id="top_wing", x0_studs=0, y0_studs=3, nx_studs=7, ny_studs=4, z0_plates=12, height_plates=3, target_srgb=wing_rgb),
-                        ),
+                        span_x_studs=22,
+                        span_y_studs=18,
+                        children=wing_children,
                     ),
-                    # Center upper wing bridge, aft 6-stud horizontal tailplane & vertical tailfin
-                    SolidBoxOp(id="top_wing_center", x0_studs=5, y0_studs=3, nx_studs=4, ny_studs=4, z0_plates=12, height_plates=3, target_srgb=wing_rgb),
-                    SolidBoxOp(id="tailplane", x0_studs=4, y0_studs=11, nx_studs=6, ny_studs=3, z0_plates=7, height_plates=2, target_srgb=body_rgb),
-                    WedgeSlopeOp(id="tailfin", x0_studs=6, y0_studs=10, nx_studs=2, ny_studs=4, z0_plates=9, height_plates=6, slope_dir="+Y", target_srgb=body_rgb),
+                    *center_and_tail_prims,
                 ),
-                landmarks=(
-                    LandmarkAST(id="radio_mast", role="BAR_POLE_ANTENNA", anchor_to="top_wing_center.apex_center"),
-                ),
+                landmarks=(),
                 target_srgb=body_rgb,
                 semantic_role="VEHICLE_AIRCRAFT",
             ),
@@ -1112,13 +1166,36 @@ def macro_biplane_aircraft(
 def macro_swept_wing_airliner(
     fuselage_rgb: Tuple[int, int, int] = COTTAGE_WHITE,
     accent_rgb: Tuple[int, int, int] = ROOF_RED,
+    thin_wings: bool = True,
 ) -> BrickSceneDSL:
     """
-    Distinct commercial swept-wing jetliner archetype (`Phase X3.1`):
-      - White 20-stud tapered fuselage + dark cockpit windshield band,
-      - 22-stud swept low monoplane wings + grounded twin underwing jet engine pods,
-      - 8-stud aft horizontal tailplane + swept red vertical tailfin.
+    Distinct commercial swept-wing jetliner archetype (`Phase X3.1` + `Issue #16` `Phase A1`):
+      - `24 x 22` stud planform (`wingspan : fuselage_width = 6.0 : 1`),
+      - Unburied `WedgeSlopeOp` nose cone, cockpit windshield & aft tail cone,
+      - `2`-plate (`16 LDU`) lapped swept monoplane wings + grounded twin underwing jet engine pods,
+      - Aft horizontal tailplane + swept red vertical tailfin.
     """
+    if thin_wings:
+        wing_children = (
+            SolidBoxOp(id="engine_pod", x0_studs=6, y0_studs=7, nx_studs=2, ny_studs=4, z0_plates=0, height_plates=3, target_srgb=DARK_STONE),
+            SolidBoxOp(id="wing_inboard_low", x0_studs=4, y0_studs=7, nx_studs=7, ny_studs=4, z0_plates=3, height_plates=1, target_srgb=fuselage_rgb),
+            SolidBoxOp(id="wing_outboard_low", x0_studs=0, y0_studs=8, nx_studs=4, ny_studs=4, z0_plates=3, height_plates=1, target_srgb=fuselage_rgb),
+            SolidBoxOp(id="wing_inboard_top", x0_studs=3, y0_studs=8, nx_studs=8, ny_studs=3, z0_plates=4, height_plates=1, target_srgb=fuselage_rgb),
+            SolidBoxOp(id="wing_outboard_top", x0_studs=0, y0_studs=9, nx_studs=3, ny_studs=3, z0_plates=4, height_plates=1, target_srgb=accent_rgb),
+        )
+        tail_z0 = 7
+        tail_h = 2
+        fin_z0 = 9
+    else:
+        wing_children = (
+            SolidBoxOp(id="engine_pod", x0_studs=6, y0_studs=7, nx_studs=2, ny_studs=4, z0_plates=0, height_plates=3, target_srgb=DARK_STONE),
+            SolidBoxOp(id="wing_inboard", x0_studs=4, y0_studs=7, nx_studs=7, ny_studs=4, z0_plates=3, height_plates=3, target_srgb=fuselage_rgb),
+            SolidBoxOp(id="wing_outboard", x0_studs=0, y0_studs=8, nx_studs=5, ny_studs=4, z0_plates=3, height_plates=3, target_srgb=fuselage_rgb),
+        )
+        tail_z0 = 6
+        tail_h = 3
+        fin_z0 = 9
+
     return BrickSceneDSL(
         title="Swept-Wing Commercial Airliner",
         foundation_policy=FoundationPolicySpec.TABLE_FRICTION_ONLY,
@@ -1129,25 +1206,23 @@ def macro_swept_wing_airliner(
                 origin_ldu=(0, 0, 0),
                 is_pre_hollowed=False,
                 primitives=(
-                    SolidBoxOp(id="belly_gear", x0_studs=9, y0_studs=2, nx_studs=4, ny_studs=15, z0_plates=0, height_plates=3, target_srgb=DARK_STONE),
-                    WedgeSlopeOp(id="nose_cone", x0_studs=9, y0_studs=0, nx_studs=4, ny_studs=3, z0_plates=3, height_plates=6, slope_dir="+Y", target_srgb=fuselage_rgb),
-                    SolidBoxOp(id="cockpit_windshield", x0_studs=9, y0_studs=2, nx_studs=4, ny_studs=2, z0_plates=7, height_plates=2, target_srgb=DARK_STONE),
-                    SolidBoxOp(id="cabin_fuselage", x0_studs=9, y0_studs=3, nx_studs=4, ny_studs=16, z0_plates=3, height_plates=6, target_srgb=fuselage_rgb),
-                    WedgeSlopeOp(id="tail_cone", x0_studs=9, y0_studs=18, nx_studs=4, ny_studs=2, z0_plates=3, height_plates=6, slope_dir="-Y", target_srgb=fuselage_rgb),
+                    SolidBoxOp(id="belly_gear", x0_studs=10, y0_studs=1, nx_studs=4, ny_studs=18, z0_plates=0, height_plates=3, target_srgb=DARK_STONE),
+                    SolidBoxOp(id="tail_gear", x0_studs=11, y0_studs=19, nx_studs=2, ny_studs=3, z0_plates=0, height_plates=3, target_srgb=DARK_STONE),
+                    SolidBoxOp(id="nose_plinth", x0_studs=10, y0_studs=0, nx_studs=4, ny_studs=3, z0_plates=3, height_plates=1, target_srgb=fuselage_rgb),
+                    WedgeSlopeOp(id="nose_cone", x0_studs=10, y0_studs=0, nx_studs=4, ny_studs=3, z0_plates=4, height_plates=5, slope_dir="+Y", target_srgb=fuselage_rgb),
+                    SolidBoxOp(id="cabin_fuselage", x0_studs=10, y0_studs=3, nx_studs=4, ny_studs=16, z0_plates=3, height_plates=6, target_srgb=fuselage_rgb),
+                    WedgeSlopeOp(id="cockpit_windshield", x0_studs=10, y0_studs=3, nx_studs=4, ny_studs=2, z0_plates=9, height_plates=2, slope_dir="+Y", target_srgb=DARK_STONE),
+                    SolidBoxOp(id="tail_plinth", x0_studs=11, y0_studs=19, nx_studs=2, ny_studs=3, z0_plates=3, height_plates=2, target_srgb=fuselage_rgb),
+                    WedgeSlopeOp(id="tail_cone", x0_studs=10, y0_studs=19, nx_studs=4, ny_studs=3, z0_plates=5, height_plates=4, slope_dir="-Y", target_srgb=fuselage_rgb),
                     SymmetryGroupOp(
                         id="swept_wings_sym",
                         mode="MIRROR_X",
-                        span_x_studs=22,
-                        span_y_studs=20,
-                        children=(
-                            SolidBoxOp(id="engine_pod", x0_studs=5, y0_studs=6, nx_studs=2, ny_studs=4, z0_plates=0, height_plates=3, target_srgb=DARK_STONE),
-                            SolidBoxOp(id="wing_inboard", x0_studs=4, y0_studs=6, nx_studs=6, ny_studs=5, z0_plates=3, height_plates=2, target_srgb=fuselage_rgb),
-                            SolidBoxOp(id="wing_outboard", x0_studs=0, y0_studs=8, nx_studs=5, ny_studs=4, z0_plates=4, height_plates=2, target_srgb=fuselage_rgb),
-                            SolidBoxOp(id="winglet_tip", x0_studs=0, y0_studs=9, nx_studs=1, ny_studs=3, z0_plates=6, height_plates=3, target_srgb=accent_rgb),
-                        ),
+                        span_x_studs=24,
+                        span_y_studs=22,
+                        children=wing_children,
                     ),
-                    SolidBoxOp(id="horiz_tailplane", x0_studs=7, y0_studs=15, nx_studs=8, ny_studs=3, z0_plates=9, height_plates=3, target_srgb=fuselage_rgb),
-                    WedgeSlopeOp(id="vertical_tailfin", x0_studs=10, y0_studs=15, nx_studs=2, ny_studs=4, z0_plates=12, height_plates=6, slope_dir="+Y", target_srgb=accent_rgb),
+                    SolidBoxOp(id="horiz_tailplane", x0_studs=8, y0_studs=16, nx_studs=8, ny_studs=3, z0_plates=tail_z0, height_plates=tail_h, target_srgb=fuselage_rgb),
+                    WedgeSlopeOp(id="vertical_tailfin", x0_studs=11, y0_studs=16, nx_studs=2, ny_studs=5, z0_plates=fin_z0, height_plates=6, slope_dir="+Y", target_srgb=accent_rgb),
                 ),
                 target_srgb=fuselage_rgb,
                 semantic_role="VEHICLE_AIRCRAFT",
@@ -1159,11 +1234,30 @@ def macro_swept_wing_airliner(
 def macro_sailplane_glider(
     body_rgb: Tuple[int, int, int] = COTTAGE_WHITE,
     accent_rgb: Tuple[int, int, int] = ROOF_BLUE,
+    thin_wings: bool = True,
 ) -> BrickSceneDSL:
     """
-    Distinct high-aspect-ratio sailplane glider archetype (`Phase X3.1`):
-      - Slender fuselage pod + blue canopy + 24-stud straight high-aspect wings + T-tail empennage.
+    Distinct high-aspect-ratio sailplane glider archetype (`Phase X3.1` + `Issue #16` `Phase A1`):
+      - `26 x 18` stud planform (`wingspan : fuselage_width = 6.5 : 1`),
+      - Slender fuselage pod + unburied `WedgeSlopeOp` nose & blue canopy,
+      - `2`-plate (`16 LDU`) lapped stepped-chord high-aspect wings + T-tail empennage.
     """
+    if thin_wings:
+        wing_children = (
+            SolidBoxOp(id="wing_support_pad", x0_studs=9, y0_studs=5, nx_studs=2, ny_studs=3, z0_plates=0, height_plates=4, target_srgb=DARK_STONE),
+            SolidBoxOp(id="glider_wing_inboard_low", x0_studs=5, y0_studs=5, nx_studs=7, ny_studs=3, z0_plates=4, height_plates=1, target_srgb=body_rgb),
+            SolidBoxOp(id="glider_wing_outboard_low", x0_studs=0, y0_studs=5, nx_studs=5, ny_studs=3, z0_plates=4, height_plates=1, target_srgb=body_rgb),
+            SolidBoxOp(id="glider_wing_inboard_top", x0_studs=3, y0_studs=6, nx_studs=9, ny_studs=2, z0_plates=5, height_plates=1, target_srgb=body_rgb),
+            SolidBoxOp(id="glider_wing_tip_top", x0_studs=1, y0_studs=6, nx_studs=2, ny_studs=2, z0_plates=5, height_plates=1, target_srgb=accent_rgb),
+        )
+        tail_h = 2
+    else:
+        wing_children = (
+            SolidBoxOp(id="wing_support_pad", x0_studs=9, y0_studs=5, nx_studs=2, ny_studs=3, z0_plates=0, height_plates=4, target_srgb=DARK_STONE),
+            SolidBoxOp(id="glider_wing", x0_studs=0, y0_studs=5, nx_studs=12, ny_studs=3, z0_plates=4, height_plates=3, target_srgb=body_rgb),
+        )
+        tail_h = 3
+
     return BrickSceneDSL(
         title="High-Aspect Sailplane Glider",
         foundation_policy=FoundationPolicySpec.TABLE_FRICTION_ONLY,
@@ -1174,23 +1268,19 @@ def macro_sailplane_glider(
                 origin_ldu=(0, 0, 0),
                 is_pre_hollowed=False,
                 primitives=(
-                    SolidBoxOp(id="belly_skid", x0_studs=10, y0_studs=2, nx_studs=4, ny_studs=12, z0_plates=0, height_plates=3, target_srgb=DARK_STONE),
-                    WedgeSlopeOp(id="glider_nose", x0_studs=10, y0_studs=0, nx_studs=4, ny_studs=3, z0_plates=3, height_plates=4, slope_dir="+Y", target_srgb=body_rgb),
-                    SolidBoxOp(id="glider_boom", x0_studs=10, y0_studs=3, nx_studs=4, ny_studs=13, z0_plates=3, height_plates=4, target_srgb=body_rgb),
-                    SolidBoxOp(id="glider_canopy", x0_studs=11, y0_studs=2, nx_studs=2, ny_studs=4, z0_plates=7, height_plates=2, target_srgb=accent_rgb),
+                    SolidBoxOp(id="belly_skid", x0_studs=11, y0_studs=2, nx_studs=4, ny_studs=15, z0_plates=0, height_plates=3, target_srgb=DARK_STONE),
+                    WedgeSlopeOp(id="glider_nose", x0_studs=11, y0_studs=0, nx_studs=4, ny_studs=3, z0_plates=3, height_plates=4, slope_dir="+Y", target_srgb=body_rgb),
+                    SolidBoxOp(id="glider_boom", x0_studs=11, y0_studs=3, nx_studs=4, ny_studs=15, z0_plates=3, height_plates=4, target_srgb=body_rgb),
+                    WedgeSlopeOp(id="glider_canopy", x0_studs=12, y0_studs=3, nx_studs=2, ny_studs=4, z0_plates=7, height_plates=2, slope_dir="+Y", target_srgb=accent_rgb),
                     SymmetryGroupOp(
                         id="glider_wings_sym",
                         mode="MIRROR_X",
-                        span_x_studs=24,
-                        span_y_studs=16,
-                        children=(
-                            SolidBoxOp(id="wing_support_pad", x0_studs=3, y0_studs=5, nx_studs=4, ny_studs=3, z0_plates=0, height_plates=4, target_srgb=DARK_STONE),
-                            SolidBoxOp(id="glider_wing", x0_studs=0, y0_studs=5, nx_studs=11, ny_studs=3, z0_plates=4, height_plates=3, target_srgb=body_rgb),
-                            SolidBoxOp(id="glider_winglet", x0_studs=0, y0_studs=5, nx_studs=1, ny_studs=3, z0_plates=7, height_plates=3, target_srgb=accent_rgb),
-                        ),
+                        span_x_studs=26,
+                        span_y_studs=18,
+                        children=wing_children,
                     ),
-                    SolidBoxOp(id="t_tail_fin", x0_studs=11, y0_studs=13, nx_studs=2, ny_studs=3, z0_plates=7, height_plates=4, target_srgb=accent_rgb),
-                    SolidBoxOp(id="t_tail_plane", x0_studs=8, y0_studs=13, nx_studs=8, ny_studs=3, z0_plates=11, height_plates=3, target_srgb=body_rgb),
+                    SolidBoxOp(id="t_tail_fin", x0_studs=12, y0_studs=13, nx_studs=2, ny_studs=4, z0_plates=7, height_plates=4, target_srgb=accent_rgb),
+                    SolidBoxOp(id="t_tail_plane", x0_studs=10, y0_studs=13, nx_studs=6, ny_studs=3, z0_plates=11, height_plates=tail_h, target_srgb=body_rgb),
                 ),
                 target_srgb=body_rgb,
                 semantic_role="VEHICLE_AIRCRAFT",
@@ -1202,11 +1292,32 @@ def macro_sailplane_glider(
 def macro_delta_jet_aircraft(
     body_rgb: Tuple[int, int, int] = STONE_GREY,
     accent_rgb: Tuple[int, int, int] = ROOF_RED,
+    thin_wings: bool = True,
 ) -> BrickSceneDSL:
     """
-    Distinct supersonic delta-wing fighter jet archetype (`Phase X3.1`):
-      - Pointed nose cone + dark bubble canopy + stepped delta wings + aft twin vertical tailfins.
+    Distinct supersonic delta-wing fighter jet archetype (`Phase X3.1` + `Issue #16` `Phase A1`):
+      - `22 x 20` stud planform (`wingspan : fuselage_width = 5.5 : 1`),
+      - Elongated unburied `WedgeSlopeOp` radome + dark canopy spine,
+      - `3`-tier lapped `2`-plate (`16 LDU`) stepped delta planform + grounded intake pylons + swept tailfin.
     """
+    if thin_wings:
+        wing_children = (
+            SolidBoxOp(id="intake_pylon", x0_studs=7, y0_studs=7, nx_studs=2, ny_studs=4, z0_plates=0, height_plates=4, target_srgb=DARK_STONE),
+            SolidBoxOp(id="delta_inboard_low", x0_studs=4, y0_studs=7, nx_studs=6, ny_studs=6, z0_plates=4, height_plates=1, target_srgb=body_rgb),
+            SolidBoxOp(id="delta_mid_low", x0_studs=2, y0_studs=8, nx_studs=2, ny_studs=5, z0_plates=4, height_plates=1, target_srgb=body_rgb),
+            SolidBoxOp(id="delta_tip_low", x0_studs=0, y0_studs=10, nx_studs=2, ny_studs=3, z0_plates=4, height_plates=1, target_srgb=accent_rgb),
+            SolidBoxOp(id="delta_root_top", x0_studs=3, y0_studs=8, nx_studs=7, ny_studs=5, z0_plates=5, height_plates=1, target_srgb=body_rgb),
+            SolidBoxOp(id="delta_outer_top", x0_studs=1, y0_studs=9, nx_studs=2, ny_studs=4, z0_plates=5, height_plates=1, target_srgb=accent_rgb),
+        )
+        stab_h = 2
+    else:
+        wing_children = (
+            SolidBoxOp(id="intake_pylon", x0_studs=7, y0_studs=7, nx_studs=2, ny_studs=4, z0_plates=0, height_plates=4, target_srgb=DARK_STONE),
+            SolidBoxOp(id="delta_inboard", x0_studs=3, y0_studs=7, nx_studs=7, ny_studs=6, z0_plates=4, height_plates=3, target_srgb=body_rgb),
+            SolidBoxOp(id="delta_outboard", x0_studs=0, y0_studs=9, nx_studs=4, ny_studs=4, z0_plates=4, height_plates=3, target_srgb=accent_rgb),
+        )
+        stab_h = 3
+
     return BrickSceneDSL(
         title="Supersonic Delta-Wing Fighter Jet",
         foundation_policy=FoundationPolicySpec.TABLE_FRICTION_ONLY,
@@ -1217,23 +1328,23 @@ def macro_delta_jet_aircraft(
                 origin_ldu=(0, 0, 0),
                 is_pre_hollowed=False,
                 primitives=(
-                    SolidBoxOp(id="jet_gear_keel", x0_studs=7, y0_studs=2, nx_studs=4, ny_studs=14, z0_plates=0, height_plates=3, target_srgb=DARK_STONE),
-                    WedgeSlopeOp(id="jet_nose", x0_studs=7, y0_studs=0, nx_studs=4, ny_studs=4, z0_plates=3, height_plates=4, slope_dir="+Y", target_srgb=body_rgb),
-                    SolidBoxOp(id="jet_canopy", x0_studs=8, y0_studs=3, nx_studs=2, ny_studs=4, z0_plates=7, height_plates=2, target_srgb=DARK_STONE),
-                    SolidBoxOp(id="jet_fuselage", x0_studs=7, y0_studs=4, nx_studs=4, ny_studs=13, z0_plates=3, height_plates=4, target_srgb=body_rgb),
+                    SolidBoxOp(id="jet_gear_keel", x0_studs=9, y0_studs=1, nx_studs=4, ny_studs=17, z0_plates=0, height_plates=3, target_srgb=DARK_STONE),
+                    SolidBoxOp(id="jet_nozzle_skid", x0_studs=10, y0_studs=17, nx_studs=2, ny_studs=3, z0_plates=0, height_plates=3, target_srgb=DARK_STONE),
+                    SolidBoxOp(id="jet_nose_plinth", x0_studs=9, y0_studs=0, nx_studs=4, ny_studs=5, z0_plates=3, height_plates=1, target_srgb=body_rgb),
+                    WedgeSlopeOp(id="jet_nose", x0_studs=9, y0_studs=0, nx_studs=4, ny_studs=5, z0_plates=4, height_plates=3, slope_dir="+Y", target_srgb=body_rgb),
+                    SolidBoxOp(id="jet_fuselage", x0_studs=9, y0_studs=5, nx_studs=4, ny_studs=13, z0_plates=3, height_plates=4, target_srgb=body_rgb),
+                    SolidBoxOp(id="jet_tail_nozzle", x0_studs=10, y0_studs=18, nx_studs=2, ny_studs=2, z0_plates=3, height_plates=4, target_srgb=DARK_STONE),
+                    WedgeSlopeOp(id="jet_canopy", x0_studs=10, y0_studs=5, nx_studs=2, ny_studs=4, z0_plates=7, height_plates=2, slope_dir="+Y", target_srgb=DARK_STONE),
+                    SolidBoxOp(id="jet_spine", x0_studs=10, y0_studs=9, nx_studs=2, ny_studs=5, z0_plates=7, height_plates=2, target_srgb=body_rgb),
                     SymmetryGroupOp(
                         id="delta_wings_sym",
                         mode="MIRROR_X",
-                        span_x_studs=18,
-                        span_y_studs=18,
-                        children=(
-                            SolidBoxOp(id="intake_pylon", x0_studs=4, y0_studs=7, nx_studs=2, ny_studs=4, z0_plates=0, height_plates=4, target_srgb=DARK_STONE),
-                            SolidBoxOp(id="delta_inboard", x0_studs=3, y0_studs=6, nx_studs=5, ny_studs=7, z0_plates=4, height_plates=2, target_srgb=body_rgb),
-                            SolidBoxOp(id="delta_outboard", x0_studs=0, y0_studs=9, nx_studs=4, ny_studs=4, z0_plates=4, height_plates=2, target_srgb=accent_rgb),
-                        ),
+                        span_x_studs=22,
+                        span_y_studs=20,
+                        children=wing_children,
                     ),
-                    SolidBoxOp(id="aft_stabilizer", x0_studs=6, y0_studs=14, nx_studs=6, ny_studs=3, z0_plates=5, height_plates=2, target_srgb=body_rgb),
-                    WedgeSlopeOp(id="jet_tailfin", x0_studs=8, y0_studs=13, nx_studs=2, ny_studs=5, z0_plates=7, height_plates=6, slope_dir="+Y", target_srgb=accent_rgb),
+                    SolidBoxOp(id="aft_stabilizer", x0_studs=8, y0_studs=15, nx_studs=6, ny_studs=3, z0_plates=5, height_plates=stab_h, target_srgb=body_rgb),
+                    WedgeSlopeOp(id="jet_tailfin", x0_studs=10, y0_studs=14, nx_studs=2, ny_studs=6, z0_plates=7, height_plates=6, slope_dir="+Y", target_srgb=accent_rgb),
                 ),
                 target_srgb=body_rgb,
                 semantic_role="VEHICLE_AIRCRAFT",

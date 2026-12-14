@@ -131,6 +131,67 @@ def _run_seeded_bad_oracle_controls(seed_dir: Path) -> Dict[str, Any]:
     r6 = verify_studio_screenshot_asymmetric_landmarks_oracle(mir_png, good_png, expected_red_minus_white_dx_sign=-1)
     checks.append({"control": "mirrored_studio_image", "detected": not r6["passed"], "mismatch": r6["mismatch_kind"]})
 
+    # 7. Touching-but-unclutched z=0 detached brick MPD + automatic clutch isolation overlay emission (`Issue #18a`)
+    from mixer_architect.verification.clutch_overlay_renderer import (
+        render_clutch_isolation_overlay_png,
+        should_emit_clutch_isolation_overlay,
+    )
+    from mixer_architect.verification.ldraw_datum_guard import verify_delivered_mpd_dat_and_joints
+
+    touching_unclutched_mpd = "\n".join(
+        [
+            "0 FILE seeded_touching_unclutched.ldr",
+            "0 !MIXER_INST inst_main_0",
+            "1 15 0 -24 0 1 0 0 0 1 0 0 0 1 3001.dat",
+            "0 !MIXER_INST inst_main_1",
+            "1 4 0 -48 0 1 0 0 0 1 0 0 0 1 3001.dat",
+            "0 !MIXER_INST inst_touching_loose",
+            "1 14 40 -24 0 1 0 0 0 1 0 0 0 1 3001.dat",
+            "0 NOFILE\n",
+        ]
+    )
+    r7 = verify_delivered_mpd_dat_and_joints(touching_unclutched_mpd, enforce_single_clutch_component=True)
+    ov7_png = seed_dir / "seeded_bad_touching_unclutched_overlay.png"
+    _, ov7_meta = render_clutch_isolation_overlay_png(touching_unclutched_mpd, out_path=ov7_png, dat_report=r7)
+    checks.append(
+        {
+            "control": "touching_unclutched_brick_and_overlay",
+            "detected": (not r7.passed)
+            and should_emit_clutch_isolation_overlay(r7)
+            and ov7_png.is_file()
+            and len(ov7_meta["highlighted_offenders"]) == 1,
+            "mismatch": "DAT_DISCONNECTED_CLUTCH_COMPONENTS",
+        }
+    )
+
+    # 8. Binary orthographic silhouette mask with separated floating/lateral pixel island (`Issue #17`)
+    from uat_harness.pixel_island_detector import analyze_ortho_mask_pixel_islands
+
+    mask_img = Image.new("L", (256, 256), 0)
+    dr_m = ImageDraw.Draw(mask_img)
+    # FRONT tile (0..128, 0..128): main body + separated floating island above
+    dr_m.rectangle([28, 64, 96, 112], fill=255)
+    dr_m.rectangle([56, 16, 68, 36], fill=255)
+    # RIGHT_SIDE tile (128..256, 0..128): main body + separated floating island above
+    dr_m.rectangle([156, 64, 224, 112], fill=255)
+    dr_m.rectangle([184, 16, 196, 36], fill=255)
+    # TOP_PLANFORM tile (0..128, 128..256): main body + lateral ground island
+    dr_m.rectangle([24, 156, 80, 224], fill=255)
+    dr_m.rectangle([96, 180, 116, 204], fill=255)
+    # BOTTOM_UNDERCARRIAGE tile (128..256, 128..256)
+    dr_m.rectangle([152, 156, 208, 224], fill=255)
+    bad_mask_png = seed_dir / "seeded_bad_ortho_masks.png"
+    mask_img.save(bad_mask_png, format="PNG")
+    r8 = analyze_ortho_mask_pixel_islands(bad_mask_png)
+    checks.append(
+        {
+            "control": "ortho_mask_separated_pixel_islands",
+            "detected": (not r8["single_island_across_checked_views"])
+            and set(r8["multi_island_views"]) == {"FRONT", "RIGHT_SIDE", "TOP_PLANFORM"},
+            "mismatch": "MULTI_PIXEL_ISLANDS",
+        }
+    )
+
     detected = sum(1 for c in checks if c["detected"])
     return {
         "seeded_faults_total": len(checks),

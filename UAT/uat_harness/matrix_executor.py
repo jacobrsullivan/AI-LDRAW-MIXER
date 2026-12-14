@@ -20,9 +20,16 @@ from playwright.sync_api import sync_playwright
 
 from .assertions import refuse_optimized_python_if_enabled
 from .catalogue import ScenarioCatalogue, load_scenario_catalogue
-from .journeys.helpers import AIRPLANE_87_FIXTURE, HIPPO_PHOTO_FIXTURE, TEAPOT_PHOTO_FIXTURE, V30_BIPLANE_ZIP_FIXTURE
+from .journeys.helpers import (
+    AIRPLANE_87_FIXTURE,
+    AIRPLANE_CALIBRATED_FIXTURE,
+    HIPPO_PHOTO_FIXTURE,
+    TEAPOT_PHOTO_FIXTURE,
+    V30_BIPLANE_ZIP_FIXTURE,
+)
 from .journeys.p0_document_persistence import (
     run_airplane_generate_bundle_reopen,
+    run_open_calibrated_aircraft_and_fit,
     run_open_pinned_87_and_fit,
     run_restart_same_store_service_restart,
     run_restart_starter_sync_409_and_competing_writer,
@@ -58,7 +65,7 @@ from .runner import (
     validate_no_unintended_mixed_origins,
     wait_studio_health,
 )
-from .schema import PlannedCell, build_planned_cells
+from .schema import PlannedCell, build_advisory_vlm_cells, build_planned_cells
 
 
 def _dispatch_automated_scenario(
@@ -74,6 +81,8 @@ def _dispatch_automated_scenario(
 ) -> Dict[str, Any]:
     if scenario_id == "open.pinned-87-and-fit":
         return run_open_pinned_87_and_fit(ctx_exec, browser=browser, width=width, base_url=base_url)
+    if scenario_id == "open.calibrated-aircraft-and-fit":
+        return run_open_calibrated_aircraft_and_fit(ctx_exec, browser=browser, width=width, base_url=base_url)
     if scenario_id == "airplane.generate-bundle-reopen":
         return run_airplane_generate_bundle_reopen(ctx_exec, browser=browser, width=width, base_url=base_url)
     if scenario_id == "settings.compact-estimate-tabs-orbit":
@@ -152,12 +161,16 @@ def run_uat_matrix(
     allow_mixed_origins: bool = False,
     enforce_no_optimize_flag: bool = False,
     per_cell_disposable_service: bool = True,
+    catalogue_path: Optional[Path] = None,
+    include_advisory_vlm_cells: bool = False,
 ) -> Dict[str, Any]:
     if enforce_no_optimize_flag:
         refuse_optimized_python_if_enabled()
 
     validate_no_unintended_mixed_origins(url, auth_url, allow_mixed_origins=allow_mixed_origins)
-    cat: ScenarioCatalogue = load_scenario_catalogue()
+    cat: ScenarioCatalogue = (
+        load_scenario_catalogue(catalogue_path) if catalogue_path is not None else load_scenario_catalogue()
+    )
 
     scenarios_to_plan = cat.matrix_subset(subset_ids)
     requested_findings = None if subset_ids is None else [
@@ -216,6 +229,11 @@ def run_uat_matrix(
             catalogue=cat,
             include_out_of_band_release_cells=include_out_of_band_release_cells,
         )
+        advisory_cells: Optional[List[PlannedCell]] = (
+            build_advisory_vlm_cells(planned_cells=planned_cells)
+            if include_advisory_vlm_cells
+            else None
+        )
 
         def _persist_ledger() -> None:
             finalize_planned_ledger_and_v2_summary(
@@ -227,13 +245,20 @@ def run_uat_matrix(
                 matrix_scope=matrix_scope,
                 prior_run_dir=prior_dir,
                 catalogue=cat,
+                advisory_vlm_cells=advisory_cells,
             )
 
         # Freeze planned ledger BEFORE running any browser cell!
         _persist_ledger()
 
         legacy_attempt_rows: List[Dict[str, Any]] = []
-        fixture_list = [AIRPLANE_87_FIXTURE, TEAPOT_PHOTO_FIXTURE, HIPPO_PHOTO_FIXTURE, V30_BIPLANE_ZIP_FIXTURE]
+        fixture_list = [
+            AIRPLANE_87_FIXTURE,
+            AIRPLANE_CALIBRATED_FIXTURE,
+            TEAPOT_PHOTO_FIXTURE,
+            HIPPO_PHOTO_FIXTURE,
+            V30_BIPLANE_ZIP_FIXTURE,
+        ]
 
         with sync_playwright() as pw:
             launched_browsers, blocked_browsers = preflight_browser_engines(pw, browsers, headless=True)
@@ -408,6 +433,7 @@ def run_uat_matrix(
             matrix_scope=matrix_scope,
             prior_run_dir=prior_dir,
             catalogue=cat,
+            advisory_vlm_cells=advisory_cells,
         )
 
         # Build backward-compatible + truthful `uat_26nov_matrix_summary.json` using STRICT capability derivation!

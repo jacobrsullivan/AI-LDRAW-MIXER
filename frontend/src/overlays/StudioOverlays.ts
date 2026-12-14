@@ -19,6 +19,8 @@ export interface StudioOverlayProps {
   utilizationByInstanceId: Record<string, number>;
   lockedInstanceIds: string[];
   addedDiffIds: string[];
+  diagnosticHighlightByInstanceId?: Record<string, string>;
+  diagnosticGhostUnhighlighted?: boolean;
 }
 
 export class StudioOverlayManager {
@@ -36,10 +38,13 @@ export class StudioOverlayManager {
     const pieces = this.sceneManager.getPieces();
     const lockedSet = new Set(props.lockedInstanceIds);
     const addedSet = new Set(props.addedDiffIds);
+    const diagMap = props.diagnosticHighlightByInstanceId ?? {};
+    const diagActive = Boolean(props.diagnosticGhostUnhighlighted) || Object.keys(diagMap).length > 0;
 
     for (const [pieceId, obj] of pieces.entries()) {
       const role = props.coreSkinExposureMap[pieceId] ?? 'EXTERIOR_SKIN';
       const util = props.utilizationByInstanceId[pieceId] ?? 0.08;
+      const diagColorHex = diagMap[pieceId] ?? null;
 
       obj.traverse((child) => {
         if (!(child instanceof THREE.Mesh)) return;
@@ -53,6 +58,26 @@ export class StudioOverlayManager {
             if ('color' in mat && mat.color instanceof THREE.Color) {
               mat.userData.__origColorHex = mat.color.getHex();
             }
+          }
+
+          if (diagActive) {
+            if (diagColorHex) {
+              mat.transparent = false;
+              mat.opacity = 1.0;
+              mat.depthWrite = true;
+              if ('color' in mat && mat.color instanceof THREE.Color) {
+                mat.color.set(diagColorHex);
+              }
+            } else {
+              mat.transparent = true;
+              mat.opacity = 0.22;
+              mat.depthWrite = false;
+              if ('color' in mat && mat.color instanceof THREE.Color) {
+                mat.color.setHex(0x94a3b8);
+              }
+            }
+            mat.needsUpdate = true;
+            continue;
           }
 
           // 1. Core-Filler Cutaway X-Ray
@@ -86,8 +111,10 @@ export class StudioOverlayManager {
         }
       });
 
-      // 3. Bounding wireframe badges for Hero-Locked (Gold), +Added Diff (Cyan), or Core-Filler (Magenta)
-      if (lockedSet.has(pieceId)) {
+      // 3. Bounding wireframe badges for Diagnostic Faults, Hero-Locked (Gold), +Added Diff (Cyan), or Core-Filler (Magenta)
+      if (diagActive && diagColorHex) {
+        this.addBoxHelper(obj, new THREE.Color(diagColorHex).getHex());
+      } else if (lockedSet.has(pieceId)) {
         this.addBoxHelper(obj, 0xf59e0b);
       } else if (addedSet.has(pieceId)) {
         this.addBoxHelper(obj, 0x06b6d4);

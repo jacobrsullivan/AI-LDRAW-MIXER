@@ -577,6 +577,17 @@ def build_blinded_recognition_pack(out_dir: Path, seed: int = 20261122) -> Dict[
             }
         )
 
+    v082_fixture = REPO_ROOT / "tests" / "fixtures" / "airplane_v082_calibrated" / "airplane_calibrated_tabletop.mpd"
+    if v082_fixture.is_file():
+        stimuli.append(
+            {
+                "archetype_id": "upgraded_v082_sculpted_biplane",
+                "is_aircraft": "true",
+                "intended_category": "airplane",
+                "mpd_text": v082_fixture.read_text(encoding="utf-8"),
+            }
+        )
+
     gen_specs = [
         ("v070_upgraded_biplane", True, "airplane", "biplane"),
         ("v070_swept_wing_airliner", True, "airplane", "commercial airliner"),

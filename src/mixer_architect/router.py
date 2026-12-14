@@ -226,21 +226,25 @@ def synthesize_dsl_from_intent(intent: IntentSpec) -> BrickSceneDSL:
         return macro_biplane_aircraft(
             body_rgb=tuple(prefs.get("body_rgb", ROOF_RED)),
             wing_rgb=tuple(prefs.get("wing_rgb", COTTAGE_WHITE)),
+            thin_wings=bool(prefs.get("thin_wings", True)),
         )
     if mid == "swept_wing_airliner":
         return macro_swept_wing_airliner(
             fuselage_rgb=tuple(prefs.get("fuselage_rgb", COTTAGE_WHITE)),
             accent_rgb=tuple(prefs.get("accent_rgb", ROOF_RED)),
+            thin_wings=bool(prefs.get("thin_wings", True)),
         )
     if mid == "sailplane_glider":
         return macro_sailplane_glider(
             body_rgb=tuple(prefs.get("body_rgb", COTTAGE_WHITE)),
             accent_rgb=tuple(prefs.get("accent_rgb", ROOF_BLUE)),
+            thin_wings=bool(prefs.get("thin_wings", True)),
         )
     if mid == "delta_jet_aircraft":
         return macro_delta_jet_aircraft(
             body_rgb=tuple(prefs.get("body_rgb", STONE_GREY)),
             accent_rgb=tuple(prefs.get("accent_rgb", ROOF_RED)),
+            thin_wings=bool(prefs.get("thin_wings", True)),
         )
     if mid == "medieval_cog_ship":
         return macro_medieval_cog_ship(
