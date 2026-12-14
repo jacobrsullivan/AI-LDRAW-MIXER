@@ -22,6 +22,7 @@ from PIL import Image
 from .catalogue import (
     KNOWN_FINDING_IDS,
     ScenarioCatalogue,
+    V2_CATALOGUE_PATH,
     load_scenario_catalogue,
 )
 from .schema import (
@@ -118,6 +119,8 @@ def verify_run_directory(
         }
 
     ledger_data = json.loads(ledger_path.read_text(encoding="utf-8"))
+    if catalogue is None and str(ledger_data.get("catalogue_version") or "") == "2.0" and V2_CATALOGUE_PATH.is_file():
+        cat = load_scenario_catalogue(V2_CATALOGUE_PATH)
     ledger_candidate = str(ledger_data.get("candidate_digest") or "")
     if not ledger_candidate:
         add_violation("MISSING_CANDIDATE_DIGEST", "planned_ledger.json has empty candidate_digest")

@@ -1163,6 +1163,7 @@ def finalize_planned_ledger_and_v2_summary(
 
     ledger_payload: Dict[str, Any] = {
         "schema_version": SCHEMA_VERSION_V2,
+        "catalogue_version": cat.catalogue_version,
         "candidate_digest": candidate_digest,
         "profile": profile,
         "prior_run_dir": safe_display_path(prior_run_dir) if prior_run_dir else None,

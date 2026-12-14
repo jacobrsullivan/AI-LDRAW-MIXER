@@ -78,13 +78,16 @@ def _dispatch_automated_scenario(
     auth_url: str,
     auth_token: str,
     order_variant: int = 0,
+    aircraft_prompt: str = "airplane",
 ) -> Dict[str, Any]:
     if scenario_id == "open.pinned-87-and-fit":
         return run_open_pinned_87_and_fit(ctx_exec, browser=browser, width=width, base_url=base_url)
     if scenario_id == "open.calibrated-aircraft-and-fit":
         return run_open_calibrated_aircraft_and_fit(ctx_exec, browser=browser, width=width, base_url=base_url)
     if scenario_id == "airplane.generate-bundle-reopen":
-        return run_airplane_generate_bundle_reopen(ctx_exec, browser=browser, width=width, base_url=base_url)
+        return run_airplane_generate_bundle_reopen(
+            ctx_exec, browser=browser, width=width, base_url=base_url, aircraft_prompt=aircraft_prompt
+        )
     if scenario_id == "settings.compact-estimate-tabs-orbit":
         return run_settings_compact_estimate_tabs_orbit(ctx_exec, browser=browser, width=width, base_url=base_url)
     if scenario_id == "save.switch-document-during-write":
@@ -163,6 +166,7 @@ def run_uat_matrix(
     per_cell_disposable_service: bool = True,
     catalogue_path: Optional[Path] = None,
     include_advisory_vlm_cells: bool = False,
+    aircraft_prompt: str = "airplane",
 ) -> Dict[str, Any]:
     if enforce_no_optimize_flag:
         refuse_optimized_python_if_enabled()
@@ -376,6 +380,7 @@ def run_uat_matrix(
                             base_url=active_open_url,
                             auth_url=active_auth_url,
                             auth_token=auth_token,
+                            aircraft_prompt=aircraft_prompt,
                         )
                     except Exception as exc:
                         att_res = ctx_exec.finalize(
