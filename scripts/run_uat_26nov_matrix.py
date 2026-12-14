@@ -50,6 +50,8 @@ def run_matrix(
     include_advisory_vlm_cells: bool = False,
     allow_mixed_origins: bool = False,
     enforce_no_optimize_flag: bool = False,
+    catalogue_path: Optional[Path] = None,
+    aircraft_prompt: str = "airplane",
 ) -> Dict[str, Any]:
     return run_uat_matrix(
         target_build=target_build,
@@ -65,6 +67,8 @@ def run_matrix(
         include_advisory_vlm_cells=include_advisory_vlm_cells,
         allow_mixed_origins=allow_mixed_origins,
         enforce_no_optimize_flag=enforce_no_optimize_flag,
+        catalogue_path=catalogue_path,
+        aircraft_prompt=aircraft_prompt,
     )
 
 
@@ -100,6 +104,17 @@ def main() -> int:
         help="Emit separate LOCAL_MLX_VLM_CRITIQUE advisory cells without changing 76/76 OFFLINE_DETERMINISTIC counts.",
     )
     parser.add_argument(
+        "--catalogue",
+        type=Path,
+        default=None,
+        help="Optional scenario catalogue JSON path (e.g. UAT/catalogue/scenarios.v2.json).",
+    )
+    parser.add_argument(
+        "--aircraft-prompt",
+        default="airplane",
+        help="Aircraft prompt exercised by airplane.generate-bundle-reopen (default: 'airplane').",
+    )
+    parser.add_argument(
         "--report-markdown",
         type=Path,
         default=None,
@@ -120,6 +135,8 @@ def main() -> int:
         include_out_of_band_release_cells=args.include_out_of_band_cells,
         include_advisory_vlm_cells=args.include_advisory_vlm_cells,
         enforce_no_optimize_flag=True,
+        catalogue_path=args.catalogue,
+        aircraft_prompt=args.aircraft_prompt,
     )
     eff_dir = Path(summary["effective_run_dir"])
     write_candidate_release_reports(eff_dir, markdown_out_path=args.report_markdown)

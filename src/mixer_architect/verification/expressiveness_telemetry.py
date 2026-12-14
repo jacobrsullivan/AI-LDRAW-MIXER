@@ -476,18 +476,26 @@ def infer_subject_domain_from_metadata(
             if any(k in t_ident.lower() for k in ("biplane", "airliner", "glider", "delta_jet", "aircraft", "airplane")):
                 return "VEHICLE_AIRCRAFT"
     if prompt and prompt.strip():
-        from mixer_architect.intent_interpretation import interpret_architect_intent
+        from mixer_architect.contracts import ArchitectRequest
+        from mixer_architect.intent_interpretation import resolve_request_interpretation
 
-        interp = interpret_architect_intent(prompt.strip())
-        if interp.archetype_id in (
+        spec = resolve_request_interpretation(
+            ArchitectRequest(request_id="critique-domain", text_prompt=prompt.strip())
+        )
+        arch_id = (
+            spec.interpretation.accepted_archetype_id
+            if spec.interpretation is not None and spec.interpretation.accepted_archetype_id
+            else spec.macro_template_id
+        )
+        if arch_id in (
             "biplane_aircraft",
             "swept_wing_airliner",
             "sailplane_glider",
             "delta_jet_aircraft",
         ):
             return "VEHICLE_AIRCRAFT"
-        if interp.subject_category:
-            return str(interp.subject_category).upper()
+        if spec.subject_category:
+            return str(spec.subject_category).upper()
     return "GENERAL"
 
 

@@ -138,7 +138,7 @@ def run_open_calibrated_aircraft_and_fit(
     """
     raw_bytes = AIRPLANE_CALIBRATED_FIXTURE.read_bytes()
     raw_txt = raw_bytes.decode("utf-8")
-    expected_cnt = int(extract_mpd_signature(raw_txt)["leaf_count"])
+    expected_cnt = int(extract_mpd_signature(raw_txt)["piece_count"])
     input_copy = ctx_exec.att_dir / "airplane_calibrated_tabletop.mpd"
     input_copy.write_bytes(raw_bytes)
     ctx_exec.register_artifact("input_mpd", input_copy, producing_step="prepare_calibrated_fixture")
@@ -233,12 +233,21 @@ def run_open_calibrated_aircraft_and_fit(
         )
 
 
+def _derive_expected_prompt_stem(prompt_text: str) -> str:
+    stop_words = {"a", "an", "the", "build", "make", "create", "generate", "model", "of", "with"}
+    tokens = [t for t in re.sub(r"[^a-z0-9]+", " ", prompt_text.strip().lower()).split() if t]
+    filtered = [t for t in tokens if t not in stop_words]
+    chosen = "_".join((filtered if filtered else tokens)[:5])
+    return chosen[:48].strip("_") or "generated_model"
+
+
 def run_airplane_generate_bundle_reopen(
     ctx_exec: AttemptExecutionContext,
     *,
     browser: Any,
     width: int,
     base_url: str,
+    aircraft_prompt: str = "airplane",
 ) -> Dict[str, Any]:
     """
     `UAT-001` / `airplane.generate-bundle-reopen`:
@@ -256,7 +265,12 @@ def run_airplane_generate_bundle_reopen(
     opened_disk.write_bytes(orig_bytes)
     ctx_exec.register_artifact("prior_disk_mpd", opened_disk, producing_step="prepare_prior_mpd")
 
-    # Part 1: Fresh Studio session -> All parts -> Standard `"airplane"` -> `airplane.mixer.zip` -> CLI verify -> fresh reopen
+    eff_prompt = (aircraft_prompt or "airplane").strip() or "airplane"
+    expected_stem = _derive_expected_prompt_stem(eff_prompt)
+    expected_mpd_name = f"{expected_stem}.mpd"
+    expected_zip_name = f"{expected_stem}.mixer.zip"
+
+    # Part 1: Fresh Studio session -> All parts -> Standard `eff_prompt` -> `<stem>.mixer.zip` -> CLI verify -> fresh reopen
     with ctx_exec.browser_context(new_download_context(browser, width)) as bctx_fresh:
         p_fresh = bctx_fresh.new_page()
         ctx_exec.bind_active_page(p_fresh)
@@ -267,7 +281,7 @@ def run_airplane_generate_bundle_reopen(
         ctx_exec.transition_proof.starting_revision = prev_rev
 
         p_fresh.get_by_test_id("mode-tab-EXTENDED_2").click()
-        p_fresh.get_by_test_id("architect-prompt-input").fill("airplane")
+        p_fresh.get_by_test_id("architect-prompt-input").fill(eff_prompt)
         ctx_exec.checkpoint("click_build_fresh_airplane")
         p_fresh.get_by_test_id("btn-generate-build").click()
         expect(p_fresh.get_by_test_id("badge-job-terminal-status")).to_have_text("SUCCEEDED", timeout=90000)
@@ -314,7 +328,7 @@ def run_airplane_generate_bundle_reopen(
             label="generated_airplane",
             inventory_mode="OPEN_CATALOG",
             subject_domain="VEHICLE_AIRCRAFT",
-            prompt="airplane",
+            prompt=eff_prompt,
         )
         if AIRPLANE_PRE_ISSUE16_BOXY_FIXTURE.is_file():
             import importlib.util
@@ -434,7 +448,7 @@ def run_airplane_generate_bundle_reopen(
         )
 
         titles_ok = (
-            "airplane.mpd" in air_badge_txt
+            expected_mpd_name in air_badge_txt
             and "courtyard_keep" not in air_badge_txt
             and "gable_cottage.mpd" in cottage_badge_txt
             and "prior_airplane" not in cottage_badge_txt
@@ -442,13 +456,13 @@ def run_airplane_generate_bundle_reopen(
         ctx_exec.recorder.check_true(
             "document_title_updated_from_prior",
             titles_ok,
-            expected={"fresh_build": "airplane.mpd", "after_open_build": "gable_cottage.mpd"},
+            expected={"fresh_build": expected_mpd_name, "after_open_build": "gable_cottage.mpd"},
             observed={"fresh_build": air_badge_txt, "after_open_build": cottage_badge_txt},
         )
         ctx_exec.recorder.check_true(
             "bundle_stem_matches_generated_subject",
-            sug_name == "airplane.mixer.zip" and cottage_sug == "gable_cottage.mixer.zip",
-            expected={"fresh_bundle": "airplane.mixer.zip", "after_open_bundle": "gable_cottage.mixer.zip"},
+            sug_name == expected_zip_name and cottage_sug == "gable_cottage.mixer.zip",
+            expected={"fresh_bundle": expected_zip_name, "after_open_bundle": "gable_cottage.mixer.zip"},
             observed={"fresh_bundle": sug_name, "after_open_bundle": cottage_sug},
         )
         ctx_exec.recorder.check_true(
@@ -462,7 +476,10 @@ def run_airplane_generate_bundle_reopen(
 
     return ctx_exec.finalize(
         "PASS",
-        expected_summary="Fresh airplane -> airplane.mpd & airplane.mixer.zip (CLI verify + reopen); build after prior_airplane.mpd -> gable_cottage.mpd with 0 sync conflict & disk untouched",
+        expected_summary=(
+            f"Fresh {eff_prompt} -> {expected_mpd_name} & {expected_zip_name} (CLI verify + reopen); "
+            "build after prior_airplane.mpd -> gable_cottage.mpd with 0 sync conflict & disk untouched"
+        ),
         observed_summary=(
             f"airplane_badge={air_badge_txt!r} ({air_cnt} pcs, {sug_name}), "
             f"post_open_badge={cottage_badge_txt!r} ({cottage_cnt} pcs, {cottage_sug}), cli_verify=PASS, reopen_match=True"
