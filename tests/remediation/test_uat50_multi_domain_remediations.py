@@ -15,7 +15,10 @@ import pytest
 
 from mixer_architect.contracts import (
     ArchitectRequest,
+    CatalogLicensePolicy,
+    FoundationPolicySpec,
     IntentMatchStatus,
+    JobBudget,
     LocalityPolicy,
     PredicateKind,
     TerminalStatus,
@@ -242,3 +245,67 @@ def test_f07_monoplane_aircraft_bilateral_symmetry_and_clean_accent_colors() -> 
         assert res.certificate_json is not None
         placed_colors = {int(p.get("color_id", 15)) for p in res.certificate_json.get("placed_parts", [])}
         assert not (placed_colors & {12, 77, 84}), f"Unexpected salmon/pink boundary colors in {prompt}: {placed_colors}"
+
+
+def test_followup1_quadruped_walker_studio_interactive_calibrated_budget() -> None:
+    """
+    Follow-Up 1 (`RB2-07`): `"crimson crab walker robot"` must converge on iteration 1 (`1` candidate)
+    under Studio UI's exact `EXTENDED_2` settings (`scale_preset="CALIBRATED"`, `TABLE_FRICTION_ONLY`,
+    `max_refinement_iterations=2`, `max_kernel_realizations=3`) with upright `3957b.dat` antenna seated.
+    """
+    req = ArchitectRequest(
+        request_id="test-fu1-crab-walker",
+        text_prompt="crimson crab walker robot",
+        scale_preset="CALIBRATED",
+        foundation_policy=FoundationPolicySpec.TABLE_FRICTION_ONLY,
+        catalog_license_policy=CatalogLicensePolicy.FULL_COMPILED_CATALOG,
+        locality_policy=LocalityPolicy.OFFLINE,
+        budget=JobBudget(max_wall_clock_s=90.0, max_refinement_iterations=2, max_kernel_realizations=3),
+    )
+    res = execute_architect_pipeline(JobExecutionContext(request=req, job_id="job-fu1-crab"))
+    assert res.terminal_status == TerminalStatus.SUCCEEDED, res.stopping_reason
+    assert res.candidates_evaluated == 1
+    assert res.refinement_iterations_used == 1
+    assert res.mpd_text is not None and "3957b.dat" in res.mpd_text.lower()
+    drep = verify_delivered_mpd_dat_and_joints(res.mpd_text, enforce_single_clutch_component=True)
+    assert drep.passed and drep.clutch_component_count == 1 and drep.max_joint_gap_ldu <= 0.5
+
+
+def test_followup2_wheeled_vehicles_attach_lateral_snot_circular_tires_and_hubcaps() -> None:
+    """
+    Follow-Up 2 (`AU2-01..08`): Wheeled automobiles, pickup trucks, transit buses, and rovers attach
+    symmetric left/right pairs of lateral SNOT bricks (`11211.dat`) with vertical circular tires
+    (`4032a.dat` or `3941.dat`) and circular hubcaps (`14769.dat`) at `0.0 LDU` joint gap and `1`
+    mechanical clutch component under both `ATTRIBUTION_ONLY_CATALOG` and `FULL_COMPILED_CATALOG`.
+    """
+    for lic_pol in (
+        CatalogLicensePolicy.ATTRIBUTION_ONLY_CATALOG,
+        CatalogLicensePolicy.FULL_COMPILED_CATALOG,
+    ):
+        for prompt, min_hubcaps in (
+            ("blue aerodynamic supercar", 4),
+            ("red flatbed pickup truck", 4),
+            ("yellow school bus", 4),
+            ("silver all-terrain rover", 4),
+        ):
+            req = ArchitectRequest(
+                request_id=f"test-fu2-{prompt.split()[0]}",
+                text_prompt=prompt,
+                scale_preset="CALIBRATED",
+                foundation_policy=FoundationPolicySpec.TABLE_FRICTION_ONLY,
+                catalog_license_policy=lic_pol,
+                locality_policy=LocalityPolicy.OFFLINE,
+            )
+            res = execute_architect_pipeline(JobExecutionContext(request=req, job_id=f"job-fu2-{prompt.split()[0]}"))
+            assert res.terminal_status == TerminalStatus.SUCCEEDED, (prompt, lic_pol, res.stopping_reason)
+            assert res.mpd_text is not None
+            low_mpd = res.mpd_text.lower()
+            hub_cnt = low_mpd.count("14769.dat")
+            assert low_mpd.count("11211.dat") >= min_hubcaps, f"Expected >={min_hubcaps} SNOT axles on {prompt} ({lic_pol})"
+            assert hub_cnt >= min_hubcaps and hub_cnt % 2 == 0, f"Expected symmetric >={min_hubcaps} hubcaps on {prompt} ({lic_pol}), got {hub_cnt}"
+            assert ("4032a.dat" in low_mpd) or ("3941.dat" in low_mpd), f"Expected round tire mold on {prompt} ({lic_pol})"
+            drep = verify_delivered_mpd_dat_and_joints(
+                res.mpd_text, require_full_dat_coverage=True, enforce_single_clutch_component=True
+            )
+            assert drep.passed and drep.clutch_component_count == 1 and drep.max_joint_gap_ldu <= 0.5
+

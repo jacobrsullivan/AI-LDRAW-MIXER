@@ -431,11 +431,42 @@ def canonicalize_monotone_assembly_and_trace(
         ),
     )
 
+    all_b_rem = [b for _k, p in remaining for b in p.world_boxes]
+    x_mid_rem = 0.5 * float(min(b.xmin for b in all_b_rem) + max(b.xmax for b in all_b_rem)) if all_b_rem else 0.0
+
+    def _lateral_wheel_defer_key(kv: Tuple[Any, Any]) -> Tuple[int, float, int, float, int, int]:
+        pl_k = kv[1]
+        z0_k = min(int(b.zmin) for b in pl_k.world_boxes)
+        z1_k = max(int(b.zmax) for b in pl_k.world_boxes)
+        is_lat_overhang = (not pl_k.is_grounded) and z0_k < 24 and z1_k > 24
+        cx_k = 0.5 * float(min(b.xmin for b in pl_k.world_boxes) + max(b.xmax for b in pl_k.world_boxes))
+        return (
+            1 if is_lat_overhang else 0,
+            abs(cx_k - x_mid_rem) if is_lat_overhang else 0.0,
+            z0_k,
+            0.0 if is_lat_overhang else -abs(cx_k - x_mid_rem),
+            z1_k,
+            int(kv[0]),
+        )
+
+    has_lat_overhang = any(
+        (not p.is_grounded)
+        and min(int(b.zmin) for b in p.world_boxes) < 24
+        and max(int(b.zmax) for b in p.world_boxes) > 24
+        and p.part_id in {"4032a", "3941", "14769"}
+        for _k, p in remaining
+    )
+
     candidate_orders = [remaining]
+    lat_order = remaining
+    if has_lat_overhang:
+        lat_order = sorted(remaining, key=_lateral_wheel_defer_key)
+        if lat_order != remaining:
+            candidate_orders = [lat_order, remaining]
     if assembly.num_parts >= 180:
         wave_order = _order_plumb_first_cantilever_wave(remaining)
-        if wave_order != remaining:
-            candidate_orders = [wave_order, remaining]
+        if wave_order not in candidate_orders:
+            candidate_orders.insert(0, wave_order)
 
     # Fast-path: 1-shot bottom-up assembly + kernel.certify() (`O(1)` solver pass when zero undercuts exist)
     for fast_order in candidate_orders:
@@ -481,51 +512,75 @@ def canonicalize_monotone_assembly_and_trace(
         except (RuntimeError, ValueError):
             continue
 
+    remaining = list(lat_order) if has_lat_overhang else list(remaining)
     sim = AssemblyState()
     steps: List[Any] = []
 
+    corridor_passes = (True, False) if has_lat_overhang else (False,)
     while remaining:
         placed_in_pass = False
-        for idx_r, (_old_iid, pl) in enumerate(remaining):
-            is_gr = bool(pl.is_grounded and min(b.zmin for b in pl.world_boxes) <= 0)
-            if not adapter.check_insertion_corridor(sim, pl.part_id, pl.pose):
-                continue
-            tok = None
-            try:
-                tok = sim.push_trial_part(pl.part_id, pl.pose, is_grounded=is_gr)
-                if not is_gr and len(tok.added_adj_other_insts) == 0:
+        for only_unblocked_corridor in corridor_passes:
+            for idx_r, (_old_iid, pl) in enumerate(remaining):
+                if only_unblocked_corridor and idx_r > 0:
+                    pl_z0 = min(int(b.zmin) for b in pl.world_boxes)
+                    seals_lower = False
+                    for _u_iid, u_pl in remaining[:idx_r]:
+                        u_z0 = min(int(ub.zmin) for ub in u_pl.world_boxes)
+                        u_z1 = max(int(ub.zmax) for ub in u_pl.world_boxes)
+                        if not ((not u_pl.is_grounded) and u_z0 < 24 and u_z1 > 24) and u_z0 < pl_z0:
+                            if any(
+                                int(pb.xmin) < int(ub.xmax)
+                                and int(pb.xmax) > int(ub.xmin)
+                                and int(pb.ymin) < int(ub.ymax)
+                                and int(pb.ymax) > int(ub.ymin)
+                                for pb in pl.world_boxes
+                                for ub in u_pl.world_boxes
+                            ):
+                                seals_lower = True
+                                break
+                    if seals_lower:
+                        continue
+                is_gr = bool(pl.is_grounded and min(b.zmin for b in pl.world_boxes) <= 0)
+                if not adapter.check_insertion_corridor(sim, pl.part_id, pl.pose):
+                    continue
+                tok = None
+                try:
+                    tok = sim.push_trial_part(pl.part_id, pl.pose, is_grounded=is_gr)
+                    if not is_gr and len(tok.added_adj_other_insts) == 0:
+                        sim.pop_trial_part(tok)
+                        tok = None
+                        continue
+                    stable_now = adapter.evaluate_warm_equilibrium(
+                        sim, foundation_policy=foundation_policy_str, kernel=kernel
+                    ).is_stable
                     sim.pop_trial_part(tok)
                     tok = None
+                except ValueError:
+                    if tok is not None:
+                        sim.pop_trial_part(tok)
                     continue
-                stable_now = adapter.evaluate_warm_equilibrium(
-                    sim, foundation_policy=foundation_policy_str, kernel=kernel
-                ).is_stable
-                sim.pop_trial_part(tok)
-                tok = None
-            except ValueError:
-                if tok is not None:
-                    sim.pop_trial_part(tok)
-                continue
-            if not stable_now:
-                continue
+                if not stable_now:
+                    continue
 
-            nid = sim.place_root_part(
-                pl.part_id,
-                pl.pose,
-                is_grounded=is_gr,
-                color_id=int(getattr(pl, "color_id", 15)),
-            )
-            steps.append(
-                adapter.build_place_part_step(
-                    instance_id=int(nid),
-                    part_id=pl.part_id,
-                    pose=pl.pose,
+                nid = sim.place_root_part(
+                    pl.part_id,
+                    pl.pose,
                     is_grounded=is_gr,
+                    color_id=int(getattr(pl, "color_id", 15)),
                 )
-            )
-            remaining.pop(idx_r)
-            placed_in_pass = True
-            break
+                steps.append(
+                    adapter.build_place_part_step(
+                        instance_id=int(nid),
+                        part_id=pl.part_id,
+                        pose=pl.pose,
+                        is_grounded=is_gr,
+                    )
+                )
+                remaining.pop(idx_r)
+                placed_in_pass = True
+                break
+            if placed_in_pass:
+                break
         if not placed_in_pass:
             break
 
