@@ -339,6 +339,71 @@ def refine_finite_colored_allocation_with_crosswalk(
                 assembly.set_part_color(iid, int(buckets[picked_idx][0]))
 
 
+def _order_plumb_first_cantilever_wave(items_by_z: List[Tuple[Any, Any]]) -> List[Tuple[Any, Any]]:
+    """
+    Partition large assemblies (`>= 180` parts) into `(wave=0 plumb columns, wave=1 cantilevered
+    lintels + upward XY shadow)` so independent prefix replay stays on its `O(N)` plumb witness
+    for all grounded columns before evaluating cantilevered archway courses (`F-03`).
+    """
+    import math
+
+    wave0_top_faces: set[Tuple[int, int, int]] = set()
+    wave1_xy_shadow: set[Tuple[int, int]] = set()
+    wave0: List[Tuple[Any, Any]] = []
+    wave1: List[Tuple[Any, Any]] = []
+
+    for old_iid, pl in items_by_z:
+        bxs = tuple(pl.world_boxes)
+        z0 = min(int(b.zmin) for b in bxs)
+        is_gr = bool(pl.is_grounded and z0 <= 0)
+        part_xy: set[Tuple[int, int]] = set()
+        vol_tot = 0.0
+        cx_acc = 0.0
+        cy_acc = 0.0
+        for b in bxs:
+            vol = max(1.0, float((b.xmax - b.xmin) * (b.ymax - b.ymin) * max(1, b.zmax - b.zmin)))
+            vol_tot += vol
+            cx_acc += vol * 0.5 * float(b.xmin + b.xmax)
+            cy_acc += vol * 0.5 * float(b.ymin + b.ymax)
+            ix0 = int(math.floor(float(b.xmin) / 20.0 + 1e-6))
+            ix1 = int(math.ceil(float(b.xmax) / 20.0 - 1e-6))
+            iy0 = int(math.floor(float(b.ymin) / 20.0 + 1e-6))
+            iy1 = int(math.ceil(float(b.ymax) / 20.0 - 1e-6))
+            for ix in range(ix0, max(ix0 + 1, ix1)):
+                for iy in range(iy0, max(iy0 + 1, iy1)):
+                    part_xy.add((ix, iy))
+
+        cx = cx_acc / max(1.0, vol_tot)
+        cy = cy_acc / max(1.0, vol_tot)
+        probe_cells = (
+            (int(math.floor((cx - 4.0) / 20.0)), int(math.floor(cy / 20.0))),
+            (int(math.floor((cx + 4.0) / 20.0)), int(math.floor(cy / 20.0))),
+            (int(math.floor(cx / 20.0)), int(math.floor((cy - 4.0) / 20.0))),
+            (int(math.floor(cx / 20.0)), int(math.floor((cy + 4.0) / 20.0))),
+        )
+        in_shadow = bool(part_xy & wave1_xy_shadow)
+        plumb_supported = is_gr or all((px, py, z0) in wave0_top_faces for px, py in probe_cells)
+
+        if not in_shadow and plumb_supported:
+            wave0.append((old_iid, pl))
+            for b in bxs:
+                z1 = int(b.zmax)
+                ix0 = int(math.floor(float(b.xmin) / 20.0 + 1e-6))
+                ix1 = int(math.ceil(float(b.xmax) / 20.0 - 1e-6))
+                iy0 = int(math.floor(float(b.ymin) / 20.0 + 1e-6))
+                iy1 = int(math.ceil(float(b.ymax) / 20.0 - 1e-6))
+                for ix in range(ix0, max(ix0 + 1, ix1)):
+                    for iy in range(iy0, max(iy0 + 1, iy1)):
+                        wave0_top_faces.add((ix, iy, z1))
+        else:
+            wave1.append((old_iid, pl))
+            wave1_xy_shadow.update(part_xy)
+
+    if not wave1 or not wave0:
+        return items_by_z
+    return wave0 + wave1
+
+
 def canonicalize_monotone_assembly_and_trace(
     assembly: Any,
     kernel: Any,
@@ -366,50 +431,55 @@ def canonicalize_monotone_assembly_and_trace(
         ),
     )
 
+    candidate_orders = [remaining]
+    if assembly.num_parts >= 180:
+        wave_order = _order_plumb_first_cantilever_wave(remaining)
+        if wave_order != remaining:
+            candidate_orders = [wave_order, remaining]
+
     # Fast-path: 1-shot bottom-up assembly + kernel.certify() (`O(1)` solver pass when zero undercuts exist)
-    fast_sim = AssemblyState()
-    fast_steps: List[Any] = []
-    fast_ok = True
-    try:
-        for _old_iid, pl_f in remaining:
-            is_gr_f = bool(pl_f.is_grounded and min(b.zmin for b in pl_f.world_boxes) <= 0)
-            nid_f = fast_sim.place_root_part(
-                pl_f.part_id,
-                pl_f.pose,
-                is_grounded=is_gr_f,
-                color_id=int(getattr(pl_f, "color_id", 15)),
-            )
-            fast_steps.append(
-                adapter.build_place_part_step(
-                    instance_id=int(nid_f),
-                    part_id=pl_f.part_id,
-                    pose=pl_f.pose,
+    for fast_order in candidate_orders:
+        fast_sim = AssemblyState()
+        fast_steps: List[Any] = []
+        try:
+            for _old_iid, pl_f in fast_order:
+                is_gr_f = bool(pl_f.is_grounded and min(b.zmin for b in pl_f.world_boxes) <= 0)
+                nid_f = fast_sim.place_root_part(
+                    pl_f.part_id,
+                    pl_f.pose,
                     is_grounded=is_gr_f,
+                    color_id=int(getattr(pl_f, "color_id", 15)),
                 )
+                fast_steps.append(
+                    adapter.build_place_part_step(
+                        instance_id=int(nid_f),
+                        part_id=pl_f.part_id,
+                        pose=pl_f.pose,
+                        is_grounded=is_gr_f,
+                    )
+                )
+            fast_trace = adapter.build_execution_trace(
+                fast_steps,
+                allow_subassemblies=False,
+                trace_source="canonical_monotone_prefix_route_b",
             )
-        fast_trace = adapter.build_execution_trace(
-            fast_steps,
-            allow_subassemblies=False,
-            trace_source="canonical_monotone_prefix_route_b",
-        )
-        fast_certs = kernel.certify(
-            fast_sim,
-            verify_prefix=True,
-            verify_insertion=True,
-            execution_trace=fast_trace,
-            foundation_policy=foundation_policy_str,
-        )
-        if (
-            fast_certs.geometry.status.value == "PASS"
-            and fast_certs.static_mechanics.is_stable
-            and fast_certs.prefix_mechanics.status.value == "PASS"
-            and fast_certs.insertion.status.value == "PASS"
-        ):
-            fast_sim._execution_trace = fast_trace  # type: ignore[attr-defined]
-            return fast_sim, fast_trace
-    except (RuntimeError, ValueError):
-        fast_ok = False
-    _ = fast_ok
+            fast_certs = kernel.certify(
+                fast_sim,
+                verify_prefix=True,
+                verify_insertion=True,
+                execution_trace=fast_trace,
+                foundation_policy=foundation_policy_str,
+            )
+            if (
+                fast_certs.geometry.status.value == "PASS"
+                and fast_certs.static_mechanics.is_stable
+                and fast_certs.prefix_mechanics.status.value == "PASS"
+                and fast_certs.insertion.status.value == "PASS"
+            ):
+                fast_sim._execution_trace = fast_trace  # type: ignore[attr-defined]
+                return fast_sim, fast_trace
+        except (RuntimeError, ValueError):
+            continue
 
     sim = AssemblyState()
     steps: List[Any] = []

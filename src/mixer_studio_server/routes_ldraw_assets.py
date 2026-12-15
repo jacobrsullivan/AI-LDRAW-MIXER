@@ -21,6 +21,7 @@ from fastapi import APIRouter, HTTPException
 from fastapi.responses import PlainTextResponse
 
 from mixer_architect.contracts import default_mixer_data_dir
+from mixer_architect.verification.ldraw_datum_guard import expand_official_ldraw_alias_candidates
 
 router = APIRouter(tags=["ldraw_assets"])
 
@@ -76,10 +77,11 @@ def _lookup_ldraw_file(rel_query: str) -> Optional[Path]:
 
     low_candidates = []
     for er in expanded_rels:
-        if not er.endswith((".dat", ".ldr", ".mpd")):
-            low_candidates.extend([f"{er}.dat", er])
-        else:
-            low_candidates.append(er)
+        raw_list = [f"{er}.dat", er] if not er.endswith((".dat", ".ldr", ".mpd")) else [er]
+        for rc in raw_list:
+            for ac in expand_official_ldraw_alias_candidates(rc):
+                if ac not in low_candidates:
+                    low_candidates.append(ac)
 
     search_prefixes = ("", "parts/", "p/", "parts/s/", "p/48/", "p/8/", "models/")
     for cand_rel in low_candidates:

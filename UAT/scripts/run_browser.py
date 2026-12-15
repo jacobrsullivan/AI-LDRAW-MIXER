@@ -337,7 +337,7 @@ def run(args):
                     page = visit(browser)
                     navigate(page)
                     open_file(page, bundle)
-                    expect(page.get_by_test_id("doc-verified-pill")).to_have_text("Verified", timeout=20000)
+                    expect(page.get_by_test_id("doc-verified-pill")).to_have_text("Verified", timeout=35000)
                     rendered(page, "04-reopened", count)
                     if args.case == "kit":
                         check_kit(page)

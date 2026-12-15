@@ -62,6 +62,47 @@ _UNDERSIDE_TUBE_SUBFILES = frozenset(
     }
 )
 
+OFFICIAL_LDRAW_FILENAME_ALIASES: Dict[str, str] = {
+    "4085d.dat": "4085c.dat",
+    "98138pr0008.dat": "98138.dat",
+    "98138pr0026.dat": "98138.dat",
+}
+_REBRICKABLE_PRINTED_DAT_RE = re.compile(r"^(\d+)pr\d+\.dat$", re.I)
+
+
+def expand_official_ldraw_alias_candidates(filename_low: str) -> Tuple[str, ...]:
+    """
+    Return `(filename_low, *official_aliases)` for Rebrickable/BrickLink mold IDs in
+    `EXTENDED_BRICK_CATALOG` (`4085d -> 4085c`, `98138pr#### -> 98138`) whose official LDraw
+    `complete.zip` file uses the canonical unprinted / letter-variant `.dat` stem (`F-01`).
+    """
+    out: List[str] = [filename_low]
+    base = filename_low.rsplit("/", 1)[-1]
+    prefix_dir = filename_low[: -len(base)] if "/" in filename_low else ""
+    aliased = OFFICIAL_LDRAW_FILENAME_ALIASES.get(base)
+    if aliased:
+        cand = f"{prefix_dir}{aliased}"
+        if cand not in out:
+            out.append(cand)
+    m_pr = _REBRICKABLE_PRINTED_DAT_RE.match(base)
+    if m_pr:
+        cand_unpr = f"{prefix_dir}{m_pr.group(1)}.dat"
+        if cand_unpr not in out:
+            out.append(cand_unpr)
+    return tuple(out)
+
+
+def is_complete_official_ldraw_library(ld_root: Optional[Path]) -> bool:
+    """Return True when `ld_root` is a full LDraw parts library (rather than a partial unit-test fixture)."""
+    if ld_root is None:
+        return False
+    return (
+        (ld_root / "LDConfig.ldr").is_file()
+        and (ld_root / "parts" / "3001.dat").is_file()
+        and (ld_root / "parts" / "3005.dat").is_file()
+        and (ld_root / "p" / "stud.dat").is_file()
+    )
+
 
 @dataclass(frozen=True, slots=True)
 class ComposedMPDLeafPlacement:
@@ -365,7 +406,12 @@ def _resolve_dat_subfile_cached(ld_root_str: str, rel_ref: str) -> Optional[Path
         clean = clean[len("unofficial/") :]
     if not clean or ".." in clean.split("/"):
         return None
-    cands = (clean,) if clean.endswith((".dat", ".ldr")) else (f"{clean}.dat", clean)
+    base_cands = (clean,) if clean.endswith((".dat", ".ldr")) else (f"{clean}.dat", clean)
+    cands: List[str] = []
+    for bc in base_cands:
+        for ac in expand_official_ldraw_alias_candidates(bc):
+            if ac not in cands:
+                cands.append(ac)
     for c in cands:
         for pref in ("parts/", "p/", "parts/s/", "p/48/", "p/8/", "models/", ""):
             p_lex = ld_root / f"{pref}{c}"

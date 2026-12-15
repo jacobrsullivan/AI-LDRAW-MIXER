@@ -34,6 +34,12 @@ from mixer_architect.dsl.macros.library import (
     STONE_GREY,
     TIMBER_BROWN,
 )
+from mixer_architect.dsl.macros.multi_domain_macros import (
+    BRIGHT_YELLOW,
+    CHARCOAL_BLACK,
+    FOREST_GREEN,
+    GOLD_BRASS,
+)
 
 MOTION_PATTERNS: Tuple[str, ...] = (
     r"(?<!non-)(?<!non\s)(?<!not\s)(?<!without\s)\bmotori[sz]ed\b",
@@ -49,19 +55,23 @@ ORGANIC_KEYWORDS: Tuple[str, ...] = (
     "gnarled tree",
     "oak tree",
     "pine tree",
+    "palm tree",
+    "cherry blossom",
     "sea turtle",
     "dragon",
     "dog",
+    "puppy",
     "cat",
+    "kitten",
     "lion",
+    "tiger",
     "duck",
-    "bird",
-    "statue",
-    "bust",
-    "figurine",
-    "frog",
+    "swan",
+    "eagle",
+    "hawk",
+    "parrot",
     "owl",
-    "totem",
+    "frog",
     "retriever",
     "bonsai",
     "turtle",
@@ -69,8 +79,25 @@ ORGANIC_KEYWORDS: Tuple[str, ...] = (
     "dolphin",
     "penguin",
     "fox",
+    "wolf",
+    "panda",
     "mushroom",
     "cactus",
+    "bird",
+    "statue",
+    "bust",
+    "figurine",
+    "totem",
+)
+
+_ROBOT_HEAD_NOUN_RE = re.compile(
+    r"\b(robots?|robotic|mechs?|mechas?|droids?|bots?|androids?|cyborgs?|exo[- ]?suits?|walkers?|automatons?)\b",
+    re.I,
+)
+
+_ARCHITECTURAL_FACILITY_HEAD_NOUN_RE = re.compile(
+    r"\b(hangars?|museums?|stations?|terminals?|depots?|garages?|warehouses?|factories|factory|barns?|sheds?|boathouses?|firehouses?)\b",
+    re.I,
 )
 
 MEDIA_REQUIRED_ORGANIC_KEYWORDS: Tuple[str, ...] = (
@@ -283,7 +310,7 @@ def _extract_explicit_predicates(prompt: str, p_low: str, route: GenerationRoute
         prompt,
         re.I,
     )
-    if m_aircraft and route == GenerationRoute.ROUTE_A_PROCEDURAL_DSL:
+    if m_aircraft and not _ARCHITECTURAL_FACILITY_HEAD_NOUN_RE.search(prompt) and route == GenerationRoute.ROUTE_A_PROCEDURAL_DSL:
         preds.append(
             SemanticPredicate(
                 predicate_id=f"P{pid_idx}",
@@ -320,6 +347,33 @@ def _match_terms(prompt: str, exact_terms: Tuple[str, ...], synonym_terms: Tuple
     return None, None
 
 
+def _resolve_prompt_primary_rgb(
+    p_low: str,
+    default_rgb: Tuple[int, int, int],
+) -> Tuple[int, int, int]:
+    if any(w in p_low for w in ("yellow", "taxi", "school bus")):
+        return BRIGHT_YELLOW
+    if any(w in p_low for w in ("green", "emerald", "forest", "olive")):
+        return FOREST_GREEN
+    if any(w in p_low for w in ("blue", "navy", "azure", "cobalt", "sapphire")):
+        return ROOF_BLUE
+    if any(w in p_low for w in ("red", "crimson", "scarlet", "fire")):
+        return ROOF_RED
+    if any(w in p_low for w in ("black", "ebony", "obsidian", "stealth", "charcoal")):
+        return CHARCOAL_BLACK
+    if any(w in p_low for w in ("white", "ivory", "porcelain", "ceramic", "cream", "pearl")):
+        return COTTAGE_WHITE
+    if any(w in p_low for w in ("gold", "golden", "brass", "bronze")):
+        return GOLD_BRASS
+    if any(w in p_low for w in ("tan", "sandstone", "beige", "oak", "pine", "maple", "bamboo")):
+        return SANDSTONE_TAN
+    if any(w in p_low for w in ("walnut", "mahogany", "wooden", "wood", "timber", "teak", "chestnut", "brown")):
+        return TIMBER_BROWN
+    if any(w in p_low for w in ("silver", "steel", "grey", "gray", "chrome", "titanium")):
+        return STONE_GREY
+    return default_rgb
+
+
 def _select_procedural_archetype(
     prompt: str,
     p_low: str,
@@ -336,31 +390,67 @@ def _select_procedural_archetype(
 
     if "blue" in p_low and "roof" in p_low:
         roof_rgb = ROOF_BLUE
+    elif "green" in p_low and "roof" in p_low:
+        roof_rgb = FOREST_GREEN
 
     tower_pred = next((p.expected_int for p in preds if p.kind == PredicateKind.TOWER_PROMINENCE_COUNT), None)
+
+    # 0. Compound Architectural Facility Head-Nouns (MUST win over vehicle modifier nouns, e.g. "aircraft hangar", "bus depot", "train station")
+    if tower_pred not in (2, 4):
+        span, st = _match_terms(
+            prompt,
+            ("aircraft hangar", "airplane hangar", "airship hangar", "blimp hangar", "aviation hangar", "airfield hangar", "hangar"),
+            ("bus depot", "train depot", "rail depot", "car garage", "parking garage", "vehicle garage", "boathouse"),
+        )
+        if span and st:
+            return "arched_aircraft_hangar", {"wall_rgb": wall_rgb, "roof_rgb": DARK_STONE}, span, st
+
+        span, st = _match_terms(
+            prompt,
+            ("industrial factory", "warehouse", "radar station", "bunker", "watchpost"),
+            ("factory",),
+        )
+        if span and st:
+            return "open_domain_freeform", {"wall_rgb": wall_rgb, "roof_rgb": roof_rgb, "raw_prompt": p_low}, span, st
+
+        span, st = _match_terms(
+            prompt,
+            ("airplane museum", "aviation museum", "airport terminal", "bus terminal"),
+            (),
+        )
+        if span and st:
+            return "colonnade_pavilion", {"stone_rgb": wall_rgb}, span, st
+
+        span, st = _match_terms(
+            prompt,
+            ("train station", "railway station", "fire station", "firehouse"),
+            (),
+        )
+        if span and st:
+            return "gable_cottage", {"wall_rgb": wall_rgb, "roof_rgb": roof_rgb}, span, st
 
     # 1. Aircraft archetypes (exact + ordinary synonyms such as "plane")
     span, st = _match_terms(
         prompt,
         ("airliner", "jetliner", "commercial airliner"),
-        ("passenger plane", "commercial airplane", "jumbo jet", "passenger jet"),
+        ("passenger plane", "commercial airplane", "jumbo jet", "passenger jet", "widebody jet", "regional jet"),
     )
     if span and st:
-        return "swept_wing_airliner", {"fuselage_rgb": COTTAGE_WHITE, "accent_rgb": ROOF_BLUE if "blue" in p_low else ROOF_RED}, span, st
+        return "swept_wing_airliner", {"fuselage_rgb": COTTAGE_WHITE, "accent_rgb": ROOF_BLUE if "blue" in p_low else FOREST_GREEN if "green" in p_low else ROOF_RED}, span, st
 
-    span, st = _match_terms(prompt, ("sailplane", "glider"), ("soaring plane",))
+    span, st = _match_terms(prompt, ("sailplane", "glider"), ("soaring plane", "motor glider"))
     if span and st:
         return "sailplane_glider", {"body_rgb": COTTAGE_WHITE, "accent_rgb": ROOF_RED if "red" in p_low else ROOF_BLUE}, span, st
 
     span, st = _match_terms(
         prompt,
         ("delta jet", "fighter jet", "supersonic jet"),
-        ("fighter plane", "jet fighter", "stealth jet"),
+        ("fighter plane", "jet fighter", "stealth jet", "interceptor jet", "strike fighter"),
     )
     if span and st:
         return (
             "delta_jet_aircraft",
-            {"body_rgb": DARK_STONE if ("dark" in p_low or "stealth" in p_low) else STONE_GREY, "accent_rgb": ROOF_BLUE if "blue" in p_low else ROOF_RED},
+            {"body_rgb": DARK_STONE if ("dark" in p_low or "stealth" in p_low or "black" in p_low) else STONE_GREY, "accent_rgb": ROOF_BLUE if "blue" in p_low else BRIGHT_YELLOW if "yellow" in p_low else ROOF_RED},
             span,
             st,
         )
@@ -368,50 +458,107 @@ def _select_procedural_archetype(
     span, st = _match_terms(
         prompt,
         ("biplane", "airplane", "aeroplane", "aircraft"),
-        ("plane", "propeller plane", "vintage plane", "twin-wing plane"),
+        ("plane", "propeller plane", "vintage plane", "twin-wing plane", "crop duster", "bush plane", "seaplane", "triplane"),
     )
     if span and st:
+        bp_rgb = _resolve_prompt_primary_rgb(p_low, ROOF_RED)
         return (
             "biplane_aircraft",
-            {"body_rgb": roof_rgb if "red" in p_low else ROOF_BLUE if "blue" in p_low else ROOF_RED, "wing_rgb": COTTAGE_WHITE},
+            {"body_rgb": bp_rgb, "wing_rgb": COTTAGE_WHITE},
             span,
             st,
         )
 
-    # 2. Ships, rovers, trains, mechs & suspension bridges
+    # 2. Ships, rovers, everyday automobiles, trains, robots/mechs & suspension bridges
     span, st = _match_terms(
         prompt,
-        ("cog ship", "sailing ship", "galleon", "caravel", "viking ship"),
-        ("sailboat", "pirate ship", "fishing boat", "cargo ship", "ship", "boat"),
+        ("cog ship", "sailing ship", "galleon", "caravel", "viking ship", "frigate", "clipper ship"),
+        ("sailboat", "pirate ship", "fishing boat", "cargo ship", "tugboat", "yacht", "ship", "boat"),
     )
     if span and st:
         return "medieval_cog_ship", {"hull_rgb": TIMBER_BROWN, "sail_rgb": COTTAGE_WHITE}, span, st
 
     span, st = _match_terms(
         prompt,
-        ("mars rover", "rover", "lunar buggy", "mars buggy", "space crawler"),
-        ("armored truck", "explorer vehicle", "buggy"),
+        ("mars rover", "rover", "lunar buggy", "mars buggy", "moon buggy", "space crawler", "dune buggy"),
+        ("armored truck", "explorer vehicle", "all-terrain rover", "buggy"),
     )
     if span and st:
-        body_c = COTTAGE_WHITE if "white" in p_low else SANDSTONE_TAN if "tan" in p_low else COTTAGE_WHITE
+        body_c = _resolve_prompt_primary_rgb(p_low, COTTAGE_WHITE)
         return "mars_explorer_rover", {"body_rgb": body_c, "wheel_rgb": DARK_STONE}, span, st
 
     span, st = _match_terms(
         prompt,
-        ("locomotive", "steam train", "train engine", "steam engine"),
-        ("freight train", "railway engine", "train"),
+        ("city bus", "transit bus", "school bus", "double-decker bus", "shuttle bus", "tour bus", "coach bus"),
+        ("trolleybus", "streetcar", "bus"),
     )
     if span and st:
-        return "locomotive_train_engine", {"boiler_rgb": DARK_STONE, "cab_rgb": roof_rgb}, span, st
+        bus_c = _resolve_prompt_primary_rgb(p_low, ROOF_RED)
+        return "transit_city_bus", {"body_rgb": bus_c, "roof_rgb": COTTAGE_WHITE}, span, st
 
     span, st = _match_terms(
         prompt,
-        ("sentinel mech", "mech", "mecha", "bipedal walker", "battle walker"),
-        ("sentinel robot", "exo-suit", "walker"),
+        ("pickup truck", "flatbed truck", "delivery truck", "cargo truck", "dump truck", "fire truck", "tow truck", "off-road truck"),
+        ("pickup", "4x4 truck", "suv", "jeep", "delivery van", "camper van", "ambulance", "van", "truck"),
     )
     if span and st:
-        arm_c = ROOF_BLUE if "blue" in p_low else ROOF_RED if "red" in p_low else STONE_GREY
+        trk_c = _resolve_prompt_primary_rgb(p_low, BRIGHT_YELLOW)
+        return "utility_pickup_truck", {"body_rgb": trk_c, "trim_rgb": CHARCOAL_BLACK}, span, st
+
+    span, st = _match_terms(
+        prompt,
+        ("sports car", "race car", "racing car", "supercar", "roadster", "convertible", "coupe", "muscle car", "sedan", "hatchback"),
+        ("convertible automobile", "vintage car", "classic car", "compact car", "police car", "patrol car", "taxicab", "taxi", "automobile", "car"),
+    )
+    if span and st:
+        car_c = _resolve_prompt_primary_rgb(p_low, ROOF_RED)
+        open_top = any(w in p_low for w in ("convertible", "roadster", "cabriolet", "open-top", "open top"))
+        return "roadster_sports_car", {"body_rgb": car_c, "trim_rgb": CHARCOAL_BLACK, "open_top": open_top}, span, st
+
+    span, st = _match_terms(
+        prompt,
+        ("locomotive", "steam train", "train engine", "steam engine"),
+        ("freight train", "railway engine", "express train", "diesel locomotive", "train"),
+    )
+    if span and st:
+        return "locomotive_train_engine", {"boiler_rgb": DARK_STONE, "cab_rgb": _resolve_prompt_primary_rgb(p_low, roof_rgb)}, span, st
+
+    # Robotics & Mechs (specific quadruped / wheeled droid -> heavy mech -> humanoid android)
+    span, st = _match_terms(
+        prompt,
+        ("spider robot", "spider mech", "spider walker", "quadruped robot", "four-legged robot", "four-legged walker", "hexapod robot", "crab mech", "crab robot", "crab walker", "scorpion robot"),
+        ("robot dog", "robotic dog", "robo-dog", "beetle bot", "insectoid robot", "quadruped bot"),
+    )
+    if span and st:
+        q_c = _resolve_prompt_primary_rgb(p_low, DARK_STONE)
+        return "quadruped_walker_bot", {"body_rgb": q_c, "accent_rgb": ROOF_RED if q_c != ROOF_RED else GOLD_BRASS}, span, st
+
+    span, st = _match_terms(
+        prompt,
+        ("wheeled droid", "delivery droid", "astromech droid", "rover droid", "rolling droid", "service droid", "wheeled robot"),
+        ("courier bot", "warehouse robot", "tracked robot", "droid"),
+    )
+    if span and st:
+        d_acc = _resolve_prompt_primary_rgb(p_low, ROOF_BLUE)
+        return "wheeled_rover_droid", {"body_rgb": COTTAGE_WHITE, "accent_rgb": d_acc if d_acc != COTTAGE_WHITE else ROOF_BLUE}, span, st
+
+    span, st = _match_terms(
+        prompt,
+        ("sentinel mech", "combat mech", "titan mech", "mech", "mecha", "bipedal walker", "battle walker"),
+        ("sentinel robot", "exo-suit", "exosuit", "power loader", "walker"),
+    )
+    if span and st:
+        arm_c = _resolve_prompt_primary_rgb(p_low, STONE_GREY)
         return "armored_sentinel_mech", {"armor_rgb": arm_c, "frame_rgb": DARK_STONE}, span, st
+
+    span, st = _match_terms(
+        prompt,
+        ("humanoid robot", "service robot", "companion robot", "helper robot", "security robot", "retro robot", "tin robot", "android", "cyborg"),
+        ("industrial robot", "automaton", "robot", "bot"),
+    )
+    if span and st:
+        rob_c = _resolve_prompt_primary_rgb(p_low, ROOF_BLUE)
+        return "humanoid_android_robot", {"body_rgb": rob_c, "accent_rgb": COTTAGE_WHITE if rob_c != COTTAGE_WHITE else ROOF_BLUE}, span, st
 
     span, st = _match_terms(
         prompt,
@@ -421,23 +568,23 @@ def _select_procedural_archetype(
     if span and st:
         return "suspension_truss_bridge", {"stone_rgb": wall_rgb, "tower_rgb": roof_rgb}, span, st
 
-    # 3. Observatory, manor, open-domain industrial/catamaran, pagoda, colonnade, ziggurat, bridge, arch
-    if any(w in p_low for w in ("observatory", "planetarium")) or ("rotunda" in p_low and "dome" in p_low):
-        m_obs = re.search(r"\b(observatory|planetarium|rotunda)\b", prompt, re.I)
+    # 3. Observatory, manor, catamaran, pagoda, colonnade, ziggurat, bridge, arch
+    if any(w in p_low for w in ("observatory", "planetarium", "pantheon", "capitol dome")) or ("rotunda" in p_low and "dome" in p_low):
+        m_obs = re.search(r"\b(observatory|planetarium|rotunda|pantheon|capitol\s+dome)\b", prompt, re.I)
         return "domed_observatory_temple", {"wall_rgb": wall_rgb, "dome_rgb": STONE_GREY, "has_door": True}, (m_obs.group(1) if m_obs else "observatory"), IntentMatchStatus.EXACT_ARCHETYPE_MATCH
 
     span, st = _match_terms(
         prompt,
         ("multi-wing manor", "country manor", "winged mansion"),
-        ("symmetric manor", "chateau with flanking wings", "manor", "mansion"),
+        ("symmetric manor", "chateau with flanking wings", "manor", "mansion", "chateau", "villa", "palace"),
     )
     if span and st and tower_pred not in (2, 4):
         return "multi_wing_manor", {"wall_rgb": wall_rgb, "roof_rgb": roof_rgb}, span, st
 
     span, st = _match_terms(
         prompt,
-        ("catamaran", "hangar", "industrial factory", "warehouse", "radar station", "bunker", "watchpost"),
-        ("factory",),
+        ("catamaran",),
+        (),
     )
     if span and st:
         return "open_domain_freeform", {"wall_rgb": wall_rgb, "roof_rgb": roof_rgb, "raw_prompt": p_low}, span, st
@@ -446,7 +593,7 @@ def _select_procedural_archetype(
     if span and st:
         return "tiered_pagoda_tower", {"wall_rgb": wall_rgb, "roof_rgb": roof_rgb}, span, st
 
-    span, st = _match_terms(prompt, ("colonnade", "pediment"), ("pavilion",))
+    span, st = _match_terms(prompt, ("colonnade", "pediment"), ("pavilion", "greek temple", "roman temple", "parthenon", "gazebo", "museum"))
     if span and st:
         return "colonnade_pavilion", {"stone_rgb": wall_rgb}, span, st
 
@@ -506,8 +653,8 @@ def _select_procedural_archetype(
 
     span, st = _match_terms(
         prompt,
-        ("gable cottage", "cottage", "chalet", "tavern", "longhouse", "barn", "workshop"),
-        ("cabin", "house", "hut", "lodge", "chapel"),
+        ("gable cottage", "cottage", "chalet", "tavern", "longhouse", "barn", "workshop", "farmhouse", "townhouse", "schoolhouse"),
+        ("cabin", "house", "hut", "lodge", "chapel", "bakery", "inn", "smithy"),
     )
     if span and st:
         return "gable_cottage", {"wall_rgb": wall_rgb, "roof_rgb": roof_rgb}, span, st
@@ -515,8 +662,8 @@ def _select_procedural_archetype(
     if "castle" not in p_low and "courtyard" not in p_low and "citadel" not in p_low and "bastion" not in p_low and "fortress" not in p_low:
         span, st = _match_terms(
             prompt,
-            ("lighthouse", "bellfry", "belfry", "clocktower", "wizard tower", "beacon tower", "obelisk", "watchtower keep"),
-            ("watchtower", "lookout tower", "spire tower", "tower", "turret"),
+            ("lighthouse", "bellfry", "belfry", "clocktower", "clock tower", "bell tower", "water tower", "control tower", "wizard tower", "beacon tower", "obelisk", "watchtower keep"),
+            ("watchtower", "lookout tower", "spire tower", "minaret", "tower", "turret"),
         )
         if span and st:
             return (
@@ -561,7 +708,101 @@ def _select_procedural_archetype(
     if span and st:
         return "walled_courtyard", {"stone_rgb": wall_rgb}, span, st
 
-    # Unrecognized prompt subject (e.g. "violin", "desk lamp"): NEVER silently return walled_courtyard!
+    # 5. Furniture Archetypes (evaluated after buildings so "cottage with interior table" stays a cottage!)
+    wood_c = _resolve_prompt_primary_rgb(p_low, TIMBER_BROWN)
+    span, st = _match_terms(
+        prompt,
+        ("canopy bed", "four-poster bed", "four-poster canopy bed", "bunk bed", "sleigh bed", "king bed", "queen bed", "twin bed", "double bed"),
+        ("single bed", "daybed", "crib", "bed"),
+    )
+    if span and st:
+        bed_c = ROOF_RED if "red" in p_low else FOREST_GREEN if "green" in p_low else COTTAGE_WHITE if "white" in p_low else ROOF_BLUE
+        is_poster = any(w in p_low for w in ("canopy", "four-poster", "four poster", "poster"))
+        return "headboard_bed_frame", {"wood_rgb": TIMBER_BROWN, "bedding_rgb": bed_c, "four_poster": is_poster}, span, st
+
+    span, st = _match_terms(
+        prompt,
+        ("living room sofa", "sectional sofa", "sofa", "couch", "loveseat", "park bench", "garden bench", "wooden bench"),
+        ("settee", "chaise", "pew", "bench"),
+    )
+    if span and st:
+        is_bench = "bench" in p_low or "pew" in p_low
+        fab_c = _resolve_prompt_primary_rgb(p_low, TIMBER_BROWN if is_bench else ROOF_BLUE)
+        return "upholstered_sofa_bench", {"fabric_rgb": fab_c, "frame_rgb": DARK_STONE if is_bench else TIMBER_BROWN}, span, st
+
+    span, st = _match_terms(
+        prompt,
+        ("bookshelf", "bookcase", "display cabinet", "china cabinet", "wardrobe", "armoire", "dresser", "sideboard", "credenza"),
+        ("shelving unit", "chest of drawers", "cupboard", "cabinet", "locker", "shelf"),
+    )
+    if span and st:
+        return "tiered_bookshelf_cabinet", {"wood_rgb": wood_c, "book_rgb": ROOF_BLUE}, span, st
+
+    span, st = _match_terms(
+        prompt,
+        ("desk lamp", "table lamp", "floor lamp", "street lamp", "lamppost", "lantern"),
+        ("chandelier", "candelabra", "lamp"),
+    )
+    if span and st:
+        sh_c = _resolve_prompt_primary_rgb(p_low, COTTAGE_WHITE)
+        return "table_lantern_lamp", {"base_rgb": GOLD_BRASS, "shade_rgb": sh_c}, span, st
+
+    span, st = _match_terms(
+        prompt,
+        ("dining table", "coffee table", "kitchen table", "picnic table", "conference table", "side table", "end table", "writing desk", "office desk", "study desk", "computer desk"),
+        ("workbench", "reception desk", "vanity desk", "table", "desk"),
+    )
+    if span and st:
+        is_desk = "desk" in p_low or "workbench" in p_low
+        top_c = SANDSTONE_TAN if wood_c == TIMBER_BROWN else TIMBER_BROWN
+        return "trestle_table_desk", {"wood_rgb": wood_c, "inlay_rgb": top_c, "with_hutch": is_desk}, span, st
+
+    span, st = _match_terms(
+        prompt,
+        ("dining chair", "armchair", "rocking chair", "office chair", "lounge chair", "wooden chair", "kitchen chair", "throne"),
+        ("barstool", "stool", "chair"),
+    )
+    if span and st:
+        cush_c = ROOF_BLUE if "blue" in p_low else FOREST_GREEN if "green" in p_low else ROOF_RED
+        return "high_back_chair", {"wood_rgb": wood_c, "cushion_rgb": cush_c}, span, st
+
+    # 6. Iconic Tabletop & Household Objects (NOTE: string instruments like "violin" remain UNSUPPORTED_SUBJECT!)
+    span, st = _match_terms(
+        prompt,
+        ("teapot", "tea kettle", "kettle", "coffee pot", "pitcher", "watering can"),
+        ("amphora", "trophy cup", "chalice", "goblet", "urn", "vase", "jug", "mug"),
+    )
+    if span and st:
+        v_c = _resolve_prompt_primary_rgb(p_low, COTTAGE_WHITE)
+        acc_c = GOLD_BRASS if v_c in (ROOF_BLUE, ROOF_RED, CHARCOAL_BLACK) else ROOF_BLUE
+        return "sculpted_teapot_vessel", {"vessel_rgb": v_c, "accent_rgb": acc_c}, span, st
+
+    span, st = _match_terms(
+        prompt,
+        ("treasure chest", "pirate chest", "pirate treasure chest", "wooden trunk", "steamer trunk", "storage chest", "coffer"),
+        ("jewelry box", "toolbox", "crate", "chest"),
+    )
+    if span and st:
+        return "banded_treasure_chest", {"wood_rgb": TIMBER_BROWN, "band_rgb": GOLD_BRASS}, span, st
+
+    span, st = _match_terms(
+        prompt,
+        ("grandfather clock", "pendulum clock", "floor clock", "mantel clock", "cuckoo clock"),
+        ("alarm clock", "hourglass", "sundial"),
+    )
+    if span and st:
+        return "tall_grandfather_clock", {"wood_rgb": wood_c, "dial_rgb": COTTAGE_WHITE}, span, st
+
+    span, st = _match_terms(
+        prompt,
+        ("grand piano", "baby grand piano", "upright piano", "harpsichord", "pipe organ"),
+        ("piano",),
+    )
+    if span and st:
+        p_c = COTTAGE_WHITE if "white" in p_low else TIMBER_BROWN if any(w in p_low for w in ("wood", "wooden", "brown", "mahogany", "walnut")) else CHARCOAL_BLACK
+        return "grand_keyboard_piano", {"body_rgb": p_c, "key_rgb": COTTAGE_WHITE}, span, st
+
+    # Unrecognized prompt subject (e.g. "violin"): NEVER silently return walled_courtyard!
     return None, {}, None, IntentMatchStatus.UNSUPPORTED_SUBJECT
 
 
@@ -610,7 +851,14 @@ def _ensure_archetype_baseline_predicates(
             )
         return preds
 
-    if macro_id in ("medieval_cog_ship", "locomotive_train_engine"):
+    if macro_id in (
+        "medieval_cog_ship",
+        "locomotive_train_engine",
+        "mars_explorer_rover",
+        "roadster_sports_car",
+        "utility_pickup_truck",
+        "transit_city_bus",
+    ):
         if PredicateKind.LONGITUDINAL_VEHICLE_ASPECT not in existing_kinds:
             preds.append(
                 SemanticPredicate(
@@ -619,6 +867,21 @@ def _ensure_archetype_baseline_predicates(
                     is_hard=True,
                     prompt_span=recognized_span or macro_id,
                     expected_int=1,
+                )
+            )
+        return preds
+
+    if macro_id == "arched_aircraft_hangar":
+        if PredicateKind.OPENING_PASSABILITY not in existing_kinds:
+            preds.append(
+                SemanticPredicate(
+                    predicate_id=f"P{next_idx}",
+                    kind=PredicateKind.OPENING_PASSABILITY,
+                    is_hard=True,
+                    prompt_span=recognized_span or "hangar",
+                    expected_int=1,
+                    min_width_ldu=40,
+                    min_height_ldu=48,
                 )
             )
         return preds
@@ -636,7 +899,16 @@ def _ensure_archetype_baseline_predicates(
                 expected_int=1,
             )
         )
-    elif macro_id in ("coastal_lighthouse", "tiered_pagoda_tower", "stepped_ziggurat"):
+    elif macro_id in (
+        "coastal_lighthouse",
+        "tiered_pagoda_tower",
+        "stepped_ziggurat",
+        "armored_sentinel_mech",
+        "humanoid_android_robot",
+        "tall_grandfather_clock",
+        "tiered_bookshelf_cabinet",
+        "table_lantern_lamp",
+    ):
         preds.append(
             SemanticPredicate(
                 predicate_id=f"P{next_idx}",
@@ -725,8 +997,11 @@ def resolve_request_interpretation(request: ArchitectRequest) -> IntentSpec:
             request.upload_id is not None,
         )
     )
-    organic_span = _detect_organic_span(prompt)
-    media_req_organic_span = _detect_media_required_organic_span(prompt)
+    has_robot_or_facility_head = bool(
+        _ROBOT_HEAD_NOUN_RE.search(prompt) or _ARCHITECTURAL_FACILITY_HEAD_NOUN_RE.search(prompt)
+    )
+    organic_span = None if has_robot_or_facility_head else _detect_organic_span(prompt)
+    media_req_organic_span = None if has_robot_or_facility_head else _detect_media_required_organic_span(prompt)
 
     # 1. Imported `.mpd` scene edit (`UC5` / `CERT_IMPORTED_EDIT_STATIC`)
     if request.existing_mpd_text is not None:
@@ -998,6 +1273,8 @@ def resolve_request_interpretation(request: ArchitectRequest) -> IntentSpec:
 
     if macro_id in ("biplane_aircraft", "swept_wing_airliner", "sailplane_glider", "delta_jet_aircraft"):
         prefs["thin_wings"] = bool(request.inventory_snapshot.mode == "OPEN_CATALOG")
+    elif macro_id == "gable_cottage" and request.accepted_archetype_override is None:
+        prefs["with_chimney"] = bool(request.inventory_snapshot.mode == "OPEN_CATALOG")
     preds = _ensure_archetype_baseline_predicates(macro_id, rec_span or macro_id, preds)
     unchecked_all = tuple([*extra_unchecked, *_extract_unchecked_modifiers(prompt)])
     checked_spans = tuple(dict.fromkeys(p.prompt_span for p in preds if p.prompt_span))

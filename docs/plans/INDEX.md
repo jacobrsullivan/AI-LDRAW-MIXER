@@ -4,8 +4,8 @@ Active implementation and backlog remediation plans live in this folder prior to
 
 ## Active Plans
 
-*(None — all planned `Rev 2` implementations for GitHub Backlog Issues `#16`–`#19` have been executed, verified, and archived under [`archive/`](archive/INDEX.md).)*
+*(No unexecuted plans currently pending; all `v0.1.0`–`v0.8.2` roadmaps, UAT remediations, and GitHub backlog plans have been executed, verified, and archived below.)*
 
-## Archived Roadmaps, Backlog Plans & UAT Remediation Plans (`v0.1.0` – `v0.8.1+`)
+## Archived Roadmaps, Backlog Plans & UAT Remediation Plans (`v0.1.0` – `v0.8.2`)
 
-- [`archive/`](archive/INDEX.md) — Fifteen executed implementation, invariant-hardening, upstream kernel handoff, UAT sign-off, and backlog remediation plans (`Issues #16–#19`, `UAT v2 Stages 1–4`, `Phases R0–R5`, `Phases Z0–Z5`, `Phases Y0–Y5`, `TB-FIX-01..05`, `Phases X0–X5`, `Milestones W1–W5`, `V1–V4`, `M1–M4`, `Phases E1–E5`, and `Stages A–G`).
+- [`archive/`](archive/INDEX.md) — Sixteen executed implementation, invariant-hardening, upstream kernel handoff, UAT sign-off, and backlog remediation plans (`Multi-Domain UAT-50 F-01..F-07`, `Issues #16–#19`, `UAT v2 Stages 1–4`, `Phases R0–R5`, `Phases Z0–Z5`, `Phases Y0–Y5`, `TB-FIX-01..05`, `Phases X0–X5`, `Milestones W1–W5`, `V1–V4`, `M1–M4`, `Phases E1–E5`, and `Stages A–G`).

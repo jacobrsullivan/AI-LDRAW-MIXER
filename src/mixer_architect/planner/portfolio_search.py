@@ -443,6 +443,8 @@ def realize_single_route_a_candidate(
         cand_ledger=cand_ledger,
         semantic_roles=tuple(s.semantic_role for s in scaled_dsl.submodels if s.semantic_role),
         lic_arg=lic_arg,
+        landmark_slots=compiled.target_bundle.landmark_slots,
+        shift_xy=(sx, sy),
     )
     comp_mpd_from_kernel = real_res.compositional_mpd_text if real_res is not None else None
 
