@@ -634,12 +634,56 @@ def maybe_repair_unstable_route_a_realization(
         cand_ledger=cand_ledger,
         forbidden_tb=forbidden_tb,
     )
-    if cand_ledger is not None and cand_ledger.mode == "OPEN_CATALOG" and "VEHICLE_AIRCRAFT" in semantic_roles:
-        real_res = refine_open_catalog_aircraft_realization(
-            real_res=real_res,
-            kernel=kernel,
-            eff_foundation=eff_foundation,
-            cand_ledger=cand_ledger,
-            lic_arg=lic_arg,
-        )
+    if (
+        real_res is not None
+        and real_res.assembly.num_parts >= 180
+        and cand_ledger is not None
+        and cand_ledger.mode == "OPEN_CATALOG"
+    ):
+        from mixer_architect.perception.chromatic_refiner import canonicalize_monotone_assembly_and_trace
+
+        f_str_w = eff_foundation.to_kernel_value()
+        canon_w = canonicalize_monotone_assembly_and_trace(real_res.assembly, kernel, f_str_w)
+        if canon_w is not None and canon_w[0].num_parts == real_res.assembly.num_parts:
+            c_asm_w, c_tr_w = canon_w
+            certs_w = kernel.certify(
+                c_asm_w,
+                verify_prefix=True,
+                verify_insertion=True,
+                execution_trace=c_tr_w,
+                foundation_policy=f_str_w,
+            )
+            if (
+                certs_w.geometry.status.value == "PASS"
+                and certs_w.static_mechanics.is_stable
+                and certs_w.prefix_mechanics.status.value == "PASS"
+                and certs_w.insertion.status.value == "PASS"
+            ):
+                c_asm_w._execution_trace = c_tr_w  # type: ignore[attr-defined]
+                real_res = _dc_replace(
+                    real_res,
+                    assembly=c_asm_w,
+                    certificates=certs_w,
+                    compositional_mpd_text=None,
+                )
+    if cand_ledger is not None and cand_ledger.mode == "OPEN_CATALOG":
+        if "VEHICLE_AIRCRAFT" in semantic_roles:
+            real_res = refine_open_catalog_aircraft_realization(
+                real_res=real_res,
+                kernel=kernel,
+                eff_foundation=eff_foundation,
+                cand_ledger=cand_ledger,
+                lic_arg=lic_arg,
+            )
+        elif semantic_roles:
+            from mixer_architect.planner.domain_sculpting import refine_open_catalog_domain_realization
+
+            real_res = refine_open_catalog_domain_realization(
+                real_res=real_res,
+                kernel=kernel,
+                eff_foundation=eff_foundation,
+                cand_ledger=cand_ledger,
+                semantic_roles=semantic_roles,
+                lic_arg=lic_arg,
+            )
     return real_res

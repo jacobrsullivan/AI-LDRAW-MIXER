@@ -61,20 +61,73 @@ def synthesize_organic_concept_mesh(
         srgb[verts[:, 2] >= 68.0] = np.asarray(sec_rgb, dtype=np.float64)
         return verts, faces, srgb, intent
 
-    if any(w in p_low for w in ("owl", "penguin", "bird", "duck")):
-        # Grounded clawed pedestal + ovoid feathered body + domed head + tapered beak cone
-        base = m3d.Manifold.cylinder(16.0, 48.0, 44.0, 16, False).translate((60.0, 60.0, 0.0))
-        body = m3d.Manifold.cylinder(68.0, 44.0, 34.0, 16, False).translate((60.0, 60.0, 14.0))
-        wings = m3d.Manifold.sphere(42.0, 16).scale((1.15, 0.85, 0.95)).translate((60.0, 62.0, 48.0))
-        head = m3d.Manifold.sphere(32.0, 16).scale((1.0, 1.0, 0.9)).translate((60.0, 58.0, 92.0))
-        beak = m3d.Manifold.cylinder(24.0, 14.0, 3.0, 12, False).rotate((90.0, 0.0, 0.0)).translate((60.0, 34.0, 90.0))
-        combined = m3d.Manifold.batch_boolean([base, body, wings, head, beak], m3d.OpType.Add)
+    if any(w in p_low for w in ("duck", "swan")):
+        # Horizontal water-bird body + curved upright neck + rounded head + flat forward bill
+        base = m3d.Manifold.cylinder(16.0, 50.0, 46.0, 16, False).scale((0.9, 1.35, 1.0)).translate((64.0, 74.0, 0.0))
+        body = m3d.Manifold.sphere(46.0, 16).scale((0.88, 1.35, 0.72)).translate((64.0, 78.0, 32.0))
+        tail = m3d.Manifold.cylinder(26.0, 22.0, 6.0, 12, False).translate((64.0, 126.0, 34.0))
+        neck = m3d.Manifold.cylinder(48.0, 18.0, 15.0, 14, False).translate((64.0, 38.0, 40.0))
+        head = m3d.Manifold.sphere(24.0, 16).translate((64.0, 36.0, 92.0))
+        bill = m3d.Manifold.cube((24.0, 26.0, 10.0), False).translate((52.0, 4.0, 84.0))
+        combined = m3d.Manifold.batch_boolean([base, body, tail, neck, head, bill], m3d.OpType.Add)
         m_out = combined.to_mesh()
         verts = np.asarray(m_out.vert_properties[:, :3], dtype=np.float64)
         faces = np.asarray(m_out.tri_verts, dtype=np.int32)
+        verts[:, 2] = np.maximum(0.0, verts[:, 2])
         srgb = np.tile(np.asarray(prim_rgb, dtype=np.float64), (verts.shape[0], 1))
-        srgb[verts[:, 1] < 38.0] = np.asarray(acc_rgb, dtype=np.float64)
-        srgb[verts[:, 2] <= 16.5] = np.asarray(acc_rgb, dtype=np.float64)
+        srgb[verts[:, 1] < 24.0] = np.asarray((235, 155, 25), dtype=np.float64)
+        return verts, faces, srgb, intent
+
+    if any(w in p_low for w in ("owl", "penguin", "bird", "eagle", "hawk", "parrot")):
+        # Perched owl/raptor: timber branch perch + folded wing shoulders + round head + ear tufts + facial eyes & beak
+        perch = m3d.Manifold.cube((96.0, 48.0, 16.0), False).translate((20.0, 44.0, 0.0))
+        talons = m3d.Manifold.cylinder(12.0, 34.0, 32.0, 16, False).translate((68.0, 66.0, 14.0))
+        body = m3d.Manifold.sphere(46.0, 18).scale((0.92, 0.85, 1.25)).translate((68.0, 68.0, 56.0))
+        wing_l = m3d.Manifold.sphere(34.0, 14).scale((0.48, 0.82, 1.15)).translate((28.0, 70.0, 56.0))
+        wing_r = m3d.Manifold.sphere(34.0, 14).scale((0.48, 0.82, 1.15)).translate((108.0, 70.0, 56.0))
+        head = m3d.Manifold.sphere(36.0, 18).scale((1.05, 0.95, 0.92)).translate((68.0, 64.0, 108.0))
+        eye_l = m3d.Manifold.cylinder(14.0, 14.0, 12.0, 12, False).rotate((90.0, 0.0, 0.0)).translate((50.0, 38.0, 110.0))
+        eye_r = m3d.Manifold.cylinder(14.0, 14.0, 12.0, 12, False).rotate((90.0, 0.0, 0.0)).translate((86.0, 38.0, 110.0))
+        beak = m3d.Manifold.cylinder(24.0, 14.0, 3.0, 12, False).rotate((90.0, 0.0, 0.0)).translate((68.0, 34.0, 98.0))
+        parts = [perch, talons, body, wing_l, wing_r, head, eye_l, eye_r, beak]
+        if "owl" in p_low:
+            parts.append(m3d.Manifold.cylinder(24.0, 14.0, 3.0, 10, False).translate((42.0, 62.0, 130.0)))
+            parts.append(m3d.Manifold.cylinder(24.0, 14.0, 3.0, 10, False).translate((94.0, 62.0, 130.0)))
+        combined = m3d.Manifold.batch_boolean(parts, m3d.OpType.Add)
+        m_out = combined.to_mesh()
+        verts = np.asarray(m_out.vert_properties[:, :3], dtype=np.float64)
+        faces = np.asarray(m_out.tri_verts, dtype=np.int32)
+        verts[:, 2] = np.maximum(0.0, verts[:, 2])
+        srgb = np.tile(np.asarray(prim_rgb, dtype=np.float64), (verts.shape[0], 1))
+        srgb[(verts[:, 0] < 38.0) | (verts[:, 0] > 98.0)] = np.asarray(sec_rgb, dtype=np.float64)
+        srgb[(verts[:, 1] < 34.0) & (verts[:, 2] >= 90.0)] = np.asarray(acc_rgb, dtype=np.float64)
+        srgb[verts[:, 2] <= 17.0] = np.asarray((95, 49, 9), dtype=np.float64)
+        return verts, faces, srgb, intent
+
+    if "dragon" in p_low:
+        # Winged seated dragon with haunches, chest, lateral spread wings, horned head, snout, and tail
+        haunch = m3d.Manifold.cube((88.0, 88.0, 20.0), False).translate((36.0, 36.0, 0.0))
+        torso = m3d.Manifold.cylinder(64.0, 42.0, 30.0, 16, False).translate((80.0, 76.0, 18.0))
+        wing_l = m3d.Manifold.cube((44.0, 20.0, 56.0), False).translate((0.0, 68.0, 48.0))
+        wing_l_bridge = m3d.Manifold.cube((48.0, 24.0, 24.0), False).translate((20.0, 66.0, 36.0))
+        wing_r = m3d.Manifold.cube((44.0, 20.0, 56.0), False).translate((116.0, 68.0, 48.0))
+        wing_r_bridge = m3d.Manifold.cube((48.0, 24.0, 24.0), False).translate((92.0, 66.0, 36.0))
+        head = m3d.Manifold.sphere(30.0, 16).translate((80.0, 54.0, 98.0))
+        snout = m3d.Manifold.cylinder(30.0, 18.0, 10.0, 12, False).rotate((90.0, 0.0, 0.0)).translate((80.0, 34.0, 94.0))
+        horn_l = m3d.Manifold.cylinder(24.0, 10.0, 3.0, 10, False).translate((64.0, 64.0, 118.0))
+        horn_r = m3d.Manifold.cylinder(24.0, 10.0, 3.0, 10, False).translate((96.0, 64.0, 118.0))
+        tail = m3d.Manifold.cylinder(42.0, 22.0, 8.0, 12, False).translate((80.0, 124.0, 18.0))
+        combined = m3d.Manifold.batch_boolean(
+            [haunch, torso, wing_l, wing_l_bridge, wing_r, wing_r_bridge, head, snout, horn_l, horn_r, tail],
+            m3d.OpType.Add,
+        )
+        m_out = combined.to_mesh()
+        verts = np.asarray(m_out.vert_properties[:, :3], dtype=np.float64)
+        faces = np.asarray(m_out.tri_verts, dtype=np.int32)
+        verts[:, 2] = np.maximum(0.0, verts[:, 2])
+        srgb = np.tile(np.asarray(prim_rgb, dtype=np.float64), (verts.shape[0], 1))
+        srgb[verts[:, 2] >= 116.0] = np.asarray(acc_rgb, dtype=np.float64)
+        srgb[(verts[:, 0] < 36.0) | (verts[:, 0] > 124.0)] = np.asarray(sec_rgb, dtype=np.float64)
         return verts, faces, srgb, intent
 
     if any(w in p_low for w in ("turtle", "whale", "dolphin", "frog")):

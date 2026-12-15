@@ -49,6 +49,8 @@ from mixer_architect.verification.imported_edit_verifier import (
 )
 from mixer_architect.verification.ldraw_datum_guard import (
     compute_mechanical_clutch_components,
+    is_complete_official_ldraw_library,
+    resolve_ldraw_library_dir,
     verify_delivered_mpd_dat_and_joints,
 )
 
@@ -331,13 +333,14 @@ def verify_and_seal_final_artifact(
                     imported_edit_evidence=imported_edit_evidence,
                 )
 
+    run_certify_seq = verify_seq and cert_art_override is None
     certs = kernel.certify(
         assembly,
         target_field=target_field,
-        verify_prefix=verify_seq,
-        verify_insertion=verify_seq,
+        verify_prefix=run_certify_seq,
+        verify_insertion=run_certify_seq,
         verify_calibrated_substud_physics=need_substud,
-        execution_trace=execution_trace,
+        execution_trace=None if cert_art_override is not None else execution_trace,
         foundation_policy=expected_foundation_policy.to_kernel_value(),
         inventory_counts=cert_inv_counts,
         colored_inventory=cert_col_spec,
@@ -349,12 +352,12 @@ def verify_and_seal_final_artifact(
         "prefix_mechanics": (
             "NOT_EVALUATED_UNTRACED_IMPORT"
             if required_profile == CertificationProfile.CERT_IMPORTED_EDIT_STATIC
-            else certs.prefix_mechanics.status.value
+            else (certs.prefix_mechanics.status.value if run_certify_seq else "PENDING_INDEPENDENT_REPLAY")
         ),
         "insertion": (
             "NOT_EVALUATED_UNTRACED_IMPORT"
             if required_profile == CertificationProfile.CERT_IMPORTED_EDIT_STATIC
-            else certs.insertion.status.value
+            else (certs.insertion.status.value if run_certify_seq else "PENDING_INDEPENDENT_REPLAY")
         ),
         "physical_validation": certs.physical_validation.status.value,
     }
@@ -364,7 +367,7 @@ def verify_and_seal_final_artifact(
     if certs.static_mechanics.status.value != "PASS":
         reasons.append(f"MANDATORY_CERT_FAILED: static_mechanics={certs.static_mechanics.status.value}")
 
-    if required_profile in (
+    if run_certify_seq and required_profile in (
         CertificationProfile.CERT_CORE_STATIC_BUILD,
         CertificationProfile.CERT_EMPIRICAL_STUD_CALIBRATED,
     ):
@@ -439,6 +442,12 @@ def verify_and_seal_final_artifact(
         )
         if not ind_rep.verified:
             reasons.append(f"INDEPENDENT_VERIFIER_TRACE_FAILURE: reasons={ind_rep.failure_reasons}")
+            if not run_certify_seq:
+                statuses["prefix_mechanics"] = "FAIL"
+                statuses["insertion"] = "FAIL"
+        elif not run_certify_seq:
+            statuses["prefix_mechanics"] = "PASS"
+            statuses["insertion"] = "PASS"
         expected_iids = {
             int(p["instance_id"])
             for p in cert_art.placed_parts
@@ -681,6 +690,7 @@ def verify_and_seal_final_artifact(
                     )
                     break
 
+    enforce_full_dat = is_complete_official_ldraw_library(resolve_ldraw_library_dir()) and not allow_legacy_v2
     dat_rep = verify_delivered_mpd_dat_and_joints(
         stamped_mpd,
         assembly=assembly,
@@ -688,6 +698,7 @@ def verify_and_seal_final_artifact(
         retained_instance_ids=(
             imported_edit_evidence.retained_instance_ids if imported_edit_evidence is not None else ()
         ),
+        require_full_dat_coverage=enforce_full_dat,
         enforce_single_clutch_component=False if eff_legacy_multi else None,
         max_clutch_components=None if eff_legacy_multi else max_allowed_clutch,
     )

@@ -53,6 +53,28 @@ from mixer_architect.dsl.macros.library import (
     macro_twin_tower_gatehouse,
     macro_walled_courtyard,
 )
+from mixer_architect.dsl.macros.multi_domain_macros import (
+    BRIGHT_YELLOW,
+    CHARCOAL_BLACK,
+    GOLD_BRASS,
+    macro_arched_aircraft_hangar,
+    macro_banded_treasure_chest,
+    macro_grand_keyboard_piano,
+    macro_headboard_bed_frame,
+    macro_high_back_chair,
+    macro_humanoid_android_robot,
+    macro_quadruped_walker_bot,
+    macro_roadster_sports_car,
+    macro_sculpted_teapot_vessel,
+    macro_table_lantern_lamp,
+    macro_tall_grandfather_clock,
+    macro_tiered_bookshelf_cabinet,
+    macro_transit_city_bus,
+    macro_trestle_table_desk,
+    macro_upholstered_sofa_bench,
+    macro_utility_pickup_truck,
+    macro_wheeled_rover_droid,
+)
 
 _MOTION_PATTERNS = (
     r"\bworking\s+(?:raising|lowering|spinning|turning|moving|winch|drawbridge|gear)",
@@ -213,6 +235,7 @@ def synthesize_dsl_from_intent(intent: IntentSpec) -> BrickSceneDSL:
         return macro_gable_cottage(
             wall_rgb=tuple(prefs.get("wall_rgb", COTTAGE_WHITE)),
             roof_rgb=tuple(prefs.get("roof_rgb", ROOF_RED)),
+            with_chimney=bool(prefs.get("with_chimney", False)),
         )
     if mid == "coastal_lighthouse":
         return macro_coastal_lighthouse(
@@ -281,6 +304,94 @@ def synthesize_dsl_from_intent(intent: IntentSpec) -> BrickSceneDSL:
         return macro_multi_wing_manor(
             wall_rgb=tuple(prefs.get("wall_rgb", SANDSTONE_TAN)),
             roof_rgb=tuple(prefs.get("roof_rgb", ROOF_RED)),
+        )
+    if mid == "arched_aircraft_hangar":
+        return macro_arched_aircraft_hangar(
+            wall_rgb=tuple(prefs.get("wall_rgb", STONE_GREY)),
+            roof_rgb=tuple(prefs.get("roof_rgb", DARK_STONE)),
+        )
+    if mid == "roadster_sports_car":
+        return macro_roadster_sports_car(
+            body_rgb=tuple(prefs.get("body_rgb", ROOF_RED)),
+            trim_rgb=tuple(prefs.get("trim_rgb", CHARCOAL_BLACK)),
+            open_top=bool(prefs.get("open_top", False)),
+        )
+    if mid == "utility_pickup_truck":
+        return macro_utility_pickup_truck(
+            body_rgb=tuple(prefs.get("body_rgb", BRIGHT_YELLOW)),
+            trim_rgb=tuple(prefs.get("trim_rgb", CHARCOAL_BLACK)),
+        )
+    if mid == "transit_city_bus":
+        return macro_transit_city_bus(
+            body_rgb=tuple(prefs.get("body_rgb", ROOF_RED)),
+            roof_rgb=tuple(prefs.get("roof_rgb", COTTAGE_WHITE)),
+        )
+    if mid == "humanoid_android_robot":
+        return macro_humanoid_android_robot(
+            body_rgb=tuple(prefs.get("body_rgb", ROOF_BLUE)),
+            accent_rgb=tuple(prefs.get("accent_rgb", COTTAGE_WHITE)),
+        )
+    if mid == "wheeled_rover_droid":
+        return macro_wheeled_rover_droid(
+            body_rgb=tuple(prefs.get("body_rgb", COTTAGE_WHITE)),
+            accent_rgb=tuple(prefs.get("accent_rgb", ROOF_BLUE)),
+        )
+    if mid == "quadruped_walker_bot":
+        return macro_quadruped_walker_bot(
+            body_rgb=tuple(prefs.get("body_rgb", DARK_STONE)),
+            accent_rgb=tuple(prefs.get("accent_rgb", ROOF_RED)),
+        )
+    if mid == "high_back_chair":
+        return macro_high_back_chair(
+            wood_rgb=tuple(prefs.get("wood_rgb", TIMBER_BROWN)),
+            cushion_rgb=tuple(prefs.get("cushion_rgb", ROOF_RED)),
+        )
+    if mid == "trestle_table_desk":
+        return macro_trestle_table_desk(
+            wood_rgb=tuple(prefs.get("wood_rgb", TIMBER_BROWN)),
+            inlay_rgb=tuple(prefs.get("inlay_rgb", SANDSTONE_TAN)),
+            with_hutch=bool(prefs.get("with_hutch", False)),
+        )
+    if mid == "tiered_bookshelf_cabinet":
+        return macro_tiered_bookshelf_cabinet(
+            wood_rgb=tuple(prefs.get("wood_rgb", TIMBER_BROWN)),
+            book_rgb=tuple(prefs.get("book_rgb", ROOF_BLUE)),
+        )
+    if mid == "upholstered_sofa_bench":
+        return macro_upholstered_sofa_bench(
+            fabric_rgb=tuple(prefs.get("fabric_rgb", ROOF_BLUE)),
+            frame_rgb=tuple(prefs.get("frame_rgb", TIMBER_BROWN)),
+        )
+    if mid == "headboard_bed_frame":
+        return macro_headboard_bed_frame(
+            wood_rgb=tuple(prefs.get("wood_rgb", TIMBER_BROWN)),
+            bedding_rgb=tuple(prefs.get("bedding_rgb", ROOF_BLUE)),
+            four_poster=bool(prefs.get("four_poster", False)),
+        )
+    if mid == "sculpted_teapot_vessel":
+        return macro_sculpted_teapot_vessel(
+            vessel_rgb=tuple(prefs.get("vessel_rgb", COTTAGE_WHITE)),
+            accent_rgb=tuple(prefs.get("accent_rgb", ROOF_BLUE)),
+        )
+    if mid == "banded_treasure_chest":
+        return macro_banded_treasure_chest(
+            wood_rgb=tuple(prefs.get("wood_rgb", TIMBER_BROWN)),
+            band_rgb=tuple(prefs.get("band_rgb", GOLD_BRASS)),
+        )
+    if mid == "tall_grandfather_clock":
+        return macro_tall_grandfather_clock(
+            wood_rgb=tuple(prefs.get("wood_rgb", TIMBER_BROWN)),
+            dial_rgb=tuple(prefs.get("dial_rgb", COTTAGE_WHITE)),
+        )
+    if mid == "grand_keyboard_piano":
+        return macro_grand_keyboard_piano(
+            body_rgb=tuple(prefs.get("body_rgb", CHARCOAL_BLACK)),
+            key_rgb=tuple(prefs.get("key_rgb", COTTAGE_WHITE)),
+        )
+    if mid == "table_lantern_lamp":
+        return macro_table_lantern_lamp(
+            base_rgb=tuple(prefs.get("base_rgb", GOLD_BRASS)),
+            shade_rgb=tuple(prefs.get("shade_rgb", COTTAGE_WHITE)),
         )
     if mid == "open_domain_freeform":
         from mixer_architect.dsl.llm_synthesizer import synthesize_freeform_open_domain_dsl

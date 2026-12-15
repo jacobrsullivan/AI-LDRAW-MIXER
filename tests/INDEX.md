@@ -89,7 +89,7 @@ tests/
 
 ---
 
-## 4. `v0.4.0`–`v0.8.1+` Audit, UAT, OSS Release & Backlog Remediation Gates (`tests/remediation/` — 110 tests)
+## 4. `v0.4.0`–`v0.8.1+` Audit, UAT, OSS Release & Backlog Remediation Gates (`tests/remediation/` — 136 tests)
 
 | File | Milestone / Gate | What It Verifies |
 | :--- | :---: | :--- |
@@ -120,6 +120,7 @@ tests/
 | [`remediation/test_issue17_contact_sheet_and_pixel_islands.py`](remediation/test_issue17_contact_sheet_and_pixel_islands.py) | `Issue #17` | Live Playwright Chromium WebGL2 `__MIXER_CAPTURE_DIAGNOSTIC_6VIEW__` `1920 × 1280` `2×`-SSAA sRGB shaded contact sheet + `1280 × 1280` unlit white-on-black orthographic mask sheet, 2D pixel-island detection on `airplane_tabletop_87.mpd` (`85.4 LDU` floating mast), LDraw Black/translucency invariance, `ldu_per_px` sub-pixel resolution honesty, and offline `CONTACT_SHEET_MASK_MISMATCH` verifier detection. |
 | [`remediation/test_issue18_clutch_overlay_and_step_filmstrip.py`](remediation/test_issue18_clutch_overlay_and_step_filmstrip.py) | `Issue #18` | Track `#18a` `0`-blind-band trigger (`0.5–1.8 LDU` seating gaps + `0 LDU` touching unclutched `94`-part fixture), `1920 × 680` ghosted-`C_0` + vivid unoccluded overlay PNG & failure-time `98_failure_clutch_isolation_overlay.png`; Track `#18b` live WebGL2 `LEAF_PLACEMENT_PREFIX` trace-order verification & `EXPLICIT_0_STEP` mid-air floating-step detection + offline `STEP_FILMSTRIP_MASK_MISMATCH` guard. |
 | [`remediation/test_issue19_expressiveness_and_two_pass_vlm.py`](remediation/test_issue19_expressiveness_and_two_pass_vlm.py) | `Issue #19` | Track `#19a` totality across all `15,684` calibrated molds (`0` unclassified), frozen `94`-part (`0.9468`) & `101`-part (`0.9505`) baselines, `1×1`-tile gaming resistance via `exposed_upward_studded_area_fraction`, and `ai-ldraw-mixer critique --offline`; Track `#19b` Pass 1 `contact_sheet_6view` role guard & fixed prompt, Pass 2 zero-telemetry leakage guard, `Phase V2-cal` calibration gate, separate `LOCAL_MLX_VLM_CRITIQUE` advisory `CellKey`s, and post-`observation.json` `PENDING_REVIEW` unblinding. |
+| [`remediation/test_uat50_multi_domain_remediations.py`](remediation/test_uat50_multi_domain_remediations.py) | `UAT-50 F-01..F-07` | `100%` (`16,085/16,085`) official LDraw `.dat` alias resolution (`4085d.dat -> 4085c.dat`, `98138pr*.dat -> 98138.dat`) across `ldraw_datum_guard` & `/api/parts`, compound head-noun routing (`"aircraft hangar"`, `"owl figurine"`, `"four-legged spider robot"`, `"crimson crab walker robot"`, `"brass table lamp"`) + fail-closed negative controls (`"violin"`, `"giraffe"`, motion), `< 15 s` `270+`-piece castle `.mixer.zip` verification & tamper rejection, `OPEN_CATALOG` multi-domain synthesis & slope/tile sculpting across 22 archetypes, and monoplane bilateral symmetry (`>= 0.90..0.95`). |
 
 ---
 

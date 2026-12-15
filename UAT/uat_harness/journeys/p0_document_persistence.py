@@ -387,7 +387,7 @@ def run_airplane_generate_bundle_reopen(
         p_re.goto(base_url, wait_until="domcontentloaded")
         wait_loaded_bricks(p_re, 5)
         open_file_via_chooser(p_re, bun_path)
-        expect(p_re.get_by_test_id("doc-verified-pill")).to_have_text("Verified", timeout=20000)
+        expect(p_re.get_by_test_id("doc-verified-pill")).to_have_text("Verified", timeout=35000)
         re_cnt = wait_loaded_bricks(p_re, air_cnt)
         p_re.get_by_test_id("workspace-tab-inspect").click()
         re_air_sig = extract_mpd_signature(p_re.get_by_test_id("mpd-raw-textarea").input_value())

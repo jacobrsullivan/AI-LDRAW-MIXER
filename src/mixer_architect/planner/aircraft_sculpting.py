@@ -825,6 +825,84 @@ def refine_aircraft_vertical_sculpting(
                 work_asm = trial
                 break
 
+    # -------------------------------------------------------------------------
+    # Pass 4 (F-07, Monoplane Only): Bilateral Wing Color & Mirror Symmetry Polish
+    # Eliminates boundary-interpolated salmon/pink LDraw colors (`12`, `84`, `77`)
+    # and syncs exact mirror-twin part colors across `x_mid2` (leaving twin-deck
+    # `biplane_aircraft` golden contract fixtures 100% untouched).
+    # -------------------------------------------------------------------------
+    has_upper_wing_deck = any(
+        int(b.zmin) >= 88 and (int(b.xmax) < int(x_mid - 60) or int(b.xmin) > int(x_mid + 60))
+        for pl in work_asm.placed_parts.values()
+        for b in pl.world_boxes
+    )
+    if not has_upper_wing_deck:
+        from collections import Counter as _Counter
+
+        neutral_cids = {0, 15, 71, 72, 12, 77, 84}
+        accent_counts = _Counter(
+            int(pl.color_id)
+            for pl in work_asm.placed_parts.values()
+            if int(pl.color_id) not in neutral_cids
+        )
+        dom_accent_cid = accent_counts.most_common(1)[0][0] if accent_counts else 4
+        body_counts = _Counter(
+            int(pl.color_id)
+            for pl in work_asm.placed_parts.values()
+            if int(pl.color_id) in {15, 71, 72}
+        )
+        dom_body_cid = body_counts.most_common(1)[0][0] if body_counts else 15
+
+        bbox_to_iid: Dict[Tuple[int, int, int, int, int, int], int] = {}
+        for iid_m, pl_m in work_asm.placed_parts.items():
+            bxs_m = tuple(pl_m.world_boxes)
+            if bxs_m:
+                bb_m = (
+                    min(int(b.xmin) for b in bxs_m),
+                    min(int(b.ymin) for b in bxs_m),
+                    min(int(b.zmin) for b in bxs_m),
+                    max(int(b.xmax) for b in bxs_m),
+                    max(int(b.ymax) for b in bxs_m),
+                    max(int(b.zmax) for b in bxs_m),
+                )
+                bbox_to_iid[bb_m] = int(iid_m)
+
+        recolor_map: Dict[int, int] = {}
+        for iid_m, pl_m in work_asm.placed_parts.items():
+            cid_m = int(pl_m.color_id)
+            if cid_m in {12, 84}:
+                recolor_map[int(iid_m)] = dom_accent_cid
+            elif cid_m == 77:
+                recolor_map[int(iid_m)] = dom_body_cid
+
+        for (bx0, by0, bz0, bx1, by1, bz1), iid_l in list(bbox_to_iid.items()):
+            if bx0 + bx1 >= x_mid2:
+                continue
+            mirror_bb = (x_mid2 - bx1, by0, bz0, x_mid2 - bx0, by1, bz1)
+            iid_r = bbox_to_iid.get(mirror_bb)
+            if iid_r is not None:
+                eff_l = recolor_map.get(iid_l, int(work_asm.placed_parts[iid_l].color_id))
+                eff_r = recolor_map.get(iid_r, int(work_asm.placed_parts[iid_r].color_id))
+                if eff_l != eff_r:
+                    chosen_c = dom_accent_cid if dom_accent_cid in (eff_l, eff_r) else eff_l
+                    recolor_map[iid_l] = chosen_c
+                    recolor_map[iid_r] = chosen_c
+
+        if recolor_map:
+            recolor_remove = set(recolor_map.keys())
+            recolor_adds = [
+                (
+                    work_asm.placed_parts[riid].part_id,
+                    work_asm.placed_parts[riid].pose,
+                    bool(work_asm.placed_parts[riid].is_grounded),
+                    int(ncid),
+                )
+                for riid, ncid in sorted(recolor_map.items())
+            ]
+            recolored = _rebuild_assembly_replacing_parts(work_asm, recolor_remove, recolor_adds)
+            if recolored is not None and compute_mechanical_clutch_components(recolored)[0] == 1:
+                work_asm = recolored
+
     return work_asm
 
 
