@@ -1377,32 +1377,48 @@ def macro_medieval_cog_ship(
     hull_rgb: Tuple[int, int, int] = TIMBER_BROWN,
     sail_rgb: Tuple[int, int, int] = COTTAGE_WHITE,
 ) -> BrickSceneDSL:
-    """Square-rigged sailing galleon / cog with tapered bowsprit prow, sterncastle, and towering white billowed sails."""
+    """Two-submodel (`sub_hull` + `sub_mast`) square-rigged sailing cog with tapered bowsprit prow, sterncastle, and billowed white square sail."""
     return BrickSceneDSL(
         title="Medieval Sailing Cog Ship",
         foundation_policy=FoundationPolicySpec.TABLE_FRICTION_ONLY,
         submodels=(
             SubmodelAST(
                 instance_id="sub_hull",
-                definition_name="cog_hull_and_sails.ldr",
+                definition_name="cog_hull.ldr",
                 origin_ldu=(0, 0, 0),
                 is_pre_hollowed=False,
                 primitives=(
-                    SolidBoxOp(id="keel_foot", x0_studs=2, y0_studs=3, nx_studs=4, ny_studs=13, z0_plates=0, height_plates=3, target_srgb=hull_rgb),
-                    SolidBoxOp(id="lower_hull", x0_studs=1, y0_studs=3, nx_studs=6, ny_studs=13, z0_plates=3, height_plates=3, target_srgb=hull_rgb),
-                    WedgeSlopeOp(id="bow_prow", x0_studs=2, y0_studs=0, nx_studs=4, ny_studs=5, z0_plates=3, height_plates=6, slope_dir="+Y", target_srgb=hull_rgb),
-                    HollowRectWallOp(id="gunwale_rail", x0_studs=1, y0_studs=4, nx_studs=6, ny_studs=8, z0_plates=6, height_plates=3, wall_studs=1, target_srgb=hull_rgb),
-                    HollowRectWallOp(id="sterncastle", x0_studs=1, y0_studs=12, nx_studs=6, ny_studs=5, z0_plates=6, height_plates=7, wall_studs=1, target_srgb=hull_rgb),
-                    SolidBoxOp(id="main_mast", x0_studs=3, y0_studs=7, nx_studs=2, ny_studs=2, z0_plates=6, height_plates=19, target_srgb=hull_rgb),
-                    SolidBoxOp(id="main_square_sail", x0_studs=0, y0_studs=6, nx_studs=8, ny_studs=2, z0_plates=11, height_plates=11, target_srgb=sail_rgb),
+                    SolidBoxOp(id="keel_foot", x0_studs=1, y0_studs=2, nx_studs=6, ny_studs=14, z0_plates=0, height_plates=3, target_srgb=hull_rgb),
+                    SolidBoxOp(id="keel", x0_studs=0, y0_studs=2, nx_studs=8, ny_studs=14, z0_plates=3, height_plates=3, target_srgb=hull_rgb),
+                    WedgeSlopeOp(id="bow_prow", x0_studs=1, y0_studs=0, nx_studs=6, ny_studs=4, z0_plates=3, height_plates=6, slope_dir="+Y", target_srgb=hull_rgb),
+                    HollowRectWallOp(id="sterncastle", x0_studs=0, y0_studs=11, nx_studs=8, ny_studs=5, z0_plates=6, height_plates=9, wall_studs=1, target_srgb=hull_rgb),
                 ),
                 landmarks=(
-                    LandmarkAST(id="mast_pennant", role="CLIP_FLAG_BANNER", anchor_to="main_mast.apex_top", preferred_color_id=4),
-                    LandmarkAST(id="crow_pole", role="BAR_POLE_ANTENNA", anchor_to="main_mast.apex_center"),
+                    LandmarkAST(id="cabin_window", role="WINDOW_FRAME_LATTICE", anchor_to="sterncastle.apex_center"),
                 ),
                 target_srgb=hull_rgb,
                 semantic_role="WATERCRAFT_HULL",
             ),
+            SubmodelAST(
+                instance_id="sub_mast",
+                definition_name="main_mast_and_sail.ldr",
+                anchor_to=AnchorRefAST(instance_id="sub_hull", anchor="keel.apex_center", offset_ldu=(-60, -60, 0)),
+                is_pre_hollowed=False,
+                primitives=(
+                    SolidBoxOp(id="mast_deckhouse", x0_studs=1, y0_studs=0, nx_studs=4, ny_studs=4, z0_plates=0, height_plates=3, target_srgb=hull_rgb),
+                    SolidBoxOp(id="square_sail", x0_studs=0, y0_studs=1, nx_studs=6, ny_studs=2, z0_plates=3, height_plates=12, target_srgb=sail_rgb),
+                    SolidBoxOp(id="mast_top", x0_studs=2, y0_studs=1, nx_studs=2, ny_studs=2, z0_plates=15, height_plates=3, target_srgb=hull_rgb),
+                ),
+                landmarks=(
+                    LandmarkAST(id="mast_pennant", role="CLIP_FLAG_BANNER", anchor_to="mast_top.apex_top", preferred_color_id=4),
+                    LandmarkAST(id="crow_pole", role="BAR_POLE_ANTENNA", anchor_to="mast_top.apex_center"),
+                ),
+                target_srgb=sail_rgb,
+                semantic_role="MAST_TOWER",
+            ),
+        ),
+        interfaces=(
+            InterfaceAST(upper="sub_mast", lower="sub_hull", family="STUD_TUBE", support_role="BEARING", min_mated_studs=4),
         ),
     )
 
@@ -1420,7 +1436,7 @@ def macro_mars_explorer_rover(
                 instance_id="sub_rover_chassis",
                 definition_name="rover_chassis.ldr",
                 origin_ldu=(0, 0, 0),
-                is_pre_hollowed=False,
+                is_pre_hollowed=True,
                 primitives=(
                     SymmetryGroupOp(
                         id="six_wheel_bogies",
@@ -1428,19 +1444,19 @@ def macro_mars_explorer_rover(
                         span_x_studs=10,
                         span_y_studs=16,
                         children=(
-                            SolidBoxOp(id="wheel_front", x0_studs=0, y0_studs=1, nx_studs=2, ny_studs=3, z0_plates=0, height_plates=4, target_srgb=wheel_rgb),
-                            SolidBoxOp(id="wheel_mid", x0_studs=0, y0_studs=6, nx_studs=2, ny_studs=3, z0_plates=0, height_plates=4, target_srgb=wheel_rgb),
-                            SolidBoxOp(id="wheel_rear", x0_studs=0, y0_studs=12, nx_studs=2, ny_studs=3, z0_plates=0, height_plates=4, target_srgb=wheel_rgb),
-                            SolidBoxOp(id="axle_front", x0_studs=1, y0_studs=2, nx_studs=3, ny_studs=2, z0_plates=3, height_plates=2, target_srgb=DARK_STONE),
-                            SolidBoxOp(id="axle_mid", x0_studs=1, y0_studs=7, nx_studs=3, ny_studs=2, z0_plates=3, height_plates=2, target_srgb=DARK_STONE),
-                            SolidBoxOp(id="axle_rear", x0_studs=1, y0_studs=12, nx_studs=3, ny_studs=2, z0_plates=3, height_plates=2, target_srgb=DARK_STONE),
+                            SolidBoxOp(id="wheel_front", x0_studs=0, y0_studs=1, nx_studs=2, ny_studs=3, z0_plates=0, height_plates=3, target_srgb=wheel_rgb),
+                            SolidBoxOp(id="wheel_mid", x0_studs=0, y0_studs=6, nx_studs=2, ny_studs=3, z0_plates=0, height_plates=3, target_srgb=wheel_rgb),
+                            SolidBoxOp(id="wheel_rear", x0_studs=0, y0_studs=12, nx_studs=2, ny_studs=3, z0_plates=0, height_plates=3, target_srgb=wheel_rgb),
+                            SolidBoxOp(id="axle_front", x0_studs=0, y0_studs=1, nx_studs=4, ny_studs=3, z0_plates=3, height_plates=3, target_srgb=DARK_STONE),
+                            SolidBoxOp(id="axle_mid", x0_studs=0, y0_studs=6, nx_studs=4, ny_studs=3, z0_plates=3, height_plates=3, target_srgb=DARK_STONE),
+                            SolidBoxOp(id="axle_rear", x0_studs=0, y0_studs=12, nx_studs=4, ny_studs=3, z0_plates=3, height_plates=3, target_srgb=DARK_STONE),
                         ),
                     ),
-                    SolidBoxOp(id="chassis_spine", x0_studs=2, y0_studs=1, nx_studs=6, ny_studs=14, z0_plates=2, height_plates=3, target_srgb=body_rgb),
-                    WedgeSlopeOp(id="front_canopy", x0_studs=2, y0_studs=1, nx_studs=6, ny_studs=4, z0_plates=5, height_plates=4, slope_dir="+Y", target_srgb=(110, 190, 232)),
-                    SolidBoxOp(id="cabin_bay", x0_studs=2, y0_studs=5, nx_studs=6, ny_studs=5, z0_plates=5, height_plates=4, target_srgb=body_rgb),
-                    SolidBoxOp(id="solar_array_deck", x0_studs=2, y0_studs=10, nx_studs=6, ny_studs=5, z0_plates=5, height_plates=2, target_srgb=ROOF_BLUE),
-                    SolidBoxOp(id="sensor_mast", x0_studs=4, y0_studs=6, nx_studs=2, ny_studs=2, z0_plates=9, height_plates=7, target_srgb=STONE_GREY),
+                    SolidBoxOp(id="chassis_spine", x0_studs=2, y0_studs=1, nx_studs=6, ny_studs=14, z0_plates=3, height_plates=3, target_srgb=body_rgb),
+                    WedgeSlopeOp(id="front_canopy", x0_studs=2, y0_studs=1, nx_studs=6, ny_studs=3, z0_plates=6, height_plates=3, slope_dir="+Y", target_srgb=(110, 190, 232)),
+                    SolidBoxOp(id="cabin_bay", x0_studs=2, y0_studs=4, nx_studs=6, ny_studs=6, z0_plates=6, height_plates=3, target_srgb=body_rgb),
+                    SolidBoxOp(id="solar_array_deck", x0_studs=2, y0_studs=10, nx_studs=6, ny_studs=5, z0_plates=6, height_plates=3, target_srgb=ROOF_BLUE),
+                    SolidBoxOp(id="sensor_mast", x0_studs=4, y0_studs=6, nx_studs=2, ny_studs=2, z0_plates=9, height_plates=9, target_srgb=STONE_GREY),
                 ),
                 landmarks=(
                     LandmarkAST(id="high_gain_dish", role="DOME_ROOF_CAP", anchor_to="solar_array_deck.apex_center"),
@@ -1466,7 +1482,7 @@ def macro_locomotive_train_engine(
                 instance_id="sub_loco",
                 definition_name="locomotive_engine.ldr",
                 origin_ldu=(0, 0, 0),
-                is_pre_hollowed=False,
+                is_pre_hollowed=True,
                 primitives=(
                     SymmetryGroupOp(
                         id="loco_drive_wheels",

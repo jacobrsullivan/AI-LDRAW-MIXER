@@ -585,6 +585,8 @@ def maybe_repair_unstable_route_a_realization(
     cand_ledger: Optional[SceneInventoryLedger] = None,
     semantic_roles: Tuple[str, ...] = (),
     lic_arg: str = "all",
+    landmark_slots: Tuple[Any, ...] = (),
+    shift_xy: Tuple[int, int] = (0, 0),
 ) -> Any:
     """
     When a Route A realization (`e.g. castle` with tall corner watchtower on `TABLE_FRICTION_ONLY`)
@@ -685,5 +687,7 @@ def maybe_repair_unstable_route_a_realization(
                 cand_ledger=cand_ledger,
                 semantic_roles=semantic_roles,
                 lic_arg=lic_arg,
+                landmark_slots=landmark_slots,
+                shift_xy=shift_xy,
             )
     return real_res

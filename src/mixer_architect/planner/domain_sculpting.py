@@ -212,6 +212,11 @@ def _should_slope_vs_smooth_tile(
     if role_set & _VEHICLE_ROLES:
         # Smooth-tile horizontal truck beds, bus/train/car center roofs, rover solar arrays, and rear spoilers;
         # slope hoods, windscreens, cowcatchers, prows, fastbacks, and wheel fenders!
+        if role_set & {"WATERCRAFT_HULL", "MAST_TOWER"}:
+            if (x1 - x0) <= 40 and (y1 - y0) <= 40 and z1 >= zmax_a - 8:
+                return False
+            if z0 >= 48 and cy > ymin_a + 100 and z1 < zmax_a - 16:
+                return False
         if "VEHICLE_ROVER" in role_set and cy > ymin_a + 0.55 * y_span and z0 >= 40:
             return False
         if "VEHICLE_AUTOMOBILE" in role_set and cy > ymin_a + 0.82 * y_span and z0 >= 56:
@@ -225,11 +230,26 @@ def _should_slope_vs_smooth_tile(
     return False
 
 
+def _overlaps_protected_landmark_mount(
+    bbox: Tuple[int, int, int, int, int, int],
+    protected_mount_boxes: Sequence[Tuple[int, int, int, int, int, int]],
+) -> bool:
+    """Return True if resurfaced top face `z1` of `bbox` sits inside any landmark slot's anchor zone."""
+    if not protected_mount_boxes:
+        return False
+    x0, y0, _z0, x1, y1, z1 = bbox
+    for ax0, ay0, az0, ax1, ay1, az1 in protected_mount_boxes:
+        if z1 >= az0 and z1 <= az1 and x0 < ax1 and x1 > ax0 and y0 < ay1 and y1 > ay0:
+            return True
+    return False
+
+
 def refine_domain_vertical_sculpting(
     assembly: Any,
     *,
     semantic_roles: Sequence[str],
     lic_arg: str,
+    protected_mount_boxes: Sequence[Tuple[int, int, int, int, int, int]] = (),
 ) -> Any:
     """Deterministic vertical (`-Z`-insertable) slope, canopy & smooth-tile resurfacing across domains."""
     if assembly is None or assembly.num_parts == 0:
@@ -273,6 +293,8 @@ def refine_domain_vertical_sculpting(
     # -------------------------------------------------------------------------
     if role_set & {"VEHICLE_AUTOMOBILE", "VEHICLE_TRUCK", "VEHICLE_ROVER"}:
         for bbox in sorted(_get_top_unmated_plain_parts(work_asm).values(), key=lambda bb: (bb[1], -bb[5])):
+            if _overlaps_protected_landmark_mount(bbox, protected_mount_boxes):
+                continue
             x0, y0, z0, x1, y1, _z1 = bbox
             if z0 < 32 or y0 > bounds_all[1] + 140:
                 continue
@@ -302,6 +324,8 @@ def refine_domain_vertical_sculpting(
         key=lambda bb: (-bb[5], bb[1], bb[0]),
     )
     for bbox in target_bboxes_2:
+        if _overlaps_protected_landmark_mount(bbox, protected_mount_boxes):
+            continue
         if not _should_slope_vs_smooth_tile(bbox, bounds_all=bounds_all, role_set=role_set):
             continue
         x0, y0, z0, x1, y1, z1 = bbox
@@ -379,7 +403,11 @@ def refine_domain_vertical_sculpting(
             key=lambda bb: (-bb[5], bb[1], bb[0]),
         )
         for bbox in target_bboxes_3a:
+            if _overlaps_protected_landmark_mount(bbox, protected_mount_boxes):
+                continue
             x0, y0, z0, x1, y1, _z1 = bbox
+            if (role_set & {"WATERCRAFT_HULL", "MAST_TOWER"}) and z0 >= 96 and 0.5 * (y0 + y1) >= bounds_all[4] - 110:
+                continue
             live_iid = _find_live_iid_for_bbox(work_asm, bbox)
             if live_iid is None or live_iid not in _get_top_unmated_plain_parts(work_asm):
                 continue
@@ -416,7 +444,11 @@ def refine_domain_vertical_sculpting(
         key=lambda bb: (-bb[5], bb[1], bb[0]),
     )
     for bbox in target_bboxes_3b:
+        if _overlaps_protected_landmark_mount(bbox, protected_mount_boxes):
+            continue
         x0, y0, z0, x1, y1, _z1 = bbox
+        if (role_set & {"WATERCRAFT_HULL", "MAST_TOWER"}) and z0 >= 96 and 0.5 * (y0 + y1) >= bounds_all[4] - 110:
+            continue
         live_iid = _find_live_iid_for_bbox(work_asm, bbox)
         if live_iid is None or live_iid not in _get_top_unmated_plain_parts(work_asm):
             continue
@@ -441,6 +473,8 @@ def refine_open_catalog_domain_realization(
     cand_ledger: Optional[SceneInventoryLedger],
     semantic_roles: Sequence[str],
     lic_arg: str,
+    landmark_slots: Sequence[Any] = (),
+    shift_xy: Tuple[int, int] = (0, 0),
 ) -> Any:
     """
     Apply `OPEN_CATALOG` multi-domain slope/curve/tile resurfacing and re-certify geometry,
@@ -455,10 +489,27 @@ def refine_open_catalog_domain_realization(
     if "VEHICLE_AIRCRAFT" in semantic_roles:
         return real_res
 
+    sx, sy = int(shift_xy[0]), int(shift_xy[1])
+    protected_mount_boxes: list[Tuple[int, int, int, int, int, int]] = []
+    for slot in landmark_slots:
+        ab = getattr(slot, "anchor_box_ldu", None)
+        if ab is not None:
+            protected_mount_boxes.append(
+                (
+                    int(ab.xmin) - sx - 16,
+                    int(ab.ymin) - sy - 16,
+                    max(0, int(ab.zmin) - 8),
+                    int(ab.xmax) - sx + 16,
+                    int(ab.ymax) - sy + 16,
+                    max(1, int(ab.zmax) + 8),
+                )
+            )
+
     sculpted_asm = refine_domain_vertical_sculpting(
         real_res.assembly,
         semantic_roles=semantic_roles,
         lic_arg=lic_arg,
+        protected_mount_boxes=protected_mount_boxes,
     )
     if sculpted_asm is real_res.assembly:
         return real_res
