@@ -14,7 +14,7 @@ cd frontend
 # Install dependencies
 npm install
 
-# Run Vitest unit, strict MPD parser, diagnostic contact-sheet/filmstrip & viewport lifecycle tests (54 tests across 18 files, 0 warnings)
+# Run Vitest unit, strict MPD parser, diagnostic contact-sheet/filmstrip & viewport lifecycle tests (56 tests across 19 files, 0 warnings)
 npm test
 
 # Type-check and build production bundle into frontend/dist/
@@ -69,7 +69,7 @@ frontend/
     │   ├── useStudioStore.ts          # Zustand store (748 LOC <= 800) coordinating documentEpoch, clocks & history
     │   └── verifiedDocumentSlice.ts   # Custom kit + lock restoration, in-place rev-local promotion & state builders
     ├── core-viewer/                   # Integrated LDRAW-CORE-VIEWER (MIT) Three.js engine + reconcileScene.ts + viewportLoadTracker.ts + diagnosticContactSheet.ts + stepFilmstripCapture.ts
-    └── __tests__/                     # 54 Vitest unit & component lifecycle tests across 18 files
+    └── __tests__/                     # 56 Vitest unit & component lifecycle tests across 19 files
 ```
 
 ---

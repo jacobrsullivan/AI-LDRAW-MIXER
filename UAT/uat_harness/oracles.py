@@ -162,8 +162,11 @@ def verify_mpd_document_identity_oracle(
 
 
 def compute_expected_bricklink_lots_from_mpd(mpd_text: str) -> Dict[Tuple[str, int], int]:
-    """Compute exact expected `(part_id_lower, bricklink_color_id) -> minqty` map matching `routes_inventory.py`."""
-    ld_map, _rb_to_ld, bl_to_ld, _ = load_color_crosswalk()
+    """
+    Compute exact expected `(part_id_lower, bricklink_color_id) -> minqty` map matching `routes_inventory.py`.
+    A colour with no BrickLink equivalent is `-1`, which is how an exported `<ITEM>` without `<COLOR>` is read.
+    """
+    _, _rb_to_ld, bl_to_ld, _ = load_color_crosswalk()
     ld_to_bl: Dict[int, int] = {}
     for bl_c, ld_c in sorted(bl_to_ld.items()):
         ld_to_bl.setdefault(ld_c, bl_c)
@@ -173,7 +176,7 @@ def compute_expected_bricklink_lots_from_mpd(mpd_text: str) -> Dict[Tuple[str, i
     for lf in leaves:
         pid = lf.part_id.lower()
         ld_cid = int(lf.resolved_color_id)
-        bl_cid = int(ld_to_bl.get(ld_cid, ld_cid if ld_cid in ld_map else 86))
+        bl_cid = int(ld_to_bl.get(ld_cid, -1))
         lots[(pid, bl_cid)] = lots.get((pid, bl_cid), 0) + 1
     return dict(sorted(lots.items()))
 

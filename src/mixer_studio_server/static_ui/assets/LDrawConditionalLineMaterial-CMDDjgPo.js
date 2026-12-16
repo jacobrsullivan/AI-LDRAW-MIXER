@@ -1,4 +1,4 @@
-import{f as o,U as t,g as r,C as n}from"./index-DvoFDmlN.js";class l extends o{static get type(){return"LDrawConditionalLineMaterial"}constructor(e){super({uniforms:t.merge([r.fog,{diffuse:{value:new n},opacity:{value:1}}]),vertexShader:`
+import{f as o,U as t,g as r,C as n}from"./index-DODxyYTm.js";class l extends o{static get type(){return"LDrawConditionalLineMaterial"}constructor(e){super({uniforms:t.merge([r.fog,{diffuse:{value:new n},opacity:{value:1}}]),vertexShader:`
 				attribute vec3 control0;
 				attribute vec3 control1;
 				attribute vec3 direction;
