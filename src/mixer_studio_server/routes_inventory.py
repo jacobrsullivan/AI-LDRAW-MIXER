@@ -30,6 +30,7 @@ from mixer_architect.inventory_ledger import (
     InvalidInventoryError,
     SceneInventoryLedger,
     load_color_crosswalk,
+    load_ldraw_to_bricklink_colors,
 )
 from mixer_architect.planner.envelope_sizer import analyze_inventory_bottlenecks
 
@@ -160,11 +161,9 @@ def parse_inventory_endpoint(req: InventoryParseRequest) -> Dict[str, Any]:
 
 @router.post("/export-bom")
 def export_bom_endpoint(req: BOMExportRequest) -> Dict[str, Any]:
-    ld_map, rb_to_ld, bl_to_ld, _ = load_color_crosswalk()
+    ld_map, rb_to_ld, _, _ = load_color_crosswalk()
     # Build deterministic inverse color maps (preferring lowest canonical ID when multiple map to same LDraw color)
-    ld_to_bl: Dict[int, int] = {}
-    for bl_c, ld_c in sorted(bl_to_ld.items()):
-        ld_to_bl.setdefault(ld_c, bl_c)
+    ld_to_bl = load_ldraw_to_bricklink_colors()
     ld_to_rb: Dict[int, int] = {}
     for rb_c, ld_c in sorted(rb_to_ld.items()):
         ld_to_rb.setdefault(ld_c, rb_c)
@@ -191,16 +190,26 @@ def export_bom_endpoint(req: BOMExportRequest) -> Dict[str, Any]:
 
     sorted_rows = sorted(agg.items())
     total_qty = sum(q for _, q in sorted_rows)
+    unmapped_qty: Dict[int, int] = {}
+
+    def _color_name(ld_cid: int) -> str:
+        return ld_map[ld_cid].name.replace("_", " ") if ld_cid in ld_map else f"LDraw color {ld_cid}"
 
     if req.format == "BRICKLINK_XML":
         xml_lines = ['<?xml version="1.0" encoding="UTF-8"?>', "<INVENTORY>"]
         for (pid, ld_cid), qty in sorted_rows:
-            bl_cid = ld_to_bl.get(ld_cid, ld_cid if ld_cid in ld_map else 86)
+            bl_cid = ld_to_bl.get(ld_cid)
             xml_lines.append("  <ITEM>")
             xml_lines.append("    <ITEMTYPE>P</ITEMTYPE>")
             xml_lines.append(f"    <ITEMID>{xml_escape(pid)}</ITEMID>")
-            xml_lines.append(f"    <COLOR>{int(bl_cid)}</COLOR>")
+            if bl_cid is not None:
+                xml_lines.append(f"    <COLOR>{int(bl_cid)}</COLOR>")
             xml_lines.append(f"    <MINQTY>{int(qty)}</MINQTY>")
+            if bl_cid is None:
+                # Keep the part on the list, but let the buyer pick the colour instead of guessing one.
+                unmapped_qty[ld_cid] = unmapped_qty.get(ld_cid, 0) + int(qty)
+                note = f"No BrickLink match for {_color_name(ld_cid)} - choose a color"
+                xml_lines.append(f"    <REMARKS>{xml_escape(note)}</REMARKS>")
             xml_lines.append("    <ALTERNATE>N</ALTERNATE>")
             xml_lines.append("    <EXTRA>N</EXTRA>")
             xml_lines.append("  </ITEM>")
@@ -224,6 +233,10 @@ def export_bom_endpoint(req: BOMExportRequest) -> Dict[str, Any]:
         "export_kind": req.export_kind,
         "distinct_lots": len(sorted_rows),
         "total_pieces": int(total_qty),
+        "unmapped_colors": [
+            {"color_id": cid, "color_name": _color_name(cid), "quantity": q}
+            for cid, q in sorted(unmapped_qty.items())
+        ],
         "filename": filename,
         "mime_type": mime,
         "content": payload_str,
