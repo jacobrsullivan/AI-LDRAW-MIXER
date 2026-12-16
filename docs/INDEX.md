@@ -72,6 +72,7 @@ docs/
 | :--- | :---: | :--- |
 | [`research/deferred-capabilities-qualification.md`](research/deferred-capabilities-qualification.md) | Active Gate Policy | Engineering qualification gates required before enabling deferred capabilities (`FUNCTIONAL_MOTION`, `HYBRID_COMPOSITE`, and permissive 360° image-to-3D). |
 | [`research/spike-s1-provider-qualification.md`](research/spike-s1-provider-qualification.md) | Reference (`Spike S1`) | Empirical Apple Silicon (`64 GB` unified RAM) latency, memory, and transitive license measurements for local MLX and vision backbones. |
+| [`research/brick-building-instructions-analysis.md`](research/brick-building-instructions-analysis.md) | Research (`2026-12-16`) | Analysis and recommended design for exporting PDF building instructions with a parts list. Nothing in it is implemented except the BrickLink colour fix. |
 | [`research/mixer_architect-research.md`](research/mixer_architect-research.md) | Reference | Literature and systems survey covering constructive solid geometry, VLM visual critique, intrinsic de-lighting, and 3D conditioning. |
 
 ---
@@ -92,7 +93,7 @@ docs/
 - [`../UAT/README.md`](../UAT/README.md) — Studio user acceptance testing harness, scenario catalogue, and retained `v0.8.1-rc3` candidate reports
 - [`../src/INDEX.md`](../src/INDEX.md) — Python backend packages (`mixer_architect` & `mixer_studio_server`)
 - [`../frontend/INDEX.md`](../frontend/INDEX.md) — Browser 3D Studio application
-- [`../tests/INDEX.md`](../tests/INDEX.md) — Automated unit, server, remediation, and Playwright E2E suites (`194` pytest + `54` Vitest tests)
+- [`../tests/INDEX.md`](../tests/INDEX.md) — Automated unit, server, remediation, and Playwright E2E suites (`235` pytest + `56` Vitest tests)
 - [`../benchmarks/INDEX.md`](../benchmarks/INDEX.md) — `MARC-1..5` (`v0.8.1`) benchmarks and 7 controlled ablations
 - [`../scripts/INDEX.md`](../scripts/INDEX.md) — Packaging, dataset pinning, UAT matrix, and wheelhouse closure utilities
 - [`../vendor/INDEX.md`](../vendor/INDEX.md) — Vendored `topo_brick` (`v5.4.1`, `80` files) kernel boundary
