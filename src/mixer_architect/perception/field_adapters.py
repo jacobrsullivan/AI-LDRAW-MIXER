@@ -1472,6 +1472,7 @@ def realize_conditioned_material_field(
     lic_arg = reg.topo_brick_license_filter_arg(req.catalog_license_policy)
 
     from mixer_architect.verification.ldraw_datum_guard import (
+        get_calibrated_open_catalog_part_ids,
         get_quarantined_mold_ids,
     )
 
@@ -1556,9 +1557,12 @@ def realize_conditioned_material_field(
         "inventory_counts": inv_v51,
     }
     if ledger.mode == "OPEN_CATALOG":
-        from mixer_architect.perception.route_b_sculptor import get_route_b_open_catalog_part_ids
+        if field.source_photo_fg_mask is not None:
+            from mixer_architect.perception.route_b_sculptor import get_route_b_open_catalog_part_ids
 
-        realize_kw["allowed_part_ids"] = get_route_b_open_catalog_part_ids(lic_arg)
+            realize_kw["allowed_part_ids"] = get_route_b_open_catalog_part_ids(lic_arg)
+        else:
+            realize_kw["allowed_part_ids"] = get_calibrated_open_catalog_part_ids(lic_arg)
     if col_spec is not None:
         realize_kw["colored_inventory"] = col_spec
     if vp_spec is not None:
