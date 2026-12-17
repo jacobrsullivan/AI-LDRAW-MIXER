@@ -66,12 +66,12 @@
     },
     "route_b_photo_relief": {
       "dat_alignment_status": "VERIFIED_OFFICIAL_DAT_AND_JOINTS",
-      "execution_operations_sha256": "a2ede8fb4d4a73d99bacdbd0e499bd5af8d821956fdf265809741987bd7311f1",
+      "execution_operations_sha256": "ec02e9d6d75b8af2ccb1d9a83280e86c0cecf74a69e19790b7199c5d25a1cef3",
       "file": "route_b_photo_relief.json",
       "max_joint_gap_ldu": 0.0,
-      "num_parts": 43,
-      "paired_instances_sha256": "a87e0582339b63ca0e39c29f8196e89f4792717ff5370466138bac62367194f1",
-      "resolved_dat_leaves": 43
+      "num_parts": 111,
+      "paired_instances_sha256": "d7eff31b8eb1d41e766216ba1e0e551f483873ac3d04918d130de83b2bff32d8",
+      "resolved_dat_leaves": 111
     }
   },
   "schema_version": "1.0",
