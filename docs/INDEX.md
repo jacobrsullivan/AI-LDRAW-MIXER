@@ -8,7 +8,7 @@ Welcome to the **AI-LDRAW-MIXER** (`v0.8.1`, `topo_brick` `v5.4.1`) documentatio
 
 - **Current `v0.8.1-rc3` Release & UAT Qualification:**
   1. [`../UAT/reports/2026-11-27-v0.8.1-rc3-candidate-matrix.md`](../UAT/reports/2026-11-27-v0.8.1-rc3-candidate-matrix.md) & [`../UAT/backlog.md`](../UAT/backlog.md) — `80`-cell Chromium + Firefox (`1440×900` & `768×900`) qualification (`60 PASS`, `16 PENDING_REVIEW`, `4 NOT_RUN`, `0 FAIL`), `100 / 100` (`10×` per engine) critical race commissioning, and `UAT-001`–`UAT-013` retest records.
-  2. [`plans/INDEX.md`](plans/INDEX.md) & [`plans/archive/INDEX.md`](plans/archive/INDEX.md) — Active plan workspace (`0` open backlog plans) and `15` archived `v0.1.0`–`v0.8.1+` roadmaps, UAT specifications, and resolved GitHub Backlog Plans (`Issues #16`–`#19`: `OPEN_CATALOG` aircraft synthesis & calibrated fixture, 6-view grid-off contact sheet & 2D pixel-island detector, clutch-isolation overlay & dual-mode construction filmstrip, and 3D expressiveness telemetry + calibrated two-pass VLM critique).
+  2. [`plans/INDEX.md`](plans/INDEX.md) & [`plans/archive/INDEX.md`](plans/archive/INDEX.md) — Active plan workspace (`1` open plan: brick building instructions, in beta) and `15` archived `v0.1.0`–`v0.8.1+` roadmaps, UAT specifications, and resolved GitHub Backlog Plans (`Issues #16`–`#19`: `OPEN_CATALOG` aircraft synthesis & calibrated fixture, 6-view grid-off contact sheet & 2D pixel-island detector, clutch-isolation overlay & dual-mode construction filmstrip, and 3D expressiveness telemetry + calibrated two-pass VLM critique).
 - **New Users & Product Overview:**
   1. [`overview/project-vision.md`](overview/project-vision.md) — Core mission and design tenets.
   2. [`overview/five-use-cases.md`](overview/five-use-cases.md) — Interactive 3D studio & geometry-conditioned workflows (`UC1`–`UC5`).
@@ -61,7 +61,7 @@ docs/
 
 | Document | Status | Summary |
 | :--- | :---: | :--- |
-| [`plans/INDEX.md`](plans/INDEX.md) | Active Index | Plan directory entry point (`0` unexecuted plans; all `Rev 2` backlog plans for Issues `#16`–`#19` completed and archived). |
+| [`plans/INDEX.md`](plans/INDEX.md) | Active Index | Plan directory entry point (`1` open plan, in beta: [`brick-building-instructions-implementation-plan.md`](plans/brick-building-instructions-implementation-plan.md); all `Rev 2` backlog plans for Issues `#16`–`#19` completed and archived). |
 | [`plans/archive/INDEX.md`](plans/archive/INDEX.md) | Archived (`15` plans) | Completed `v0.1.0`–`v0.8.1+` implementation roadmaps, UAT specifications, and resolved GitHub Backlog Plans ([`issue-16`](plans/archive/issue-16-open-catalog-aircraft-synthesis-and-fixture-upgrade.md), [`issue-17`](plans/archive/issue-17-uat-6view-contact-sheet-and-pixel-island-detector.md), [`issue-18`](plans/archive/issue-18-uat-clutch-isolation-overlay-and-step-filmstrip.md), [`issue-19`](plans/archive/issue-19-uat-expressiveness-telemetry-and-vlm-critique.md), `UAT v2 Stages 1–4`, `Phases R0–R5`, `Phases Z0–Z5`, `Phases Y0–Y5`, `TB-FIX-01..05`, `Phases X0–X5`, `Milestones W1–W5`, `V1–V4`, `M1–M4`, `Phases E1–E5`, and `Stages A–G`). |
 
 ---

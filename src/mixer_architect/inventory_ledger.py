@@ -86,6 +86,17 @@ def load_ldraw_to_bricklink_colors() -> Dict[int, int]:
     return out
 
 
+@lru_cache(maxsize=1)
+def load_bricklink_part_numbers() -> Tuple[Dict[str, str], Dict[str, str]]:
+    """
+    (LDraw part -> BrickLink number, BrickLink number -> LDraw part), only where the two numbers differ.
+    Built from the LDraw library by `scripts/build_bricklink_part_numbers.py`.
+    """
+    path = _assets_dir() / "inventories" / "bricklink_part_numbers.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    return dict(data["ldraw_to_bricklink"]), dict(data["bricklink_to_ldraw"])
+
+
 def is_ldraw_color_translucent(color_id: int) -> bool:
     """Resolve translucency strictly from official `LDConfig.ldr` `ALPHA` definitions."""
     ld_map, _, _, _ = load_color_crosswalk()
@@ -248,6 +259,7 @@ def parse_raw_inventory_counts(snapshot: InventoryInputSnapshot) -> Dict[str, in
             ld_cid = bl_map.get(bl_col, bl_col if bl_col in ld_map else None)
             if ld_cid is None:
                 raise InvalidInventoryError(f"Unmapped BrickLink COLOR {bl_col}")
+            itemid = load_bricklink_part_numbers()[1].get(itemid, itemid)
             if itemid and qty > 0:
                 key = f"{itemid}:{ld_cid}"
                 counts_bl[key] = counts_bl.get(key, 0) + qty

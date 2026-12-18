@@ -14,7 +14,7 @@ cd frontend
 # Install dependencies
 npm install
 
-# Run Vitest unit, strict MPD parser, diagnostic contact-sheet/filmstrip & viewport lifecycle tests (56 tests across 19 files, 0 warnings)
+# Run Vitest unit, strict MPD parser, diagnostic contact-sheet/filmstrip & viewport lifecycle tests (65 tests across 20 files, 0 warnings)
 npm test
 
 # Type-check and build production bundle into frontend/dist/
@@ -41,6 +41,7 @@ frontend/
     ├── StudioApp.tsx                  # Top-level Studio layout, --auth-token unlock modal, SSE/WS & Monaco drawer
     ├── studio.css                     # Studio dark-theme layout, HUD & auth modal styles
     ├── api/
+    │   ├── instructionExport.ts       # Booklet export: checked plan, pictures one at a time, then the PDF
     │   ├── studioClient.ts            # Centralized fetch, EventSource, WebSocket & session auth client
     │   └── sessionSyncHelper.ts       # Single-flight auto-sync joining, SHA-256 409 provenance & EXPECT_SCENE_ABSENT reseed
     ├── components/
@@ -51,6 +52,7 @@ frontend/
     │   └── StudioViewport.tsx         # Progressive onAfterRender framing, orbit ownership while loading & /validate-trial
     ├── panels/
     │   ├── GenerativeArchitectPanel.tsx  # Prompt input, kit selector, <100ms preflight & SSE progress (506 LOC <= 650)
+    │   ├── InstructionExportDialog.tsx   # Export instructions: options, progress, cancel & errors
     │   ├── InspectDiagnosticsCard.tsx    # Verification, .dat seating, joint-stress heatmap & 0 STEP scrubber card
     │   ├── ReferenceAttachmentControl.tsx # Persistent photo/mesh reference drawer & cross-tab filename badges
     │   ├── JobMonitorController.ts       # Build submission, SSE/poll job monitor & upload staging helpers

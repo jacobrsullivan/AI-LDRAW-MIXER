@@ -32,11 +32,11 @@ cd frontend && npm test
 tests/
 ├── INDEX.md                           # This navigation guide
 ├── conftest.py                        # Shared official_ldraw_dir fixture (fail-closed when MIXER_REQUIRE_LDRAW=1)
-├── architect/                         # Core mixer_architect & Phase E0/X0-X3/Y0-Y5 unit & integration gates (64 tests)
-├── server/                            # FastAPI + WebSocket latency, BOM, framing & bundle I/O gates (8 tests)
-├── e2e/                               # Full-stack Playwright Studio framing, bundle, restart & UAT sign-off gates (10 tests)
+├── architect/                         # Core mixer_architect & Phase E0/X0-X3/Y0-Y5 unit & integration gates, building instructions (116 tests)
+├── server/                            # FastAPI + WebSocket latency, BOM, framing, bundle I/O & instruction export gates (22 tests)
+├── e2e/                               # Full-stack Playwright Studio framing, bundle, restart & UAT sign-off gates, booklet export (12 tests)
 ├── e2e_studio/                        # Headless Chromium Extended-1..3 & interactive gizmo/CoW journeys (2 tests)
-├── fixtures/                          # Frozen v0.6.0, v0.8.1 touching-unclutched 94-pc, v0.8.2 calibrated aircraft, v3.0 bundle, v5.2.1 & v5.4.1 golden fixtures
+├── fixtures/                          # 12 certified models for building instructions (instruction_corpus/), frozen v0.6.0, v0.8.1 touching-unclutched 94-pc, v0.8.2 calibrated aircraft, v3.0 bundle, v5.2.1 & v5.4.1 golden fixtures
 └── remediation/                       # v0.4.0 (M), v0.5.0 (V), v0.6.0 (W), v0.8.0 (Y), v0.8.1 (Z/R/UAT27), OSS & Issues #15-#19 gates (110 tests)
 ```
 
@@ -61,26 +61,29 @@ tests/
 | [`architect/test_y0_baseline_fixture_integrity.py`](architect/test_y0_baseline_fixture_integrity.py) | `Gate Y0` | Integrity of pre-`Y1` `v5.2.1` golden parity fixtures (`8` cases with paired per-instance pose/mold/color + `100%` `.dat` coverage) and baseline `3.0` `.mixer.zip`/loose bundles. |
 | [`architect/test_y1_intent_coverage_and_interpretation.py`](architect/test_y1_intent_coverage_and_interpretation.py) | `Gate Y1` | Unified `IntentInterpretation` across preflight, CLI, router, synthesis, `Route B`, and imported edits (`"violin"`, media-less `"owl"`, `"plane"`, mesh-only, action-verb edit, `FUNCTIONAL_MOTION` block, negative predicate fixtures). |
 | [`architect/test_y2_visual_measurement_availability_and_ranking.py`](architect/test_y2_visual_measurement_availability_and_ranking.py) | `Gate Y2` | 4-family `VisualCritiqueScores` provenance (`MEASURED 0.0` vs. `UNAVAILABLE` `None` vs. `MALFORMED_RESPONSE`), `0` `float(None)` crashes, and `cert_ok`-first ranking dominance. |
+| [`architect/test_instruction_plan.py`](architect/test_instruction_plan.py) | `Instructions` | Checked plans for `12` certified models, byte-identical repeats, `10` kinds of damaged plan rejected for the right reason, verifier independence from the planner, and one parts list shared by booklet, XML and CSV. |
 | [`architect/test_y5_kernel_contract_and_restart_recovery.py`](architect/test_y5_kernel_contract_and_restart_recovery.py) | `Gate Y5` | Exact parity of all `8` `v5.4.1` golden fixtures (`tests/fixtures/kernel_contract_v541/`) through `KernelCapabilityAdapter`, non-conflated catalog funnel denominators, 4-module LOC ceilings, AST import-direction rules, and single-authority multi-worker rejection. |
 
 ---
 
-## 2. Studio HTTP & Warm WebSocket Server (`tests/server/` — 8 tests)
+## 2. Studio HTTP & Warm WebSocket Server (`tests/server/` — 22 tests)
 
 | File | Milestone / Gate | What It Verifies |
 | :--- | :---: | :--- |
+| [`server/test_instruction_routes.py`](server/test_instruction_routes.py) | `Instructions` | Unmirrored cameras, picture checks, missing or hidden pictures stopping the PDF, repeatable bytes, session and origin guards, expiry, the stepped `.mpd` copy and the command line. |
 | [`server/test_phase_e3_studio_server.py`](server/test_phase_e3_studio_server.py) | `Gate E3` | `< 80 ms` `/api/architect/preflight` latency, BrickLink XML & Rebrickable CSV BOM export round-trips, LDraw `.dat`/`LDConfig.ldr` asset serving, and `< 25 ms` `p95` warm `/sync`, `/certify`, `/constrain`, and live WebSocket responses on a 300-brick scene. |
 | [`server/test_x2_framing_sync_and_megastructure.py`](server/test_x2_framing_sync_and_megastructure.py) | `Gate X2` | Dynamic `MEGASTRUCTURE` sub-budgets (`10 s` reserve), verified `ESRCH` worker termination, requested vs. achieved dims, `budget_exhaustion_kind`, commit-time detached `.mpd`/`.mixer.zip` retention, and `/ldraw/unofficial/*` subpart normalization. |
 | [`server/test_x4_bundle_io_and_verification.py`](server/test_x4_bundle_io_and_verification.py) | `Gate X4` | Built-in examples, `.mixer.zip` pack/verify round-trips, lone `.bundle.json` missing-companion rejection, and recomputed-digest spoofing rejection via full backend `verify_persisted_artifact_bundle()`. |
 
 ---
 
-## 3. Full-Stack Browser E2E Journeys (`tests/e2e/` & `tests/e2e_studio/` — 12 tests)
+## 3. Full-Stack Browser E2E Journeys (`tests/e2e/` & `tests/e2e_studio/` — 14 tests)
 
 | File | Milestone / Gate | What It Verifies |
 | :--- | :---: | :--- |
 | [`e2e_studio/test_phase_e5_playwright_journeys.py`](e2e_studio/test_phase_e5_playwright_journeys.py) | `Gate E5` | Real headless Chromium execution of `Extended-1` (finite kit + preflight + cutaway X-ray + `0 STEP` scrubber + BrickLink XML download), `Extended-2` (commercial-safe `CC-BY-4.0` + submodel re-prompt + `Undo`), and `Extended-3` (photo upload + split-view + revision invalidation on manual edits). |
 | [`e2e_studio/test_m2_interactive_gizmo_and_snap.py`](e2e_studio/test_m2_interactive_gizmo_and_snap.py) | `Gate M2` | Interactive 3D gizmo transform propagation, server collision revert via `/validate-trial`, Copy-on-Write (`__cow_N.ldr`) submodel unsharing preserving locked siblings, live WebSocket port-snap guides, and SSE progress streaming. |
+| [`e2e/test_instruction_export.py`](e2e/test_instruction_export.py) | `Instructions` | Real booklet export in Chromium and Firefox, checked against the model, plus cancelling and editing during an export. |
 | [`e2e/test_x5_airplane_and_everyday_workspace.py`](e2e/test_x5_airplane_and_everyday_workspace.py) | `Gate X5` | Unattended WebGL Chromium brick-only NDC framing (`1440×900` & `768×900`), `> 2 s` delayed starter sync, late superseded assets, `MEGASTRUCTURE` recovery & detached copy, `Save MPD` / `Save MPD As…` / edit-during-save / `.mixer.zip` matrix, `"Simplified preview"` / `0-of-N` / `K-of-N` display states, post-error focus return, and blinded recognition pack builder/scorer. |
 | [`e2e/test_y3_verified_bundle_reexport_and_fidelity.py`](e2e/test_y3_verified_bundle_reexport_and_fidelity.py) | `Gate Y3` | Fresh-tab `.mixer.zip` and loose-companion reopen/repack (with `job_id` deleted), custom CSV finite kit + `locked_instance_ids` restoration, `Route A` vs. `Route B` `Inspect` fidelity labels, and delayed-verify + edit/undo race guards. |
 | [`e2e/test_y4_progressive_framing_and_stalled_dat_clocks.py`](e2e/test_y4_progressive_framing_and_stalled_dat_clocks.py) | `Gate Y4` | Partly reused scene + shared delayed mold (`2×`) + `404` mold (`1×`), `SceneManager.onAfterRender` brick-pixel screenshot confirmation before releasing held asset, `< 1000 ms` unheld first frame, user orbit ownership while loading, mid-retry revision cancellation, and 4-clock recovery separation. |

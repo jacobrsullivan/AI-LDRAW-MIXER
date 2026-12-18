@@ -3,7 +3,7 @@ title: Data model
 type: architecture
 status: current
 created: 2026-11-21
-last-verified: 2026-12-11
+last-verified: 2026-12-17
 verified-against: v0.8.1 (a4c1442)
 ---
 
@@ -26,6 +26,7 @@ verified-against: v0.8.1 (a4c1442)
   - `VersionedCertificateArtifact` (`schema_version = "1.1.1"` from upstream `topo_brick` `v5.4.1` via `topo_brick.api`) stores `assembly_mode == "cubic_ldu"`, `ground_plane_z_ldu`, placed parts, 6-DoF static equilibrium witnesses (`peak_utilization`), `FoundationPolicySpec.to_kernel_value()` foundation policy, bounded `tolerances <= 1e-4`, `catalog_sha256`, and color-complete `execution_operations` (reconstructable into `ExecutionTrace` via `reconstruct_execution_trace_from_operations()`).
   - `<stem>.bundle.json` (`PersistedArtifactBundleV3_1`, `bundle_version = "3.1"`, and backward-compatible `PersistedArtifactBundleV3`, `bundle_version = "3.0"`, in `src/mixer_architect/verification/artifact_delivery.py`) persists `constraint_context`, `constraint_context_sha256`, `inventory_input_snapshot_sha256`, `inventory_ledger_sha256`, `instance_sidecar_json` (paired with mandatory external `<stem>.sidecar.json`), `imported_edit_evidence`, `intent_interpretation`, `target_fidelity` (`REPLAYABLE_PROCEDURAL_DSL` `5x5x6 LDU` target CSG replay on `Route A`, `RECORDED_MEDIA_CONDITIONED` on `Route B`, `NOT_APPLICABLE` on pure imported edits), and `provenance_manifest`.
   - `<stem>.mixer.zip` packages `<stem>.mpd`, `<stem>.cert.json`, `<stem>.sidecar.json`, and `<stem>.bundle.json` into a deterministic single-file archive verified end-to-end by `verify_and_unpack_mixer_zip_bytes()` (enforcing streamed `64 MiB` total uncompressed byte caps, `<= 16` members, `0` symlinks, and clean `MALFORMED_MIXER_ZIP` failures) and repackable from loose verified companions via `POST /api/architect/pack-bundle`.
+- **Instruction Plan (`src/mixer_architect/instructions/contracts.py`):** `InstructionPlan` (`schema_version = "1.0"`) holds `source` digests, `options` (density, page size, theme), `main_support`, `assemblies` (the main one first, each with its `copies`, camera and steps), `stages`, `parts_list` and `checks`. Bricks are named by their `.mpd` instance IDs. `canonical_json()` is byte-identical for the same model and options.
 - **Browser Tab & Save Ownership Envelopes (`frontend/src/state/documentEnvelope.ts`):**
   - `PersistedTabDocumentEnvelope` (`sessionStorage` key `mixer_studio_tab_envelope_v1:${sceneId}`) stores `contentSha256`, `documentFilename`, `documentOrigin`, `isDirty`, `lockedInstanceIds`, `verifiedSceneRevision`, `verifiedUiSettingsFingerprint`, `verifiedArtifactContextSha256`, and `inventoryReport`, gating F5 hydration on exact content SHA-256 parity (including quota-truncated server-state fallback).
   - `SaveOperationToken` binds `(sceneId, documentEpoch, savedMutationSeq)` at `Save` / `Save MPD As…` start so late writable-handle completion cannot hijack a newly opened or newly generated document.
@@ -42,6 +43,7 @@ verified-against: v0.8.1 (a4c1442)
 | :--- | :--- | :--- | :--- |
 | Durable Job Directories | `<data_dir>/jobs/job-<id>/` | `src/mixer_architect/coordinator.py` | Contains `request_meta.json`, `status.json`, `result.json` (`.tmp + fsync + os.replace`), `events.jsonl`, and optional `detached_bundle/` on commit-time `STALE_REVISION_CONFLICT`. Evicted at finalization to `max_retained_jobs` (`200` default). |
 | Staged Media Uploads | `<data_dir>/jobs/uploads/upl_<sha20>.<ext>` | `src/mixer_studio_server/app.py` | Opaque `upload_id` files (`<= 25 MiB` decoded / `<= 36 MiB` raw HTTP stream); reconciled from disk on startup and reaped after TTL (`3600 s`). |
+| Instruction Plans & Pictures | `<data_dir>/jobs/instructions/ins_<id>/` | `src/mixer_studio_server/routes_instructions.py` | Plans stay in memory and pictures on disk. Both are dropped after an hour without use, or when more than 12 plans exist. |
 | Bootstrapped Official LDraw Library | `<data_dir>/ldraw/official/` (or `${LDRAW_DIR}`) | `src/mixer_architect/cli.py` & `ldraw_datum_guard.py` | Official LDraw `complete.zip` (`CC-BY-4.0`) automatically downloaded & extracted on first 1-command `ai-ldraw-mixer` launch (or `ai-ldraw-mixer bootstrap-ldraw`) when no local `LDRAW_DIR` is found. |
 | Local HF Model Snapshots | `<data_dir>/models/hub/` (or `${HF_HOME}/hub/`) | `src/mixer_architect/runtime/provider_registry.py` | `resolve_local_hf_snapshot()` checks `<data_dir>/models/hub`, `$HF_HUB_CACHE`, `$HF_HOME/hub`, and `~/.cache/huggingface/hub` for the pinned `snapshots/<revision>` directory + `config.json` SHA-256. |
 | `.dat` Render Mesh Cache | `<data_dir>/renders/dat_mesh_cache/` | `src/mixer_architect/verification/dual_renderer.py` | Content-hashed `{part_id}_{sha12}_v5.npy` triangle/normal caches; bumped on calibrated-frame updates and auto-invalidated whenever `.dat` bytes change. |

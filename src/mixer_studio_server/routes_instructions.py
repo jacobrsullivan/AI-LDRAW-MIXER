@@ -1,0 +1,258 @@
+"""
+Building-instruction export (`routes_instructions.py`).
+
+  - `POST /api/instructions/plan`: verify a model bundle, make and check a plan, and return it with drawing jobs.
+  - `PUT /api/instructions/{plan_id}/images/{image_id}`: receive one picture drawn by the Studio.
+  - `POST /api/instructions/{plan_id}/pdf`: check that every picture is there, then return the PDF.
+
+Pictures arrive one at a time, so each request stays far below the body limit. Plans and pictures expire.
+"""
+
+from __future__ import annotations
+
+import base64
+import binascii
+import hashlib
+import io
+import re
+import shutil
+import threading
+import time
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any, Dict, List, Optional, Tuple
+
+from fastapi import APIRouter, HTTPException, Query, Request, Response
+from PIL import Image
+from pydantic import BaseModel, ConfigDict, Field
+
+from mixer_architect.contracts import default_mixer_data_dir
+from mixer_architect.instructions.booklet import build_booklet_pdf
+from mixer_architect.instructions.contracts import MIN_VISIBLE_SHARE, InstructionError, InstructionOptions, InstructionPlan
+from mixer_architect.instructions.drawing import DrawingSpec, build_drawing_spec, expected_pixels, step_image_id
+from mixer_architect.instructions.parts_list import owned_from_bundle_json
+from mixer_architect.instructions.service import clean_title, create_instruction_plan
+from mixer_architect.instructions.stepped_mpd import to_stepped_mpd
+from mixer_architect.verification.artifact_delivery import (
+    repack_verified_bundle_components_to_mixer_zip,
+    verify_and_unpack_mixer_zip_bytes,
+)
+from mixer_architect.verification.instruction_plan_verifier import steps_needing_arrows
+from mixer_studio_server.routes_bundle_io import VerifiedBundleComponentsPayload
+
+router = APIRouter(prefix="/api/instructions", tags=["instructions"])
+
+MAX_IMAGE_BYTES = 12 * 1024 * 1024
+PLAN_TTL_S = 3600.0
+MAX_PLANS = 12
+
+
+class InstructionPlanRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    zip_base64: Optional[str] = Field(default=None, min_length=1, max_length=36_000_000)
+    verified_bundle_components: Optional[VerifiedBundleComponentsPayload] = Field(
+        default=None, description="The same files unpacked. They are verified here again, whatever the client says."
+    )
+    title: Optional[str] = Field(default=None, max_length=256)
+    options: InstructionOptions = Field(default_factory=InstructionOptions)
+    owned: Optional[Dict[str, int]] = Field(default=None, description="'part:colour' to quantity, for kit builders")
+
+
+@dataclass(slots=True)
+class _StoredPlan:
+    plan: InstructionPlan
+    spec: DrawingSpec
+    mpd_text: str
+    folder: Path
+    touched: float
+    visible: Dict[str, float] = field(default_factory=dict)
+    arrow_added: Dict[str, bool] = field(default_factory=dict)
+
+
+class InstructionStore:
+    """Plans in memory, pictures on disk. Both are dropped after an hour without use."""
+
+    def __init__(self, root: Optional[Path] = None, ttl_s: float = PLAN_TTL_S, max_plans: int = MAX_PLANS) -> None:
+        self.root = root or (default_mixer_data_dir() / "jobs" / "instructions")
+        self.ttl_s = ttl_s
+        self.max_plans = max_plans
+        self._lock = threading.Lock()
+        self.planning = threading.Lock()  # planning is heavy on the CPU: one model at a time
+        self._plans: Dict[str, _StoredPlan] = {}
+        self.root.mkdir(parents=True, exist_ok=True)
+        for leftover in self.root.iterdir():  # folders from an earlier server process
+            if leftover.is_dir() and time.time() - leftover.stat().st_mtime > ttl_s:
+                shutil.rmtree(leftover, ignore_errors=True)
+
+    def _drop(self, plan_id: str) -> None:
+        stored = self._plans.pop(plan_id)
+        shutil.rmtree(stored.folder, ignore_errors=True)
+
+    def _evict(self) -> None:
+        now = time.monotonic()
+        for plan_id in [k for k, v in self._plans.items() if now - v.touched > self.ttl_s]:
+            self._drop(plan_id)
+        while len(self._plans) > self.max_plans:
+            self._drop(min(self._plans, key=lambda k: self._plans[k].touched))
+
+    def add(self, plan: InstructionPlan, spec: DrawingSpec, mpd_text: str) -> str:
+        digest = hashlib.sha256(plan.canonical_json().encode("utf-8")).hexdigest()[:16]
+        plan_id = f"ins_{digest}_{time.monotonic_ns():x}"
+        folder = self.root / plan_id
+        folder.mkdir(parents=True)
+        with self._lock:
+            self._plans[plan_id] = _StoredPlan(plan, spec, mpd_text, folder, time.monotonic())
+            self._evict()
+        return plan_id
+
+    def get(self, plan_id: str) -> _StoredPlan:
+        with self._lock:
+            self._evict()
+            stored = self._plans.get(plan_id)
+            if stored is None:
+                raise HTTPException(status_code=404, detail="These instructions have expired. Export them again.")
+            stored.touched = time.monotonic()
+            return stored
+
+
+def _store(request: Request) -> InstructionStore:
+    return request.app.state.instruction_store
+
+
+def _refuse(exc: InstructionError, status: int = 422) -> HTTPException:
+    return HTTPException(
+        status_code=status, detail={"code": exc.code, "message": exc.message, "instance_ids": exc.instance_ids[:50]}
+    )
+
+
+def _verified_sources(req: InstructionPlanRequest) -> Tuple[str, str, Optional[str]]:
+    """(model, certificate, bundle_json) after full verification on the server."""
+    given = req.verified_bundle_components
+    if given is not None:
+        try:
+            repack_verified_bundle_components_to_mixer_zip(
+                stem="model",
+                mpd_text=given.mpd_text,
+                cert_json_text=given.cert_json_text,
+                sidecar_json_text=given.sidecar_json_text,
+                bundle_json_text=given.bundle_json_text,
+            )
+        except ValueError as exc:
+            raise InstructionError("NOT_VERIFIED", f"Instructions need a verified model ({exc}).") from exc
+        return given.mpd_text, given.cert_json_text, given.bundle_json_text
+    try:
+        data = base64.b64decode((req.zip_base64 or "").split(",", 1)[-1], validate=True)
+    except (binascii.Error, ValueError) as exc:
+        raise InstructionError("INVALID_BUNDLE", "The model bundle could not be read.") from exc
+    passed, summary = verify_and_unpack_mixer_zip_bytes(data)
+    parts = summary.get("verified_bundle_components") or {}
+    if not passed or not parts.get("mpd_text") or not parts.get("cert_json_text"):
+        reasons = "; ".join(str(r) for r in summary.get("reasons") or []) or "no certificate"
+        raise InstructionError("NOT_VERIFIED", f"Instructions need a verified model ({reasons}).")
+    return parts["mpd_text"], parts["cert_json_text"], parts.get("bundle_json_text")
+
+
+@router.post("/plan")
+def create_plan(req: InstructionPlanRequest, request: Request) -> Dict[str, Any]:
+    store = _store(request)
+    try:
+        mpd_text, cert_json_text, bundle_json_text = _verified_sources(req)
+        owned = req.owned if req.owned is not None else owned_from_bundle_json(bundle_json_text)
+        with store.planning:
+            plan = create_instruction_plan(
+                mpd_text,
+                cert_json_text,
+                options=req.options,
+                title=clean_title(req.title),
+                owned=owned,
+            )
+        spec = build_drawing_spec(plan, mpd_text)
+    except InstructionError as exc:
+        raise _refuse(exc) from exc
+    plan_id = store.add(plan, spec, mpd_text)
+    return {"plan_id": plan_id, "plan": plan.model_dump(mode="json"), "drawing": spec.model_dump(mode="json")}
+
+
+@router.put("/{plan_id}/images/{image_id}")
+async def put_image(
+    plan_id: str,
+    image_id: str,
+    request: Request,
+    visible_share: float = Query(default=1.0, ge=0.0, le=1.0),
+    arrow_added: bool = Query(default=False),
+) -> Dict[str, Any]:
+    stored = _store(request).get(plan_id)
+    job = stored.spec.job(image_id)  # only IDs from the plan are accepted, so this can never be a path
+    if job is None:
+        raise HTTPException(status_code=404, detail=f"This booklet has no picture called {image_id!r}.")
+    body = await request.body()
+    if len(body) > MAX_IMAGE_BYTES:
+        raise HTTPException(status_code=413, detail="The picture is too large.")
+    try:
+        with Image.open(io.BytesIO(body), formats=["PNG"]) as im:
+            width, height = im.size
+            max_w, max_h = expected_pixels(job)
+            exact = job.kind != "part"
+            if width > max_w + 1 or height > max_h + 1 or (exact and (width < max_w - 1 or height < max_h - 1)):
+                raise ValueError(f"expected {max_w} x {max_h} pixels, got {width} x {height}")
+            im.load()
+    except Exception as exc:
+        raise HTTPException(status_code=400, detail=f"Not a usable PNG picture: {exc}") from exc
+    (stored.folder / f"{image_id}.png").write_bytes(body)
+    stored.visible[image_id] = visible_share
+    stored.arrow_added[image_id] = arrow_added
+    done = sum(1 for j in stored.spec.images if j.id in stored.visible)
+    return {"received": done, "total": len(stored.spec.images)}
+
+
+def _hidden_steps(stored: _StoredPlan) -> List[str]:
+    """Steps the Studio measured as too hidden, with no arrow in the plan and none added while drawing."""
+    measured = {}
+    for assembly in stored.plan.assemblies:
+        for step in assembly.steps:
+            image_id = step_image_id(assembly.id, step.number)
+            if not stored.arrow_added.get(image_id):
+                measured[(assembly.id, step.number)] = stored.visible.get(image_id, 0.0)
+    return [f"step {s.number}" for s in steps_needing_arrows(stored.plan, measured)]
+
+
+def _file_stem(title: str) -> str:
+    return re.sub(r"[^A-Za-z0-9]+", "-", title).strip("-").lower() or "model"
+
+
+@router.post("/{plan_id}/pdf")
+def create_pdf(plan_id: str, request: Request) -> Response:
+    stored = _store(request).get(plan_id)
+    images = {j.id: stored.folder / f"{j.id}.png" for j in stored.spec.images if j.id in stored.visible}
+    missing = [j.id for j in stored.spec.images if j.id not in images]
+    if missing:
+        error = InstructionError("MISSING_PICTURE", f"{len(missing)} pictures have not been drawn yet.")
+        raise _refuse(error, status=409)
+    hidden = _hidden_steps(stored)
+    if hidden:
+        message = f"A new part is less than {MIN_VISIBLE_SHARE:.0%} visible in {', '.join(hidden[:5])}."
+        raise _refuse(InstructionError("HIDDEN_PART", message))
+    try:
+        pdf = build_booklet_pdf(stored.plan, stored.spec, images)
+    except InstructionError as exc:
+        raise _refuse(exc) from exc
+    stem = _file_stem(stored.plan.title)
+    return Response(
+        content=pdf,
+        media_type="application/pdf",
+        headers={"Content-Disposition": f'attachment; filename="{stem}-instructions.pdf"'},
+    )
+
+
+@router.get("/{plan_id}/stepped.mpd")
+def get_stepped_mpd(plan_id: str, request: Request) -> Response:
+    """An ordinary LDraw file with steps, for LPub3D or BrickLink Studio. It is not the certified file."""
+    stored = _store(request).get(plan_id)
+    return Response(
+        content=to_stepped_mpd(stored.plan, stored.mpd_text),
+        media_type="text/plain; charset=utf-8",
+        headers={
+            "Content-Disposition": f'attachment; filename="{_file_stem(stored.plan.title)}.instructions.mpd"'
+        },
+    )

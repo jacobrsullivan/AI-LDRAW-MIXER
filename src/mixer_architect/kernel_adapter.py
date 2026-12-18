@@ -75,6 +75,17 @@ class CatalogPopulationSummary:
         }
 
 
+@dataclass(frozen=True, slots=True)
+class TraceCertification:
+    """Outcome of replaying one build order through the kernel."""
+
+    passed: bool
+    prefix_status: str
+    insertion_status: str
+    first_unstable_step: Optional[int]
+    blocked_instance_ids: Tuple[int, ...]
+
+
 @runtime_checkable
 class KernelBoundaryContract(Protocol):
     """Explicit typed boundary protocol for first-party `topo_brick` execution (`Phase Y5.1`)."""
@@ -247,6 +258,52 @@ class KernelCapabilityAdapter:
             part_id=str(part_id),
             pose=pose,
             is_grounded=bool(is_grounded),
+        )
+
+    def build_place_subassembly_step(
+        self,
+        *,
+        instance_ids: Sequence[int],
+        subtrace: Sequence[Any],
+        pose: Any,
+        is_grounded: bool = False,
+    ) -> Any:
+        """One finished sub-assembly joined as a rigid piece. `subtrace` lists its parts, one per step."""
+        tb = self._load_module()
+        ck = importlib.import_module(f"{tb.__name__}.kernel.construction_kernel")
+        return ck.AtomicBuildStep(
+            op_type=ck.AtomicOpType.PLACE_SUBASSEMBLY,
+            instance_ids=tuple(int(i) for i in instance_ids),
+            pose=pose,
+            is_grounded=bool(is_grounded),
+            subtrace=tuple(subtrace),
+        )
+
+    def certify_trace(
+        self,
+        assembly: Any,
+        trace: Any,
+        *,
+        foundation_policy: str = "clutched_baseplate",
+        max_wall_clock_s: Optional[float] = None,
+        kernel: Optional[Any] = None,
+    ) -> TraceCertification:
+        """Check that every step of `trace` can be inserted and leaves a stable partial assembly."""
+        eff_kernel = kernel if kernel is not None else self._get_default_kernel()
+        bundle = eff_kernel.certify(
+            assembly,
+            verify_prefix=True,
+            verify_insertion=True,
+            foundation_policy=foundation_policy,
+            execution_trace=trace,
+            max_wall_clock_s=max_wall_clock_s,
+        )
+        return TraceCertification(
+            passed=bool(bundle.overall_certified),
+            prefix_status=str(bundle.prefix_mechanics.status.value),
+            insertion_status=str(bundle.insertion.status.value),
+            first_unstable_step=bundle.prefix_mechanics.first_unstable_step,
+            blocked_instance_ids=tuple(int(i) for i in bundle.insertion.blocked_steps),
         )
 
     def build_execution_trace(

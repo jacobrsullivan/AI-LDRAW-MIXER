@@ -59,3 +59,16 @@
      --responses collected_responses.jsonl
    ```
 4. Report hit counts, denominators, exact two-sided `95%` Clopper-Pearson confidence intervals, verbatim confusion tables, and distractor false-alarm rates **separately** for `STATIC_STARTING_VIEW` vs. `ROTATABLE_WEBGL` and for `v060_baseline_biplane` vs. `v070_upgraded_biplane` vs. `v070_swept_wing_airliner` before deciding whether generic `"airplane"` should default to `biplane_aircraft` or `swept_wing_airliner`.
+
+---
+
+## Part 3 — Building From an Exported Instruction Booklet
+
+**Status:** **`UNMEASURED`** (`0` models built from a booklet). Software cannot show that a booklet is easy to follow. Until this is done, the feature is labelled beta and every booklet prints "Digitally checked. Not physically built."
+
+1. Print three booklets in the print style: a small piece of furniture, an aircraft with turn-overs, and a robot with two sub-assemblies. Suitable models are in `tests/fixtures/instruction_corpus/` (`38_`, `03_` and `19_`).
+2. Ask at least three people who have not seen the models to build them with real bricks and no help.
+3. For each step, record the time, every error, and every pause longer than 15 seconds. Note whether the cause was the picture, the parts box, the order, or parts that look alike.
+4. Change step size, visibility limits or layout from the results, then repeat with the worst kinds of step.
+
+**Passes when** every participant finishes at least one model unaided and no step defeats two people in the same way.

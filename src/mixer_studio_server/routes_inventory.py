@@ -12,10 +12,7 @@ Provides:
 
 from __future__ import annotations
 
-import csv
-import io
 from typing import Any, Dict, List, Literal, Optional
-from xml.sax.saxutils import escape as xml_escape
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -25,12 +22,16 @@ from mixer_architect.contracts import (
     InventoryInputSnapshot,
     SuggestedPartAddition,
 )
-from mixer_architect.identity_and_locks import parse_mpd_world_instances
+from mixer_architect.instructions.parts_list import (
+    color_name,
+    count_lots,
+    to_bricklink_xml,
+    to_rebrickable_csv,
+)
 from mixer_architect.inventory_ledger import (
     InvalidInventoryError,
     SceneInventoryLedger,
     load_color_crosswalk,
-    load_ldraw_to_bricklink_colors,
 )
 from mixer_architect.planner.envelope_sizer import analyze_inventory_bottlenecks
 
@@ -161,22 +162,12 @@ def parse_inventory_endpoint(req: InventoryParseRequest) -> Dict[str, Any]:
 
 @router.post("/export-bom")
 def export_bom_endpoint(req: BOMExportRequest) -> Dict[str, Any]:
-    ld_map, rb_to_ld, _, _ = load_color_crosswalk()
-    # Build deterministic inverse color maps (preferring lowest canonical ID when multiple map to same LDraw color)
-    ld_to_bl = load_ldraw_to_bricklink_colors()
-    ld_to_rb: Dict[int, int] = {}
-    for rb_c, ld_c in sorted(rb_to_ld.items()):
-        ld_to_rb.setdefault(ld_c, rb_c)
-
     agg: Dict[tuple[str, int], int] = {}
     if req.export_kind == "FULL_BOM" and req.mpd_text:
         try:
-            leaves, _ = parse_mpd_world_instances(req.mpd_text, default_parent_color=15)
+            agg = count_lots(req.mpd_text)
         except ValueError as exc:
             raise HTTPException(status_code=400, detail=f"Invalid MPD text: {exc}") from exc
-        for lf in leaves:
-            k = (lf.part_id.lower(), int(lf.resolved_color_id))
-            agg[k] = agg.get(k, 0) + 1
     elif req.export_kind == "MISSING_PARTS" and req.suggested_additions:
         for sa in req.suggested_additions:
             k = (sa.part_id.lower(), int(sa.color_id))
@@ -188,53 +179,23 @@ def export_bom_endpoint(req: BOMExportRequest) -> Dict[str, Any]:
     else:
         raise HTTPException(status_code=400, detail="Provide mpd_text, suggested_additions, or items to export.")
 
-    sorted_rows = sorted(agg.items())
-    total_qty = sum(q for _, q in sorted_rows)
     unmapped_qty: Dict[int, int] = {}
-
-    def _color_name(ld_cid: int) -> str:
-        return ld_map[ld_cid].name.replace("_", " ") if ld_cid in ld_map else f"LDraw color {ld_cid}"
-
     if req.format == "BRICKLINK_XML":
-        xml_lines = ['<?xml version="1.0" encoding="UTF-8"?>', "<INVENTORY>"]
-        for (pid, ld_cid), qty in sorted_rows:
-            bl_cid = ld_to_bl.get(ld_cid)
-            xml_lines.append("  <ITEM>")
-            xml_lines.append("    <ITEMTYPE>P</ITEMTYPE>")
-            xml_lines.append(f"    <ITEMID>{xml_escape(pid)}</ITEMID>")
-            if bl_cid is not None:
-                xml_lines.append(f"    <COLOR>{int(bl_cid)}</COLOR>")
-            xml_lines.append(f"    <MINQTY>{int(qty)}</MINQTY>")
-            if bl_cid is None:
-                # Keep the part on the list, but let the buyer pick the colour instead of guessing one.
-                unmapped_qty[ld_cid] = unmapped_qty.get(ld_cid, 0) + int(qty)
-                note = f"No BrickLink match for {_color_name(ld_cid)} - choose a color"
-                xml_lines.append(f"    <REMARKS>{xml_escape(note)}</REMARKS>")
-            xml_lines.append("    <ALTERNATE>N</ALTERNATE>")
-            xml_lines.append("    <EXTRA>N</EXTRA>")
-            xml_lines.append("  </ITEM>")
-        xml_lines.append("</INVENTORY>\n")
-        payload_str = "\n".join(xml_lines)
+        payload_str, unmapped_qty = to_bricklink_xml(agg)
         filename = "bricklink_wanted_list.xml"
         mime = "application/xml"
     else:
-        buf = io.StringIO()
-        writer = csv.writer(buf, lineterminator="\n")
-        writer.writerow(["Part", "Color", "Quantity", "Is Spare"])
-        for (pid, ld_cid), qty in sorted_rows:
-            rb_cid = ld_to_rb.get(ld_cid, ld_cid if ld_cid in ld_map else 71)
-            writer.writerow([pid, int(rb_cid), int(qty), "False"])
-        payload_str = buf.getvalue()
+        payload_str = to_rebrickable_csv(agg)
         filename = "rebrickable_parts_list.csv"
         mime = "text/csv"
 
     return {
         "format": req.format,
         "export_kind": req.export_kind,
-        "distinct_lots": len(sorted_rows),
-        "total_pieces": int(total_qty),
+        "distinct_lots": len(agg),
+        "total_pieces": sum(agg.values()),
         "unmapped_colors": [
-            {"color_id": cid, "color_name": _color_name(cid), "quantity": q}
+            {"color_id": cid, "color_name": color_name(cid), "quantity": q}
             for cid, q in sorted(unmapped_qty.items())
         ],
         "filename": filename,
