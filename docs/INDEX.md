@@ -61,8 +61,8 @@ docs/
 
 | Document | Status | Summary |
 | :--- | :---: | :--- |
-| [`plans/INDEX.md`](plans/INDEX.md) | Active Index | Plan directory entry point (`1` open plan, in beta: [`brick-building-instructions-implementation-plan.md`](plans/brick-building-instructions-implementation-plan.md); all `Rev 2` backlog plans for Issues `#16`–`#19` completed and archived). |
-| [`plans/archive/INDEX.md`](plans/archive/INDEX.md) | Archived (`15` plans) | Completed `v0.1.0`–`v0.8.1+` implementation roadmaps, UAT specifications, and resolved GitHub Backlog Plans ([`issue-16`](plans/archive/issue-16-open-catalog-aircraft-synthesis-and-fixture-upgrade.md), [`issue-17`](plans/archive/issue-17-uat-6view-contact-sheet-and-pixel-island-detector.md), [`issue-18`](plans/archive/issue-18-uat-clutch-isolation-overlay-and-step-filmstrip.md), [`issue-19`](plans/archive/issue-19-uat-expressiveness-telemetry-and-vlm-critique.md), `UAT v2 Stages 1–4`, `Phases R0–R5`, `Phases Z0–Z5`, `Phases Y0–Y5`, `TB-FIX-01..05`, `Phases X0–X5`, `Milestones W1–W5`, `V1–V4`, `M1–M4`, `Phases E1–E5`, and `Stages A–G`). |
+| [`plans/INDEX.md`](plans/INDEX.md) | Active Index | Plan directory entry point (`0` open plans; all `18` implementation, UAT remediation, and backlog plans including [`brick-building-instructions-implementation-plan.md`](plans/archive/brick-building-instructions-implementation-plan.md) completed and archived). |
+| [`plans/archive/INDEX.md`](plans/archive/INDEX.md) | Archived (`18` plans) | Completed `v0.1.0`–`v0.8.2` implementation roadmaps, UAT specifications, and resolved GitHub Backlog Plans ([`brick-building-instructions`](plans/archive/brick-building-instructions-implementation-plan.md), [`route-b-photo-visual-fidelity`](plans/archive/remediation-route-b-photo-visual-fidelity.md), [`uat-50-multi-domain`](plans/archive/remediation-50-variation-multi-domain-uat-15dec.md), [`issue-16`](plans/archive/issue-16-open-catalog-aircraft-synthesis-and-fixture-upgrade.md), [`issue-17`](plans/archive/issue-17-uat-6view-contact-sheet-and-pixel-island-detector.md), [`issue-18`](plans/archive/issue-18-uat-clutch-isolation-overlay-and-step-filmstrip.md), [`issue-19`](plans/archive/issue-19-uat-expressiveness-telemetry-and-vlm-critique.md), `UAT v2 Stages 1–4`, `Phases R0–R5`, `Phases Z0–Z5`, `Phases Y0–Y5`, `TB-FIX-01..05`, `Phases X0–X5`, `Milestones W1–W5`, `V1–V4`, `M1–M4`, `Phases E1–E5`, and `Stages A–G`). |
 
 ---
 
@@ -72,7 +72,7 @@ docs/
 | :--- | :---: | :--- |
 | [`research/deferred-capabilities-qualification.md`](research/deferred-capabilities-qualification.md) | Active Gate Policy | Engineering qualification gates required before enabling deferred capabilities (`FUNCTIONAL_MOTION`, `HYBRID_COMPOSITE`, and permissive 360° image-to-3D). |
 | [`research/spike-s1-provider-qualification.md`](research/spike-s1-provider-qualification.md) | Reference (`Spike S1`) | Empirical Apple Silicon (`64 GB` unified RAM) latency, memory, and transitive license measurements for local MLX and vision backbones. |
-| [`research/brick-building-instructions-analysis.md`](research/brick-building-instructions-analysis.md) | Research (`2026-12-16`) | Analysis and recommended design for exporting PDF building instructions with a parts list. Nothing in it is implemented except the BrickLink colour fix. |
+| [`research/brick-building-instructions-analysis.md`](research/brick-building-instructions-analysis.md) | Research (`2026-12-16`) | Analysis and recommended design behind the beta PDF building instructions & parts-list export ([archived plan](plans/archive/brick-building-instructions-implementation-plan.md)). |
 | [`research/mixer_architect-research.md`](research/mixer_architect-research.md) | Reference | Literature and systems survey covering constructive solid geometry, VLM visual critique, intrinsic de-lighting, and 3D conditioning. |
 
 ---
