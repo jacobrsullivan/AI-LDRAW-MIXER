@@ -19,6 +19,7 @@ Implements `docs/plans/archive/enhancement-UAT-capabilities-27Nov.md` (`P1` find
 from __future__ import annotations
 
 from collections import Counter
+import json
 from pathlib import Path
 import sys
 from typing import Any, Dict, Optional, Tuple
@@ -28,6 +29,7 @@ from PIL import Image
 from scipy.ndimage import binary_fill_holes, binary_opening
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
+_BRICKLINK_PART_NUMBERS = REPO_ROOT / "src/mixer_architect/assets/inventories/bricklink_part_numbers.json"
 if str(REPO_ROOT / "src") not in sys.path:
     sys.path.insert(0, str(REPO_ROOT / "src"))
 if str(REPO_ROOT / "vendor") not in sys.path:
@@ -162,18 +164,22 @@ def verify_mpd_document_identity_oracle(
 
 
 def compute_expected_bricklink_lots_from_mpd(mpd_text: str) -> Dict[Tuple[str, int], int]:
-    """Compute exact expected `(part_id_lower, bricklink_color_id) -> minqty` map matching `routes_inventory.py`."""
-    ld_map, _rb_to_ld, bl_to_ld, _ = load_color_crosswalk()
+    """
+    Compute exact expected `(bricklink_part_id, bricklink_color_id) -> minqty` map matching `routes_inventory.py`.
+    A colour with no BrickLink equivalent is `-1`, which is how an exported `<ITEM>` without `<COLOR>` is read.
+    """
+    _, _rb_to_ld, bl_to_ld, _ = load_color_crosswalk()
     ld_to_bl: Dict[int, int] = {}
     for bl_c, ld_c in sorted(bl_to_ld.items()):
         ld_to_bl.setdefault(ld_c, bl_c)
 
+    part_numbers = json.loads(_BRICKLINK_PART_NUMBERS.read_text(encoding="utf-8"))["ldraw_to_bricklink"]
     leaves, _ = parse_mpd_world_instances(mpd_text, default_parent_color=15)
     lots: Dict[Tuple[str, int], int] = {}
     for lf in leaves:
-        pid = lf.part_id.lower()
+        pid = part_numbers.get(lf.part_id.lower(), lf.part_id.lower())
         ld_cid = int(lf.resolved_color_id)
-        bl_cid = int(ld_to_bl.get(ld_cid, ld_cid if ld_cid in ld_map else 86))
+        bl_cid = int(ld_to_bl.get(ld_cid, -1))
         lots[(pid, bl_cid)] = lots.get((pid, bl_cid), 0) + 1
     return dict(sorted(lots.items()))
 

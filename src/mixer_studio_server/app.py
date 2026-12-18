@@ -7,6 +7,7 @@ Combines:
   - Restart-Resilient Opaque Upload Staging (`/api/architect/upload-media` -> `upload_id`, `N10`)
   - Browser Session Auth (`/api/auth/status`, `/api/auth/session`, `/api/auth/logout`, `N09`)
   - Shared Exact-Origin Loopback / LAN Guard & Streamed `36 MiB` Body Limit (`N08`, `N10`)
+  - Building Instructions (`/api/instructions/*`): checked plan, Studio-drawn pictures, PDF booklet
   - Inventory Parse & BOM Export (`/api/inventory/*`) + LDraw Assets (`/api/parts/*`, `/ldraw/*`)
   - Warm `< 25 ms` Session Physics & WebSocket Snapping (`/api/session/*`)
   - Packaged Self-Contained Studio Frontend (`static_ui/` in wheel, dev fallback to `frontend/dist`)
@@ -35,6 +36,7 @@ from mixer_architect.contracts import default_mixer_data_dir
 from mixer_architect.coordinator import ArchitectJobCoordinator, create_architect_api_app
 from mixer_architect.verification.ldraw_datum_guard import resolve_ldraw_library_dir
 from mixer_studio_server.routes_bundle_io import router as bundle_io_router
+from mixer_studio_server.routes_instructions import InstructionStore, router as instructions_router
 from mixer_studio_server.routes_inventory import router as inventory_router
 from mixer_studio_server.routes_ldraw_assets import router as ldraw_assets_router
 from mixer_studio_server.routes_preflight import router as preflight_router
@@ -352,6 +354,7 @@ def create_studio_server_app(
     upload_store = UploadMediaStore(uploads_dir=app.state.coordinator.jobs_dir / "uploads")
     app.state.upload_store = upload_store
     app.state.upload_resolver = upload_store.resolve_upload
+    app.state.instruction_store = InstructionStore(root=app.state.coordinator.jobs_dir / "instructions")
     app.state.session_manager = StudioPhysicsSessionManager(
         revision_store=app.state.coordinator.revision_store
     )
@@ -364,7 +367,7 @@ def create_studio_server_app(
             else r"^https?://(127\.0\.0\.1|localhost|\[::1\])(:\d+)?$"
         ),
         allow_credentials=True,
-        allow_methods=["GET", "POST", "OPTIONS"],
+        allow_methods=["GET", "POST", "PUT", "OPTIONS"],
         allow_headers=["Content-Type", "Authorization", "Last-Event-ID"],
     )
 
@@ -413,6 +416,7 @@ def create_studio_server_app(
     app.include_router(preflight_router)
     app.include_router(bundle_io_router)
     app.include_router(inventory_router)
+    app.include_router(instructions_router)
     app.include_router(ldraw_assets_router)
     app.include_router(ws_session_router)
 

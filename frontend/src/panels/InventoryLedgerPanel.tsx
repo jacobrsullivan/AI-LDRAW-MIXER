@@ -163,7 +163,16 @@ export const InventoryLedgerPanel: React.FC<Props> = ({ suggestedAdditions }) =>
     });
     if (!resp.ok) return;
     const data = await resp.json();
-    setLastExportInfo(`Exported ${data.filename} (${data.total_pieces} pcs across ${data.distinct_lots} lots)`);
+    const unmapped: { color_name: string; quantity: number }[] = data.unmapped_colors ?? [];
+    const unmappedNote =
+      unmapped.length > 0
+        ? ` BrickLink has no match for ${unmapped
+            .map((c) => `${c.color_name} (${c.quantity} pcs)`)
+            .join(', ')}. Choose a color for these parts after uploading.`
+        : '';
+    setLastExportInfo(
+      `Exported ${data.filename} (${data.total_pieces} pcs across ${data.distinct_lots} lots).${unmappedNote}`
+    );
 
     const blob = new Blob([data.content], { type: data.mime_type || 'text/plain' });
     const url = URL.createObjectURL(blob);

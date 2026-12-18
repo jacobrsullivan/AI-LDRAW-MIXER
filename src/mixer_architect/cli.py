@@ -15,6 +15,8 @@ Commands:
   - `edit`: Run transactional `UC5` studio editing preserving prior finite/spare inventory & policy context (`N06`).
   - `verify`: Run standalone post-export Final Artifact, independent verifier, `ImportedEditEvidence` replay,
     exact inventory usage equality, and full `ProvenanceManifest` SHA-256 verification (`N03`, `N07`).
+  - `instructions`: Plan and check a building order for a verified `.mixer.zip` (`--plan-only`); the PDF
+    booklet is drawn and exported in the Studio.
   - `bootstrap-ldraw`: Opt-in official LDraw `complete.zip` (`CC-BY-4.0`) downloader & safe extractor
     populating `MIXER_DATA_DIR/ldraw/official` for 3D `.dat` rendering and alignment verification.
   - `serve`: Start the Unified Studio FastAPI + SSE + WebSocket + LDraw `.dat` server (`127.0.0.1:8765`).
@@ -706,6 +708,62 @@ def cli_verify(
     typer.echo(json.dumps(summary, indent=2))
     if not passed:
         raise typer.Exit(code=1)
+
+
+@app.command("instructions")
+def cli_instructions(
+    model: Path = typer.Argument(..., help="Verified model bundle (.mixer.zip)."),
+    plan_only: bool = typer.Option(
+        False, "--plan-only", help="Write the checked building plan as JSON. Required: the PDF needs the Studio."
+    ),
+    out: Optional[Path] = typer.Option(None, "--out", "-o", help="Plan file to write (default: <model>.plan.json)."),
+    density: str = typer.Option("standard", "--density", help="beginner, standard or expert."),
+    stepped_mpd: Optional[Path] = typer.Option(
+        None, "--stepped-mpd", help="Also write an ordinary LDraw file with steps, for LPub3D or BrickLink Studio."
+    ),
+) -> None:
+    """Plan a step-by-step building order that a person can follow, and check it independently."""
+    from mixer_architect.instructions.contracts import Density, InstructionError, InstructionOptions
+    from mixer_architect.instructions.parts_list import owned_from_bundle_json
+    from mixer_architect.instructions.service import create_instruction_plan
+    from mixer_architect.instructions.stepped_mpd import to_stepped_mpd
+
+    if not plan_only:
+        raise typer.BadParameter(
+            "The PDF is drawn in the Studio: run 'ai-ldraw-mixer', open the model and choose Export instructions. "
+            "Use --plan-only to write the building plan here."
+        )
+    if not model.is_file():
+        raise typer.BadParameter(f"Model does not exist: {model}")
+    if density not in {d.value for d in Density}:
+        raise typer.BadParameter("--density must be beginner, standard or expert.")
+
+    passed, summary = verify_and_unpack_mixer_zip_bytes(model.read_bytes())
+    parts = summary.get("verified_bundle_components") or {}
+    if not passed or not parts:
+        typer.echo(f"Not a verified model: {'; '.join(str(r) for r in summary.get('reasons') or [])}", err=True)
+        raise typer.Exit(code=1)
+    try:
+        plan = create_instruction_plan(
+            parts["mpd_text"],
+            parts["cert_json_text"],
+            options=InstructionOptions(density=Density(density)),
+            title=model.name,
+            owned=owned_from_bundle_json(parts.get("bundle_json_text")),
+        )
+    except InstructionError as exc:
+        typer.echo(f"{exc.code}: {exc.message}", err=True)
+        raise typer.Exit(code=1) from exc
+
+    stem = model.name.removesuffix(".zip").removesuffix(".mixer")
+    target = out or model.with_name(f"{stem}.plan.json")
+    target.write_text(plan.canonical_json() + "\n", encoding="utf-8")
+    if stepped_mpd is not None:
+        stepped_mpd.write_text(to_stepped_mpd(plan, parts["mpd_text"]), encoding="utf-8")
+    typer.echo(
+        f"{target}: {plan.total_parts} parts, {sum(len(a.steps) for a in plan.assemblies)} steps, "
+        f"{len(plan.assemblies) - 1} sub-assemblies"
+    )
 
 
 @app.command("critique")

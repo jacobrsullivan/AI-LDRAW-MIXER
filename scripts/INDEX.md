@@ -12,6 +12,7 @@ scripts/
 ├── audit_ldraw_dat_frames.py                  # Audits all 16,089 catalog IDs against official LDraw .dat frames & studs
 ├── build_attribution_only_wheel.py            # Builds a CC-BY-4.0 + MIT wheel (zero CC-BY-SA shadow records)
 ├── build_blinded_recognition_pack.py          # Generates unbadged static & rotatable WebGL blinded recognition packs
+├── build_bricklink_part_numbers.py            # Extracts BrickLink part numbers from LDraw !KEYWORDS lines
 ├── build_pinned_inventories_and_crosswalk.py  # Regenerates pinned Set 10698-1 kits & color crosswalk JSONs
 ├── calibrate_two_pass_vlm_critic.py           # Phase V2-cal 12-sheet x 3-repeat Qwen3-VL-8B calibration benchmark
 ├── capture_kernel_contract_fixtures.py        # Freezes paired instance/pose/color + 100% .dat v5.4.1 golden fixtures
@@ -32,6 +33,7 @@ scripts/
 | Script | Purpose & Usage |
 | :--- | :--- |
 | [`build_attribution_only_wheel.py`](build_attribution_only_wheel.py) | Stages a clean temporary copy of the repository, strips `CC-BY-SA-4.0` Tier-B LDCad Shadow records from the compiled catalog, and builds an attribution-only (`CC-BY-4.0` + `MIT`) `.whl` (`DATA_LICENSE.md` compliance):<br>`.venv/bin/python scripts/build_attribution_only_wheel.py --out-dir dist-attribution-only` |
+| [`build_bricklink_part_numbers.py`](build_bricklink_part_numbers.py) | Writes `src/mixer_architect/assets/inventories/bricklink_part_numbers.json` from the official LDraw library, keeping only parts whose BrickLink number differs. `--check` reports whether the packaged table is current. |
 | [`build_pinned_inventories_and_crosswalk.py`](build_pinned_inventories_and_crosswalk.py) | Compiles `src/mixer_architect/assets/inventories/color_id_crosswalk.json`, official Set `10698-1` nested kits (`150 / 400 / 790`), and the 3 adversarial kits from `LDConfig.ldr` and raw Rebrickable CSVs (`REBRICKABLE_RAW_DIR`). |
 | [`freeze_marc_benchmarks.py`](freeze_marc_benchmarks.py) | Deterministically generates the held-out `MARC-1`, `MARC-2`, and `MARC-4` JSON fixtures under [`../benchmarks/fixtures/`](../benchmarks/INDEX.md) and writes `frozen_fixtures_sha256.json`. |
 | [`sync_upstream_topo_brick.py`](sync_upstream_topo_brick.py) | Syncs `vendor/topo_brick/` byte-for-byte from published `jacobrsullivan/topographical-tensors@v5.4.1` (`0` local shims), writes [`../vendor/UPSTREAM_LOCK.json`](../vendor/UPSTREAM_LOCK.json), and verifies 80-file SHA-256 parity (`--check`):<br>`.venv/bin/python scripts/sync_upstream_topo_brick.py --check` |

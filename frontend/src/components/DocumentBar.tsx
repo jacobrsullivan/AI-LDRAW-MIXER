@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { studioFetch } from '../api/studioClient';
+import { InstructionExportDialog } from '../panels/InstructionExportDialog';
 import {
   CatalogLicenseType,
   FoundationPolicyType,
@@ -122,6 +123,7 @@ export const DocumentBar: React.FC<DocumentBarProps> = ({
   const [examplesOpen, setExamplesOpen] = useState<boolean>(false);
   const [examples, setExamples] = useState<BuiltinExampleDTO[]>(FALLBACK_EXAMPLES);
   const [pendingAction, setPendingAction] = useState<PendingReplacementAction | null>(null);
+  const [instructionsOpen, setInstructionsOpen] = useState<boolean>(false);
   const [savingEpoch, setSavingEpoch] = useState<number | null>(null);
   const savingBusy = savingEpoch === documentEpoch;
 
@@ -563,59 +565,50 @@ export const DocumentBar: React.FC<DocumentBarProps> = ({
     requestOrRunReplacement({ kind: 'open-input-files', files: selected });
   };
 
-  const handleDownloadVerifiedBundle = async () => {
-    const stem = (documentFilename || 'model').replace(/\.(mpd|ldr|mixer\.zip|zip)$/i, '') || 'model';
+  const documentStem = () =>
+    (documentFilename || 'model').replace(/\.(mpd|ldr|mixer\.zip|zip)$/i, '') || 'model';
+
+  /** The certified model as a `.mixer.zip`. Shows the reason and returns null when there is none. */
+  const fetchVerifiedBundle = async (): Promise<Blob | null> => {
+    const stem = documentStem();
+    const pack = (body: Record<string, unknown>) =>
+      studioFetch('/api/architect/pack-bundle', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ filename_stem: stem, ...body }),
+      });
     try {
-      let resp: Response | null = null;
+      let resp: Response;
       if (verifiedBundleComponents) {
-        resp = await studioFetch('/api/architect/pack-bundle', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            filename_stem: stem,
-            verified_bundle_components: verifiedBundleComponents,
-          }),
-        });
+        resp = await pack({ verified_bundle_components: verifiedBundleComponents });
       } else if (certifiedBundleJobId) {
         resp = await studioFetch(
           `/api/architect/jobs/${encodeURIComponent(certifiedBundleJobId)}/bundle.mixer.zip?filename_stem=${encodeURIComponent(stem)}`
         );
         if (resp.status === 404 && certifiedBundleResult) {
-          resp = await studioFetch('/api/architect/pack-bundle', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              filename_stem: stem,
-              result_payload: certifiedBundleResult,
-            }),
-          });
+          resp = await pack({ result_payload: certifiedBundleResult });
         }
       } else if (certifiedBundleResult) {
-        resp = await studioFetch('/api/architect/pack-bundle', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            filename_stem: stem,
-            result_payload: certifiedBundleResult,
-          }),
-        });
+        resp = await pack({ result_payload: certifiedBundleResult });
       } else {
         setFileErrorMsg('Generate or open a certified build first to export a .mixer.zip bundle.', 'save');
-        return;
+        return null;
       }
       if (!resp.ok) {
         const err = await resp.json().catch(() => ({}));
         setFileErrorMsg(`Bundle export failed: ${err.detail || resp.status}`, 'save');
-        return;
+        return null;
       }
-      const blob = await resp.blob();
-      triggerBrowserDownload(blob, `${stem}.mixer.zip`);
+      return await resp.blob();
     } catch (err) {
-      setFileErrorMsg(
-        `Bundle export failed: ${err instanceof Error ? err.message : String(err)}`,
-        'save'
-      );
+      setFileErrorMsg(`Bundle export failed: ${err instanceof Error ? err.message : String(err)}`, 'save');
+      return null;
     }
+  };
+
+  const handleDownloadVerifiedBundle = async () => {
+    const blob = await fetchVerifiedBundle();
+    if (blob) triggerBrowserDownload(blob, `${documentStem()}.mixer.zip`);
   };
 
   const workspaceTabs: Array<{ id: StudioWorkspaceTab; label: string }> = [
@@ -781,6 +774,21 @@ export const DocumentBar: React.FC<DocumentBarProps> = ({
                 Download verified bundle
               </button>
             )}
+
+            <button
+              type="button"
+              className="hud-btn"
+              disabled={!canExportVerifiedBundle}
+              title={
+                canExportVerifiedBundle
+                  ? 'Make a PDF with numbered building steps and a parts list'
+                  : 'Instructions need a verified model. Generate one, or open a .mixer.zip bundle.'
+              }
+              onClick={() => setInstructionsOpen(true)}
+              data-testid="btn-export-instructions"
+            >
+              Export instructions
+            </button>
           </div>
         </div>
 
@@ -817,6 +825,15 @@ export const DocumentBar: React.FC<DocumentBarProps> = ({
           </button>
         </div>
       </header>
+
+      {instructionsOpen && (
+        <InstructionExportDialog
+          title={documentStem()}
+          loadSource={async () => verifiedBundleComponents ?? (await fetchVerifiedBundle())}
+          onDownload={triggerBrowserDownload}
+          onClose={() => setInstructionsOpen(false)}
+        />
+      )}
 
       {pendingAction && (
         <div

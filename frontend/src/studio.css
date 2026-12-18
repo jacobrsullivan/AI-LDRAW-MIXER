@@ -1032,3 +1032,72 @@ html, body, #root {
   border-bottom: 1px solid var(--border);
   font-size: 11.5px;
 }
+
+/* Export instructions dialog */
+.instruction-dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  background: rgba(2, 6, 23, 0.7);
+}
+.instruction-dialog {
+  width: min(420px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  overflow: auto;
+  padding: 20px;
+  background: var(--bg-1);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text-1);
+  font-size: 13px;
+}
+.instruction-dialog:focus {
+  outline: none;
+}
+.instruction-dialog h2 {
+  margin: 0 0 6px;
+  font-size: 16px;
+  color: var(--text-0);
+}
+.instruction-dialog p {
+  margin: 0 0 12px;
+}
+.instruction-dialog a {
+  color: var(--accent);
+}
+.instruction-choice {
+  margin: 0 0 12px;
+  padding: 0;
+  border: 0;
+}
+.instruction-choice legend {
+  padding: 0 0 6px;
+  color: var(--text-0);
+}
+.instruction-dialog .instruction-hint {
+  margin-top: -6px;
+  color: var(--text-2);
+}
+.instruction-progress {
+  display: grid;
+  gap: 6px;
+  margin: 4px 0 12px;
+}
+.instruction-progress progress {
+  width: 100%;
+  accent-color: var(--accent);
+}
+.instruction-dialog .instruction-error {
+  color: var(--text-0);
+  padding: 8px 10px;
+  border: 1px solid var(--crimson);
+  border-radius: 6px;
+}
+.instruction-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 16px;
+}

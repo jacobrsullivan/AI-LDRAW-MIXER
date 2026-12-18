@@ -342,6 +342,7 @@ def test_y5_four_module_loc_ceilings_and_ast_import_direction() -> None:
         src_root / "mixer_architect/verification/expressiveness_telemetry.py",
         src_root / "mixer_architect/verification/final_artifact_gate.py",
         src_root / "mixer_architect/verification/imported_edit_verifier.py",
+        src_root / "mixer_architect/verification/instruction_plan_verifier.py",
         src_root / "mixer_architect/verification/ldraw_datum_guard.py",
         src_root / "mixer_architect/verification/two_pass_vlm_critic.py",
     }

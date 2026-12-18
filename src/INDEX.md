@@ -15,7 +15,7 @@ Both packages build on top of the certified 3D brick construction kernel in [`..
 src/
 ├── INDEX.md                           # This navigation guide
 ├── mixer_architect/                   # Core generative & verification engine
-│   ├── cli.py                         # Typer 1-command Studio launcher & CLI (build, edit, verify, critique, serve, bootstrap-ldraw, models, catalog)
+│   ├── cli.py                         # Typer 1-command Studio launcher & CLI (build, edit, verify, instructions, critique, serve, bootstrap-ldraw, models, catalog)
 │   ├── contracts.py                   # Canonical LDU, IntentInterpretation, 4-family VisualCritiqueScores & request schemas
 │   ├── intent_interpretation.py       # Shared preflight/CLI/build intent resolver, synonym map & motion honesty
 │   ├── router.py                      # Intent classifier (Route A vs. Route B vs. deferred blocks)
@@ -29,6 +29,7 @@ src/
 │   ├── kernel_adapter.py              # Explicit KernelBoundaryContract, topo_brick.api & non-conflated catalog funnel (v5.4.1)
 │   ├── assets/                        # Pinned LDConfig.ldr, Set 10698-1 kits & model-provenance-lock.json
 │   ├── dsl/                           # Route A JSON BrickSceneDSL, 40 macro templates (library + multi_domain_macros), CSG & sanity filter
+│   ├── instructions/                  # Building instructions: build order, steps, drawing jobs, parts list & Typst booklet
 │   ├── perception/                    # Route B mesh conditioning, bounded de-lighting, 3D photo field, route_b_sculptor & chromatic refiner
 │   ├── planner/                       # EnvelopeSizer, H0/H1/H2 portfolio_search, landmark_seating, clutch_stitcher, aircraft_sculpting & domain_sculpting
 │   ├── runtime/                       # SHA-verified ProviderRegistry, MLX Metal probe & cancellable spawn workers
@@ -39,6 +40,7 @@ src/
     ├── ws_session.py                  # Per-scene warm sessions, non-mutating /validate-trial & off-loop WS snapping
     ├── routes_bundle_io.py            # Built-in examples + .mixer.zip pack & full backend verify-bundle routes
     ├── routes_preflight.py            # < 80 ms instant feasibility, envelope & deficit pre-flight preview
+    ├── routes_instructions.py         # Instruction plan, Studio-drawn pictures, PDF & stepped .mpd export
     ├── routes_inventory.py            # Kit upload parsing & BrickLink XML / Rebrickable CSV BOM export
     ├── routes_ldraw_assets.py         # LDraw .dat geometry & LDConfig.ldr resolver (/api/parts & /ldraw)
     └── static_ui/                     # Compiled production bundle of frontend/ for standalone wheel serving
@@ -56,6 +58,7 @@ src/
 | **Perception & Photo-to-Brick (`Route B`)** | [`mixer_architect/perception/field_adapters.py`](mixer_architect/perception/field_adapters.py), [`mixer_architect/perception/delighting.py`](mixer_architect/perception/delighting.py), [`mixer_architect/perception/route_b_sculptor.py`](mixer_architect/perception/route_b_sculptor.py), [`mixer_architect/perception/chromatic_refiner.py`](mixer_architect/perception/chromatic_refiner.py) | Aspect-exact 3D single-image solid-of-revolution & chordal-axis ellipsoidal field reconstruction, `24-LDU` bilateral/unilateral loop-handle & multi-branch air-slot topology, bounded chroma-safe de-lighting, pure geometric sculptural mold filtering, camera-projected focal `6141` eye/spot seating, and curved-slope resurfacing. |
 | **Sizing, Search & Runtime** | [`mixer_architect/planner/envelope_sizer.py`](mixer_architect/planner/envelope_sizer.py), [`mixer_architect/planner/portfolio_search.py`](mixer_architect/planner/portfolio_search.py), [`mixer_architect/planner/clutch_stitcher.py`](mixer_architect/planner/clutch_stitcher.py), [`mixer_architect/planner/aircraft_sculpting.py`](mixer_architect/planner/aircraft_sculpting.py), [`mixer_architect/planner/domain_sculpting.py`](mixer_architect/planner/domain_sculpting.py), [`mixer_architect/runtime/provider_registry.py`](mixer_architect/runtime/provider_registry.py), [`mixer_architect/runtime/scheduler.py`](mixer_architect/runtime/scheduler.py) | Diaphragm-aware $O(s^2)+O(s^3)$ volume sizing, `H0/H1/H2` scale search, table-excluded single-component brick clutch stitching & orphan pillar pruning, `OPEN_CATALOG` aerospace (`A2a` + `A2b`) and multi-domain (`F-04`–`F-06`) vertical `-Z` slope/wedge/canopy/tile resurfacing, isolated subprocess `is_mlx_metal_usable()` probe, and cancellable `spawn` worker supervision. |
 | **Fail-Closed Verification** | [`mixer_architect/verification/final_artifact_gate.py`](mixer_architect/verification/final_artifact_gate.py), [`mixer_architect/verification/artifact_delivery.py`](mixer_architect/verification/artifact_delivery.py), [`mixer_architect/verification/dual_renderer.py`](mixer_architect/verification/dual_renderer.py), [`mixer_architect/verification/clutch_overlay_renderer.py`](mixer_architect/verification/clutch_overlay_renderer.py), [`mixer_architect/verification/expressiveness_telemetry.py`](mixer_architect/verification/expressiveness_telemetry.py), [`mixer_architect/verification/two_pass_vlm_critic.py`](mixer_architect/verification/two_pass_vlm_critic.py) | Step-1 strict `.mpd` validation, planner-free `verify_static_certificate_independently()`, authenticated `ImportedEditEvidence` delta replay, exact `used`/`remaining` scene equality, ghosted clutch/`.dat`-gap diagnostic overlay rendering, browser-free 3D LDU & `15,684`-mold expressiveness telemetry, calibrated two-pass advisory VLM critique, and full SHA-256 `.bundle.json` sealing. |
+| **Building Instructions** | [`mixer_architect/instructions/service.py`](mixer_architect/instructions/service.py), [`mixer_architect/instructions/sequencer.py`](mixer_architect/instructions/sequencer.py), [`mixer_architect/instructions/step_grouping.py`](mixer_architect/instructions/step_grouping.py), [`mixer_architect/instructions/drawing.py`](mixer_architect/instructions/drawing.py), [`mixer_architect/instructions/booklet.py`](mixer_architect/instructions/booklet.py), [`mixer_architect/verification/instruction_plan_verifier.py`](mixer_architect/verification/instruction_plan_verifier.py) | Finds a build order that stays in one piece, groups it into steps, decides every camera, and lays out the PDF. The verifier replays the plan without importing the planner. |
 
 ---
 
@@ -68,4 +71,5 @@ src/
 | [`mixer_studio_server/ws_session.py`](mixer_studio_server/ws_session.py) | Warm per-`scene_id` physics sessions, side-effect-free `/validate-trial`, CAS-guarded `/sync` (including `EMPTY_SCENE` updates), and off-loop `asyncio.to_thread` `WS /live` port-snapping. |
 | [`mixer_studio_server/routes_preflight.py`](mixer_studio_server/routes_preflight.py) | Sub-`80 ms` `/api/architect/preflight` endpoint returning target scale envelope, estimated piece range, and part/color deficit warnings before building. |
 | [`mixer_studio_server/routes_inventory.py`](mixer_studio_server/routes_inventory.py) | `/api/inventory/parse` and `/api/inventory/export-bom` endpoints for Rebrickable CSV, BrickLink Wanted XML, and LDraw `.mpd` kits. |
+| [`mixer_studio_server/routes_instructions.py`](mixer_studio_server/routes_instructions.py) | `/api/instructions/plan`, `/images/{id}`, `/pdf` and `/stepped.mpd`. Verifies the model again, accepts only pictures named in the plan, and drops plans after an hour. |
 | [`mixer_studio_server/routes_ldraw_assets.py`](mixer_studio_server/routes_ldraw_assets.py) | Serves official/shadow LDraw `.dat` part files and `LDConfig.ldr` colors to the Three.js browser viewport with post-symlink `is_relative_to(ld_root)` containment. |

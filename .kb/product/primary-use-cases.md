@@ -3,7 +3,7 @@ title: Primary use cases
 type: product
 status: current
 created: 2026-11-21
-last-verified: 2026-12-11
+last-verified: 2026-12-17
 verified-against: v0.8.1 (a4c1442)
 ---
 
@@ -22,7 +22,7 @@ Who uses `AI-LDRAW-MIXER` and the concrete workflows the studio and CLI are buil
 ### 1. Finite-Kit Text-to-Brick Studio Build (`Extended-1`)
 - **Actor:** Physical LEGO Kit Owner.
 - **Goal:** Turn a text prompt (e.g., *"stone castle with a single watchtower and arched gate"*) + a finite part inventory into a certified build with step-by-step instructions.
-- **Flow:** Keep the default `My kit · 400 pcs` stock scope in `Build` (or import a custom CSV/XML/JSON parts list via `Inspect`) -> view `< 80 ms` pre-flight scale/deficit preview -> run `Route A` synthesis -> inspect `0 STEP` build guide, X-ray internal `CORE` filler, and 5-bucket inventory ledger -> save `<slug>.mpd`, download verified `<slug>.mixer.zip`, or export BrickLink Wanted XML.
+- **Flow:** Keep the default `My kit · 400 pcs` stock scope in `Build` (or import a custom CSV/XML/JSON parts list via `Inspect`) -> view `< 80 ms` pre-flight scale/deficit preview -> run `Route A` synthesis -> inspect `0 STEP` build guide, X-ray internal `CORE` filler, and 5-bucket inventory ledger -> save `<slug>.mpd`, download verified `<slug>.mixer.zip`, export BrickLink Wanted XML, or choose **Export instructions** for a PDF booklet with numbered steps and a parts list (beta; building from it with real bricks is `UNMEASURED`).
 - **Success:** `Verified` build with `0` `(part_id, color_code)` overruns, `<= 0.5 LDU` `.dat` joint seating, passable archway, and complete `0 STEP` assembly sequence.
 
 ### 2. Open-Catalog Multi-Submodel Co-Building (`Extended-2`)

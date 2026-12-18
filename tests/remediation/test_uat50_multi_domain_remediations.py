@@ -6,6 +6,7 @@ Regression Suite for 50-Variation Multi-Domain UAT Remediations (`F-01` through 
 from __future__ import annotations
 
 import io
+import os
 from pathlib import Path
 import time
 import zipfile
@@ -167,7 +168,10 @@ def test_f03_large_castle_bundle_verify_deduplication_and_tamper_rejection() -> 
     dt_s = time.perf_counter() - t0
     assert passed is True, summary.get("reasons")
     assert summary.get("verification_level") == "COMPLETE_V3_1_BUNDLE"
-    assert dt_s < 15.0, f"Expected 270+-piece castle bundle verify < 15s, took {dt_s:.2f}s"
+    castle_ceiling_s = 30.0 if os.environ.get("GITHUB_ACTIONS") == "true" else 15.0
+    assert dt_s < castle_ceiling_s, (
+        f"Expected 270+-piece castle bundle verify < {castle_ceiling_s:.0f}s, took {dt_s:.2f}s"
+    )
 
     # Tamper with embedded .mpd inside .mixer.zip and ensure fail-closed rejection
     tampered_buf = io.BytesIO()

@@ -8,7 +8,7 @@ Welcome to the **AI-LDRAW-MIXER** (`v0.8.1`, `topo_brick` `v5.4.1`) documentatio
 
 - **Current `v0.8.1-rc3` Release & UAT Qualification:**
   1. [`../UAT/reports/2026-11-27-v0.8.1-rc3-candidate-matrix.md`](../UAT/reports/2026-11-27-v0.8.1-rc3-candidate-matrix.md) & [`../UAT/backlog.md`](../UAT/backlog.md) — `80`-cell Chromium + Firefox (`1440×900` & `768×900`) qualification (`60 PASS`, `16 PENDING_REVIEW`, `4 NOT_RUN`, `0 FAIL`), `100 / 100` (`10×` per engine) critical race commissioning, and `UAT-001`–`UAT-013` retest records.
-  2. [`plans/INDEX.md`](plans/INDEX.md) & [`plans/archive/INDEX.md`](plans/archive/INDEX.md) — Active plan workspace (`0` open backlog plans) and `15` archived `v0.1.0`–`v0.8.1+` roadmaps, UAT specifications, and resolved GitHub Backlog Plans (`Issues #16`–`#19`: `OPEN_CATALOG` aircraft synthesis & calibrated fixture, 6-view grid-off contact sheet & 2D pixel-island detector, clutch-isolation overlay & dual-mode construction filmstrip, and 3D expressiveness telemetry + calibrated two-pass VLM critique).
+  2. [`plans/INDEX.md`](plans/INDEX.md) & [`plans/archive/INDEX.md`](plans/archive/INDEX.md) — Active plan workspace (`1` open plan: brick building instructions, in beta) and `15` archived `v0.1.0`–`v0.8.1+` roadmaps, UAT specifications, and resolved GitHub Backlog Plans (`Issues #16`–`#19`: `OPEN_CATALOG` aircraft synthesis & calibrated fixture, 6-view grid-off contact sheet & 2D pixel-island detector, clutch-isolation overlay & dual-mode construction filmstrip, and 3D expressiveness telemetry + calibrated two-pass VLM critique).
 - **New Users & Product Overview:**
   1. [`overview/project-vision.md`](overview/project-vision.md) — Core mission and design tenets.
   2. [`overview/five-use-cases.md`](overview/five-use-cases.md) — Interactive 3D studio & geometry-conditioned workflows (`UC1`–`UC5`).
@@ -61,8 +61,8 @@ docs/
 
 | Document | Status | Summary |
 | :--- | :---: | :--- |
-| [`plans/INDEX.md`](plans/INDEX.md) | Active Index | Plan directory entry point (`0` unexecuted plans; all `Rev 2` backlog plans for Issues `#16`–`#19` completed and archived). |
-| [`plans/archive/INDEX.md`](plans/archive/INDEX.md) | Archived (`15` plans) | Completed `v0.1.0`–`v0.8.1+` implementation roadmaps, UAT specifications, and resolved GitHub Backlog Plans ([`issue-16`](plans/archive/issue-16-open-catalog-aircraft-synthesis-and-fixture-upgrade.md), [`issue-17`](plans/archive/issue-17-uat-6view-contact-sheet-and-pixel-island-detector.md), [`issue-18`](plans/archive/issue-18-uat-clutch-isolation-overlay-and-step-filmstrip.md), [`issue-19`](plans/archive/issue-19-uat-expressiveness-telemetry-and-vlm-critique.md), `UAT v2 Stages 1–4`, `Phases R0–R5`, `Phases Z0–Z5`, `Phases Y0–Y5`, `TB-FIX-01..05`, `Phases X0–X5`, `Milestones W1–W5`, `V1–V4`, `M1–M4`, `Phases E1–E5`, and `Stages A–G`). |
+| [`plans/INDEX.md`](plans/INDEX.md) | Active Index | Plan directory entry point (`0` open plans; all `18` implementation, UAT remediation, and backlog plans including [`brick-building-instructions-implementation-plan.md`](plans/archive/brick-building-instructions-implementation-plan.md) completed and archived). |
+| [`plans/archive/INDEX.md`](plans/archive/INDEX.md) | Archived (`18` plans) | Completed `v0.1.0`–`v0.8.2` implementation roadmaps, UAT specifications, and resolved GitHub Backlog Plans ([`brick-building-instructions`](plans/archive/brick-building-instructions-implementation-plan.md), [`route-b-photo-visual-fidelity`](plans/archive/remediation-route-b-photo-visual-fidelity.md), [`uat-50-multi-domain`](plans/archive/remediation-50-variation-multi-domain-uat-15dec.md), [`issue-16`](plans/archive/issue-16-open-catalog-aircraft-synthesis-and-fixture-upgrade.md), [`issue-17`](plans/archive/issue-17-uat-6view-contact-sheet-and-pixel-island-detector.md), [`issue-18`](plans/archive/issue-18-uat-clutch-isolation-overlay-and-step-filmstrip.md), [`issue-19`](plans/archive/issue-19-uat-expressiveness-telemetry-and-vlm-critique.md), `UAT v2 Stages 1–4`, `Phases R0–R5`, `Phases Z0–Z5`, `Phases Y0–Y5`, `TB-FIX-01..05`, `Phases X0–X5`, `Milestones W1–W5`, `V1–V4`, `M1–M4`, `Phases E1–E5`, and `Stages A–G`). |
 
 ---
 
@@ -72,6 +72,7 @@ docs/
 | :--- | :---: | :--- |
 | [`research/deferred-capabilities-qualification.md`](research/deferred-capabilities-qualification.md) | Active Gate Policy | Engineering qualification gates required before enabling deferred capabilities (`FUNCTIONAL_MOTION`, `HYBRID_COMPOSITE`, and permissive 360° image-to-3D). |
 | [`research/spike-s1-provider-qualification.md`](research/spike-s1-provider-qualification.md) | Reference (`Spike S1`) | Empirical Apple Silicon (`64 GB` unified RAM) latency, memory, and transitive license measurements for local MLX and vision backbones. |
+| [`research/brick-building-instructions-analysis.md`](research/brick-building-instructions-analysis.md) | Research (`2026-12-16`) | Analysis and recommended design behind the beta PDF building instructions & parts-list export ([archived plan](plans/archive/brick-building-instructions-implementation-plan.md)). |
 | [`research/mixer_architect-research.md`](research/mixer_architect-research.md) | Reference | Literature and systems survey covering constructive solid geometry, VLM visual critique, intrinsic de-lighting, and 3D conditioning. |
 
 ---
@@ -92,7 +93,7 @@ docs/
 - [`../UAT/README.md`](../UAT/README.md) — Studio user acceptance testing harness, scenario catalogue, and retained `v0.8.1-rc3` candidate reports
 - [`../src/INDEX.md`](../src/INDEX.md) — Python backend packages (`mixer_architect` & `mixer_studio_server`)
 - [`../frontend/INDEX.md`](../frontend/INDEX.md) — Browser 3D Studio application
-- [`../tests/INDEX.md`](../tests/INDEX.md) — Automated unit, server, remediation, and Playwright E2E suites (`194` pytest + `54` Vitest tests)
+- [`../tests/INDEX.md`](../tests/INDEX.md) — Automated unit, server, remediation, and Playwright E2E suites (`235` pytest + `56` Vitest tests)
 - [`../benchmarks/INDEX.md`](../benchmarks/INDEX.md) — `MARC-1..5` (`v0.8.1`) benchmarks and 7 controlled ablations
 - [`../scripts/INDEX.md`](../scripts/INDEX.md) — Packaging, dataset pinning, UAT matrix, and wheelhouse closure utilities
 - [`../vendor/INDEX.md`](../vendor/INDEX.md) — Vendored `topo_brick` (`v5.4.1`, `80` files) kernel boundary

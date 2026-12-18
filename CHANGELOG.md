@@ -2,6 +2,19 @@
 
 All notable changes to `AI-LDRAW-MIXER` are documented in this file.
 
+## [Unreleased]
+
+### Added
+- **Building instructions (beta).** **Export instructions** in the Studio makes a PDF booklet from a verified model of up to 300 parts: cover, numbered steps, sub-assemblies, turn-overs, finished model and parts list. Choose the step size, A4 or Letter, and a screen or print style. An independent verifier and the kernel check every plan first; a plan that fails produces no booklet.
+- `ai-ldraw-mixer instructions MODEL.mixer.zip --plan-only` writes the checked plan as JSON, and `--stepped-mpd` writes an ordinary stepped LDraw file for other editors.
+- New core dependency: `typst` (Apache-2.0). Packaged font: Source Sans 3 (SIL OFL 1.1).
+
+### Changed
+- BrickLink exports now use BrickLink's own part numbers where LDraw lists a different one (for example `3069b` is sent as `3069`). Importing a BrickLink list reads them back.
+
+### Fixed
+- BrickLink exports sent the wrong colour when a colour had no mapping. Unmapped colours are now left unset and named in the Studio.
+
 ## [0.8.1] — 2026-12-09 (Initial Public Beta Open-Source Release)
 
 ### Highlights
