@@ -1,3 +1,4 @@
+import { trackMixerEvent } from './analytics';
 /**
  * Export a booklet: ask the server for a checked plan, draw each picture here, then collect the PDF.
  */
@@ -157,6 +158,11 @@ export async function exportInstructions(req: InstructionExportRequest): Promise
   assertUnchanged();
   const main = plan.assemblies[0].steps;
   const named = /filename="([^"]+)"/.exec(pdfResp.headers.get('Content-Disposition') ?? '');
+  trackMixerEvent('instruction_booklet_export', {
+    build_route: 'instructions_pdf',
+    scene_name: named ? named[1] : 'building-instructions.pdf',
+    piece_count: String(main.length),
+  });
   return {
     pdf,
     filename: named ? named[1] : 'building-instructions.pdf',

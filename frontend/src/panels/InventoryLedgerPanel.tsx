@@ -1,3 +1,4 @@
+import { trackMixerEvent } from '../api/analytics';
 import React, { useMemo, useState } from 'react';
 import { studioFetch } from '../api/studioClient';
 import { isSceneCurrentlyVerified, useStudioStore } from '../state/useStudioStore';
@@ -179,6 +180,11 @@ export const InventoryLedgerPanel: React.FC<Props> = ({ suggestedAdditions }) =>
     const a = document.createElement('a');
     a.href = url;
     a.download = data.filename;
+    trackMixerEvent('bom_export', {
+      build_route: 'bricklink_xml',
+      scene_name: String(data.filename || ''),
+      action_label: String(format),
+    });
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);

@@ -7,6 +7,7 @@
  * and restart-resynchronization state transitions deterministic.
  */
 
+import { trackMixerEvent } from '../api/analytics';
 import { openStudioEventSource, studioFetch } from '../api/studioClient';
 import { resolveSubmissionSceneRevision } from '../api/sessionSyncHelper';
 import {
@@ -210,6 +211,10 @@ export async function monitorArchitectJobUntilTerminal(
             // Evict any poisoned `.dat` / `ldconfig` entries from the offline disconnect window BEFORE loading (`UAT-006`)
             storeTerm.retryViewportDisplay();
           }
+          trackMixerEvent('build_complete', {
+            build_route: storeTerm.workflowMode === 'EXTENDED_2' ? 'route_b_photo' : 'route_a_prompt',
+            action_label: String(res.terminal_status ?? 'SUCCEEDED'),
+          });
           storeTerm.applyCertifiedJobResult({ ...res, job_id: jobId }, submissionCtx, {
             label: `Generated: ${(storeTerm.promptText || '').slice(0, 28)}`,
           });

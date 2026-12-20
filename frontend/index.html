@@ -4,6 +4,63 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>AI-LDRAW-MIXER — Certified Generative Brick Studio</title>
+    <!-- Public-host-only GA4 (G-K4FJV9YXPR) & Vercel Web Analytics (zero network egress on localhost/127.0.0.1) -->
+    <script>
+      window.MIXER_GA_MEASUREMENT_ID = 'G-K4FJV9YXPR';
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        window.dataLayer.push(arguments);
+      }
+      window.gtag = gtag;
+      window.va =
+        window.va ||
+        function () {
+          (window.vaq = window.vaq || []).push(arguments);
+        };
+      (function () {
+        var host = window.location.hostname;
+        var isLocal =
+          host === 'localhost' ||
+          host === '127.0.0.1' ||
+          host === '[::1]' ||
+          host === '::1' ||
+          host === '';
+        if (!isLocal) {
+          var gaScript = document.createElement('script');
+          gaScript.async = true;
+          gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=' + window.MIXER_GA_MEASUREMENT_ID;
+          document.head.appendChild(gaScript);
+          gtag('js', new Date());
+          gtag('config', window.MIXER_GA_MEASUREMENT_ID, {
+            send_page_view: true,
+            app_name: 'AI-LDRAW-MIXER Studio',
+            site_surface: 'vercel_mixer_studio',
+            linker: {
+              domains: ['jacobrsullivan.github.io', 'ldraw-core-viewer.vercel.app', 'ai-ldraw-mixer.vercel.app'],
+              accept_incoming: true
+            }
+          });
+          var vaScript = document.createElement('script');
+          vaScript.defer = true;
+          vaScript.src = '/_vercel/insights/script.js';
+          document.head.appendChild(vaScript);
+        }
+        window.mixerTrack = function (eventName, payload) {
+          try {
+            if (isLocal) return;
+            var params = Object.assign({ site_surface: 'vercel_mixer_studio' }, payload || {});
+            if (typeof window.gtag === 'function') {
+              window.gtag('event', eventName, params);
+            }
+            if (typeof window.va === 'function') {
+              window.va('event', { name: eventName, data: params });
+            }
+          } catch (_err) {
+            // Never allow analytics errors to interrupt Studio workflows
+          }
+        };
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
