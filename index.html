@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI-LDRAW-MIXER — Certified Generative 3D Brick Studio &amp; CLI</title>
+  <meta name="description" content="Turn text prompts, 3D meshes, or reference photos into physically certified, buildable LDraw (.mpd) models, BrickLink Wanted XML, and PDF building instruction booklets.">
+  <meta property="og:title" content="AI-LDRAW-MIXER — Certified Generative 3D Brick Studio & CLI">
+  <meta property="og:description" content="Turn text prompts, 3D meshes, or reference photos into physically certified, buildable LDraw (.mpd) models and PDF building instruction booklets.">
+  <meta property="og:image" content="images/instruction_booklet.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <!-- Google Analytics 4 (AI-LDRAW-MIXER & LDRAW-CORE Ecosystem: G-K4FJV9YXPR) with Cross-Domain Linker -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-K4FJV9YXPR"></script>
+  <script>
+    window.LDRAW_GA_MEASUREMENT_ID = 'G-K4FJV9YXPR';
+    window.LDRAW_SITE_SURFACE = 'github_pages_mixer';
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { window.dataLayer.push(arguments); }
+    window.gtag = gtag;
+    gtag('js', new Date());
+    gtag('config', 'G-K4FJV9YXPR', {
+      send_page_view: true,
+      app_name: 'AI-LDRAW-MIXER & LDRAW-CORE Ecosystem',
+      site_surface: 'github_pages_mixer',
+      linker: {
+        domains: ['jacobrsullivan.github.io', 'ldraw-core-viewer.vercel.app', 'ai-ldraw-mixer.vercel.app'],
+        accept_incoming: true
+      }
+    });
+    gtag('event', 'pages_showcase_view', {
+      site_surface: 'github_pages_mixer',
+      build_route: 'route_a_prompt'
+    });
+    document.addEventListener('DOMContentLoaded', function () {
+      document.querySelectorAll('[data-track]').forEach(function (el) {
+        el.addEventListener('click', function () {
+          var ev = el.getAttribute('data-track');
+          var label = el.getAttribute('data-label') || '';
+          gtag('event', ev, {
+            site_surface: 'github_pages_mixer',
+            action_label: label
+          });
+        });
+      });
+    });
+  </script>
+  <style>
+    :root {
+      --bg-primary: #070b14;
+      --bg-secondary: #0d1424;
+      --bg-card: #131d33;
+      --bg-card-hover: #1a2744;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent-blue: #3b82f6;
+      --accent-cyan: #22d3ee;
+      --accent-emerald: #34d399;
+      --accent-amber: #fbbf24;
+      --accent-red: #ef4444;
+      --border-subtle: rgba(148, 163, 184, 0.14);
+      --border-glow: rgba(34, 211, 238, 0.45);
+      --font-mono: 'Space Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.68;
+      overflow-x: hidden;
+    }
+    .grid-bg {
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(59, 130, 246, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(59, 130, 246, 0.035) 1px, transparent 1px);
+      background-size: 56px 56px;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .container { max-width: 1220px; margin: 0 auto; padding: 0 2rem; position: relative; z-index: 1; }
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 1rem 2rem;
+      background: rgba(7, 11, 20, 0.85);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .nav-content { max-width: 1220px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+    .logo { display: flex; align-items: center; gap: 0.7rem; font-family: var(--font-mono); font-weight: 700; color: var(--text-primary); text-decoration: none; font-size: 1rem; }
+    .logo-dots { display: grid; grid-template-columns: repeat(2, 10px); gap: 3px; }
+    .logo-dots span { width: 10px; height: 10px; border-radius: 2px; display: block; }
+    .logo-dots span:nth-child(1) { background: var(--accent-red); }
+    .logo-dots span:nth-child(2) { background: var(--accent-amber); }
+    .logo-dots span:nth-child(3) { background: var(--accent-blue); }
+    .logo-dots span:nth-child(4) { background: var(--accent-emerald); }
+    .nav-links { display: flex; gap: 1.75rem; align-items: center; }
+    .nav-links a { color: var(--text-secondary); text-decoration: none; font-size: 0.92rem; font-weight: 500; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--text-primary); }
+    .nav-cta { background: var(--accent-blue); color: #fff !important; padding: 0.5rem 1rem; border-radius: 7px; font-weight: 600; }
+    .nav-cta:hover { background: #2563eb; }
+    .hero { padding: 8.5rem 0 4.5rem; text-align: center; }
+    .badge {
+      display: inline-block; font-family: var(--font-mono); font-size: 0.78rem;
+      color: var(--accent-cyan); background: rgba(34, 211, 238, 0.1);
+      border: 1px solid rgba(34, 211, 238, 0.35); border-radius: 999px;
+      padding: 0.35rem 1rem; margin-bottom: 1.4rem;
+    }
+    h1 { font-family: var(--font-mono); font-size: clamp(2.2rem, 5vw, 3.6rem); line-height: 1.15; margin-bottom: 1.25rem; }
+    h1 span { background: linear-gradient(90deg, var(--accent-cyan), var(--accent-blue), var(--accent-emerald)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero-sub { max-width: 760px; margin: 0 auto 2rem; font-size: 1.14rem; color: var(--text-secondary); }
+    .btn-row { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-bottom: 2.5rem; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.55rem; padding: 0.85rem 1.55rem;
+      border-radius: 9px; font-weight: 600; text-decoration: none; font-size: 0.96rem; transition: all 0.2s;
+    }
+    .btn-primary { background: var(--accent-blue); color: #fff; box-shadow: 0 10px 28px rgba(59, 130, 246, 0.35); }
+    .btn-primary:hover { background: #2563eb; transform: translateY(-2px); }
+    .btn-secondary { background: var(--bg-card); color: var(--text-primary); border: 1px solid var(--border-subtle); }
+    .btn-secondary:hover { border-color: var(--border-glow); transform: translateY(-2px); }
+    .terminal {
+      max-width: 680px; margin: 0 auto 3.5rem; background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle); border-radius: 12px; text-align: left; overflow: hidden;
+    }
+    .terminal-bar { display: flex; align-items: center; gap: 7px; padding: 0.7rem 1rem; background: var(--bg-card); border-bottom: 1px solid var(--border-subtle); }
+    .dot { width: 11px; height: 11px; border-radius: 50%; }
+    .dot.r { background: #ef4444; } .dot.y { background: #fbbf24; } .dot.g { background: #22c55e; }
+    .terminal-title { margin-left: auto; font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted); }
+    .terminal pre { padding: 1.25rem 1.4rem; font-family: var(--font-mono); font-size: 0.88rem; color: #e2e8f0; overflow-x: auto; line-height: 1.75; }
+    .terminal .c { color: var(--text-muted); }
+    .terminal .p { color: var(--accent-emerald); }
+    .showcase-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 1.75rem; align-items: stretch; margin-top: 1rem; }
+    .shot-card {
+      background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 16px;
+      padding: 1.2rem; display: flex; flex-direction: column; gap: 0.85rem; text-align: left;
+    }
+    .shot-card img { width: 100%; border-radius: 10px; border: 1px solid var(--border-subtle); object-fit: cover; }
+    .shot-caption { font-size: 0.88rem; color: var(--text-secondary); }
+    .shot-tag { font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent-cyan); text-transform: uppercase; letter-spacing: 0.06em; }
+    section.features { padding: 4.5rem 0; }
+    .section-head { text-align: center; margin-bottom: 3rem; }
+    .section-head h2 { font-family: var(--font-mono); font-size: clamp(1.7rem, 3.5vw, 2.4rem); margin-bottom: 0.75rem; }
+    .section-head p { color: var(--text-secondary); max-width: 640px; margin: 0 auto; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
+    .card {
+      background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 14px;
+      padding: 1.75rem; transition: all 0.25s;
+    }
+    .card:hover { border-color: var(--border-glow); transform: translateY(-3px); }
+    .card-kicker { font-family: var(--font-mono); font-size: 0.76rem; color: var(--accent-emerald); margin-bottom: 0.5rem; text-transform: uppercase; }
+    .card h3 { font-family: var(--font-mono); font-size: 1.06rem; margin-bottom: 0.65rem; }
+    .card p { color: var(--text-secondary); font-size: 0.93rem; }
+    .cta-box {
+      margin: 2rem 0 4.5rem; padding: 3.2rem 2rem; border-radius: 20px;
+      background: linear-gradient(135deg, var(--bg-card), var(--bg-secondary));
+      border: 1px solid var(--border-subtle); text-align: center;
+    }
+    .cta-box h2 { font-family: var(--font-mono); font-size: 1.85rem; margin-bottom: 0.8rem; }
+    .cta-box p { color: var(--text-secondary); max-width: 580px; margin: 0 auto 1.75rem; }
+    footer { padding: 2.5rem 0; border-top: 1px solid var(--border-subtle); }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; color: var(--text-muted); font-size: 0.88rem; }
+    .footer-links { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+    .footer-links a { color: var(--text-secondary); text-decoration: none; }
+    .footer-links a:hover { color: var(--text-primary); }
+    @media (max-width: 960px) {
+      .showcase-grid, .cards { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="grid-bg"></div>
+  <nav>
+    <div class="nav-content">
+      <a href="#" class="logo">
+        <div class="logo-dots"><span></span><span></span><span></span><span></span></div>
+        AI-LDRAW-MIXER
+      </a>
+      <div class="nav-links">
+        <a href="#capabilities">Capabilities</a>
+        <a href="#quickstart">Quick Start</a>
+        <a href="https://jacobrsullivan.github.io/LDRAW-CORE-VIEWER/" data-track="cta_open_viewer_showcase" data-label="nav_core_viewer_pages">LDRAW-CORE-VIEWER</a>
+        <a href="https://pypi.org/project/ai-ldraw-mixer/" data-track="cta_pypi_mixer" data-label="nav_pypi">PyPI</a>
+        <a href="https://github.com/jacobrsullivan/AI-LDRAW-MIXER" data-track="cta_github_mixer" data-label="nav_github">GitHub</a>
+        <a href="https://ldraw-core-viewer.vercel.app" class="nav-cta" data-track="cta_launch_vercel_viewer" data-label="nav_launch_3d_viewer">Live 3D Viewport →</a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="container">
+      <div class="badge">v0.8.1 Public Beta • MIT License • PyPI + 3D Studio</div>
+      <h1>Certified Generative<br><span>3D Brick Studio &amp; CLI</span></h1>
+      <p class="hero-sub">
+        Turn text prompts, 3D meshes, or reference photos into physically certified, buildable LDraw (<code>.mpd</code>) models—across the 16,089-part catalog or strictly inside the exact colored bricks you already own—complete with PDF building instruction booklets and BrickLink Wanted XML.
+      </p>
+
+      <div class="btn-row">
+        <a href="https://ldraw-core-viewer.vercel.app" class="btn btn-primary" data-track="cta_launch_vercel_viewer" data-label="hero_launch_3d_viewer">
+          Try Live 3D LDraw Viewport (Vercel) →
+        </a>
+        <a href="https://github.com/jacobrsullivan/AI-LDRAW-MIXER" class="btn btn-secondary" data-track="cta_github_mixer" data-label="hero_github">
+          View on GitHub
+        </a>
+        <a href="https://pypi.org/project/ai-ldraw-mixer/" class="btn btn-secondary" data-track="cta_pypi_mixer" data-label="hero_pypi">
+          PyPI: ai-ldraw-mixer
+        </a>
+      </div>
+
+      <div class="terminal" id="quickstart">
+        <div class="terminal-bar">
+          <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+          <span class="terminal-title">1-Command Local Studio Launch</span>
+        </div>
+        <pre><span class="c"># Launch the full 3D generative Studio (auto-bootstraps CC-BY-4.0 LDraw complete.zip)</span>
+<span class="p">$</span> uvx ai-ldraw-mixer
+
+<span class="c"># Or build a certified model directly from the CLI within your exact LEGO Classic 10698 box</span>
+<span class="p">$</span> uvx ai-ldraw-mixer build --prompt "twin-wing red biplane" --preset 10698-1 --out biplane.mixer.zip</pre>
+      </div>
+
+      <div class="showcase-grid">
+        <div class="shot-card">
+          <span class="shot-tag">Interactive 3D Studio • LDRAW-CORE-VIEWER + topo_brick v5.4.1</span>
+          <img src="images/studio_airplane.png" alt="AI-LDRAW-MIXER 3D Generative Brick Studio">
+          <p class="shot-caption">Everyday 3-tab Studio (<em>Build · Settings · Inspect</em>) with Copy-on-Write submodel gizmo editing, 5-bucket colored kit conservation, and &lt;25 ms live equilibrium trial validation.</p>
+        </div>
+        <div class="shot-card">
+          <span class="shot-tag">Certified PDF Building Instructions</span>
+          <img src="images/instruction_booklet.png" alt="Exported PDF Building Instruction Booklet Step">
+          <p class="shot-caption">Kernel-verified step ordering, nested sub-assembly callouts, selective auto-lifted part placement arrows, and kit shortfall parts lists compiled via WebGL2 + Typst.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="features" id="capabilities">
+    <div class="container">
+      <div class="section-head">
+        <h2>Physics-Certified From Prompt to Booklet</h2>
+        <p>Uniting the <code>LDRAW-CORE-VIEWER</code> browser WebGL engine with the <code>topographical-tensors</code> (<code>topo_brick</code>) static-equilibrium MILP kernel.</p>
+      </div>
+      <div class="cards">
+        <div class="card">
+          <div class="card-kicker">Route A • Intent Compiler</div>
+          <h3>Structured Architectural &amp; Vehicle Synthesis</h3>
+          <p>Compiles natural-language prompts into typed <code>BrickSceneDSL</code> multi-submodel assemblies across aircraft, vehicles, vessels, mechs, bridges, and buildings with SNOT detailing.</p>
+        </div>
+        <div class="card">
+          <div class="card-kicker">Route B • Vision Sculptor</div>
+          <h3>Photo-to-Brick 3D Relief &amp; Mesh Conditioning</h3>
+          <p>Transforms single reference photos or watertight 3D meshes into structurally connected, multi-color brick sculptures preserving loops, eyes, and focal landmarks.</p>
+        </div>
+        <div class="card">
+          <div class="card-kicker">5-Bucket Ledger</div>
+          <h3>Exact Colored Kit Conservation</h3>
+          <p>Import a LEGO set (<code>10698-1</code>), Rebrickable CSV, or BrickLink XML and synthesize with zero <code>(part_id, color)</code> overruns, hidden off-color core filler, and 1-click Wanted XML export.</p>
+        </div>
+        <div class="card">
+          <div class="card-kicker">Fail-Closed Gate</div>
+          <h3>Independent Static Equilibrium &amp; .dat Verifier</h3>
+          <p>Every artifact passes planner-free <code>topo_brick</code> static equilibrium certification, official <code>.dat</code> envelope &amp; joint-seating checks across 16,089 molds, and SHA-256 <code>.mixer.zip</code> sealing.</p>
+        </div>
+        <div class="card">
+          <div class="card-kicker">PDF Booklets</div>
+          <h3>Certified Building Instructions</h3>
+          <p>Exports print- or screen-ready A4/Letter PDF instruction manuals with contiguous sub-assemblies, turn-over icons, dark-brick rim contrast, and owned-kit shortfall tallies.</p>
+        </div>
+        <div class="card">
+          <div class="card-kicker">Browser 3D Engine</div>
+          <h3>Powered by LDRAW-CORE-VIEWER</h3>
+          <p>Try the standalone browser 3D LDraw viewer and Monaco code editor right now on Vercel—zero local install required.</p>
+        </div>
+      </div>
+
+      <div class="cta-box">
+        <h2>Explore the Brick Ecosystem</h2>
+        <p>Test the 3D LDraw WebGL viewport in your browser immediately, or run the full generative Studio locally with one command.</p>
+        <div class="btn-row" style="margin-bottom: 0;">
+          <a href="https://ldraw-core-viewer.vercel.app" class="btn btn-primary" data-track="cta_launch_vercel_viewer" data-label="bottom_launch_3d_viewer">Launch Live 3D Viewer (Vercel) →</a>
+          <a href="https://jacobrsullivan.github.io/LDRAW-CORE-VIEWER/" class="btn btn-secondary" data-track="cta_open_viewer_showcase" data-label="bottom_viewer_showcase">LDRAW-CORE-VIEWER Showcase</a>
+          <a href="https://github.com/jacobrsullivan/AI-LDRAW-MIXER" class="btn btn-secondary" data-track="cta_github_mixer" data-label="bottom_github">AI-LDRAW-MIXER on GitHub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <span>MIT License • LDraw™ is a trademark owned and licensed by the Estate of James Jessiman (CC-BY-4.0 parts library).</span>
+        <div class="footer-links">
+          <a href="https://github.com/jacobrsullivan/AI-LDRAW-MIXER" data-track="cta_github_mixer" data-label="footer_github">GitHub</a>
+          <a href="https://pypi.org/project/ai-ldraw-mixer/" data-track="cta_pypi_mixer" data-label="footer_pypi">PyPI</a>
+          <a href="https://ldraw-core-viewer.vercel.app" data-track="cta_launch_vercel_viewer" data-label="footer_vercel">Live 3D Viewer</a>
+          <a href="https://jacobrsullivan.github.io/LDRAW-CORE-VIEWER/" data-track="cta_open_viewer_showcase" data-label="footer_viewer_pages">LDRAW-CORE-VIEWER</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
