@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { trackMixerEvent } from '../api/analytics';
-import { studioFetch } from '../api/studioClient';
+import { isPublicDemoRuntime, studioFetch } from '../api/studioClient';
 import { InstructionExportDialog } from '../panels/InstructionExportDialog';
 import {
   CatalogLicenseType,
@@ -609,7 +609,16 @@ export const DocumentBar: React.FC<DocumentBarProps> = ({
       });
     try {
       let resp: Response;
-      if (verifiedBundleComponents) {
+      if (certifiedBundleJobId && !isPublicDemoRuntime()) {
+        resp = await studioFetch(
+          `/api/architect/jobs/${encodeURIComponent(certifiedBundleJobId)}/bundle.mixer.zip?filename_stem=${encodeURIComponent(stem)}`
+        );
+        if (resp.status === 404 && verifiedBundleComponents) {
+          resp = await pack({ verified_bundle_components: verifiedBundleComponents });
+        } else if (resp.status === 404 && certifiedBundleResult) {
+          resp = await pack({ result_payload: certifiedBundleResult });
+        }
+      } else if (verifiedBundleComponents) {
         resp = await pack({ verified_bundle_components: verifiedBundleComponents });
       } else if (certifiedBundleJobId) {
         resp = await studioFetch(
