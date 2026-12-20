@@ -39,6 +39,15 @@ _ASSETS = Path(__file__).resolve().parent.parent / "assets" / "instructions"
 _TURN_OVER_ICON_MM = 18.0
 _QUANTITY_MM = 12.0
 _FIXED_TIME = datetime(2000, 1, 1, tzinfo=timezone.utc)
+_ALLOWED_IMAGE_SUFFIXES = {".png", ".webp", ".jpg", ".jpeg"}
+
+
+def _normalized_image_ext(path: Path) -> str:
+    suf = path.suffix.lower()
+    if suf == ".jpeg":
+        return ".jpg"
+    return suf if suf in _ALLOWED_IMAGE_SUFFIXES else ".png"
+
 
 
 def _plural(n: int, one: str, many: Optional[str] = None) -> str:
@@ -80,7 +89,8 @@ class _Booklet:
     def _file(self, image_id: str) -> str:
         if image_id not in self.images:
             raise InstructionError("MISSING_PICTURE", f"The picture {image_id} has not been drawn.")
-        return f"images/{image_id}.png"
+        ext = _normalized_image_ext(self.images[image_id])
+        return f"images/{image_id}{ext}"
 
     def _width_mm(self, image_id: str) -> float:
         with Image.open(self.images[image_id]) as im:
@@ -277,7 +287,8 @@ def build_booklet_pdf(plan: InstructionPlan, spec: DrawingSpec, images: Mapping[
         root = Path(td)
         (root / "images").mkdir()
         for job in spec.images:
-            shutil.copyfile(images[job.id], root / "images" / f"{job.id}.png")
+            ext = _normalized_image_ext(images[job.id])
+            shutil.copyfile(images[job.id], root / "images" / f"{job.id}{ext}")
         data = _Booklet(plan, spec, images).data()
         (root / "data.json").write_text(json.dumps(data, sort_keys=True, ensure_ascii=False), encoding="utf-8")
         shutil.copyfile(_ASSETS / "booklet.typ", root / "booklet.typ")

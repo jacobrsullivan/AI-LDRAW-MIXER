@@ -68,12 +68,32 @@ def _lookup_ldraw_file(rel_query: str) -> Optional[Path]:
         return None
 
     low = clean.lower()
-    if low.startswith("s/"):
-        expanded_rels = (f"parts/{low}", low)
-    elif low.startswith(("48/", "8/")):
-        expanded_rels = (f"p/{low}", low)
-    else:
-        expanded_rels = (low,)
+    rel_variants = [low]
+    cur_v = low
+    for _ in range(2):
+        matched_lead = False
+        for lead in ("parts/", "p/", "models/"):
+            if cur_v.startswith(lead) and len(cur_v) > len(lead):
+                cur_v = cur_v[len(lead) :]
+                if cur_v not in rel_variants:
+                    rel_variants.append(cur_v)
+                matched_lead = True
+                break
+        if not matched_lead:
+            break
+
+    expanded_list = []
+    for v in rel_variants:
+        if v.startswith("s/"):
+            cands = (f"parts/{v}", v)
+        elif v.startswith(("48/", "8/")):
+            cands = (f"p/{v}", v)
+        else:
+            cands = (v,)
+        for c_item in cands:
+            if c_item not in expanded_list:
+                expanded_list.append(c_item)
+    expanded_rels = tuple(expanded_list)
 
     low_candidates = []
     for er in expanded_rels:

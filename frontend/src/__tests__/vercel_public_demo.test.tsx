@@ -9,6 +9,7 @@ import {
   runArchitectBuildSubmission,
   uploadMeshFileToServer,
 } from '../panels/JobMonitorController';
+import { encodeCanvasPicture } from '../core-viewer/three/instructionStepRenderer';
 import { useStudioStore } from '../state/useStudioStore';
 
 describe('Vercel Public Demo Frontend Safeguards', () => {
@@ -146,5 +147,37 @@ describe('Vercel Public Demo Frontend Safeguards', () => {
     expect(badge).toBe('SUCCEEDED');
     expect(useStudioStore.getState().mpdText).toContain('3001.dat');
     expect(useStudioStore.getState().verifiedBundleComponents?.mpd_text).toContain('3001.dat');
+  });
+
+  it('encodes stateless step canvases via WebP/JPEG within per-step byte budget while keeping part icons PNG', async () => {
+    const fakeCanvas = {
+      width: 1200,
+      height: 900,
+      toBlob(cb: BlobCallback, mimeType?: string, quality?: number) {
+        if (mimeType === 'image/webp') {
+          const sz = (quality ?? 0.86) > 0.7 ? 90_000 : 28_000;
+          cb(new Blob([new Uint8Array(sz)], { type: 'image/webp' }));
+          return;
+        }
+        cb(new Blob([new Uint8Array(320_000)], { type: 'image/png' }));
+      },
+    } as unknown as HTMLCanvasElement;
+
+    const localBlob = await encodeCanvasPicture(fakeCanvas, 'step');
+    expect(localBlob.type).toBe('image/png');
+
+    const partBlob = await encodeCanvasPicture(fakeCanvas, 'part', {
+      compactStateless: true,
+      maxStepBytes: 50_000,
+    });
+    expect(partBlob.type).toBe('image/png');
+
+    const compactStepBlob = await encodeCanvasPicture(fakeCanvas, 'step', {
+      compactStateless: true,
+      maxStepBytes: 50_000,
+      paperFillHex: '#E4E8EB',
+    });
+    expect(compactStepBlob.type).toBe('image/webp');
+    expect(compactStepBlob.size).toBeLessThanOrEqual(50_000);
   });
 });

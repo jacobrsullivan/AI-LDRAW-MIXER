@@ -459,7 +459,7 @@ export const DocumentBar: React.FC<DocumentBarProps> = ({
         if (chosenEx.certified_bundle) {
           try {
             const resp = await studioFetch(
-              `/api/architect/examples/${encodeURIComponent(chosenEx.id)}/verified`
+              `/api/architect/examples/${encodeURIComponent(chosenEx.id)}/verified?v=2`
             );
             if (myOpenSeq !== openSeqRef.current) return;
             if (resp.ok) {

@@ -355,7 +355,10 @@ export class InstructionStepRenderer {
     this.scene.updateMatrixWorld(true);
   }
 
-  async draw(job: InstructionImageJob): Promise<DrawnImage> {
+  async draw(
+    job: InstructionImageJob,
+    encodeOptions?: InstructionDrawEncodeOptions
+  ): Promise<DrawnImage> {
     if (job.kind === 'part') return this.drawPart(job);
     const order = this.drawing.orders[job.assembly_id ?? ''] ?? [];
     const placed = order.slice(0, job.before);
@@ -388,7 +391,8 @@ export class InstructionStepRenderer {
     if (added.length > 0) this.paintOutline(canvas, added, camera, width, height);
     for (const seg of arrows) this.paintScreenArrow(canvas, seg);
     this.moveBy(added, [0, 0, 0]);
-    return { id: job.id, blob: await toPng(canvas), visibleShare: share, arrowAdded };
+    const blob = await encodeCanvasPicture(canvas, job.kind, encodeOptions);
+    return { id: job.id, blob, visibleShare: share, arrowAdded };
   }
 
   dispose(): void {
@@ -814,8 +818,72 @@ export class InstructionStepRenderer {
   }
 }
 
-function toPng(canvas: HTMLCanvasElement): Promise<Blob> {
+export interface InstructionDrawEncodeOptions {
+  /** Use compact WebP (with paper-composited JPEG fallback on step canvases) to fit serverless 4.5 MB request caps. */
+  compactStateless?: boolean;
+  /** Target maximum bytes per non-part image when compactStateless is enabled. */
+  maxStepBytes?: number;
+  /** Booklet paper hex ('#E4E8EB' for screen, '#FFFFFF' for print) used if JPEG fallback is needed on step pictures. */
+  paperFillHex?: string;
+}
+
+function canvasToBlob(canvas: HTMLCanvasElement, mimeType: string, quality?: number): Promise<Blob> {
   return new Promise((resolve, reject) => {
-    canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error('Could not save a picture.'))), 'image/png');
+    canvas.toBlob(
+      (blob) => (blob ? resolve(blob) : reject(new Error('Could not save a picture.'))),
+      mimeType,
+      quality
+    );
   });
+}
+
+function toPng(canvas: HTMLCanvasElement): Promise<Blob> {
+  return canvasToBlob(canvas, 'image/png');
+}
+
+function compositeOntoOpaquePaper(source: HTMLCanvasElement, paperFillHex: string): HTMLCanvasElement {
+  const out = document.createElement('canvas');
+  out.width = source.width;
+  out.height = source.height;
+  const ctx = out.getContext('2d');
+  if (!ctx) return source;
+  ctx.fillStyle = paperFillHex;
+  ctx.fillRect(0, 0, out.width, out.height);
+  ctx.drawImage(source, 0, 0);
+  return out;
+}
+
+export async function encodeCanvasPicture(
+  canvas: HTMLCanvasElement,
+  kind: InstructionImageJob['kind'],
+  options?: InstructionDrawEncodeOptions
+): Promise<Blob> {
+  if (!options?.compactStateless || kind === 'part') {
+    return toPng(canvas);
+  }
+  const budget = options.maxStepBytes ?? 140_000;
+  const paperHex = options.paperFillHex ?? '#E4E8EB';
+  const initialQuality = budget < 60_000 ? 0.72 : budget < 100_000 ? 0.8 : 0.86;
+
+  let blob = await canvasToBlob(canvas, 'image/webp', initialQuality);
+  if (blob.type === 'image/webp') {
+    if (blob.size <= budget) return blob;
+    const lowerQ = Math.max(0.42, initialQuality - 0.24);
+    blob = await canvasToBlob(canvas, 'image/webp', lowerQ);
+    if (blob.size <= budget || kind !== 'step') return blob;
+  }
+
+  if (kind === 'step' && blob.size > budget) {
+    const opaque = compositeOntoOpaquePaper(canvas, paperHex);
+    const jpegQ = blob.type === 'image/webp' ? 0.52 : initialQuality;
+    const jpegBlob = await canvasToBlob(opaque, 'image/jpeg', jpegQ);
+    if (jpegBlob.size < blob.size) {
+      if (jpegBlob.type === 'image/jpeg' && jpegBlob.size > budget) {
+        const tighter = await canvasToBlob(opaque, 'image/jpeg', 0.45);
+        return tighter.size < jpegBlob.size ? tighter : jpegBlob;
+      }
+      return jpegBlob;
+    }
+  }
+  return blob;
 }
