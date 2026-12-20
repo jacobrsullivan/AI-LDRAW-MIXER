@@ -254,6 +254,7 @@ class ArchitectJobCoordinator:
         max_retained_jobs: int = 200,
         max_queue_wait_s: float = 300.0,
         supervise_in_subprocess: Optional[bool] = None,
+        allow_cold_instance_cas_create: bool = False,
     ) -> None:
         self.jobs_dir = jobs_dir or default_jobs_dir()
         self.jobs_dir.mkdir(parents=True, exist_ok=True)
@@ -265,6 +266,7 @@ class ArchitectJobCoordinator:
         self.max_concurrent_jobs = max(1, int(max_concurrent_jobs))
         self.max_retained_jobs = max(8, int(max_retained_jobs))
         self.max_queue_wait_s = max(0.05, float(max_queue_wait_s))
+        self.allow_cold_instance_cas_create = bool(allow_cold_instance_cas_create)
 
         if supervise_in_subprocess is None:
             if pipeline_fn is not None and inspect.iscoroutinefunction(pipeline_fn):
@@ -661,12 +663,20 @@ class ArchitectJobCoordinator:
                     except Exception:
                         pass
 
+                    eff_expected_rev = rec.expected_base_revision
+                    eff_allow_initial = rec.expected_base_revision == EXPECT_SCENE_ABSENT
+                    if (
+                        self.allow_cold_instance_cas_create
+                        and self.revision_store.get_scene(req.scene_id) is None
+                    ):
+                        eff_expected_rev = EXPECT_SCENE_ABSENT
+                        eff_allow_initial = True
                     ok_cas, committed_or_cur = self.revision_store.commit_if_revision_matches(
                         scene_id=req.scene_id,
-                        expected_base_revision=rec.expected_base_revision,
+                        expected_base_revision=eff_expected_rev,
                         new_mpd_text=res.mpd_text,
                         new_sidecar_json=sidecar_out,
-                        allow_initial_if_absent=(rec.expected_base_revision == EXPECT_SCENE_ABSENT),
+                        allow_initial_if_absent=eff_allow_initial,
                     )
                     if not ok_cas:
                         res = ArchitectResult(
@@ -809,6 +819,66 @@ def create_architect_api_app(coordinator: Optional[ArchitectJobCoordinator] = No
             "expected_base_revision": rec.expected_base_revision,
             "state": rec.state,
         }
+
+    @api.post("/api/architect/jobs/stream")
+    async def submit_and_stream_architect_job(req: ArchitectRequest) -> EventSourceResponse:
+        if req.image_path is not None or req.mesh_path is not None:
+            raise HTTPException(
+                status_code=422,
+                detail="Direct filesystem paths (image_path/mesh_path) are forbidden over HTTP; use upload_id or image_base64.",
+            )
+        eff_req = req
+        if req.upload_id is not None:
+            resolver = getattr(api.state, "upload_resolver", None)
+            if resolver is None:
+                raise HTTPException(status_code=404, detail=f"Unknown upload_id {req.upload_id!r}")
+            kind, resolved_path = resolver(req.upload_id)
+            if kind == "mesh":
+                eff_req = req.model_copy(update={"mesh_path": str(resolved_path), "upload_id": None})
+            else:
+                eff_req = req.model_copy(update={"image_path": str(resolved_path), "upload_id": None})
+        try:
+            rec = coord.submit_job(eff_req)
+        except JobQueueFullError as exc:
+            raise HTTPException(status_code=429, detail=str(exc)) from exc
+
+        async def _stream_gen():
+            yield {
+                "event": "job_accepted",
+                "data": json.dumps(
+                    {
+                        "job_id": rec.job_id,
+                        "request_id": req.request_id,
+                        "scene_id": req.scene_id,
+                        "expected_base_revision": rec.expected_base_revision,
+                        "state": rec.state,
+                    }
+                ),
+            }
+            cursor = 0
+            last_ping = time.monotonic()
+            while True:
+                while cursor < len(rec.events):
+                    ev = rec.events[cursor]
+                    cursor += 1
+                    payload_json = ev.model_dump_json()
+                    yield {"id": str(ev.seq), "event": "stage_event", "data": payload_json}
+                    last_ping = time.monotonic()
+                if rec.state == "TERMINAL":
+                    term_payload = {
+                        "job_id": rec.job_id,
+                        "state": "TERMINAL",
+                        "event_count": len(rec.events),
+                        "result": rec.result.model_dump(mode="json") if rec.result is not None else None,
+                    }
+                    yield {"event": "terminal_result", "data": json.dumps(term_payload)}
+                    break
+                if time.monotonic() - last_ping >= 5.0:
+                    yield {"event": "heartbeat", "data": json.dumps({"job_id": rec.job_id, "state": rec.state})}
+                    last_ping = time.monotonic()
+                await asyncio.sleep(0.05)
+
+        return EventSourceResponse(_stream_gen())
 
     @api.get("/api/architect/jobs/{job_id}")
     async def get_architect_job(job_id: str) -> Dict[str, Any]:

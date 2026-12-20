@@ -1,11 +1,13 @@
 /**
  * Centralized Studio Browser Transport & Session Auth Client (`studioClient.ts`).
  *
- * Implements Milestone V3.2 (`N09` & `§6.4`):
+ * Implements Milestone V3.2 (`N09` & `§6.4`) + Public Vercel Demo Runtime Detection:
  *   - Routes HTTP `fetch`, `EventSource`, and `WebSocket` through a single module with
  *     same-origin `HttpOnly; SameSite=Strict` session cookie credentials.
  *   - Automatically flips store auth state to unauthenticated (`401`) when `--auth-token`
  *     is enabled so `StudioApp` displays the unlock prompt cleanly without leaking tokens into URLs.
+ *   - Detects `public_demo: true` from `/api/auth/status` so generative jobs stream over a single
+ *     long-lived SSE HTTP response (`POST /api/architect/jobs/stream`) on serverless containers.
  */
 
 import { useStudioStore } from '../state/useStudioStore';
@@ -13,6 +15,17 @@ import { useStudioStore } from '../state/useStudioStore';
 export interface AuthStatusPayload {
   auth_required: boolean;
   authenticated: boolean;
+  public_demo?: boolean;
+}
+
+let publicDemoRuntime = false;
+
+export function isPublicDemoRuntime(): boolean {
+  return publicDemoRuntime;
+}
+
+export function setPublicDemoRuntimeForTests(enabled: boolean): void {
+  publicDemoRuntime = enabled;
 }
 
 export async function studioFetch(input: string, init: RequestInit = {}): Promise<Response> {
@@ -32,16 +45,17 @@ export async function fetchStudioAuthStatus(): Promise<AuthStatusPayload> {
     const resp = await fetch('/api/auth/status', { credentials: 'same-origin' });
     if (!resp.ok) {
       useStudioStore.getState().setAuthStatus(false, true);
-      return { auth_required: false, authenticated: true };
+      return { auth_required: false, authenticated: true, public_demo: publicDemoRuntime };
     }
     const data = (await resp.json()) as Partial<AuthStatusPayload>;
     const required = Boolean(data.auth_required);
     const authed = required ? Boolean(data.authenticated) : true;
+    publicDemoRuntime = Boolean(data.public_demo);
     useStudioStore.getState().setAuthStatus(required, authed);
-    return { auth_required: required, authenticated: authed };
+    return { auth_required: required, authenticated: authed, public_demo: publicDemoRuntime };
   } catch {
     useStudioStore.getState().setAuthStatus(false, true);
-    return { auth_required: false, authenticated: true };
+    return { auth_required: false, authenticated: true, public_demo: publicDemoRuntime };
   }
 }
 

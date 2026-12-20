@@ -42,6 +42,7 @@ frontend/
     ├── studio.css                     # Studio dark-theme layout, HUD & auth modal styles
     ├── api/
     │   ├── analytics.ts               # Public-host-only GA4 (G-K4FJV9YXPR) & Vercel Web Analytics helper
+    │   ├── photoDownscale.ts          # Client-side <=1600px photo downscaler (<4.5 MB Vercel Function body cap)
     │   ├── instructionExport.ts       # Booklet export: checked plan, pictures one at a time, then the PDF
     │   ├── studioClient.ts            # Centralized fetch, EventSource, WebSocket & session auth client
     │   └── sessionSyncHelper.ts       # Single-flight auto-sync joining, SHA-256 409 provenance & EXPECT_SCENE_ABSENT reseed

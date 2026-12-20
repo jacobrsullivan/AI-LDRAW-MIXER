@@ -42,7 +42,10 @@ from mixer_studio_server.routes_ldraw_assets import router as ldraw_assets_route
 from mixer_studio_server.routes_preflight import router as preflight_router
 from mixer_studio_server.security import (
     MIXER_SESSION_COOKIE,
+    SlidingWindowRateLimiter,
     StudioAuthManager,
+    effective_request_host,
+    extract_client_ip,
     is_allowed_origin,
 )
 from mixer_studio_server.ws_session import StudioPhysicsSessionManager, router as ws_session_router
@@ -337,17 +340,36 @@ def create_studio_server_app(
     coordinator: Optional[ArchitectJobCoordinator] = None,
     *,
     allow_lan: bool = False,
+    public_demo: Optional[bool] = None,
+    demo_jobs_per_minute: Optional[int] = None,
     auth_token: Optional[str] = None,
     max_body_bytes: int = MAX_HTTP_BODY_BYTES,
 ) -> FastAPI:
     enforce_single_worker_authority()
+    eff_public_demo = (
+        bool(public_demo)
+        if public_demo is not None
+        else (os.environ.get("MIXER_PUBLIC_DEMO") == "1")
+    )
+    eff_jobs_per_min = (
+        int(demo_jobs_per_minute)
+        if demo_jobs_per_minute is not None
+        else int(os.environ.get("MIXER_PUBLIC_DEMO_JOBS_PER_MIN") or "12")
+    )
     eff_token = auth_token if auth_token is not None else (os.environ.get("MIXER_STUDIO_TOKEN") or None)
-    auth_mgr = StudioAuthManager(auth_token=eff_token, allow_lan=allow_lan)
+    auth_mgr = StudioAuthManager(auth_token=eff_token, allow_lan=allow_lan, public_demo=eff_public_demo)
+    demo_rate_limiter = (
+        SlidingWindowRateLimiter(max_requests=eff_jobs_per_min, window_s=60.0)
+        if eff_public_demo
+        else None
+    )
 
     app = create_architect_api_app(coordinator=coordinator)
     app.title = "AI-LDRAW-MIXER Unified Studio Server"
     app.version = "0.8.1"
     app.state.allow_lan = allow_lan
+    app.state.public_demo = eff_public_demo
+    app.state.demo_rate_limiter = demo_rate_limiter
     app.state.auth_token = eff_token
     app.state.auth_manager = auth_mgr
 
@@ -359,11 +381,12 @@ def create_studio_server_app(
         revision_store=app.state.coordinator.revision_store
     )
 
+    allow_same_host_origin = (allow_lan and bool(eff_token)) or eff_public_demo
     app.add_middleware(
         CORSMiddleware,
         allow_origin_regex=(
             r"^https?://[^/]+$"
-            if (allow_lan and eff_token)
+            if allow_same_host_origin
             else r"^https?://(127\.0\.0\.1|localhost|\[::1\])(:\d+)?$"
         ),
         allow_credentials=True,
@@ -386,10 +409,11 @@ def create_studio_server_app(
 
             origin = request.headers.get("origin")
             if origin and (path.startswith("/api/") or path.startswith("/ldraw/")):
+                req_host = effective_request_host(request.headers, allow_forwarded=allow_same_host_origin)
                 if not is_allowed_origin(
                     origin,
-                    allow_lan=(allow_lan and bool(eff_token)),
-                    request_host_header=request.headers.get("host"),
+                    allow_lan=allow_same_host_origin,
+                    request_host_header=req_host,
                 ):
                     resp = JSONResponse(
                         status_code=403,
@@ -403,6 +427,27 @@ def create_studio_server_app(
                     resp = JSONResponse(
                         status_code=401,
                         content={"detail": "Authentication required (Bearer token or Studio session)."},
+                    )
+                    await resp(scope, receive, send)
+                    return
+
+            if (
+                demo_rate_limiter is not None
+                and request.method.upper() == "POST"
+                and path in ("/api/architect/jobs", "/api/architect/jobs/stream", "/api/instructions/plan")
+            ):
+                client_ip = extract_client_ip(request, trust_forwarded=True)
+                allowed, retry_after_s = demo_rate_limiter.allow(f"{client_ip}:{path}")
+                if not allowed:
+                    resp = JSONResponse(
+                        status_code=429,
+                        headers={"Retry-After": str(retry_after_s)},
+                        content={
+                            "detail": (
+                                f"Public demo rate limit reached ({demo_rate_limiter.max_requests} requests/min). "
+                                f"Please retry in {retry_after_s}s or run locally via `uvx ai-ldraw-mixer`."
+                            )
+                        },
                     )
                     await resp(scope, receive, send)
                     return
@@ -479,6 +524,7 @@ def create_studio_server_app(
             "ldraw_library_available": resolve_ldraw_library_dir() is not None,
             "mlx_disabled": os.environ.get("MIXER_DISABLE_MLX") == "1",
             "auth_required": auth_mgr.auth_required,
+            "public_demo": eff_public_demo,
         }
 
     @app.get("/api/auth/status")
@@ -487,6 +533,7 @@ def create_studio_server_app(
             "auth_required": auth_mgr.auth_required,
             "authenticated": auth_mgr.is_http_authenticated(request),
             "allow_lan": allow_lan,
+            "public_demo": eff_public_demo,
         }
 
     @app.post("/api/auth/session")

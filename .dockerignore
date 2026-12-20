@@ -1,0 +1,16 @@
+.git
+.github
+.venv
+.pytest_cache
+.ruff_cache
+__pycache__
+*.pyc
+*.pyo
+ai_ldraw_mixer.egg-info
+frontend/node_modules
+frontend/src
+tests
+UAT
+benchmarks
+docs
+.kb

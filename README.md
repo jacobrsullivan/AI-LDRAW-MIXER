@@ -4,8 +4,9 @@
 [![GitHub Release](https://img.shields.io/github/v/release/jacobrsullivan/AI-LDRAW-MIXER?include_prereleases)](https://github.com/jacobrsullivan/AI-LDRAW-MIXER/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
+> **Try AI-LDRAW-MIXER Live in Browser (Vercel 3D Generative Studio):** **[https://ai-ldraw-mixer.vercel.app](https://ai-ldraw-mixer.vercel.app)**  
 > **Project Showcase & Architecture Guide (GitHub Pages):** **[https://jacobrsullivan.github.io/AI-LDRAW-MIXER/](https://jacobrsullivan.github.io/AI-LDRAW-MIXER/)**  
-> **Try the Live 3D LDraw Viewport & Editor in Browser (Vercel):** **[https://ldraw-core-viewer.vercel.app](https://ldraw-core-viewer.vercel.app)** ([`LDRAW-CORE-VIEWER` Showcase](https://jacobrsullivan.github.io/LDRAW-CORE-VIEWER/))
+> **Companion Live 3D LDraw Viewport & Editor:** **[https://ldraw-core-viewer.vercel.app](https://ldraw-core-viewer.vercel.app)** ([`LDRAW-CORE-VIEWER` Showcase](https://jacobrsullivan.github.io/LDRAW-CORE-VIEWER/))
 
 **AI-LDRAW-MIXER** (`v0.8.1`) is an interactive, AI-assisted 3D virtual brick studio and CLI that turns text prompts, 3D meshes, or reference photos into **physically certified, buildable LDraw (`.mpd`) models**—either across the `16,089`-part LDraw catalog or strictly within the exact colored bricks you already own.
 

@@ -36,6 +36,7 @@ src/
 │   └── verification/                  # FinalArtifactGate, imported_edit_verifier, clutch_overlay_renderer, expressiveness_telemetry, two_pass_vlm_critic & v3.1 bundles
 └── mixer_studio_server/               # Unified HTTP, SSE & warm WebSocket Studio server
     ├── app.py                         # FastAPI app, pure-ASGI security/413 guards, auth routes & upload store
+    ├── vercel_entry.py                # Vercel Fluid Compute container ASGI entrypoint (`public_demo=True`, `workers=1`)
     ├── security.py                    # Shared exact-hostname urlparse Origin policy & HttpOnly session cookie auth
     ├── ws_session.py                  # Per-scene warm sessions, non-mutating /validate-trial & off-loop WS snapping
     ├── routes_bundle_io.py            # Built-in examples + .mixer.zip pack & full backend verify-bundle routes
@@ -66,6 +67,7 @@ src/
 
 | File | Responsibility |
 | :--- | :--- |
+| [`mixer_studio_server/vercel_entry.py`](mixer_studio_server/vercel_entry.py) | Vercel Container Function ASGI entrypoint configuring single-worker Fluid Compute demo settings, cold-instance CAS creation, and per-IP rate limiting. |
 | [`mixer_studio_server/app.py`](mixer_studio_server/app.py) | FastAPI factory, pure-ASGI security & streamed `36 MiB` (`HTTP 413`) body limit middlewares, `/api/auth/*` session endpoints, restart-resilient `UploadMediaStore`, and static UI serving. |
 | [`mixer_studio_server/security.py`](mixer_studio_server/security.py) | Shared `is_allowed_origin()` (`urlparse` exact hostname check) and `StudioAuthManager` supporting both `Authorization: Bearer` and `HttpOnly; SameSite=Strict` signed session cookies (`Secure` under `https` / `X-Forwarded-Proto: https`) with CSRF `Origin` checks and per-IP failed-login throttling (`HTTP 429`). |
 | [`mixer_studio_server/ws_session.py`](mixer_studio_server/ws_session.py) | Warm per-`scene_id` physics sessions, side-effect-free `/validate-trial`, CAS-guarded `/sync` (including `EMPTY_SCENE` updates), and off-loop `asyncio.to_thread` `WS /live` port-snapping. |

@@ -107,29 +107,53 @@ export async function exportInstructions(req: InstructionExportRequest): Promise
     req.source instanceof Blob
       ? { zip_base64: await blobToBase64(req.source) }
       : { verified_bundle_components: req.source };
-  const planResp = await studioFetch('/api/instructions/plan', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      ...source,
-      title: req.title,
-      options: req.options,
-      ...(req.owned ? { owned: req.owned } : {}),
-    }),
-    signal,
+  const planRequestBody = JSON.stringify({
+    ...source,
+    title: req.title,
+    options: req.options,
+    ...(req.owned ? { owned: req.owned } : {}),
   });
-  if (!planResp.ok) throw new Error(await readableError(planResp));
-  const { plan_id, plan, drawing } = (await planResp.json()) as {
-    plan_id: string;
-    plan: { assemblies: Array<{ id: string; steps: PlanStep[] }> };
-    drawing: InstructionDrawing;
+  const requestFreshPlan = async () => {
+    const resp = await studioFetch('/api/instructions/plan', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: planRequestBody,
+      signal,
+    });
+    if (!resp.ok) throw new Error(await readableError(resp));
+    return (await resp.json()) as {
+      plan_id: string;
+      plan: { assemblies: Array<{ id: string; steps: PlanStep[] }> };
+      drawing: InstructionDrawing;
+    };
   };
+
+  let { plan_id, plan, drawing } = await requestFreshPlan();
   assertUnchanged();
 
   // Loaded on demand so the renderer costs nothing until somebody exports a booklet.
   const { InstructionStepRenderer } = await import('../core-viewer/three/instructionStepRenderer');
   const total = drawing.images.length;
   onProgress({ phase: 'loading', done: 0, total });
+  const drawnPictures: Array<{ id: string; blob: Blob; visibleShare: number; arrowAdded: boolean }> = [];
+  const uploadPicture = (targetPlanId: string, pic: { id: string; blob: Blob; visibleShare: number; arrowAdded: boolean }) => {
+    const query = `visible_share=${pic.visibleShare}&arrow_added=${pic.arrowAdded}`;
+    return studioFetch(
+      `/api/instructions/${encodeURIComponent(targetPlanId)}/images/${encodeURIComponent(pic.id)}?${query}`,
+      { method: 'PUT', headers: { 'Content-Type': 'image/png' }, body: pic.blob, signal }
+    );
+  };
+  const reseedPlanAndReplayUploads = async () => {
+    const fresh = await requestFreshPlan();
+    plan_id = fresh.plan_id;
+    plan = fresh.plan;
+    for (const prevPic of drawnPictures) {
+      signal.throwIfAborted();
+      const replayPut = await uploadPicture(plan_id, prevPic);
+      if (!replayPut.ok) throw new Error(await readableError(replayPut));
+    }
+  };
+
   const renderer = new InstructionStepRenderer(drawing);
   try {
     await renderer.prepare(signal);
@@ -137,12 +161,14 @@ export async function exportInstructions(req: InstructionExportRequest): Promise
       signal.throwIfAborted();
       assertUnchanged();
       const picture = await renderer.draw(drawing.images[i]);
-      const query = `visible_share=${picture.visibleShare}&arrow_added=${picture.arrowAdded}`;
-      const put = await studioFetch(
-        `/api/instructions/${encodeURIComponent(plan_id)}/images/${encodeURIComponent(picture.id)}?${query}`,
-        { method: 'PUT', headers: { 'Content-Type': 'image/png' }, body: picture.blob, signal }
-      );
-      if (!put.ok) throw new Error(await readableError(put));
+      drawnPictures.push(picture);
+      const put = await uploadPicture(plan_id, picture);
+      if (put.status === 404) {
+        // Serverless container scale-out / cold instance recovery without re-rendering WebGL
+        await reseedPlanAndReplayUploads();
+      } else if (!put.ok) {
+        throw new Error(await readableError(put));
+      }
       onProgress({ phase: 'drawing', done: i + 1, total });
     }
   } finally {
@@ -151,7 +177,11 @@ export async function exportInstructions(req: InstructionExportRequest): Promise
 
   assertUnchanged();
   onProgress({ phase: 'layout', done: total, total });
-  const pdfResp = await studioFetch(`/api/instructions/${encodeURIComponent(plan_id)}/pdf`, { method: 'POST', signal });
+  let pdfResp = await studioFetch(`/api/instructions/${encodeURIComponent(plan_id)}/pdf`, { method: 'POST', signal });
+  if (pdfResp.status === 404) {
+    await reseedPlanAndReplayUploads();
+    pdfResp = await studioFetch(`/api/instructions/${encodeURIComponent(plan_id)}/pdf`, { method: 'POST', signal });
+  }
   if (!pdfResp.ok) throw new Error(await readableError(pdfResp));
   const pdf = await pdfResp.blob();
   signal.throwIfAborted();
