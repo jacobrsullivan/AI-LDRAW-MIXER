@@ -637,8 +637,17 @@ export function buildOpenDocumentPostLoadPatch(
 }
 
 export function buildCertifiedJobPostLoadPatch(resultPayload: Record<string, unknown>) {
+  const rawComps = resultPayload.verified_bundle_components as VerifiedBundleComponents | null | undefined;
+  const validComps =
+    rawComps &&
+    typeof rawComps.mpd_text === 'string' &&
+    typeof rawComps.cert_json_text === 'string' &&
+    typeof rawComps.sidecar_json_text === 'string' &&
+    typeof rawComps.bundle_json_text === 'string'
+      ? rawComps
+      : null;
   return {
-    verifiedBundleComponents: null,
+    verifiedBundleComponents: validComps,
     certifiedBundleResultForExport: resultPayload,
     certifiedBundleJobId: typeof resultPayload.job_id === 'string' ? resultPayload.job_id : null,
     intentInterpretation:

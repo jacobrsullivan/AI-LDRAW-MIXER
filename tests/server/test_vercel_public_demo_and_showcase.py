@@ -249,3 +249,81 @@ def test_dockerfile_vercel_and_entrypoint_contract() -> None:
     assert len(zips) == 6
     passed, _ = verify_and_unpack_mixer_zip_bytes(zips[0].read_bytes())
     assert passed is True
+
+
+def test_stateless_compile_pdf_and_inline_verified_bundle_components(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    import struct
+
+    monkeypatch.setenv("MIXER_DATA_DIR", str(tmp_path / "data"))
+    coord = ArchitectJobCoordinator(
+        jobs_dir=tmp_path / "data" / "jobs",
+        pipeline_fn=execute_architect_pipeline,
+        supervise_in_subprocess=False,
+        allow_cold_instance_cas_create=True,
+    )
+    app = create_studio_server_app(coordinator=coord, public_demo=True, demo_jobs_per_minute=30)
+
+    with TestClient(app) as client:
+        with client.stream(
+            "POST",
+            "/api/architect/jobs/stream",
+            json={
+                "request_id": "vercel-stateless-pdf-1",
+                "scene_id": "stateless-pdf-scene",
+                "base_scene_revision": "EXPECT_SCENE_ABSENT",
+                "text_prompt": "stone watchtower",
+                "scale_preset": "MINI",
+                "foundation_policy": "TABLE_FRICTION_ONLY",
+                "catalog_license_policy": "ATTRIBUTION_ONLY_CATALOG",
+                "locality_policy": "OFFLINE",
+            },
+        ) as resp:
+            assert resp.status_code == 200
+            raw_sse = "".join(resp.iter_text())
+
+        term_events = [
+            json.loads(ln.split(":", 1)[1].strip())
+            for ln in raw_sse.splitlines()
+            if ln.startswith("data:") and '"verified_bundle_components"' in ln
+        ]
+        assert term_events, "Expected terminal_result with inline verified_bundle_components"
+        comps = term_events[-1]["verified_bundle_components"]
+        assert comps and comps["mpd_text"] and comps["cert_json_text"]
+
+        plan_req_obj = {"verified_bundle_components": comps, "title": "Watchtower"}
+        plan_resp = client.post("/api/instructions/plan", json=plan_req_obj)
+        assert plan_resp.status_code == 200
+        plan_data = plan_resp.json()
+        assert "0 STEP" in plan_data["stepped_mpd_text"]
+
+    # Now compile the PDF on a SEPARATE fresh app instance with empty /tmp (proving zero cross-instance state!)
+    monkeypatch.setenv("MIXER_DATA_DIR", str(tmp_path / "fresh_container_b_data"))
+    app_b = create_studio_server_app(public_demo=True, demo_jobs_per_minute=30)
+    pics_meta = []
+    png_chunks = []
+    from mixer_architect.instructions.drawing import DrawingSpec
+
+    spec_obj = DrawingSpec.model_validate(plan_data["drawing"])
+    for job_obj in spec_obj.images:
+        w, h = expected_pixels(job_obj)
+        buf = io.BytesIO()
+        Image.new("RGBA", (w, h), (235, 238, 245, 255)).save(buf, format="PNG")
+        b = buf.getvalue()
+        pics_meta.append({"id": job_obj.id, "byte_length": len(b), "visible_share": 1.0, "arrow_added": False})
+        png_chunks.append(b)
+
+    manifest_bytes = json.dumps(
+        {"plan_request": plan_req_obj, "plan": plan_data["plan"], "pictures": pics_meta}
+    ).encode("utf-8")
+    envelope = struct.pack(">I", len(manifest_bytes)) + manifest_bytes + b"".join(png_chunks)
+
+    with TestClient(app_b) as client_b:
+        pdf_resp = client_b.post(
+            "/api/instructions/compile-pdf",
+            content=envelope,
+            headers={"Content-Type": "application/octet-stream"},
+        )
+        assert pdf_resp.status_code == 200, pdf_resp.text
+        assert pdf_resp.content.startswith(b"%PDF-")
