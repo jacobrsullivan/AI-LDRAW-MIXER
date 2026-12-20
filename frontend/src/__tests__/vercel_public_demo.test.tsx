@@ -85,6 +85,13 @@ describe('Vercel Public Demo Frontend Safeguards', () => {
           dat_alignment_status: 'VERIFIED',
           physical_validation_status: 'UNKNOWN',
         },
+        verified_bundle_components: {
+          bundle_version: '3.1',
+          mpd_text: mpd,
+          cert_json_text: '{}',
+          sidecar_json_text: '{}',
+          bundle_json_text: '{}',
+        },
       })}`,
       '',
     ].join('\n');
@@ -138,5 +145,6 @@ describe('Vercel Public Demo Frontend Safeguards', () => {
     expect(stages.some((s) => s.includes('[PLANNING] Solving HiGHS portfolio'))).toBe(true);
     expect(badge).toBe('SUCCEEDED');
     expect(useStudioStore.getState().mpdText).toContain('3001.dat');
+    expect(useStudioStore.getState().verifiedBundleComponents?.mpd_text).toContain('3001.dat');
   });
 });

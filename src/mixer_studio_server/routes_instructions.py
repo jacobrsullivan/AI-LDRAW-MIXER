@@ -41,7 +41,10 @@ from mixer_architect.verification.artifact_delivery import (
     repack_verified_bundle_components_to_mixer_zip,
     verify_and_unpack_mixer_zip_bytes,
 )
-from mixer_architect.verification.instruction_plan_verifier import steps_needing_arrows
+from mixer_architect.verification.instruction_plan_verifier import (
+    steps_needing_arrows,
+    verify_instruction_plan,
+)
 from mixer_studio_server.routes_bundle_io import VerifiedBundleComponentsPayload
 
 router = APIRouter(prefix="/api/instructions", tags=["instructions"])
@@ -255,7 +258,12 @@ def create_plan(req: InstructionPlanRequest, request: Request) -> Dict[str, Any]
     except InstructionError as exc:
         raise _refuse(exc) from exc
     plan_id = store.add(plan, spec, mpd_text)
-    return {"plan_id": plan_id, "plan": plan.model_dump(mode="json"), "drawing": spec.model_dump(mode="json")}
+    return {
+        "plan_id": plan_id,
+        "plan": plan.model_dump(mode="json"),
+        "drawing": spec.model_dump(mode="json"),
+        "stepped_mpd_text": to_stepped_mpd(plan, mpd_text),
+    }
 
 
 @router.put("/{plan_id}/images/{image_id}")
@@ -337,4 +345,124 @@ def get_stepped_mpd(plan_id: str, request: Request) -> Response:
         headers={
             "Content-Disposition": f'attachment; filename="{_file_stem(stored.plan.title)}.instructions.mpd"'
         },
+    )
+
+
+MAX_STATELESS_COMPILE_BYTES = 24 * 1024 * 1024
+
+
+@router.post("/compile-pdf")
+async def compile_pdf_stateless(request: Request) -> Response:
+    """
+    Stateless single-request PDF compiler (`application/octet-stream` binary envelope):
+      `[uint32_be manifest_json_len][manifest_json_utf8][png_0_bytes][png_1_bytes]...`
+    Verifies the certified bundle and instruction plan independently on the receiving container
+    instance, checks every rendered PNG's dimensions and visibility share, and compiles the PDF
+    without relying on cross-request `/tmp` state across autoscaled serverless instances.
+    """
+    import struct
+    import tempfile
+
+    body = await request.body()
+    if len(body) < 8:
+        raise HTTPException(status_code=400, detail="Malformed instruction compile payload.")
+    if len(body) > MAX_STATELESS_COMPILE_BYTES:
+        raise HTTPException(status_code=413, detail="Instruction compile payload exceeds 24 MB limit.")
+
+    (manifest_len,) = struct.unpack(">I", body[:4])
+    if manifest_len <= 0 or 4 + manifest_len > len(body):
+        raise HTTPException(status_code=400, detail="Invalid instruction compile manifest header.")
+
+    try:
+        manifest = json.loads(body[4 : 4 + manifest_len].decode("utf-8"))
+        plan_req = InstructionPlanRequest.model_validate(manifest.get("plan_request") or {})
+        plan = InstructionPlan.model_validate(manifest.get("plan") or {})
+        pictures_meta = list(manifest.get("pictures") or [])
+    except Exception as exc:
+        raise HTTPException(status_code=400, detail=f"Invalid instruction compile manifest: {exc}") from exc
+
+    try:
+        mpd_text, cert_json_text, _ = _verified_sources(plan_req)
+        checks = verify_instruction_plan(plan, mpd_text, cert_json_text)
+        if not checks.passed:
+            raise InstructionError(
+                "INVALID_PLAN",
+                "; ".join(checks.messages) or "Instruction plan failed independent verification.",
+            )
+        spec = build_drawing_spec(plan, mpd_text)
+    except InstructionError as exc:
+        raise _refuse(exc) from exc
+
+    with tempfile.TemporaryDirectory(prefix="mixer_ins_stateless_") as td:
+        td_p = Path(td)
+        offset = 4 + manifest_len
+        visible: Dict[str, float] = {}
+        arrow_added: Dict[str, bool] = {}
+
+        for item in pictures_meta:
+            if not isinstance(item, dict):
+                raise HTTPException(status_code=400, detail="Invalid picture metadata entry.")
+            image_id = str(item.get("id") or "")
+            byte_len = int(item.get("byte_length") or -1)
+            vis_share = float(item.get("visible_share", 1.0))
+            arr_flag = bool(item.get("arrow_added", False))
+            if not (0.0 <= vis_share <= 1.0):
+                raise HTTPException(status_code=400, detail=f"Invalid visible_share on {image_id!r}.")
+            job = spec.job(image_id)
+            if job is None:
+                raise HTTPException(status_code=404, detail=f"This booklet has no picture called {image_id!r}.")
+            if byte_len <= 0 or byte_len > MAX_IMAGE_BYTES or offset + byte_len > len(body):
+                raise HTTPException(status_code=400, detail=f"Invalid byte slice for picture {image_id!r}.")
+            pic_bytes = body[offset : offset + byte_len]
+            offset += byte_len
+            try:
+                with Image.open(io.BytesIO(pic_bytes), formats=["PNG"]) as im:
+                    width, height = im.size
+                    max_w, max_h = expected_pixels(job)
+                    exact = job.kind != "part"
+                    if width > max_w + 1 or height > max_h + 1 or (
+                        exact and (width < max_w - 1 or height < max_h - 1)
+                    ):
+                        raise ValueError(f"expected {max_w} x {max_h} pixels, got {width} x {height}")
+                    im.load()
+            except Exception as exc:
+                raise HTTPException(status_code=400, detail=f"Not a usable PNG picture ({image_id}): {exc}") from exc
+
+            (td_p / f"{image_id}.png").write_bytes(pic_bytes)
+            visible[image_id] = vis_share
+            arrow_added[image_id] = arr_flag
+
+        if offset != len(body):
+            raise HTTPException(status_code=400, detail="Trailing bytes in instruction compile payload.")
+
+        temp_stored = _StoredPlan(
+            plan=plan,
+            spec=spec,
+            mpd_text=mpd_text,
+            folder=td_p,
+            touched=time.monotonic(),
+            visible=visible,
+            arrow_added=arrow_added,
+        )
+        images_map = {j.id: td_p / f"{j.id}.png" for j in spec.images if j.id in visible}
+        missing = [j.id for j in spec.images if j.id not in images_map]
+        if missing:
+            raise _refuse(
+                InstructionError("MISSING_PICTURE", f"{len(missing)} pictures have not been drawn yet."),
+                status=409,
+            )
+        hidden = _hidden_steps(temp_stored)
+        if hidden:
+            message = f"A new part is less than {MIN_VISIBLE_SHARE:.0%} visible in {', '.join(hidden[:5])}."
+            raise _refuse(InstructionError("HIDDEN_PART", message))
+        try:
+            pdf = build_booklet_pdf(plan, spec, images_map)
+        except InstructionError as exc:
+            raise _refuse(exc) from exc
+
+    stem = _file_stem(plan.title)
+    return Response(
+        content=pdf,
+        media_type="application/pdf",
+        headers={"Content-Disposition": f'attachment; filename="{stem}-instructions.pdf"'},
     )

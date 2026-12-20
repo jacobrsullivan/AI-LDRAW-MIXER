@@ -230,7 +230,16 @@ export async function monitorArchitectJobUntilTerminal(
             build_route: completedRoute,
             action_label: String(res.terminal_status ?? 'SUCCEEDED'),
           });
-          storeTerm.applyCertifiedJobResult({ ...res, job_id: jobId }, submissionCtx, {
+          storeTerm.applyCertifiedJobResult(
+            {
+              ...res,
+              job_id: jobId,
+              ...(stData.verified_bundle_components
+                ? { verified_bundle_components: stData.verified_bundle_components }
+                : {}),
+            },
+            submissionCtx,
+            {
             label: `Generated: ${(storeTerm.promptText || '').slice(0, 28)}`,
           });
         }
@@ -510,7 +519,10 @@ async function streamArchitectBuildOnSingleConnection(
       const finalJobId = String(parsed.job_id || acceptedJobId || 'stream-job');
       const resObj = (parsed.result as Record<string, unknown> | null) ?? null;
       if (resObj) {
-        applyTerminalArchitectPayload(finalJobId, resObj, submissionCtx, cbs, {
+        const mergedRes = parsed.verified_bundle_components
+          ? { ...resObj, verified_bundle_components: parsed.verified_bundle_components }
+          : resObj;
+        applyTerminalArchitectPayload(finalJobId, mergedRes, submissionCtx, cbs, {
           submittedRequestSnapshot: opts?.submittedRequestSnapshot,
         });
       }

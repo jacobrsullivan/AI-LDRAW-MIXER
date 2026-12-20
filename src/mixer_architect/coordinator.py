@@ -208,6 +208,7 @@ class ArchitectJobRecord:
         self.cancel_event = threading.Event()
         self.events: List[JobProgressEvent] = []
         self.result: Optional[ArchitectResult] = None
+        self.verified_bundle_components: Optional[Dict[str, str]] = None
         self.worker_pid: Optional[int] = None
         self._event_lock = threading.Lock()
 
@@ -645,6 +646,29 @@ class ArchitectJobCoordinator:
                     det_dir.mkdir(parents=True, exist_ok=True)
                     (det_dir / "detached.mpd").write_text(res.mpd_text, encoding="utf-8")
                     _write_json_atomic(det_dir / "detached_result.json", res.model_dump_json(indent=2))
+
+                    def _extract_components_from_zip(zb: bytes) -> Optional[Dict[str, str]]:
+                        import io
+                        import zipfile
+
+                        with zipfile.ZipFile(io.BytesIO(zb), "r") as zf:
+                            names = zf.namelist()
+                            mpd_n = next((n for n in names if n.endswith((".mpd", ".ldr"))), None)
+                            cert_n = next((n for n in names if n.endswith(".cert.json")), None)
+                            side_n = next((n for n in names if n.endswith(".sidecar.json")), None)
+                            bun_n = next((n for n in names if n.endswith(".bundle.json")), None)
+                            if not (mpd_n and cert_n and side_n and bun_n):
+                                return None
+                            bun_txt = zf.read(bun_n).decode("utf-8")
+                            b_ver = str(json.loads(bun_txt).get("bundle_version") or "3.1")
+                            return {
+                                "bundle_version": b_ver,
+                                "mpd_text": zf.read(mpd_n).decode("utf-8"),
+                                "cert_json_text": zf.read(cert_n).decode("utf-8"),
+                                "sidecar_json_text": zf.read(side_n).decode("utf-8"),
+                                "bundle_json_text": bun_txt,
+                            }
+
                     try:
                         if (
                             res.certificate_json is not None
@@ -660,6 +684,7 @@ class ArchitectJobCoordinator:
                             bundle_stem = _derive_bundle_stem(req, res)
                             zip_b = pack_result_to_mixer_zip_bytes(bundle_stem, req, res)
                             (det_dir / "detached_bundle.mixer.zip").write_bytes(zip_b)
+                            rec.verified_bundle_components = _extract_components_from_zip(zip_b)
                     except Exception:
                         pass
 
@@ -679,6 +704,7 @@ class ArchitectJobCoordinator:
                         allow_initial_if_absent=eff_allow_initial,
                     )
                     if not ok_cas:
+                        rec.verified_bundle_components = None
                         res = ArchitectResult(
                             request_id=req.request_id,
                             job_id=rec.job_id,
@@ -870,6 +896,7 @@ def create_architect_api_app(coordinator: Optional[ArchitectJobCoordinator] = No
                         "state": "TERMINAL",
                         "event_count": len(rec.events),
                         "result": rec.result.model_dump(mode="json") if rec.result is not None else None,
+                        "verified_bundle_components": rec.verified_bundle_components,
                     }
                     yield {"event": "terminal_result", "data": json.dumps(term_payload)}
                     break
@@ -890,6 +917,7 @@ def create_architect_api_app(coordinator: Optional[ArchitectJobCoordinator] = No
             "state": rec.state,
             "event_count": len(rec.events),
             "result": rec.result.model_dump() if rec.result is not None else None,
+            "verified_bundle_components": rec.verified_bundle_components,
         }
 
     @api.get("/api/architect/jobs/{job_id}/detached-bundle")

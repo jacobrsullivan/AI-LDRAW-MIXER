@@ -434,7 +434,7 @@ def create_studio_server_app(
             if (
                 demo_rate_limiter is not None
                 and request.method.upper() == "POST"
-                and path in ("/api/architect/jobs", "/api/architect/jobs/stream", "/api/instructions/plan")
+                and path in ("/api/architect/jobs", "/api/architect/jobs/stream", "/api/instructions/plan", "/api/instructions/compile-pdf")
             ):
                 client_ip = extract_client_ip(request, trust_forwarded=True)
                 allowed, retry_after_s = demo_rate_limiter.allow(f"{client_ip}:{path}")

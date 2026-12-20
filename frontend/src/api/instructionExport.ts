@@ -1,9 +1,14 @@
 import { trackMixerEvent } from './analytics';
 /**
  * Export a booklet: ask the server for a checked plan, draw each picture here, then collect the PDF.
+ *
+ * On stateless multi-instance serverless containers (`isPublicDemoRuntime() === true`), pictures are
+ * drawn locally in WebGL with zero per-picture network calls and submitted in one atomic binary
+ * `POST /api/instructions/compile-pdf` request so container scale-out / load-balancing never drops
+ * mid-booklet state.
  */
 
-import { studioFetch } from './studioClient';
+import { isPublicDemoRuntime, studioFetch } from './studioClient';
 import type { VerifiedBundleComponents } from '../state/verifiedDocumentSlice';
 import type { ParsedMPDDocument } from '../ldraw-mpd/mpdParser';
 import type { InstructionDrawing } from '../core-viewer/three/instructionStepRenderer';
@@ -100,6 +105,29 @@ export async function readableError(resp: Response): Promise<string> {
   return `The server answered with an error (${resp.status}).`;
 }
 
+export function packStatelessCompilePdfEnvelope(
+  planRequestObj: Record<string, unknown>,
+  planObj: unknown,
+  drawnPictures: Array<{ id: string; blob: Blob; visibleShare: number; arrowAdded: boolean }>
+): Blob {
+  const manifest = JSON.stringify({
+    plan_request: planRequestObj,
+    plan: planObj,
+    pictures: drawnPictures.map((p) => ({
+      id: p.id,
+      byte_length: p.blob.size,
+      visible_share: p.visibleShare,
+      arrow_added: p.arrowAdded,
+    })),
+  });
+  const manifestBytes = new TextEncoder().encode(manifest);
+  const header = new Uint8Array(4);
+  new DataView(header.buffer).setUint32(0, manifestBytes.byteLength, false);
+  return new Blob([header, manifestBytes, ...drawnPictures.map((p) => p.blob)], {
+    type: 'application/octet-stream',
+  });
+}
+
 export async function exportInstructions(req: InstructionExportRequest): Promise<InstructionExportResult> {
   const { signal, onProgress, assertUnchanged } = req;
   onProgress({ phase: 'planning', done: 0, total: 1 });
@@ -107,53 +135,34 @@ export async function exportInstructions(req: InstructionExportRequest): Promise
     req.source instanceof Blob
       ? { zip_base64: await blobToBase64(req.source) }
       : { verified_bundle_components: req.source };
-  const planRequestBody = JSON.stringify({
+  const planRequestObj: Record<string, unknown> = {
     ...source,
     title: req.title,
     options: req.options,
     ...(req.owned ? { owned: req.owned } : {}),
-  });
-  const requestFreshPlan = async () => {
-    const resp = await studioFetch('/api/instructions/plan', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: planRequestBody,
-      signal,
-    });
-    if (!resp.ok) throw new Error(await readableError(resp));
-    return (await resp.json()) as {
-      plan_id: string;
-      plan: { assemblies: Array<{ id: string; steps: PlanStep[] }> };
-      drawing: InstructionDrawing;
-    };
   };
-
-  let { plan_id, plan, drawing } = await requestFreshPlan();
+  const planResp = await studioFetch('/api/instructions/plan', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(planRequestObj),
+    signal,
+  });
+  if (!planResp.ok) throw new Error(await readableError(planResp));
+  const { plan_id, plan, drawing, stepped_mpd_text } = (await planResp.json()) as {
+    plan_id: string;
+    plan: { assemblies: Array<{ id: string; steps: PlanStep[] }> };
+    drawing: InstructionDrawing;
+    stepped_mpd_text?: string;
+  };
   assertUnchanged();
+
+  const useStatelessCompile = isPublicDemoRuntime();
 
   // Loaded on demand so the renderer costs nothing until somebody exports a booklet.
   const { InstructionStepRenderer } = await import('../core-viewer/three/instructionStepRenderer');
   const total = drawing.images.length;
   onProgress({ phase: 'loading', done: 0, total });
   const drawnPictures: Array<{ id: string; blob: Blob; visibleShare: number; arrowAdded: boolean }> = [];
-  const uploadPicture = (targetPlanId: string, pic: { id: string; blob: Blob; visibleShare: number; arrowAdded: boolean }) => {
-    const query = `visible_share=${pic.visibleShare}&arrow_added=${pic.arrowAdded}`;
-    return studioFetch(
-      `/api/instructions/${encodeURIComponent(targetPlanId)}/images/${encodeURIComponent(pic.id)}?${query}`,
-      { method: 'PUT', headers: { 'Content-Type': 'image/png' }, body: pic.blob, signal }
-    );
-  };
-  const reseedPlanAndReplayUploads = async () => {
-    const fresh = await requestFreshPlan();
-    plan_id = fresh.plan_id;
-    plan = fresh.plan;
-    for (const prevPic of drawnPictures) {
-      signal.throwIfAborted();
-      const replayPut = await uploadPicture(plan_id, prevPic);
-      if (!replayPut.ok) throw new Error(await readableError(replayPut));
-    }
-  };
-
   const renderer = new InstructionStepRenderer(drawing);
   try {
     await renderer.prepare(signal);
@@ -162,12 +171,13 @@ export async function exportInstructions(req: InstructionExportRequest): Promise
       assertUnchanged();
       const picture = await renderer.draw(drawing.images[i]);
       drawnPictures.push(picture);
-      const put = await uploadPicture(plan_id, picture);
-      if (put.status === 404) {
-        // Serverless container scale-out / cold instance recovery without re-rendering WebGL
-        await reseedPlanAndReplayUploads();
-      } else if (!put.ok) {
-        throw new Error(await readableError(put));
+      if (!useStatelessCompile) {
+        const query = `visible_share=${picture.visibleShare}&arrow_added=${picture.arrowAdded}`;
+        const put = await studioFetch(
+          `/api/instructions/${encodeURIComponent(plan_id)}/images/${encodeURIComponent(picture.id)}?${query}`,
+          { method: 'PUT', headers: { 'Content-Type': 'image/png' }, body: picture.blob, signal }
+        );
+        if (!put.ok) throw new Error(await readableError(put));
       }
       onProgress({ phase: 'drawing', done: i + 1, total });
     }
@@ -177,11 +187,17 @@ export async function exportInstructions(req: InstructionExportRequest): Promise
 
   assertUnchanged();
   onProgress({ phase: 'layout', done: total, total });
-  let pdfResp = await studioFetch(`/api/instructions/${encodeURIComponent(plan_id)}/pdf`, { method: 'POST', signal });
-  if (pdfResp.status === 404) {
-    await reseedPlanAndReplayUploads();
-    pdfResp = await studioFetch(`/api/instructions/${encodeURIComponent(plan_id)}/pdf`, { method: 'POST', signal });
-  }
+  const pdfResp = useStatelessCompile
+    ? await studioFetch('/api/instructions/compile-pdf', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/octet-stream' },
+        body: packStatelessCompilePdfEnvelope(planRequestObj, plan, drawnPictures),
+        signal,
+      })
+    : await studioFetch(`/api/instructions/${encodeURIComponent(plan_id)}/pdf`, {
+        method: 'POST',
+        signal,
+      });
   if (!pdfResp.ok) throw new Error(await readableError(pdfResp));
   const pdf = await pdfResp.blob();
   signal.throwIfAborted();
@@ -193,12 +209,16 @@ export async function exportInstructions(req: InstructionExportRequest): Promise
     scene_name: named ? named[1] : 'building-instructions.pdf',
     piece_count: String(main.length),
   });
+  const steppedMpdUrl =
+    useStatelessCompile && typeof stepped_mpd_text === 'string' && stepped_mpd_text.length > 0
+      ? URL.createObjectURL(new Blob([stepped_mpd_text], { type: 'text/plain;charset=utf-8' }))
+      : `/api/instructions/${encodeURIComponent(plan_id)}/stepped.mpd`;
   return {
     pdf,
     filename: named ? named[1] : 'building-instructions.pdf',
     stepOfBrick: new Map(main.flatMap((s, k) => s.instance_ids.map((id) => [id, k] as [string, number]))),
     stepCount: main.length,
-    steppedMpdUrl: `/api/instructions/${encodeURIComponent(plan_id)}/stepped.mpd`,
+    steppedMpdUrl,
   };
 }
 
