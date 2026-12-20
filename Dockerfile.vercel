@@ -1,0 +1,39 @@
+# AI-LDRAW-MIXER — Vercel Fluid Compute Container Function (`Dockerfile.vercel`)
+# Packages the Torch-free Python 3.12 synthesis/certification engine (`topo_brick`, HiGHS MILP,
+# Manifold3D, Typst PDF compiler), pre-bundled Studio frontend (`static_ui/`), and the official
+# LDraw parts library (`CC-BY-4.0`, `/opt/ldraw`) into a stateless, scale-to-zero OCI image.
+FROM python:3.12-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    LDRAW_DIR=/opt/ldraw \
+    MIXER_DATA_DIR=/tmp/ai-ldraw-mixer \
+    MIXER_PUBLIC_DEMO=1 \
+    MIXER_DISABLE_MLX=1 \
+    WEB_CONCURRENCY=1 \
+    UVICORN_WORKERS=1 \
+    OMP_NUM_THREADS=1 \
+    OPENBLAS_NUM_THREADS=1 \
+    MKL_NUM_THREADS=1 \
+    PORT=80
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+COPY pyproject.toml README.md LICENSE DATA_LICENSE.md THIRD_PARTY_NOTICES.md model-provenance-lock.json ./
+COPY src ./src
+COPY vendor ./vendor
+
+RUN pip install --upgrade pip \
+    && pip install . \
+    && ai-ldraw-mixer bootstrap-ldraw --dest /opt/ldraw \
+    && test -f /opt/ldraw/parts/3001.dat \
+    && mkdir -p /tmp/ai-ldraw-mixer
+
+EXPOSE 80
+
+CMD ["sh", "-c", "exec uvicorn mixer_studio_server.vercel_entry:app --host 0.0.0.0 --port ${PORT:-80} --proxy-headers --forwarded-allow-ips='*'"]

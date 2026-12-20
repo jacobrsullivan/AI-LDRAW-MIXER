@@ -245,9 +245,126 @@ def _extract_verified_bundle_metadata(
     }
 
 
+CERTIFIED_SHOWCASE_SPECS: List[Dict[str, str]] = [
+    {
+        "id": "commercial_widebody_jet",
+        "title": "Commercial Widebody Airliner (Certified)",
+        "zip_name": "commercial_widebody_jet.mixer.zip",
+        "filename": "commercial_widebody_jet.mpd",
+        "description": "Certified 93-piece twin-aisle airliner with swept wings, engines, tailplane, and ready-to-export PDF instructions.",
+    },
+    {
+        "id": "silver_supersonic_interceptor_jet",
+        "title": "Supersonic Delta Interceptor (Certified)",
+        "zip_name": "silver_supersonic_interceptor_jet.mixer.zip",
+        "filename": "silver_supersonic_interceptor_jet.mpd",
+        "description": "Certified 103-piece delta-wing interceptor jet with cockpit canopy and twin vertical stabilizers.",
+    },
+    {
+        "id": "crimson_bipedal_titan_mech",
+        "title": "Crimson Bipedal Titan Mech (Certified)",
+        "zip_name": "crimson_bipedal_titan_mech.mixer.zip",
+        "filename": "crimson_bipedal_titan_mech.mpd",
+        "description": "Certified 86-piece bipedal mech walker with armored torso, shoulder pods, and balanced stance.",
+    },
+    {
+        "id": "planetary_moon_buggy",
+        "title": "Planetary Exploration Moon Buggy (Certified)",
+        "zip_name": "planetary_moon_buggy.mixer.zip",
+        "filename": "planetary_moon_buggy.mpd",
+        "description": "Certified 72-piece lunar rover with four wheel bogies, cockpit frame, and high-gain dish.",
+    },
+    {
+        "id": "medieval_fortress_four_towers",
+        "title": "Four-Tower Medieval Fortress (Certified)",
+        "zip_name": "medieval_fortress_four_towers.mixer.zip",
+        "filename": "medieval_fortress_four_towers.mpd",
+        "description": "Certified 176-piece castle curtain wall with four crenellated corner towers and arched gatehouse.",
+    },
+    {
+        "id": "japanese_tiered_shrine_pagoda",
+        "title": "Japanese Tiered Shrine Pagoda (Certified)",
+        "zip_name": "japanese_tiered_shrine_pagoda.mixer.zip",
+        "filename": "japanese_tiered_shrine_pagoda.mpd",
+        "description": "Certified 143-piece multi-tier pagoda with overhanging sloped eaves and spire finial.",
+    },
+]
+
+_SHOWCASE_MPD_CACHE: Dict[str, str] = {}
+_SHOWCASE_VERIFIED_CACHE: Dict[str, Dict[str, Any]] = {}
+
+
+def _showcase_examples_dir() -> Path:
+    return Path(__file__).resolve().parent.parent / "mixer_architect" / "assets" / "examples"
+
+
+def _read_showcase_mpd_fast(zip_path: Path) -> str:
+    key = str(zip_path)
+    cached = _SHOWCASE_MPD_CACHE.get(key)
+    if cached is not None:
+        return cached
+    import zipfile
+
+    with zipfile.ZipFile(zip_path, "r") as zf:
+        mpd_members = [n for n in zf.namelist() if n.lower().endswith((".mpd", ".ldr"))]
+        if not mpd_members:
+            return ""
+        text = zf.read(mpd_members[0]).decode("utf-8", errors="replace")
+        _SHOWCASE_MPD_CACHE[key] = text
+        return text
+
+
 @router.get("/examples")
 def list_studio_examples() -> Dict[str, Any]:
-    return {"examples": BUILTIN_STUDIO_EXAMPLES}
+    ex_dir = _showcase_examples_dir()
+    certified_items: List[Dict[str, Any]] = []
+    for spec in CERTIFIED_SHOWCASE_SPECS:
+        zp = ex_dir / spec["zip_name"]
+        if not zp.is_file():
+            continue
+        mpd_txt = _read_showcase_mpd_fast(zp)
+        if not mpd_txt:
+            continue
+        certified_items.append(
+            {
+                "id": spec["id"],
+                "title": spec["title"],
+                "filename": spec["filename"],
+                "description": spec["description"],
+                "mpd_text": mpd_txt,
+                "certified_bundle": True,
+            }
+        )
+    return {"examples": [*certified_items, *BUILTIN_STUDIO_EXAMPLES]}
+
+
+@router.get("/examples/{example_id}/verified")
+def get_verified_showcase_example(example_id: str, response: Response) -> Dict[str, Any]:
+    spec = next((s for s in CERTIFIED_SHOWCASE_SPECS if s["id"] == example_id), None)
+    if spec is None:
+        raise HTTPException(status_code=404, detail=f"Unknown certified showcase example {example_id!r}")
+    zp = (_showcase_examples_dir() / spec["zip_name"]).resolve()
+    if not zp.is_relative_to(_showcase_examples_dir().resolve()) or not zp.is_file():
+        raise HTTPException(status_code=404, detail=f"Showcase archive missing for {example_id!r}")
+    import hashlib
+
+    raw_bytes = zp.read_bytes()
+    cache_key = f"{example_id}:{hashlib.sha256(raw_bytes).hexdigest()}"
+    payload = _SHOWCASE_VERIFIED_CACHE.get(cache_key)
+    if payload is None:
+        passed, summary = verify_and_unpack_mixer_zip_bytes(raw_bytes)
+        payload = _extract_verified_bundle_metadata(
+            passed=passed,
+            summary=summary,
+            bundle_obj=summary.get("bundle_json"),
+            mpd_text=summary.get("mpd_text"),
+            default_filename=spec["filename"],
+            verified_bundle_components=summary.get("verified_bundle_components"),
+        )
+        if passed:
+            _SHOWCASE_VERIFIED_CACHE[cache_key] = payload
+    response.headers["Cache-Control"] = "public, max-age=3600, s-maxage=86400"
+    return payload
 
 
 @router.post("/verify-bundle")

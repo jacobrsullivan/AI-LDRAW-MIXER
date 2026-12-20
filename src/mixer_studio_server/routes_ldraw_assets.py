@@ -110,12 +110,20 @@ def get_ldraw_parts_status() -> Dict[str, Any]:
     }
 
 
+IMMUTABLE_LDRAW_CACHE_HEADERS: Dict[str, str] = {
+    "Cache-Control": "public, max-age=31536000, s-maxage=31536000, immutable",
+}
+
+
 @router.get("/api/parts/ldconfig", response_class=PlainTextResponse)
 def get_ldconfig_ldr() -> PlainTextResponse:
     p = _lookup_ldraw_file("LDConfig.ldr")
     if p is None:
         raise HTTPException(status_code=404, detail="LDConfig.ldr not found")
-    return PlainTextResponse(p.read_text(encoding="utf-8", errors="replace"))
+    return PlainTextResponse(
+        p.read_text(encoding="utf-8", errors="replace"),
+        headers=IMMUTABLE_LDRAW_CACHE_HEADERS,
+    )
 
 
 @router.get("/api/parts/{part_path:path}", response_class=PlainTextResponse)
@@ -123,7 +131,10 @@ def get_part_dat_api(part_path: str) -> PlainTextResponse:
     p = _lookup_ldraw_file(part_path)
     if p is None:
         raise HTTPException(status_code=404, detail=f"LDraw part not found: {part_path}")
-    return PlainTextResponse(p.read_text(encoding="utf-8", errors="replace"))
+    return PlainTextResponse(
+        p.read_text(encoding="utf-8", errors="replace"),
+        headers=IMMUTABLE_LDRAW_CACHE_HEADERS,
+    )
 
 
 @router.get("/ldraw/{asset_path:path}", response_class=PlainTextResponse)
@@ -131,4 +142,7 @@ def get_ldraw_raw_asset(asset_path: str) -> PlainTextResponse:
     p = _lookup_ldraw_file(asset_path)
     if p is None:
         raise HTTPException(status_code=404, detail=f"LDraw asset not found: {asset_path}")
-    return PlainTextResponse(p.read_text(encoding="utf-8", errors="replace"))
+    return PlainTextResponse(
+        p.read_text(encoding="utf-8", errors="replace"),
+        headers=IMMUTABLE_LDRAW_CACHE_HEADERS,
+    )

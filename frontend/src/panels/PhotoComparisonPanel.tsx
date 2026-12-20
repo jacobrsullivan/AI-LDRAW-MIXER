@@ -1,4 +1,5 @@
 import React from 'react';
+import { preparePhotoDataUrlForUpload } from '../api/photoDownscale';
 import { useStudioStore } from '../state/useStudioStore';
 
 interface PhotoComparisonPanelProps {
@@ -23,15 +24,14 @@ export const PhotoComparisonPanel: React.FC<PhotoComparisonPanelProps> = ({
     const file = e.target.files?.[0];
     if (!file) return;
     const chosenName = file.name;
-    const reader = new FileReader();
-    reader.onload = () => {
-      const dataUrl = String(reader.result || '');
+    void (async () => {
+      const dataUrl = await preparePhotoDataUrlForUpload(file);
+      if (!dataUrl) return;
       // `Phase Z3.1` (`UAT-004`): attach photo & set referenceMode WITHOUT mutating inventoryScope!
       setUploadedPhotoDataUrl(dataUrl, chosenName);
       setReferenceMode('PHOTO');
       setCameraLockEnabled(true);
-    };
-    reader.readAsDataURL(file);
+    })();
   };
 
   const photoIou = reprojectionMetrics.source_photo_silhouette_iou_2d ?? reprojectionMetrics.silhouette_iou_2d;

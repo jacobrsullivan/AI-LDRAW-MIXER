@@ -8,7 +8,7 @@
  */
 
 import { trackMixerEvent } from '../api/analytics';
-import { openStudioEventSource, studioFetch } from '../api/studioClient';
+import { isPublicDemoRuntime, openStudioEventSource, studioFetch } from '../api/studioClient';
 import { resolveSubmissionSceneRevision } from '../api/sessionSyncHelper';
 import {
   FailedJobRequestSnapshot,
@@ -79,9 +79,18 @@ export async function fetchPreflightPreview(payload: Record<string, unknown>): P
   }
 }
 
+export const VERCEL_DEMO_MAX_MESH_BYTES = 2_800_000;
+
 export async function uploadMeshFileToServer(
   file: File
 ): Promise<{ ok: true; uploadId: string } | { ok: false; error: string }> {
+  if (isPublicDemoRuntime() && file.size > VERCEL_DEMO_MAX_MESH_BYTES) {
+    return {
+      ok: false,
+      error:
+        'In the hosted Vercel demo, mesh uploads must be under 2.8 MB (4.5 MB serverless payload limit). Run `uvx ai-ldraw-mixer` locally for meshes up to 25 MB.',
+    };
+  }
   const dataUrl = await new Promise<string>((resolve, reject) => {
     const reader = new FileReader();
     reader.onload = () => resolve(String(reader.result || ''));
@@ -211,8 +220,14 @@ export async function monitorArchitectJobUntilTerminal(
             // Evict any poisoned `.dat` / `ldconfig` entries from the offline disconnect window BEFORE loading (`UAT-006`)
             storeTerm.retryViewportDisplay();
           }
+          const completedRoute =
+            storeTerm.referenceMode === 'PHOTO' || storeTerm.workflowMode === 'EXTENDED_3'
+              ? 'route_b_photo'
+              : storeTerm.referenceMode === 'MESH' || storeTerm.workflowMode === 'UPLOADED_MESH'
+              ? 'route_mesh'
+              : 'route_a_prompt';
           trackMixerEvent('build_complete', {
-            build_route: storeTerm.workflowMode === 'EXTENDED_2' ? 'route_b_photo' : 'route_a_prompt',
+            build_route: completedRoute,
             action_label: String(res.terminal_status ?? 'SUCCEEDED'),
           });
           storeTerm.applyCertifiedJobResult({ ...res, job_id: jobId }, submissionCtx, {
@@ -301,7 +316,24 @@ export async function runArchitectBuildSubmission(opts: {
     reqPayload.upload_id = effectiveMeshId;
   }
 
+  const activeBuildRoute =
+    (cur.referenceMode === 'PHOTO' || cur.workflowMode === 'EXTENDED_3') && cur.uploadedPhotoDataUrl
+      ? 'route_b_photo'
+      : (cur.referenceMode === 'MESH' || cur.workflowMode === 'UPLOADED_MESH') && effectiveMeshId
+      ? 'route_mesh'
+      : 'route_a_prompt';
+  trackMixerEvent('build_submit', {
+    build_route: activeBuildRoute,
+    action_label: effectivePreset,
+  });
+
   try {
+    if (isPublicDemoRuntime()) {
+      await streamArchitectBuildOnSingleConnection(reqPayload, submissionCtx, cbs, {
+        submittedRequestSnapshot,
+      });
+      return;
+    }
     const submitResp = await studioFetch('/api/architect/jobs', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -327,6 +359,194 @@ export async function runArchitectBuildSubmission(opts: {
     cbs.setJobStageMsg(msg);
     useStudioStore.getState().setSessionSyncErrorMsg(`Couldn't reach Studio session — ${msg}`);
     useStudioStore.getState().setLastErrorFocusTarget('build');
+    useStudioStore.getState().setActiveJobProgress(null, '');
+  }
+}
+
+function applyTerminalArchitectPayload(
+  jobId: string,
+  res: Record<string, unknown>,
+  submissionCtx: JobSubmissionContext,
+  cbs: JobMonitorCallbacks,
+  opts?: { wasReconnect?: boolean; submittedRequestSnapshot?: FailedJobRequestSnapshot | null }
+): void {
+  cbs.setJobStatusBadge(String(res.terminal_status ?? ''));
+  cbs.setJobStageMsg(String(res.stopping_reason || res.terminal_status || ''));
+  cbs.onSuggestedAdditionsChange((res.heuristic_suggested_additions as SuggestedPartAdditionDTO[]) ?? []);
+
+  const reqDims = Array.isArray(res.requested_dims_studs_plates)
+    ? (res.requested_dims_studs_plates as [number, number, number])
+    : null;
+  const achDims = Array.isArray(res.achieved_dims_studs_plates)
+    ? (res.achieved_dims_studs_plates as [number, number, number])
+    : null;
+
+  const storeTerm = useStudioStore.getState();
+  storeTerm.setLastTerminalJob({
+    jobId,
+    terminalStatus: String(res.terminal_status ?? ''),
+    stoppingReason: String(res.stopping_reason ?? ''),
+    budgetExhaustionKind: res.budget_exhaustion_kind ? String(res.budget_exhaustion_kind) : null,
+    requestedDims: reqDims,
+    achievedDims: achDims,
+    detachedArtifactAvailable: Boolean(res.detached_artifact_available),
+    datAlignmentStatus: String(res.dat_alignment_status ?? 'UNCHECKED'),
+    physicalValidationStatus: String(res.physical_validation_status ?? 'UNKNOWN'),
+    landmarkNotes: Array.isArray(res.landmark_substitutions_or_omissions)
+      ? res.landmark_substitutions_or_omissions.map(String)
+      : [],
+    quarantinedMoldsSkipped: Array.isArray(res.quarantined_kit_molds_skipped)
+      ? res.quarantined_kit_molds_skipped.map(String)
+      : [],
+    providerSelectionDiagnostics:
+      (res.provider_selection_diagnostics as Record<string, unknown> | undefined) ?? {},
+    vlmEvaluated: Boolean(res.vlm_evaluated),
+    failedRequestSnapshot: opts?.submittedRequestSnapshot ?? null,
+    intentInterpretation:
+      (res.intent_interpretation as IntentInterpretationDTO | null | undefined) ?? null,
+  });
+
+  if (
+    res.terminal_status === 'NO_CERTIFIED_RESULT_WITHIN_BUDGET' ||
+    res.terminal_status === 'STALE_REVISION_CONFLICT' ||
+    res.terminal_status === 'UNSUPPORTED_CAPABILITY'
+  ) {
+    storeTerm.setLastErrorFocusTarget('build');
+  }
+
+  if (typeof res.mpd_text === 'string' && res.mpd_text) {
+    if (opts?.wasReconnect) {
+      storeTerm.retryViewportDisplay();
+    }
+    const completedRoute =
+      storeTerm.referenceMode === 'PHOTO' || storeTerm.workflowMode === 'EXTENDED_3'
+        ? 'route_b_photo'
+        : storeTerm.referenceMode === 'MESH' || storeTerm.workflowMode === 'UPLOADED_MESH'
+        ? 'route_mesh'
+        : 'route_a_prompt';
+    trackMixerEvent('build_complete', {
+      build_route: completedRoute,
+      action_label: String(res.terminal_status ?? 'SUCCEEDED'),
+    });
+    storeTerm.applyCertifiedJobResult({ ...res, job_id: jobId }, submissionCtx, {
+      label: `Generated: ${(storeTerm.promptText || '').slice(0, 28)}`,
+    });
+  }
+}
+
+async function streamArchitectBuildOnSingleConnection(
+  reqPayload: Record<string, unknown>,
+  submissionCtx: JobSubmissionContext,
+  cbs: JobMonitorCallbacks,
+  opts?: { submittedRequestSnapshot?: FailedJobRequestSnapshot | null }
+): Promise<void> {
+  const resp = await studioFetch('/api/architect/jobs/stream', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(reqPayload),
+  });
+  if (!resp.ok) {
+    const errObj = await resp.json().catch(() => ({}));
+    cbs.setJobStatusBadge('ERROR');
+    const msg = `Job submission failed: ${errObj.detail || resp.status}`;
+    cbs.setJobStageMsg(msg);
+    useStudioStore.getState().setSessionSyncErrorMsg(msg);
+    useStudioStore.getState().setLastErrorFocusTarget('build');
+    return;
+  }
+  if (!resp.body) {
+    throw new Error('Streaming response body unavailable.');
+  }
+
+  let acceptedJobId = '';
+  let receivedTerminal = false;
+  const reader = resp.body.getReader();
+  const decoder = new TextDecoder();
+  let buffer = '';
+
+  const processSseFrame = (rawFrame: string) => {
+    const lines = rawFrame.split(/\r?\n/);
+    let eventName = 'message';
+    const dataLines: string[] = [];
+    for (const ln of lines) {
+      if (ln.startsWith('event:')) {
+        eventName = ln.slice(6).trim();
+      } else if (ln.startsWith('data:')) {
+        dataLines.push(ln.slice(5).trimStart());
+      }
+    }
+    if (dataLines.length === 0) return;
+    const rawData = dataLines.join('\n');
+    let parsed: Record<string, unknown>;
+    try {
+      parsed = JSON.parse(rawData) as Record<string, unknown>;
+    } catch {
+      return;
+    }
+
+    if (eventName === 'job_accepted') {
+      acceptedJobId = String(parsed.job_id || '');
+      if (acceptedJobId) {
+        useStudioStore.getState().setActiveJobProgress(acceptedJobId, 'Queued…', Date.now());
+      }
+      return;
+    }
+
+    if (eventName === 'stage_event') {
+      const stage = typeof parsed.stage === 'string' ? parsed.stage : '';
+      const message = typeof parsed.message === 'string' ? parsed.message : '';
+      const line = stage && message ? `[${stage}] ${message}` : message;
+      if (line) {
+        cbs.setJobStageMsg(line);
+        if (acceptedJobId) {
+          useStudioStore.getState().setActiveJobProgress(acceptedJobId, line);
+        }
+      }
+      return;
+    }
+
+    if (eventName === 'terminal_result') {
+      receivedTerminal = true;
+      const finalJobId = String(parsed.job_id || acceptedJobId || 'stream-job');
+      const resObj = (parsed.result as Record<string, unknown> | null) ?? null;
+      if (resObj) {
+        applyTerminalArchitectPayload(finalJobId, resObj, submissionCtx, cbs, {
+          submittedRequestSnapshot: opts?.submittedRequestSnapshot,
+        });
+      }
+    }
+  };
+
+  try {
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      buffer += decoder.decode(value, { stream: true });
+      let sepIdx: number;
+      while ((sepIdx = buffer.search(/\r?\n\r?\n/)) >= 0) {
+        const match = /\r?\n\r?\n/.exec(buffer.slice(sepIdx));
+        const sepLen = match ? match[0].length : 2;
+        const frame = buffer.slice(0, sepIdx);
+        buffer = buffer.slice(sepIdx + sepLen);
+        if (frame.trim()) {
+          processSseFrame(frame);
+        }
+      }
+      if (receivedTerminal) break;
+    }
+    if (!receivedTerminal && buffer.trim()) {
+      processSseFrame(buffer);
+    }
+    if (!receivedTerminal && acceptedJobId) {
+      await monitorArchitectJobUntilTerminal(acceptedJobId, submissionCtx, cbs, {
+        isReconnectRetry: true,
+        submittedRequestSnapshot: opts?.submittedRequestSnapshot,
+      });
+    }
+  } finally {
+    try {
+      await reader.cancel();
+    } catch {}
     useStudioStore.getState().setActiveJobProgress(null, '');
   }
 }

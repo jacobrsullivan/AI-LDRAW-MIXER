@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { trackMixerEvent } from '../api/analytics';
 import { studioFetch } from '../api/studioClient';
 import { InstructionExportDialog } from '../panels/InstructionExportDialog';
 import {
@@ -34,6 +35,7 @@ interface BuiltinExampleDTO {
   filename: string;
   description: string;
   mpd_text: string;
+  certified_bundle?: boolean;
 }
 
 const FALLBACK_EXAMPLES: BuiltinExampleDTO[] = [
@@ -450,15 +452,43 @@ export const DocumentBar: React.FC<DocumentBarProps> = ({
         return;
       }
       if (action.kind === 'open-example' && action.example) {
-        openSeqRef.current += 1;
-        const ok = openModelDocument(action.example.mpd_text, action.example.filename, {
+        const myOpenSeq = ++openSeqRef.current;
+        const chosenEx = action.example;
+        setExamplesOpen(false);
+        setFileErrorMsg(null);
+        if (chosenEx.certified_bundle) {
+          try {
+            const resp = await studioFetch(
+              `/api/architect/examples/${encodeURIComponent(chosenEx.id)}/verified`
+            );
+            if (myOpenSeq !== openSeqRef.current) return;
+            if (resp.ok) {
+              const data = (await resp.json()) as Record<string, unknown>;
+              if (myOpenSeq !== openSeqRef.current) return;
+              if (applyVerifiedBundleResponse(data, chosenEx.filename, null)) {
+                trackMixerEvent('example_bundle_load', {
+                  scene_name: chosenEx.id,
+                  build_route: 'certified_showcase',
+                });
+                return;
+              }
+            }
+          } catch {
+            // Fall back cleanly to inline mpd_text if verified endpoint is unreachable
+          }
+          if (myOpenSeq !== openSeqRef.current) return;
+        }
+        const ok = openModelDocument(chosenEx.mpd_text, chosenEx.filename, {
           hasWritableHandle: false,
           documentOrigin: 'example',
         });
         if (ok) {
           activeHandleRef.current = null;
+          trackMixerEvent('example_bundle_load', {
+            scene_name: chosenEx.id,
+            build_route: 'starter_mpd',
+          });
         }
-        setExamplesOpen(false);
         return;
       }
       if (action.kind === 'reload' && activeHandleRef.current?.getFile) {
@@ -510,7 +540,7 @@ export const DocumentBar: React.FC<DocumentBarProps> = ({
         }
       }
     },
-    [openModelDocument, processSelectedFiles, setFileErrorMsg]
+    [applyVerifiedBundleResponse, openModelDocument, processSelectedFiles, setFileErrorMsg]
   );
 
   const requestOrRunReplacement = useCallback(

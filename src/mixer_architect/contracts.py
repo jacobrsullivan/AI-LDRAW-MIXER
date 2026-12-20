@@ -1223,6 +1223,10 @@ def default_mixer_data_dir() -> Path:
         env_dir = os.environ.get(env_key)
         if env_dir:
             return Path(env_dir)
+    if os.environ.get("VERCEL") == "1" or os.environ.get("MIXER_PUBLIC_DEMO") == "1":
+        import tempfile
+
+        return Path(tempfile.gettempdir()) / "ai-ldraw-mixer"
     home_data = Path.home() / "data" / "ai-ldraw-mixer"
     if home_data.is_dir():
         return home_data
