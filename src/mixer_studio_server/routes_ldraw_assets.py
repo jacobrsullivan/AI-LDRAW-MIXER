@@ -24,7 +24,6 @@ from mixer_architect.contracts import default_mixer_data_dir
 from mixer_architect.verification.ldraw_datum_guard import expand_official_ldraw_alias_candidates
 
 router = APIRouter(tags=["ldraw_assets"])
-_LDRAW_HIT_CACHE: Dict[tuple[str, str], Path] = {}
 
 
 def resolve_active_ldraw_dir() -> Optional[Path]:
@@ -69,36 +68,12 @@ def _lookup_ldraw_file(rel_query: str) -> Optional[Path]:
         return None
 
     low = clean.lower()
-    hit_key = (str(ld_root), low)
-    cached_hit = _LDRAW_HIT_CACHE.get(hit_key)
-    if cached_hit is not None and cached_hit.is_file():
-        return cached_hit
-    rel_variants = [low]
-    cur_v = low
-    for _ in range(2):
-        matched_lead = False
-        for lead in ("parts/", "p/", "models/"):
-            if cur_v.startswith(lead) and len(cur_v) > len(lead):
-                cur_v = cur_v[len(lead) :]
-                if cur_v not in rel_variants:
-                    rel_variants.append(cur_v)
-                matched_lead = True
-                break
-        if not matched_lead:
-            break
-
-    expanded_list = []
-    for v in rel_variants:
-        if v.startswith("s/"):
-            cands = (f"parts/{v}", v)
-        elif v.startswith(("48/", "8/")):
-            cands = (f"p/{v}", v)
-        else:
-            cands = (v,)
-        for c_item in cands:
-            if c_item not in expanded_list:
-                expanded_list.append(c_item)
-    expanded_rels = tuple(expanded_list)
+    if low.startswith("s/"):
+        expanded_rels = (f"parts/{low}", low)
+    elif low.startswith(("48/", "8/")):
+        expanded_rels = (f"p/{low}", low)
+    else:
+        expanded_rels = (low,)
 
     low_candidates = []
     for er in expanded_rels:
@@ -115,8 +90,6 @@ def _lookup_ldraw_file(rel_query: str) -> Optional[Path]:
             if p_lex.is_file():
                 resolved = p_lex.resolve()
                 if resolved.is_relative_to(ld_root):
-                    if len(_LDRAW_HIT_CACHE) < 8192:
-                        _LDRAW_HIT_CACHE[hit_key] = resolved
                     return resolved
     return None
 

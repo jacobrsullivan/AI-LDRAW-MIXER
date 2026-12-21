@@ -78,15 +78,10 @@ def test_public_demo_same_host_origin_rate_limiting_and_immutable_ldraw_cache(
         assert a["public_demo"] is True
         assert a["auth_required"] is False
 
-        # Immutable CDN Cache-Control on LDraw assets + LDrawLoader prefixed primitive resolution
-        (ld_root / "p" / "48").mkdir(parents=True, exist_ok=True)
-        (ld_root / "p" / "2-4ndis.dat").write_text("0 Disc Primitive\n", encoding="utf-8")
-        (ld_root / "p" / "48" / "1-8chrd.dat").write_text("0 HiRes Chord\n", encoding="utf-8")
+        # Immutable CDN Cache-Control on LDraw assets
         r_dat = client.get("/ldraw/parts/3001.dat")
         assert r_dat.status_code == 200
         assert "immutable" in r_dat.headers.get("cache-control", "")
-        assert client.get("/ldraw/parts/2-4ndis.dat").status_code == 200
-        assert client.get("/ldraw/parts/p/48/1-8chrd.dat").status_code == 200
         assert "s-maxage=31536000" in r_dat.headers.get("cache-control", "")
 
         r_cfg = client.get("/api/parts/ldconfig")
