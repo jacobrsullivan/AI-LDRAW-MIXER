@@ -161,6 +161,14 @@ export async function exportInstructions(req: InstructionExportRequest): Promise
   // Loaded on demand so the renderer costs nothing until somebody exports a booklet.
   const { InstructionStepRenderer } = await import('../core-viewer/three/instructionStepRenderer');
   const total = drawing.images.length;
+  const nonPartCount = Math.max(1, drawing.images.filter((img) => img.kind !== 'part').length);
+  const encodeOptions = useStatelessCompile
+    ? {
+        compactStateless: true,
+        maxStepBytes: Math.max(28_000, Math.floor(2_900_000 / nonPartCount)),
+        paperFillHex: req.options.theme === 'screen' ? '#E4E8EB' : '#FFFFFF',
+      }
+    : undefined;
   onProgress({ phase: 'loading', done: 0, total });
   const drawnPictures: Array<{ id: string; blob: Blob; visibleShare: number; arrowAdded: boolean }> = [];
   const renderer = new InstructionStepRenderer(drawing);
@@ -169,7 +177,7 @@ export async function exportInstructions(req: InstructionExportRequest): Promise
     for (let i = 0; i < total; i++) {
       signal.throwIfAborted();
       assertUnchanged();
-      const picture = await renderer.draw(drawing.images[i]);
+      const picture = await renderer.draw(drawing.images[i], encodeOptions);
       drawnPictures.push(picture);
       if (!useStatelessCompile) {
         const query = `visible_share=${picture.visibleShare}&arrow_added=${picture.arrowAdded}`;

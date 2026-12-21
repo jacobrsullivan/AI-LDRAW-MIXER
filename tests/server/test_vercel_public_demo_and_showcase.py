@@ -306,10 +306,15 @@ def test_stateless_compile_pdf_and_inline_verified_bundle_components(
     from mixer_architect.instructions.drawing import DrawingSpec
 
     spec_obj = DrawingSpec.model_validate(plan_data["drawing"])
-    for job_obj in spec_obj.images:
+    for idx_j, job_obj in enumerate(spec_obj.images):
         w, h = expected_pixels(job_obj)
         buf = io.BytesIO()
-        Image.new("RGBA", (w, h), (235, 238, 245, 255)).save(buf, format="PNG")
+        if job_obj.kind == "part":
+            Image.new("RGBA", (w, h), (235, 238, 245, 0)).save(buf, format="PNG")
+        elif idx_j % 2 == 0:
+            Image.new("RGBA", (w, h), (228, 232, 235, 255)).save(buf, format="WEBP", quality=85)
+        else:
+            Image.new("RGB", (w, h), (228, 232, 235)).save(buf, format="JPEG", quality=85)
         b = buf.getvalue()
         pics_meta.append({"id": job_obj.id, "byte_length": len(b), "visible_share": 1.0, "arrow_added": False})
         png_chunks.append(b)
@@ -318,6 +323,7 @@ def test_stateless_compile_pdf_and_inline_verified_bundle_components(
         {"plan_request": plan_req_obj, "plan": plan_data["plan"], "pictures": pics_meta}
     ).encode("utf-8")
     envelope = struct.pack(">I", len(manifest_bytes)) + manifest_bytes + b"".join(png_chunks)
+    assert len(envelope) < 3_500_000, f"Compact stateless PDF envelope too large: {len(envelope)} bytes"
 
     with TestClient(app_b) as client_b:
         pdf_resp = client_b.post(
@@ -326,4 +332,5 @@ def test_stateless_compile_pdf_and_inline_verified_bundle_components(
             headers={"Content-Type": "application/octet-stream"},
         )
         assert pdf_resp.status_code == 200, pdf_resp.text
+        assert pdf_resp.headers.get("cache-control") == "no-store"
         assert pdf_resp.content.startswith(b"%PDF-")
