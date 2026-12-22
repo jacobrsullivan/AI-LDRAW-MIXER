@@ -11,40 +11,76 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <!-- Google Analytics 4 (AI-LDRAW-MIXER & LDRAW-CORE Ecosystem: G-K4FJV9YXPR) with Cross-Domain Linker -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-K4FJV9YXPR"></script>
+  <!-- Google Analytics 4 (AI-LDRAW-MIXER & LDRAW-CORE Ecosystem: G-K4FJV9YXPR) with Cross-Domain Linker & Short-Query UTM Expansion -->
   <script>
-    window.LDRAW_GA_MEASUREMENT_ID = 'G-K4FJV9YXPR';
-    window.LDRAW_SITE_SURFACE = 'github_pages_mixer';
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { window.dataLayer.push(arguments); }
-    window.gtag = gtag;
-    gtag('js', new Date());
-    gtag('config', 'G-K4FJV9YXPR', {
-      send_page_view: true,
-      app_name: 'AI-LDRAW-MIXER & LDRAW-CORE Ecosystem',
-      site_surface: 'github_pages_mixer',
-      linker: {
-        domains: ['jacobrsullivan.github.io', 'ldraw-core-viewer.vercel.app', 'ai-ldraw-mixer.vercel.app'],
-        accept_incoming: true
+    (function () {
+      var MEASUREMENT_ID = 'G-K4FJV9YXPR';
+      var SITE_SURFACE = 'github_pages_mixer';
+      var curUrl = new URL(window.location.href);
+      var qParams = curUrl.searchParams;
+      var SHORT_SOURCE_MAP = {
+        b:  { source: 'bluesky',    medium: 'social' },
+        th: { source: 'threads',    medium: 'social' },
+        yt: { source: 'youtube',    medium: 'social' },
+        ig: { source: 'instagram',  medium: 'social' },
+        tt: { source: 'tiktok',     medium: 'social' },
+        li: { source: 'linkedin',   medium: 'social' },
+        x:  { source: 'x',          medium: 'social' },
+        gh: { source: 'github',     medium: 'repo_homepage' },
+        hn: { source: 'hackernews', medium: 'community' },
+        rd: { source: 'reddit',     medium: 'community' },
+        lb: { source: 'lobsters',   medium: 'community' }
+      };
+      var shortCode = (qParams.get('s') || '').toLowerCase();
+      var mapped = SHORT_SOURCE_MAP[shortCode] || null;
+      var dispatchEp = qParams.get('ep') || qParams.get('utm_content') || (shortCode ? 'bio_' + shortCode : 'direct');
+      if (mapped && !qParams.get('utm_source')) {
+        curUrl.searchParams.set('utm_source', mapped.source);
+        curUrl.searchParams.set('utm_medium', mapped.medium);
+        if (!qParams.get('utm_campaign')) curUrl.searchParams.set('utm_campaign', 'ldraw_ecosystem');
+        if (dispatchEp && !qParams.get('utm_content')) curUrl.searchParams.set('utm_content', dispatchEp);
+        window.history.replaceState(null, '', curUrl.toString());
       }
-    });
-    gtag('event', 'pages_showcase_view', {
-      site_surface: 'github_pages_mixer',
-      build_route: 'route_a_prompt'
-    });
-    document.addEventListener('DOMContentLoaded', function () {
-      document.querySelectorAll('[data-track]').forEach(function (el) {
-        el.addEventListener('click', function () {
-          var ev = el.getAttribute('data-track');
-          var label = el.getAttribute('data-label') || '';
-          gtag('event', ev, {
-            site_surface: 'github_pages_mixer',
-            action_label: label
+
+      window.GA_MEASUREMENT_ID = MEASUREMENT_ID;
+      window.SITE_SURFACE = SITE_SURFACE;
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { window.dataLayer.push(arguments); }
+      window.gtag = gtag;
+      gtag('js', new Date());
+      gtag('set', {
+        site_surface: SITE_SURFACE
+      });
+      gtag('config', MEASUREMENT_ID, {
+        send_page_view: true,
+        app_name: 'AI-LDRAW-MIXER & LDRAW-CORE Ecosystem',
+        site_surface: SITE_SURFACE,
+        linker: {
+          domains: ["jacobrsullivan.github.io", "ldraw-core-viewer.vercel.app", "ai-ldraw-mixer.vercel.app"],
+          accept_incoming: true
+        }
+      });
+      gtag('event', 'pages_showcase_view', {"site_surface": "github_pages_mixer", "build_route": "route_a_prompt"});
+
+      var gaScript = document.createElement('script');
+      gaScript.async = true;
+      gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=' + MEASUREMENT_ID;
+      document.head.appendChild(gaScript);
+
+      document.addEventListener('DOMContentLoaded', function () {
+        document.querySelectorAll('[data-track]').forEach(function (el) {
+          el.addEventListener('click', function () {
+            var ev = el.getAttribute('data-track');
+            var label = el.getAttribute('data-label') || '';
+            gtag('event', ev, {
+              site_surface: SITE_SURFACE,
+            build_route: 'route_a_prompt',
+              action_label: label
+            });
           });
         });
       });
-    });
+    })();
   </script>
   <style>
     :root {
