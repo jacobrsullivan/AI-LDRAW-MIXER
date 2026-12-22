@@ -26,11 +26,20 @@
           host === '::1' ||
           host === '';
         if (!isLocal) {
-          var gaScript = document.createElement('script');
-          gaScript.async = true;
-          gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=' + window.MIXER_GA_MEASUREMENT_ID;
-          document.head.appendChild(gaScript);
+          var curUrl = new URL(window.location.href);
+          var qParams = curUrl.searchParams;
+          var SHORT_MAP = { b: ['bluesky','social'], th: ['threads','social'], yt: ['youtube','social'], ig: ['instagram','social'], tt: ['tiktok','social'], gh: ['github','repo_homepage'], hn: ['hackernews','community'], rd: ['reddit','community'], lb: ['lobsters','community'] };
+          var sc = (qParams.get('s') || '').toLowerCase();
+          var ep = qParams.get('ep') || qParams.get('utm_content') || (sc ? 'bio_' + sc : 'direct');
+          if (SHORT_MAP[sc] && !qParams.get('utm_source')) {
+            curUrl.searchParams.set('utm_source', SHORT_MAP[sc][0]);
+            curUrl.searchParams.set('utm_medium', SHORT_MAP[sc][1]);
+            if (!qParams.get('utm_campaign')) curUrl.searchParams.set('utm_campaign', 'ldraw_ecosystem');
+            if (ep && !qParams.get('utm_content')) curUrl.searchParams.set('utm_content', ep);
+            window.history.replaceState(null, '', curUrl.toString());
+          }
           gtag('js', new Date());
+          gtag('set', { site_surface: 'vercel_mixer_studio' });
           gtag('config', window.MIXER_GA_MEASUREMENT_ID, {
             send_page_view: true,
             app_name: 'AI-LDRAW-MIXER Studio',
@@ -40,6 +49,11 @@
               accept_incoming: true
             }
           });
+          gtag('event', 'app_surface_view', { site_surface: 'vercel_mixer_studio' });
+          var gaScript = document.createElement('script');
+          gaScript.async = true;
+          gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=' + window.MIXER_GA_MEASUREMENT_ID;
+          document.head.appendChild(gaScript);
           var vaScript = document.createElement('script');
           vaScript.defer = true;
           vaScript.src = '/_vercel/insights/script.js';
