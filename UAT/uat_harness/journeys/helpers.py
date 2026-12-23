@@ -38,9 +38,33 @@ TEAPOT_PHOTO_FIXTURE = REPO_ROOT / "benchmarks" / "fixtures" / "marc4c_real_phot
 HIPPO_PHOTO_FIXTURE = REPO_ROOT / "benchmarks" / "fixtures" / "marc4c_real_photos" / "marc4c_05_hippo.jpg"
 
 
-def new_download_context(browser: Any, width: int) -> Any:
+_AMBIENT_EXTRA_HTTP_HEADERS: Dict[str, str] = {}
+
+
+def set_ambient_extra_http_headers(headers: Optional[Dict[str, str]]) -> None:
+    _AMBIENT_EXTRA_HTTP_HEADERS.clear()
+    if headers:
+        _AMBIENT_EXTRA_HTTP_HEADERS.update(headers)
+
+
+def get_ambient_extra_http_headers() -> Dict[str, str]:
+    return dict(_AMBIENT_EXTRA_HTTP_HEADERS)
+
+
+def new_download_context(
+    browser: Any,
+    width: int,
+    *,
+    extra_http_headers: Optional[Dict[str, str]] = None,
+) -> Any:
     """Create a fresh browser context forcing universal browser download fallback (`showSaveFilePicker` deleted)."""
-    ctx = browser.new_context(viewport={"width": width, "height": 900}, accept_downloads=True)
+    merged = dict(_AMBIENT_EXTRA_HTTP_HEADERS)
+    if extra_http_headers:
+        merged.update(extra_http_headers)
+    kwargs: Dict[str, Any] = {"viewport": {"width": width, "height": 900}, "accept_downloads": True}
+    if merged:
+        kwargs["extra_http_headers"] = merged
+    ctx = browser.new_context(**kwargs)
     ctx.add_init_script("delete window.showSaveFilePicker; delete window.showOpenFilePicker;")
     return ctx
 
@@ -53,7 +77,10 @@ def new_opfs_or_handle_picker_context(browser: Any, width: int, *, method: str) 
     """
     if method not in ("chromium_opfs", "writable_handle_shim"):
         raise ValueError(f"Unexpected picker evidence method: {method}")
-    ctx = browser.new_context(viewport={"width": width, "height": 900}, accept_downloads=True)
+    kwargs: Dict[str, Any] = {"viewport": {"width": width, "height": 900}, "accept_downloads": True}
+    if _AMBIENT_EXTRA_HTTP_HEADERS:
+        kwargs["extra_http_headers"] = dict(_AMBIENT_EXTRA_HTTP_HEADERS)
+    ctx = browser.new_context(**kwargs)
     ctx.add_init_script(
         """
         window.__UAT013_RACE__ = {

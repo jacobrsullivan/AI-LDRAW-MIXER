@@ -26,6 +26,14 @@ from .journeys.helpers import (
     HIPPO_PHOTO_FIXTURE,
     TEAPOT_PHOTO_FIXTURE,
     V30_BIPLANE_ZIP_FIXTURE,
+    set_ambient_extra_http_headers,
+)
+from .journeys.vercel_deployment import (
+    run_vercel_payload_guards_photo_downscale_and_mesh_cap,
+    run_vercel_security_origin_rate_limit_and_telemetry,
+    run_vercel_showcase_all6_and_edge_cache,
+    run_vercel_sse_stream_build_and_stateless_repack,
+    run_vercel_stateless_pdf_booklet_budget_and_visual_audit,
 )
 from .journeys.p0_document_persistence import (
     run_airplane_generate_bundle_reopen,
@@ -146,6 +154,24 @@ def _dispatch_automated_scenario(
         return run_recognition_stimulus_chirality_and_pack_hygiene(
             ctx_exec, browser=browser, width=width, base_url=base_url
         )
+    if scenario_id == "vercel.showcase-all6-and-edge-cache":
+        return run_vercel_showcase_all6_and_edge_cache(ctx_exec, browser=browser, width=width, base_url=base_url)
+    if scenario_id == "vercel.sse-stream-build-and-stateless-repack":
+        return run_vercel_sse_stream_build_and_stateless_repack(
+            ctx_exec, browser=browser, width=width, base_url=base_url
+        )
+    if scenario_id == "vercel.stateless-pdf-booklet-budget-and-visual-audit":
+        return run_vercel_stateless_pdf_booklet_budget_and_visual_audit(
+            ctx_exec, browser=browser, width=width, base_url=base_url
+        )
+    if scenario_id == "vercel.payload-guards-photo-downscale-and-mesh-cap":
+        return run_vercel_payload_guards_photo_downscale_and_mesh_cap(
+            ctx_exec, browser=browser, width=width, base_url=base_url
+        )
+    if scenario_id == "vercel.security-origin-rate-limit-and-telemetry":
+        return run_vercel_security_origin_rate_limit_and_telemetry(
+            ctx_exec, browser=browser, width=width, base_url=base_url
+        )
     raise ValueError(f"Scenario {scenario_id!r} requires manual/operator or hosted execution.")
 
 
@@ -167,11 +193,20 @@ def run_uat_matrix(
     catalogue_path: Optional[Path] = None,
     include_advisory_vlm_cells: bool = False,
     aircraft_prompt: str = "airplane",
+    extra_http_headers: Optional[Dict[str, str]] = None,
+    inter_cell_cooldown_s: float = 0.0,
 ) -> Dict[str, Any]:
+    import time
+
     if enforce_no_optimize_flag:
         refuse_optimized_python_if_enabled()
 
-    validate_no_unintended_mixed_origins(url, auth_url, allow_mixed_origins=allow_mixed_origins)
+    validate_no_unintended_mixed_origins(
+        url,
+        auth_url,
+        allow_mixed_origins=allow_mixed_origins,
+        public_demo_target=(profile == "vercel"),
+    )
     cat: ScenarioCatalogue = (
         load_scenario_catalogue(catalogue_path) if catalogue_path is not None else load_scenario_catalogue()
     )
@@ -198,18 +233,25 @@ def run_uat_matrix(
 
     try:
         # Probe or bootstrap initial health identity BEFORE freezing `planned_ledger.json`!
+        set_ambient_extra_http_headers(extra_http_headers)
         probe_health: Dict[str, Any] = {}
         if url:
-            probe_health = wait_studio_health(url, timeout_s=15.0)
+            probe_health = wait_studio_health(url, timeout_s=15.0, extra_headers=extra_http_headers)
         else:
-            shared_open_srv = IsolatedStudioService(data_dir=temp_stores_root / "shared_open")
+            shared_open_srv = IsolatedStudioService(
+                data_dir=temp_stores_root / "shared_open",
+                public_demo=(profile == "vercel"),
+            )
             probe_health = shared_open_srv.start()
 
         candidate_digest = probe_health.get("candidate_digest")
         if not candidate_digest or not probe_health.get("backend_sha256"):
             raise ValueError("Studio health must identify the deployed backend and candidate")
 
-        if not auth_url:
+        is_public_demo_target = bool(probe_health.get("public_demo")) or profile == "vercel"
+        if is_public_demo_target and not auth_url:
+            auth_h = probe_health
+        elif not auth_url:
             shared_auth_srv = IsolatedStudioService(data_dir=temp_stores_root / "shared_auth", auth_token=auth_token)
             auth_h = shared_auth_srv.start()
             if auth_h.get("candidate_digest") != candidate_digest:
@@ -217,7 +259,7 @@ def run_uat_matrix(
                     f"Auth server candidate_digest {auth_h.get('candidate_digest')!r} != open server {candidate_digest!r}"
                 )
         else:
-            auth_h = wait_studio_health(auth_url, timeout_s=15.0)
+            auth_h = wait_studio_health(auth_url, timeout_s=15.0, extra_headers=extra_http_headers)
             if auth_h.get("candidate_digest") != candidate_digest:
                 raise RuntimeError(
                     f"External auth_url candidate_digest {auth_h.get('candidate_digest')!r} != url {candidate_digest!r}"
@@ -392,6 +434,8 @@ def run_uat_matrix(
                     finally:
                         if cell_service is not None:
                             cell_service.stop()
+                    if inter_cell_cooldown_s > 0.0 and idx + 1 < len(planned_cells):
+                        time.sleep(inter_cell_cooldown_s)
 
                     # Emit compatible finding rows (`uat_26nov_matrix_summary.json`) referencing this exact `attempt_id`!
                     rel_ev_paths = [str(e["rel_path"]) for e in att_res.get("artifact_manifest", [])]
@@ -470,6 +514,7 @@ def run_uat_matrix(
                 "firefox_browser_download_and_save_verified": caps["firefox_browser_download_and_save_verified"],
                 "native_macos_os_save_dialog_status": caps["native_macos_os_save_dialog_status"],
                 "external_hosted_origin_status": caps["external_hosted_origin_status"],
+                "vercel_deployment_qualification_status": caps["vercel_deployment_qualification_status"],
                 "release_signoff_gate_status": caps["release_signoff_gate_status"],
             },
             "attempts": legacy_attempt_rows,
@@ -479,6 +524,7 @@ def run_uat_matrix(
         atomic_write_json(run_dir / "uat_26nov_matrix_summary.json", persisted_compat)
         return compat_summary
     finally:
+        set_ambient_extra_http_headers(None)
         if shared_open_srv is not None:
             shared_open_srv.stop()
         if shared_auth_srv is not None:

@@ -108,3 +108,21 @@ Use the candidate run directory printed by the matrix command. Every local matri
 Strict verification of an unfiltered candidate requires both engines, both viewport widths, and the installed, deployed, and moderated cells in the catalogue. Explicit subsets qualify only their selected cells. To publish a fresh Markdown report after recording operator reviews, run the offline verifier with `--report-markdown PATH`. It reads the current observations and rechecks the evidence on disk.
 
 Commissioning records each observed trigger separately from the final outcome. The ten-repetition gate requires all five scenarios on both engines (`100` executions), all triggers and all six seeded controls. The original 27 November run counted passing attempts as triggers. Consult runs made with the remediated barrier for evidence of event order.
+
+## Qualify a Vercel Fluid Compute Deployment (`--profile vercel`)
+
+Use `UAT/scripts/run_vercel_uat.py` to execute the 5 Vercel deployment scenarios (`vercel.showcase-all6-and-edge-cache`, `vercel.sse-stream-build-and-stateless-repack`, `vercel.stateless-pdf-booklet-budget-and-visual-audit`, `vercel.payload-guards-photo-downscale-and-mesh-cap`, and `vercel.security-origin-rate-limit-and-telemetry`) across Chromium and Firefox at `1440×900` and `768×900`, followed by offline evidence verification (`verify_run_directory`):
+
+```sh
+# Against live Vercel Production or a Preview URL:
+.venv/bin/python UAT/scripts/run_vercel_uat.py \
+  --url https://ai-ldraw-mixer.vercel.app \
+  --target-build dpl_production
+
+# Optional environment secrets (automatically scrubbed from all evidence JSONs):
+#   VERCEL_AUTOMATION_BYPASS_SECRET  -> injects x-vercel-protection-bypass for protected Preview URLs
+#   MIXER_UAT_BYPASS_TOKEN           -> injects x-mixer-uat-token to bypass public-demo rate limits
+
+# Local offline rehearsal against an isolated public_demo=True server:
+.venv/bin/python UAT/scripts/run_vercel_uat.py --spawn-local-demo --target-build local-demo-rehearsal
+```

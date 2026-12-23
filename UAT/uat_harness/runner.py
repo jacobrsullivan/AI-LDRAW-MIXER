@@ -120,14 +120,32 @@ def atomic_write_json(path: Path, payload: Dict[str, Any]) -> None:
     tmp.replace(path)
 
 
+def build_target_extra_headers(
+    *,
+    protection_bypass_secret: Optional[str] = None,
+    uat_bypass_token: Optional[str] = None,
+) -> Dict[str, str]:
+    """Build optional Vercel Deployment Protection & UAT rate-limit bypass headers from args or environment."""
+    hdrs: Dict[str, str] = {}
+    v_sec = (protection_bypass_secret or os.environ.get("VERCEL_AUTOMATION_BYPASS_SECRET") or "").strip()
+    if v_sec:
+        hdrs["x-vercel-protection-bypass"] = v_sec
+        hdrs["x-vercel-set-bypass-cookie"] = "true"
+    u_tok = (uat_bypass_token or os.environ.get("MIXER_UAT_BYPASS_TOKEN") or "").strip()
+    if u_tok:
+        hdrs["x-mixer-uat-token"] = u_tok
+    return hdrs
+
+
 def redact_secrets(text: str, secrets: Sequence[Optional[str]]) -> str:
     out = str(text or "")
     for sec in secrets:
         if sec and len(sec) >= 4:
             out = out.replace(sec, "[REDACTED_TOKEN]")
-    env_tok = os.environ.get("UAT_STUDIO_TOKEN")
-    if env_tok and len(env_tok) >= 4:
-        out = out.replace(env_tok, "[REDACTED_TOKEN]")
+    for env_key in ("UAT_STUDIO_TOKEN", "VERCEL_AUTOMATION_BYPASS_SECRET", "MIXER_UAT_BYPASS_TOKEN"):
+        env_tok = os.environ.get(env_key)
+        if env_tok and len(env_tok) >= 4:
+            out = out.replace(env_tok, "[REDACTED_TOKEN]")
     return out
 
 
@@ -138,26 +156,43 @@ def find_free_loopback_port() -> int:
         return int(s.getsockname()[1])
 
 
-def query_studio_health(base_url: str, timeout_s: float = 3.0) -> Optional[Dict[str, Any]]:
+def query_studio_health(
+    base_url: str,
+    timeout_s: float = 3.0,
+    extra_headers: Optional[Dict[str, str]] = None,
+) -> Optional[Dict[str, Any]]:
     try:
-        with urllib.request.urlopen(f"{base_url.rstrip('/')}/api/health", timeout=timeout_s) as resp:
+        req = urllib.request.Request(
+            f"{base_url.rstrip('/')}/api/health",
+            headers=dict(extra_headers or {}),
+        )
+        with urllib.request.urlopen(req, timeout=timeout_s) as resp:
             if resp.status == 200:
                 data = json.loads(resp.read().decode("utf-8"))
                 if isinstance(data, dict) and data.get("status") == "ok":
+                    vercel_id = resp.headers.get("x-vercel-id")
+                    if vercel_id:
+                        data["observed_vercel_id"] = vercel_id
                     return data
     except Exception:
         return None
     return None
 
 
-def wait_studio_health(base_url: str, timeout_s: float = 20.0) -> Dict[str, Any]:
-    deadline = time.monotonic() + timeout_s
+def wait_studio_health(
+    base_url: str,
+    timeout_s: float = 20.0,
+    extra_headers: Optional[Dict[str, str]] = None,
+) -> Dict[str, Any]:
+    eff_timeout = max(timeout_s, 35.0) if base_url.startswith("https://") else timeout_s
+    per_probe = 8.0 if base_url.startswith("https://") else 2.0
+    deadline = time.monotonic() + eff_timeout
     while time.monotonic() < deadline:
-        h = query_studio_health(base_url, timeout_s=2.0)
+        h = query_studio_health(base_url, timeout_s=per_probe, extra_headers=extra_headers)
         if h is not None:
             return h
-        time.sleep(0.15)
-    raise RuntimeError(f"Studio server at {base_url} did not pass /api/health within {timeout_s:.1f}s.")
+        time.sleep(0.25)
+    raise RuntimeError(f"Studio server at {base_url} did not pass /api/health within {eff_timeout:.1f}s.")
 
 
 def is_loopback_url(url: str) -> bool:
@@ -170,9 +205,10 @@ def validate_no_unintended_mixed_origins(
     auth_url: Optional[str],
     *,
     allow_mixed_origins: bool = False,
+    public_demo_target: bool = False,
 ) -> None:
     """Forbid accidentally mixing an external deployed `--url` with a locally spawned `--auth-url` (or vice versa)."""
-    if allow_mixed_origins:
+    if allow_mixed_origins or (public_demo_target and url and not auth_url):
         return
     if url and not is_loopback_url(url) and not auth_url:
         raise ValueError(
@@ -216,12 +252,14 @@ class IsolatedStudioService:
         port: Optional[int] = None,
         auth_token: Optional[str] = None,
         disable_mlx: bool = True,
+        public_demo: bool = False,
     ) -> None:
         self.data_dir = data_dir.resolve()
         self.ldraw_dir = ldraw_dir if ldraw_dir is not None else resolve_host_ldraw_library_dir()
         self.port = int(port) if port is not None else find_free_loopback_port()
         self.auth_token = auth_token
         self.disable_mlx = disable_mlx
+        self.public_demo = public_demo
         self.proc: Optional[subprocess.Popen[str]] = None
         self.log_path = self.data_dir / "serve_stdout.log"
         self.health: Dict[str, Any] = {}
@@ -249,6 +287,8 @@ class IsolatedStudioService:
         env["LDRAW_DIR"] = str(self.ldraw_dir)
         if self.disable_mlx:
             env["MIXER_DISABLE_MLX"] = "1"
+        if self.public_demo:
+            env["MIXER_PUBLIC_DEMO"] = "1"
         env["OMP_NUM_THREADS"] = "1"
 
         # Confirm resolver precedence agrees in-process as well
