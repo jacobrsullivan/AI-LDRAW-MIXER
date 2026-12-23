@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import base64
 import hashlib
+import hmac
 import multiprocessing
 import os
 from pathlib import Path
@@ -431,8 +432,18 @@ def create_studio_server_app(
                     await resp(scope, receive, send)
                     return
 
+            uat_bypass_secret = (os.environ.get("MIXER_UAT_BYPASS_TOKEN") or "").strip()
+            uat_hdr = (request.headers.get("x-mixer-uat-token") or "").strip()
+            force_rl_probe = request.headers.get("x-mixer-uat-test-ratelimit") == "1"
+            uat_bypass_ok = bool(
+                uat_bypass_secret
+                and uat_hdr
+                and not force_rl_probe
+                and hmac.compare_digest(uat_hdr, uat_bypass_secret)
+            )
             if (
                 demo_rate_limiter is not None
+                and not uat_bypass_ok
                 and request.method.upper() == "POST"
                 and path in ("/api/architect/jobs", "/api/architect/jobs/stream", "/api/instructions/plan", "/api/instructions/compile-pdf")
             ):

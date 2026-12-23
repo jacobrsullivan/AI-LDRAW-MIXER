@@ -604,6 +604,16 @@ def verify_run_directory(
                     summary_file=sum_name,
                     capability=cap_key,
                 )
+        if (
+            claimed_caps.get("vercel_deployment_qualification_status") == "VERIFIED"
+            and true_caps.get("vercel_deployment_qualification_status") != "VERIFIED"
+        ):
+            add_violation(
+                "UNSUPPORTED_CAPABILITY_CLAIM",
+                f"{sum_name} claims vercel_deployment_qualification_status='VERIFIED' without all 5 vercel.* scenarios satisfied",
+                summary_file=sum_name,
+                capability="vercel_deployment_qualification_status",
+            )
         if sum_obj.get("all_planned_cells_satisfied") is True and not recomputed_summary["all_planned_cells_satisfied"]:
             add_violation(
                 "UNSUPPORTED_RELEASE_COMPLETENESS_CLAIM",

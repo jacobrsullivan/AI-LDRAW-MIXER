@@ -407,6 +407,13 @@ FIREFOX_DOWNLOAD_SAVE_REQUIRED_SCENARIOS = (
     "save.dirty-refresh-and-guard",
     "restart.starter-sync-409-and-competing-writer",
 )
+VERCEL_QUALIFICATION_REQUIRED_SCENARIOS = (
+    "vercel.showcase-all6-and-edge-cache",
+    "vercel.sse-stream-build-and-stateless-repack",
+    "vercel.stateless-pdf-booklet-budget-and-visual-audit",
+    "vercel.payload-guards-photo-downscale-and-mesh-cap",
+    "vercel.security-origin-rate-limit-and-telemetry",
+)
 
 
 def observed_picker_backend(attempt: Dict[str, Any]) -> str:
@@ -476,6 +483,7 @@ def derive_capability_and_coverage_summary(
             )
             verified_execs.append(
                 {
+                    "cell_key": ks,
                     "scenario_id": pcell.cell_key.scenario_id,
                     "browser_family": b_fam,
                     "evidence_method": ev_meth,
@@ -514,7 +522,28 @@ def derive_capability_and_coverage_summary(
         for ex in verified_execs
     )
     native_picker_ok = _has_disp_pass("save.native-workstation-picker", "native_os_picker")
-    hosted_origin_ok = _has_disp_pass("deployed.disposable-hosted-smoke", "hosted_session")
+    vercel_profile_ok = all(
+        any(
+            ex["scenario_id"] == req_s and ex["mechanical_passed"] and ex["cell_disposition"] == "PASS"
+            for ex in verified_execs
+        )
+        for req_s in VERCEL_QUALIFICATION_REQUIRED_SCENARIOS
+    )
+    vercel_external_https_ok = vercel_profile_ok and all(
+        any(
+            ex["scenario_id"] == req_s
+            and ex["mechanical_passed"]
+            and ex["cell_disposition"] == "PASS"
+            and str(
+                ((attempts_by_cell_key.get(ex.get("cell_key", "")) or {}).get("environment_proof") or {}).get(
+                    "observed_origin", ""
+                )
+            ).startswith("https://")
+            for ex in verified_execs
+        )
+        for req_s in VERCEL_QUALIFICATION_REQUIRED_SCENARIOS
+    )
+    hosted_origin_ok = _has_disp_pass("deployed.disposable-hosted-smoke", "hosted_session") or vercel_external_https_ok
 
     total_planned = len(planned_cells)
     all_planned_dispositions_pass = total_planned > 0 and counts.get("PASS", 0) == total_planned
@@ -549,6 +578,9 @@ def derive_capability_and_coverage_summary(
             ),
             "external_hosted_origin_status": (
                 "VERIFIED" if hosted_origin_ok else "PENDING_DEPLOYED_HOST_TARGET"
+            ),
+            "vercel_deployment_qualification_status": (
+                "VERIFIED" if vercel_profile_ok else "PENDING_VERCEL_PROFILE_RUN"
             ),
             "human_recognition_status": (
                 "MEASURED" if _has_disp_pass("study.blinded-recognition", "moderated_study") else "UNMEASURED"

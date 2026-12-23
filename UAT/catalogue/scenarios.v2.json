@@ -1,6 +1,6 @@
 {
   "catalogue_version": "2.0",
-  "updated_date": "2026-12-13",
+  "updated_date": "2026-12-23",
   "profiles": {
     "pr": {
       "description": "Pull-request packaged Chromium 1440x900 smoke and fast record/verifier checks.",
@@ -47,6 +47,17 @@
       ],
       "default_widths": [
         1440
+      ]
+    },
+    "vercel": {
+      "description": "Vercel Fluid Compute Container (Preview & Production) qualification across Chromium and Firefox at 1440x900 and 768x900 covering all 6 certified showcase bundles & Edge CDN caching, single-connection SSE builds & stateless .mixer.zip repacking, <4.5 MB WebP/JPEG stateless PDF instruction booklets with visual/text page audits, client-side photo downscaling & mesh payload guards, and origin/rate-limit/GA4+Vercel telemetry invariants.",
+      "default_browsers": [
+        "chromium",
+        "firefox"
+      ],
+      "default_widths": [
+        1440,
+        768
       ]
     }
   },
@@ -914,6 +925,176 @@
       "related_findings": [
         "UAT-007"
       ]
+    },
+    {
+      "scenario_id": "vercel.showcase-all6-and-edge-cache",
+      "starter_card": null,
+      "priority": "P0",
+      "title": "Open all 6 certified showcase .mixer.zip models via /verified?v=2, verify safe Cache-Control, and check immutable LDraw CDN headers",
+      "prerequisite": "Public-demo Studio deployment (local or Vercel Fluid Compute) with official LDraw library and 6 packaged showcase bundles.",
+      "user_action": "Probe /api/health and /ldraw/parts/3001.dat for public_demo and immutable Cache-Control headers, then open each of the 6 certified showcase items from Examples and verify /verified?v=2 returns passed=true, Verified pill lights up, all bricks render, and Export instructions is enabled.",
+      "required_assertions": [
+        "public_demo_health_and_ldraw_ready",
+        "ldraw_assets_immutable_cache_headers",
+        "all_six_certified_showcases_verified_and_drawable",
+        "showcase_verified_cache_control_safe"
+      ],
+      "allowed_terminal_outcomes": [
+        "NONE"
+      ],
+      "applicable_environments": [
+        "local_packaged",
+        "deployed_hosted"
+      ],
+      "default_evidence_method": "browser_download",
+      "profiles": [
+        "vercel"
+      ],
+      "mandatory_artifact_roles": [
+        "showcase_audit_json",
+        "screenshot_showcase_widebody",
+        "screenshot_showcase_fortress"
+      ],
+      "requires_human_review": false,
+      "responsible_reviewer_role": "Deployment Operator",
+      "related_findings": []
+    },
+    {
+      "scenario_id": "vercel.sse-stream-build-and-stateless-repack",
+      "starter_card": null,
+      "priority": "P0",
+      "title": "Stream generative build over single POST /api/architect/jobs/stream SSE, verify inline bundle components, repack stateless .mixer.zip, and reopen Verified",
+      "prerequisite": "Fresh Build tab in public_demo mode.",
+      "user_action": "Select Compact scale preset, submit 'red biplane', verify single-connection SSE stream populates verifiedBundleComponents inline and renders Verified bricks, download .mixer.zip via POST /api/architect/pack-bundle, verify archive offline, and reopen in a fresh browser context.",
+      "required_assertions": [
+        "single_connection_sse_stream_used",
+        "inline_verified_bundle_components_populated",
+        "stateless_pack_bundle_verified_offline",
+        "fresh_context_reopen_verified_and_settled"
+      ],
+      "allowed_terminal_outcomes": [
+        "SUCCEEDED",
+        "CERTIFIED_PARTIAL"
+      ],
+      "applicable_environments": [
+        "local_packaged",
+        "deployed_hosted"
+      ],
+      "default_evidence_method": "browser_download",
+      "profiles": [
+        "vercel"
+      ],
+      "mandatory_artifact_roles": [
+        "screenshot_stream_generated",
+        "saved_bundle_zip",
+        "screenshot_stream_reopened",
+        "contact_sheet_6view"
+      ],
+      "requires_human_review": false,
+      "responsible_reviewer_role": "Deployment Operator",
+      "related_findings": [
+        "UAT-001"
+      ]
+    },
+    {
+      "scenario_id": "vercel.stateless-pdf-booklet-budget-and-visual-audit",
+      "starter_card": null,
+      "priority": "P0",
+      "title": "Export stateless PDF building instructions via POST /api/instructions/compile-pdf under 4.5 MB cap and audit multi-page PDF & step slider sync",
+      "prerequisite": "Certified model loaded in public_demo mode.",
+      "user_action": "Open Planetary Exploration Moon Buggy (Certified), click Export instructions -> Export PDF, verify WebP/JPEG stateless compile-pdf request payload stays < 3.8 MB, audit streamed multi-page PDF and 72-piece parts list, and confirm Studio step slider syncs to booklet step count.",
+      "required_assertions": [
+        "compile_pdf_request_under_vercel_4_5mb_cap",
+        "compile_pdf_response_valid_multipage_pdf",
+        "pdf_booklet_visual_and_text_invariants_pass",
+        "studio_step_slider_synced_to_booklet"
+      ],
+      "allowed_terminal_outcomes": [
+        "NONE"
+      ],
+      "applicable_environments": [
+        "local_packaged",
+        "deployed_hosted"
+      ],
+      "default_evidence_method": "browser_download",
+      "profiles": [
+        "vercel"
+      ],
+      "mandatory_artifact_roles": [
+        "exported_instructions_pdf",
+        "screenshot_booklet_page_preview",
+        "booklet_audit_json"
+      ],
+      "requires_human_review": false,
+      "responsible_reviewer_role": "Deployment Operator",
+      "related_findings": []
+    },
+    {
+      "scenario_id": "vercel.payload-guards-photo-downscale-and-mesh-cap",
+      "starter_card": null,
+      "priority": "P1",
+      "title": "Downscale >2 MB camera photo client-side <=1600px JPEG for Route B build without 413, and block >2.8 MB mesh with local CLI guidance",
+      "prerequisite": "Fresh Build tab in public_demo mode with >2 MB photo and >3 MB mesh fixtures.",
+      "user_action": "Attach >2 MB 2400x1800 PNG photo in Reference drawer, confirm client-side <=1600px JPEG downscale and Route B SSE build completion without HTTP 413, then select >3 MB .stl mesh and verify friendly 2.8 MB demo cap message referencing uvx ai-ldraw-mixer.",
+      "required_assertions": [
+        "oversized_photo_downscaled_client_side_under_cap",
+        "photo_route_b_stream_build_completes_without_413",
+        "oversized_mesh_blocked_client_side_with_cli_guidance"
+      ],
+      "allowed_terminal_outcomes": [
+        "SUCCEEDED",
+        "CERTIFIED_PARTIAL"
+      ],
+      "applicable_environments": [
+        "local_packaged",
+        "deployed_hosted"
+      ],
+      "default_evidence_method": "browser_download",
+      "profiles": [
+        "vercel"
+      ],
+      "mandatory_artifact_roles": [
+        "screenshot_photo_build_result",
+        "screenshot_mesh_cap_notice",
+        "payload_guard_audit_json"
+      ],
+      "requires_human_review": false,
+      "responsible_reviewer_role": "Deployment Operator",
+      "related_findings": [
+        "UAT-005"
+      ]
+    },
+    {
+      "scenario_id": "vercel.security-origin-rate-limit-and-telemetry",
+      "starter_card": null,
+      "priority": "P0",
+      "title": "Verify cross-site HTTP/WS Origin rejection, same-origin acceptance, per-IP HTTP 429 Retry-After, and GA4 + Vercel Web Analytics vs loopback zero-egress",
+      "prerequisite": "Public-demo Studio deployment.",
+      "user_action": "Load Studio and audit outbound analytics beacons (GA4 G-K4FJV9YXPR + /_vercel/insights on hosted origin, zero egress on loopback), verify cross-site Origin receives HTTP 403 and non-101 WS while same-host Origin receives HTTP 200, and confirm per-IP sliding-window limiter emits HTTP 429 with Retry-After.",
+      "required_assertions": [
+        "cross_site_http_and_ws_origins_rejected",
+        "same_host_origin_accepted",
+        "per_ip_sliding_window_429_and_retry_after_enforced",
+        "telemetry_dual_surface_or_loopback_zero_egress_verified"
+      ],
+      "allowed_terminal_outcomes": [
+        "NONE"
+      ],
+      "applicable_environments": [
+        "local_packaged",
+        "deployed_hosted"
+      ],
+      "default_evidence_method": "browser_download",
+      "profiles": [
+        "vercel"
+      ],
+      "mandatory_artifact_roles": [
+        "security_and_telemetry_audit_json",
+        "screenshot_studio_healthy"
+      ],
+      "requires_human_review": false,
+      "responsible_reviewer_role": "Deployment Operator",
+      "related_findings": []
     }
   ]
 }
