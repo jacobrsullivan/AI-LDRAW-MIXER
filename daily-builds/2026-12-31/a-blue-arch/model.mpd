@@ -1,0 +1,43 @@
+0 FILE cli-build-attempt_v6_t3.ldr
+0 cli-build-attempt_v6_t3
+0 Name: cli-build-attempt_v6_t3.ldr
+0 Author: AI-LDRAW-MIXER
+0 !MIXER_INST inst_00000
+1 1 90 -24 0 0 0 1 0 1 0 -1 0 0 3010.dat
+0 !MIXER_INST inst_00001
+1 1 -90 -24 0 0 0 1 0 1 0 -1 0 0 3010.dat
+0 !MIXER_INST inst_00002
+1 1 90 -48 0 0 0 1 0 1 0 -1 0 0 3010.dat
+0 !MIXER_INST inst_00003
+1 1 -90 -48 0 0 0 1 0 1 0 -1 0 0 3010.dat
+0 !MIXER_INST inst_00004
+1 1 90 -72 0 0 0 1 0 1 0 -1 0 0 3010.dat
+0 !MIXER_INST inst_00005
+1 1 -90 -72 0 0 0 1 0 1 0 -1 0 0 3010.dat
+0 !MIXER_INST inst_00006
+1 1 90 -96 0 0 0 1 0 1 0 -1 0 0 3010.dat
+0 !MIXER_INST inst_00007
+1 1 -90 -96 0 0 0 1 0 1 0 -1 0 0 3010.dat
+0 !MIXER_INST inst_00008
+1 1 20 -120 -20 1 0 0 0 1 0 0 0 1 3007.dat
+0 !MIXER_INST inst_00009
+1 1 20 -120 20 1 0 0 0 1 0 0 0 1 3007.dat
+0 !MIXER_INST inst_00010
+1 1 -80 -120 0 0 0 1 0 1 0 -1 0 0 3001.dat
+0 !MIXER_INST inst_00011
+1 1 0 -128 -20 1 0 0 0 1 0 0 0 1 3034.dat
+0 !MIXER_INST inst_00012
+1 1 0 -128 20 1 0 0 0 1 0 0 0 1 3034.dat
+0 !MIXER_INST inst_00013
+1 1 0 -136 -20 1 0 0 0 1 0 0 0 1 3034.dat
+0 !MIXER_INST inst_00014
+1 1 0 -136 20 1 0 0 0 1 0 0 0 1 3034.dat
+0 !MIXER_INST inst_00015
+1 1 0 -144 -30 1 0 0 0 1 0 0 0 1 4162.dat
+0 !MIXER_INST inst_00016
+1 1 0 -144 -10 1 0 0 0 1 0 0 0 1 4162.dat
+0 !MIXER_INST inst_00017
+1 1 0 -144 10 1 0 0 0 1 0 0 0 1 4162.dat
+0 !MIXER_INST inst_00018
+1 1 0 -144 30 1 0 0 0 1 0 0 0 1 4162.dat
+0 NOFILE

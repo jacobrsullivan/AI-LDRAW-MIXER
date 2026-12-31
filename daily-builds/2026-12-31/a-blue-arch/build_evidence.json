@@ -1,0 +1,82 @@
+{
+  "schema_version": "1.0",
+  "status": "CERTIFIED",
+  "date": "2026-12-31",
+  "completed_at": "2026-12-31T14:30:59Z",
+  "slug": "brickmix-daily-2026-12-31-a-blue-arch",
+  "build_slug": "a-blue-arch",
+  "film_id": "daily-2026-12-31-a-blue-arch",
+  "title": "A blue arch",
+  "prompt": "a blue arch",
+  "compose_version_used": 6,
+  "latest_local_compose_version": 6,
+  "used_fallback_compose": false,
+  "part_count": 19,
+  "unique_molds": 5,
+  "color_count": 1,
+  "cert_status": "CERTIFIED",
+  "mpd_path": "/Users/bob/Developer/montage/.content-funnel/lego-daily/2026-12-31/build/model.mpd",
+  "mpd_sha256": "4a139788f25c0d4c8abb3fc502f6a992c85170ae8ca9abfc41a5b2a5d04abdc6",
+  "morning_slug": "brickmix-rss-2026-12-31-review-21067-tower-bridge-lego-arc",
+  "morning_article_title": "Review: #21067 Tower Bridge (LEGO Architecture)",
+  "morning_article_feed": "Brick Architect",
+  "morning_article_url": "https://brickarchitect.com/2026/review-21067-tower-bridge-lego-architecture/",
+  "tie_in_thesis": "AI-LDRAW-MIXER verifies arches, interlocking stone walls, and center-of-mass balance before you touch a brick.",
+  "plain_summary": "Daily AI-LDRAW-MIXER build 'A blue arch' verified with 19 bricks across 5 LDraw molds and 1 colors.",
+  "mae": {
+    "film_id": "daily-2026-12-31-a-blue-arch",
+    "film_dir": "/Users/bob/Developer/montage/mixer-animation-engine/out/films/daily-2026-12-31-a-blue-arch",
+    "look": "studio",
+    "film_kind": "rise",
+    "quality": "final",
+    "verified": true
+  },
+  "attempts_count": 3,
+  "attempts": [
+    {
+      "ok": false,
+      "stage": "build",
+      "compose_version": 6,
+      "prompt": "a grey stone castle",
+      "returncode": 1,
+      "elapsed_s": 0.85,
+      "stderr_tail": "",
+      "stdout_tail": "m\": false,\n      \"max_seconds\": 120.0,\n      \"max_calls\": 8,\n      \"max_repairs\": 1,\n      \"selection_rule\": \"functional-lexicographic/2\"\n    },\n    \"search\": {},\n    \"certificates\": [],\n    \"profile\": \"full\",\n    \"failure_stage\": \"brief\",\n    \"budget\": {\n      \"calls\": 0,\n      \"kernels\": 0,\n      \"layouts\": 0,\n      \"max_kernels\": 9,\n      \"max_seconds\": 120.0,\n      \"remote_usd\": 0\n    }\n  }\n}\n",
+      "attempt_number": 1,
+      "version_try": 1
+    },
+    {
+      "ok": false,
+      "stage": "build",
+      "compose_version": 6,
+      "prompt": "a stone chapel",
+      "returncode": 1,
+      "elapsed_s": 0.7,
+      "stderr_tail": "",
+      "stdout_tail": "m\": false,\n      \"max_seconds\": 120.0,\n      \"max_calls\": 8,\n      \"max_repairs\": 1,\n      \"selection_rule\": \"functional-lexicographic/2\"\n    },\n    \"search\": {},\n    \"certificates\": [],\n    \"profile\": \"full\",\n    \"failure_stage\": \"brief\",\n    \"budget\": {\n      \"calls\": 0,\n      \"kernels\": 0,\n      \"layouts\": 0,\n      \"max_kernels\": 9,\n      \"max_seconds\": 120.0,\n      \"remote_usd\": 0\n    }\n  }\n}\n",
+      "attempt_number": 2,
+      "version_try": 2
+    },
+    {
+      "ok": true,
+      "stage": "certified",
+      "compose_version": 6,
+      "prompt": "a blue arch",
+      "elapsed_s": 20.6,
+      "mpd_path": "/Users/bob/Developer/montage/.content-funnel/lego-daily/2026-12-31/build/attempt_v6_t3.mpd",
+      "mpd_sha256": "4a139788f25c0d4c8abb3fc502f6a992c85170ae8ca9abfc41a5b2a5d04abdc6",
+      "metrics": {
+        "part_count": 19,
+        "unique_molds": 5,
+        "color_count": 1,
+        "cert_status": "CERTIFIED",
+        "bundle_present": true,
+        "bundle_schema": null
+      },
+      "verify_stdout_tail": "rt_ids\": []\n  },\n  \"mandatory_cert_statuses\": {\n    \"geometry\": \"PASS\",\n    \"static_mechanics\": \"PASS\",\n    \"prefix_mechanics\": \"PASS\",\n    \"insertion\": \"PASS\",\n    \"physical_validation\": \"UNKNOWN\",\n    \"inventory_conservation\": \"PASS\",\n    \"mpd_roundtrip_bijection\": \"PASS\",\n    \"dat_mesh_and_joint_alignment\": \"VERIFIED_OFFICIAL_DAT_AND_JOINTS\"\n  },\n  \"superseded_part_data\": [],\n  \"reasons\": []\n}\n",
+      "attempt_number": 3,
+      "version_try": 3,
+      "canonical_mpd_path": "/Users/bob/Developer/montage/.content-funnel/lego-daily/2026-12-31/build/model.mpd"
+    }
+  ]
+}
